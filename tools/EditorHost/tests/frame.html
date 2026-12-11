@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campaign Editor under test</title>
+<base href="/">
+</head>
+<body>
+<script>
+'use strict';
+// The editor's real page, under test, inside run.html's frame: index.html's own markup, then its own app.js. Before any of the page's
+// scripts run, its storage is replaced by the runner's store (a Map that outlives this frame, as the browser's storage outlives a page),
+// so nothing here can touch the person's quicksaves, notes or last campaign; and the page counts as hidden unless the runner says
+// otherwise, so its bridge stays quiet until the bridge's own tests want it. The page's modules are handed to the runner as window.M.
+(async () => {
+    const env = window.parent && window.parent.testEnv;
+    const fail = text => { window.frameError = text; if (env) env.frameFailed(text); };
+    if (!env) return fail('This page runs inside tests/run.html only.');
+    // (What the page throws and nobody catches is a failure of the run: the runner reads it.)
+    window.addEventListener('error', e => env.pageErrors.push(`${e.message} (${String(e.filename).replace(location.origin, '')}:${e.lineno})`));
+    window.addEventListener('unhandledrejection', e => env.pageErrors.push(`unhandled: ${e.reason && e.reason.message || e.reason}`));
+    const store = env.store;
+    const memory = {
+        getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => { store.set(String(k), String(v)); }, removeItem: k => { store.delete(String(k)); },
+        clear: () => store.clear(), key: i => [...store.keys()][i] ?? null, get length() { return store.size; },
+    };
+    Object.defineProperty(window, 'localStorage', { value: memory, configurable: true });
+    if (window.localStorage !== memory) return fail('The page\'s storage could not be replaced. Nothing was run.');
+    Object.defineProperty(document, 'hidden', { get: () => env.hidden, configurable: true });
+    Object.defineProperty(document, 'visibilityState', { get: () => env.hidden ? 'hidden' : 'visible', configurable: true });
+    // (The page's own way to another campaign or a reload would leave this frame for the real page and the real storage: refused.)
+    window.addEventListener('beforeunload', () => { if (!env.leaving) env.frameFailed('The page under test tried to leave its frame.'); });
+    try {
+        const page = new DOMParser().parseFromString(await (await fetch('/index.html', { cache: 'no-store' })).text(), 'text/html');
+        for (const link of page.querySelectorAll('link[rel=stylesheet]')) document.head.append(document.importNode(link, true));
+        for (const node of [...page.body.children]) if (node.tagName !== 'SCRIPT') document.body.append(document.importNode(node, true));
+        const load = (src, type) => new Promise((done, failed) => {
+            const s = document.createElement('script');
+            s.type = type; s.src = src; s.onload = done; s.onerror = () => failed(new Error(`Could not load ${src}`));
+            document.body.append(s);
+        });
+        for (const s of page.querySelectorAll('script[src]')) await load(s.getAttribute('src'), s.type || 'text/javascript');
+        await load('/tests/modules.js', 'module');
+        env.frameReady(window);
+    } catch (error) { fail(error.message); }
+})();
+</script>
+</body>
+</html>

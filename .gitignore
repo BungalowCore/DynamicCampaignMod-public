@@ -1,0 +1,8 @@
+bin/
+obj/
+*.user
+.vs/
+tools/CampaignEditor/data/
+tools/LandBake/borders/
+tools/CampaignEditor/drafts/
+tests/Core.Tests/fixtures/game_units_*.json

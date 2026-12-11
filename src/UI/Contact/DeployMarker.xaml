@@ -1,0 +1,19 @@
+<!-- A group on the deployment map, as the task force mode shows its preview units: the game's unit icon
+     (UnitIcons style, which reads its data from the ContentControl around it and its colour by UnitPalette: Kit/IconPalette), selection brackets, and the
+     name below. Bound to a DeployGroup; placed and dragged by DeploymentLayer. -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            Width="130" HorizontalAlignment="Center" VerticalAlignment="Top" Background="Transparent">
+    <StackPanel.RenderTransform>
+        <TranslateTransform Y="-11.25"/>
+    </StackPanel.RenderTransform>
+    <Grid Width="22.5" Height="22.5" HorizontalAlignment="Center" Background="Transparent">
+        <!-- Shown only if the game's icon style isn't found (DeploymentLayer checks once loaded). -->
+        <Ellipse x:Name="Fallback" Width="12" Height="12" StrokeThickness="2" Stroke="{Binding UnitColorBrush}" IsHitTestVisible="False"/>
+        <ContentControl x:Name="UnitIcon" Content="{Binding}" Style="{DynamicResource UnitIcons}" IsHitTestVisible="False"/>
+        <Path Data="M 0 0 L 7.5 0 M 15 0 L 22.5 0 L 22.5 7.5 M 22.5 15 L 22.5 22.5 L 15 22.5 M 7.5 22.5 L 0 22.5 L 0 15 M 0 7.5 L 0 0"
+              StrokeThickness="1" Stroke="#FFE8E8E8" IsHitTestVisible="False" Visibility="{Binding SelectionVisibility}"/>
+    </Grid>
+    <TextBlock Text="{Binding Name}" Foreground="{Binding UnitColorBrush}" FontSize="11" TextAlignment="Center"
+               TextWrapping="Wrap" IsHitTestVisible="False"/>
+</StackPanel>

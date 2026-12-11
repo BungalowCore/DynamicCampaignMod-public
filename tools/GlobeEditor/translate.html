@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Translation (mockup)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Design page: the editor's Translation window for 1.1.0. One language at a time. The English text on the
+   left is the mod's and is never changed here; what is typed on the right is saved in that language's own file. An empty line shows
+   the English text in the game. The page behind is the editor, dimmed. Nothing is saved. Every English line is a real one. */
+:root{--back:#2b2d31;--contrast:#242629;--header:#1e1f22;--lines:#3f4147;--button:#393d40;--ink:#949aa1;--white:#d7d7d7;--sand:#d5a876;--red:#c04a3c;--green:#63b970;--orange:#f0a030}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;color:var(--ink);font:13px/1.35 Roboto,"Segoe UI",Arial,sans-serif;overflow:hidden}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+#dim{position:absolute;inset:0;background:rgba(8,10,14,.62)}
+#win{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1400px,calc(100% - 80px));height:min(840px,calc(100% - 60px));background:var(--back);border:1px solid var(--header);box-shadow:0 12px 48px rgba(0,0,0,.6);display:flex;flex-direction:column}
+header{height:30px;background:var(--header);display:flex;align-items:center;padding:0 10px;color:var(--white);font-size:13px;flex:none}
+header span{flex:1} header small{color:var(--ink);margin-right:14px}
+header button{background:none;border:0;color:var(--ink);cursor:pointer;font-size:13px}
+#lang{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--header);flex:none}
+#lang label{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+#lang select{width:210px}
+#meter{flex:1;display:flex;align-items:center;gap:10px;margin:0 8px}
+#meter div{flex:1;height:6px;background:var(--contrast);max-width:340px}
+#meter div i{display:block;height:100%;background:var(--green)}
+#saved{font-size:12px;max-width:430px;text-align:right;line-height:1.35}
+#saved em{font-style:normal;color:var(--sand)}
+#cols{flex:1;display:grid;grid-template-columns:290px minmax(0,1fr);min-height:0}
+#list{border-right:1px solid var(--header);overflow:auto;padding:0 0 12px}
+::-webkit-scrollbar{width:9px;height:9px} ::-webkit-scrollbar-thumb{background:var(--lines)}
+.part{position:sticky;top:0;background:var(--header);padding:8px 12px 7px;z-index:1;border-top:1px solid var(--back)}
+.part b{display:block;font-weight:400;font-size:12px;letter-spacing:.07em;color:var(--white)}
+.part small{display:block;font-size:11px;line-height:1.3;margin-top:2px}
+.row{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer;color:var(--white);border-left:2px solid transparent}
+.row:hover{background:var(--button)} .row.sel{background:var(--button);border-left-color:var(--orange)}
+.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.row u{flex:none;width:54px;height:4px;background:var(--contrast);text-decoration:none;display:block}
+.row u i{display:block;height:100%;background:var(--green)}
+.row em{flex:none;font-style:normal;color:var(--orange);font-size:11px;width:14px;text-align:center}
+.row.more{color:var(--ink);cursor:default} .row.more:hover{background:none}
+#mid{display:flex;flex-direction:column;min-width:0;min-height:0;padding:12px 16px 12px}
+#what{display:flex;align-items:baseline;gap:12px;margin-bottom:2px}
+#what b{font-size:19px;font-weight:400;color:var(--white)}
+#where{font-size:12px;margin-bottom:10px;max-width:1020px;line-height:1.45}
+#tools{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+#tools input{width:260px}
+#tabs{display:flex;gap:2px;margin-right:auto}
+#tabs button{height:28px;padding:0 14px;background:var(--contrast);border:0;border-bottom:2px solid transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:12px;letter-spacing:.05em}
+#tabs button.on{color:var(--orange);border-bottom-color:var(--orange);background:var(--button)}
+input,select,textarea{font:inherit;color:var(--white);background:var(--contrast);border:1px solid var(--lines);outline:0;padding:4px 6px;user-select:text;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+#grid{flex:1;overflow:auto;border:1px solid var(--header);background:var(--contrast);min-height:0}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th{position:sticky;top:0;background:var(--header);color:var(--ink);font-weight:400;font-size:11px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:7px 10px;white-space:nowrap;z-index:1}
+th.s{width:26px} th.en{width:46%}
+td{padding:4px 4px;border-bottom:1px solid var(--back);vertical-align:top;color:var(--white)}
+td.s{padding:9px 0 0 9px;font-size:10px;color:var(--green)} td.s.warn{color:var(--orange);font-size:12px;padding-top:7px}
+td.en{padding:7px 10px;color:var(--ink);user-select:text;line-height:1.45}
+td.en small,td.tr small{display:block;font-size:11px;margin-top:3px}
+td.en small{color:#6f757c}
+td.tr textarea{border-color:transparent;background:none;padding:5px 6px;resize:none;overflow:hidden;line-height:1.45;display:block}
+td.tr textarea:hover{border-color:var(--lines)} td.tr textarea:focus{border-color:var(--red);background:var(--back)}
+td.tr textarea::placeholder{color:#5b6067;font-style:italic}
+td.tr small{padding:0 6px 3px;color:var(--orange)}
+td.tr small.old{color:#6f757c}
+.ph{background:var(--back);border:1px solid var(--lines);padding:0 5px;font-size:11.5px;color:var(--sand);white-space:nowrap}
+.form{display:inline-block;font-size:10px;letter-spacing:.06em;border:1px solid var(--lines);padding:0 5px;margin-right:7px;color:var(--white)}
+.sp{color:#5b6067}
+tr:hover td{background:#2a2c30}
+#bar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;min-height:30px;flex:none}
+#bar span.count{margin-right:auto}
+#bar .key{display:flex;align-items:center;gap:6px;margin-right:14px}
+#bar .key i{font-style:normal;font-size:10px}
+.btn{height:30px;padding:0 14px;background:var(--button);border:0;color:var(--ink);font:inherit;font-size:12px;letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--red);color:var(--white)}
+#mockTag{position:absolute;left:14px;bottom:10px;font-size:10px;letter-spacing:.08em;color:var(--orange);border:1px solid var(--orange);padding:2px 7px;background:rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<iframe src="index.html" title="The editor behind"></iframe>
+<div id="dim"></div>
+<div id="win">
+  <header><span>Translation</span><small>The mod's English texts are never changed here</small><button title="Esc">X</button></header>
+  <div id="lang">
+    <label for="pick">Language</label>
+    <select id="pick"><option>Deutsch (de)</option><option>Français (fr)</option><option>Español (es)</option><option>Русский (ru)</option><option>中文 (cn)</option><option>日本語 (ja)</option><option>한국어 (ko)</option><option>Tiếng Việt (vn)</option></select>
+    <div id="meter"><div><i id="fill"></i></div><span id="done"></span></div>
+    <div id="saved">Saved in your own file, <em>translations/de.json</em>, beside your own campaigns. The game shows it when it is set to German; a line left empty shows the English text.</div>
+  </div>
+  <div id="cols">
+    <div id="list"></div>
+    <div id="mid">
+      <div id="what"><b id="title"></b></div>
+      <div id="where"></div>
+      <div id="tools"><div id="tabs"></div><input id="filter" placeholder="Find in English or in the translation"></div>
+      <div id="grid"></div>
+      <div id="bar"><span class="count" id="count"></span>
+        <span class="key"><i style="color:var(--green)">●</i> translated</span>
+        <span class="key"><i style="color:var(--orange);font-size:12px">!</i> needs a look</span>
+        <button class="btn" title="Read a language file somebody sent you">LOAD A FILE</button>
+        <button class="btn" title="Write this language to a file you can pass on">SAVE AS A FILE</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="mockTag">MOCKUP · REAL ENGLISH LINES · NOTHING IS SAVED</div>
+
+<script>
+'use strict';
+// A line: [English, where the player sees it, translation ('' = not translated), state extra]. Words in braces are filled in by the
+// game and must stay in the translation. extra.old = the English this translation was written for (the English changed since).
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const L = (en, where, tr, extra) => Object.assign({ en, where, tr: tr || '' }, extra);
+const groups = [];
+const G = (part, name, about, lines) => groups.push({ part, name, about, lines });
+const more = (part, name) => groups.push({ part, name, more: true, lines: [] });
+
+G('ui', 'Top bar', 'The strip along the top of the campaign map: the clock, fast-forward, messages, the commander\'s card.', [
+  L('FAST-FORWARD', 'Heading', 'VORSPULEN'),
+  L('Run the campaign on, as fast as it can go, until:', 'Fast-forward box', 'Die Kampagne so schnell wie möglich weiterlaufen lassen, bis:'),
+  L('Something needs me', 'Fast-forward box · tick', 'Etwas meine Entscheidung braucht'),
+  L('A date and hour', 'Fast-forward box · tick', 'Datum und Stunde'),
+  L('Runs until this time (Z), unless one of the stops comes first', 'Fast-forward box · tooltip', 'Läuft bis zu dieser Zeit (Z)', { old: 'Runs until this time (Z)' }),
+  L('An operation under way', 'Fast-forward box · tick', ''),
+  L('OFFER TERMS', 'Button', 'FRIEDEN ANBIETEN'),
+  L('Messages: everything that happened, by category', 'Tooltip', 'Meldungen: alles, was geschehen ist, nach Kategorie'),
+  L('The most urgent alert now. Click: show it on the map.', 'Tooltip', ''),
+  L('Click: the Service Record', 'Commander\'s card · tooltip', ''),
+  L('NO PHOTO', 'Commander\'s card', 'KEIN FOTO'),
+  L('Accepted, the war ends in a marginal victory', 'Message after terms', ''),
+]);
+G('ui', 'Orders menu', 'The right-click menu on the map: what a group or a flight can be told to do, and why an order is refused.', [
+  L('Strike a base', 'Order', 'Einen Stützpunkt angreifen'),
+  L('Strike a rail target', 'Order', 'Ein Bahnziel angreifen'),
+  L('Patrol an area', 'Order', 'Ein Gebiet patrouillieren'),
+  L('Hunt in an area', 'Order', 'In einem Gebiet jagen'),
+  L('Escort a convoy', 'Order', 'Einen Konvoi eskortieren'),
+  L('Escort a convoy (under way)', 'Order, while it runs', ''),
+  L('None of our convoys is at sea.', 'Why the order is refused', 'Keiner unserer Konvois ist auf See.'),
+  L('Sails with one of our convoys to its port, just ahead of it.', 'Order · tooltip', ''),
+  L('Stops where it is and waits for orders.', 'Order · tooltip', 'Hält an und wartet auf Befehle.'),
+  L('Front support (under way)', 'Order, while it runs', ''),
+]);
+G('ui', 'Air operations', 'The AIR OPS screen of a carrier or an airfield.', [
+  L('Her deck launches at most {0} aircraft an hour; those arming hold their places.', 'Deck figure · tooltip', 'Ihr Deck startet höchstens {0} Flugzeuge pro Stunde; wer bewaffnet wird, behält seinen Platz.', { hint: '{0} = aircraft an hour, e.g. 12' }),
+]);
+G('ui', 'Base screen', 'A base\'s screen: berths, stocks, defences, refits.', [
+  L('{0} other ship here is {1}: listed once it can be refitted.', 'Refit list · note', '{0} weiteres Schiff hier ist {1}: aufgeführt, sobald es umgerüstet werden kann.', { form: 'ONE', hint: '{0} = how many ships · {1} = why, e.g. berthed under 12 hours' }),
+  L('{0} other ships here are {1}: listed once they can be refitted.', 'Refit list · note', '', { form: 'SEVERAL', hint: '{0} = how many ships · {1} = why, e.g. berthed under 12 hours' }),
+]);
+G('ui', 'Start screen', 'The screen where a campaign and a command are chosen.', [
+  L('Starts {0:d MMMM yyyy}', 'Campaign card', 'Beginnt am {0:d MMMM yyyy}', { hint: '{0:d MMMM yyyy} = the campaign\'s first day, e.g. 4 May 1985' }),
+  L('LESSON {0} OF {1}', 'Lesson card · heading', 'LEKTION {0} VON {1}', { hint: '{0} = this lesson · {1} = how many there are, e.g. LESSON 3 OF 14' }),
+]);
+G('ui', 'Group details', 'The details window of a task group.', [
+  L('Fuel ', 'Before a figure', 'Treibstoff ', { piece: true }),
+]);
+G('ui', 'Campaign map', 'Tooltips and labels on the map itself.', [
+  L('Our divisions', 'Tooltip on a land unit', 'Unsere Divisionen'),
+  L('Enemy forces', 'Tooltip on a land unit', ''),
+]);
+for (const name of ['Shipyard', 'Admiralty', 'Intelligence', 'Mission panel', 'Career and Service Record', 'Saves']) more('ui', name);
+
+G('told', 'Intelligence reports', 'The sentences of an intelligence report. The game fills in the words in braces.', [
+  L('a surface group of {count} {ships} {place}{heading}.', 'Surface group at sea', 'ein Überwasserverband von {count} {ships} {place}.'),
+  L('a surface group of {count} {ships} sailed from {port}{heading}.', 'Surface group that sailed lately', ''),
+  L('an enemy naval force {place}.', 'Naval force, vague', 'ein feindlicher Flottenverband {place}.'),
+  L('submarine activity in the area of {place}.', 'Submarine activity', 'U-Boot-Aktivität im Raum {place}.'),
+]);
+G('told', 'Why the clock stops', 'The line shown when the campaign pauses by itself.', [
+  L('A contact waits for your answer.', 'Pause line', 'Ein Kontakt wartet auf Ihre Antwort.'),
+  L('The war is decided.', 'Pause line', 'Der Krieg ist entschieden.'),
+  L('A contact\'s screen is open: settle the contact first.', 'Why an order is refused', ''),
+]);
+for (const name of ['Messages', 'Admiralty orders and papers', 'Medals and citations', 'Commanders and traits', 'Logs and honours', 'How the war ends']) more('told', name);
+for (const name of ['The nine topic pages', 'Encyclopedia']) more('guide', name);
+for (const name of ['Black Sea 1985 Tutorial: First Command', 'Pacific 1985: East Asia', 'Pacific 1985: Red Tide', 'Atlantic 1972: Hold the Gap', 'Red Storm Rising', 'The campaign open in the editor']) more('camp', name);
+
+const PARTS = { ui: ['THE INTERFACE', 'Buttons, labels and tooltips, screen by screen.'], told: ['WHAT THE PLAYER IS TOLD', 'Messages, orders, papers and reports.'],
+  guide: ['THE GUIDE', 'The topic pages and the Encyclopedia.'], camp: ['THE CAMPAIGNS', 'Each campaign\'s own names, story and orders.'] };
+let at = 0, tab = 'all', find = '';
+const braces = s => (String(s).match(/\{[^}]+\}/g) || []);
+const lost = l => l.tr ? braces(l.en).filter(p => !l.tr.includes(p)) : [];
+const look = l => !!l.tr && (lost(l).length > 0 || !!l.old);
+const done = g => g.lines.filter(l => l.tr).length;
+const marked = s => esc(s).replace(/\{[^}]+\}/g, p => `<span class="ph">${p}</span>`);
+
+function list() {
+  let html = '', part = null;
+  groups.forEach((g, i) => {
+    if (g.part !== part) { part = g.part; html += `<div class="part"><b>${PARTS[part][0]}</b><small>${esc(PARTS[part][1])}</small></div>`; }
+    html += g.more ? `<div class="row more"><span>${esc(g.name)}</span></div>`
+      : `<div class="row${i === at ? ' sel' : ''}" data-i="${i}"><span>${esc(g.name)}</span><em>${g.lines.some(look) ? '!' : ''}</em><u><i style="width:${Math.round(100 * done(g) / g.lines.length)}%"></i></u></div>`;
+  });
+  $('list').innerHTML = html;
+  const all = groups.flatMap(g => g.lines), n = all.filter(l => l.tr).length;
+  $('fill').style.width = Math.round(100 * n / all.length) + '%';
+  $('done').textContent = `${n} of ${all.length} lines shown here are translated`;
+}
+
+function show(i) {
+  if (i != null) { at = i; tab = 'all'; find = ''; $('filter').value = ''; }
+  const g = groups[at];
+  $('title').textContent = g.name;
+  $('where').textContent = g.about + ' English on the left is the mod\'s own text and cannot be changed here.';
+  let rows = g.lines.map((l, k) => [l, k]);
+  const counts = { all: rows.length, open: rows.filter(([l]) => !l.tr).length, look: rows.filter(([l]) => look(l)).length };
+  if (tab === 'open') rows = rows.filter(([l]) => !l.tr);
+  if (tab === 'look') rows = rows.filter(([l]) => look(l));
+  if (find) rows = rows.filter(([l]) => (l.en + ' ' + l.tr).toLowerCase().includes(find));
+  $('tabs').innerHTML = [['all', 'ALL'], ['open', 'NOT TRANSLATED'], ['look', 'NEEDS A LOOK']].map(([k, name]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}">${name} ${counts[k]}</button>`).join('');
+  $('grid').innerHTML = `<table><thead><tr><th class="s"></th><th class="en">English (the mod's)</th><th>Deutsch</th></tr></thead><tbody>`
+    + rows.map(([l, k]) => {
+      const gone = lost(l);
+      const note = gone.length ? `<small>${gone.map(esc).join(' ')} is missing: the game fills it in, so it must stay in the sentence. Until then the English shows.</small>`
+        : l.old ? `<small>The English changed since this was translated.</small><small class="old">It was: ${esc(l.old)}</small>` : '';
+      const about = esc(l.where) + (l.piece ? ' · a piece of a line: the game puts the figure after it, keep the space' : '');
+      return `<tr><td class="s${look(l) ? ' warn' : ''}">${look(l) ? '!' : l.tr ? '●' : ''}</td><td class="en">${l.form ? `<span class="form">${l.form}</span>` : ''}${marked(l.en).replace(/ $/, '<span class="sp">·</span>')}<small>${about}</small>${l.hint ? `<small>${esc(l.hint)}</small>` : ''}</td>`
+        + `<td class="tr"><textarea rows="1" data-k="${k}" placeholder="shows the English text">${esc(l.tr)}</textarea>${note}</td></tr>`;
+    }).join('') + '</tbody></table>';
+  for (const t of $('grid').querySelectorAll('textarea')) fit(t);
+  $('count').textContent = `${done(g)} of ${g.lines.length} translated in ${g.name}`;
+  for (const row of $('list').querySelectorAll('.row[data-i]')) row.classList.toggle('sel', +row.dataset.i === at);
+}
+const fit = t => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; };
+
+$('list').onclick = e => { const r = e.target.closest('.row[data-i]'); if (r) show(+r.dataset.i); };
+$('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; show(); } };
+$('filter').oninput = () => { find = $('filter').value.toLowerCase(); show(); };
+$('grid').addEventListener('input', e => { if (e.target.dataset.k != null) fit(e.target); });
+$('grid').addEventListener('change', e => {
+  const k = e.target.dataset.k;
+  if (k == null) return;
+  const line = groups[at].lines[+k];
+  line.tr = e.target.value.trim();
+  delete line.old;   // looked at and rewritten: it stands for today's English
+  show(); list();
+});
+list();
+show(0);
+</script>
+</body>
+</html>

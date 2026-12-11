@@ -1,0 +1,389 @@
+<!-- The developer's test menu (F7 on the campaign map, only in a Debug build: the developer tools). Bound to CheatsViewModel.
+     (Rework M1f-3b: F7 as "Exercise control") A search box filtering every test as you type; the target bar (the unit
+     selected on the map; the rows acting on it marked with a drawn target); the tests as six group cards (Career, War will, Time and events,
+     Forces and bases, Commanders, Map and performance) in three columns, each row a test with Run (red when it can't be undone), or a folded
+     row of related tests as small buttons, or a switch; each row's pin; on the right the Pinned favourites (kept per user in the options), the
+     Exercise log (each test run, its result, newest first) and the State now (mode, rank, war will, day).
+     ((Rework M1g-3b) In the game's theme: the game's window (its title "Exercise control"
+     and "F7 · developer tools": CampaignUI.ToggleCheats), under it a hazard stripe in the game's red; the search as the game's text box; the
+     target bar in the task force builder's situation-box style (a dark box, its TARGET cell ruled off); the cards as the game's panels (a grey
+     header bar, the dark body, the lines' grey edge), Run as the game's buttons (hover red), those that can't be undone in red text; the
+     game's tick boxes for the switches; Pinned, Exercise log and State as panels on the right. Content and behaviour as before. The game's
+     theme keys with its values as fallbacks (UI/Kit/GameTheme); the chosen or on the mod's orange.) -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Normal}" TextElement.FontSize="12"
+      Background="{DynamicResource Brush.Window.Background}" Width="{Binding ViewWidth}" Height="{Binding ViewHeight}">
+    <Grid.Resources>
+        <!-- The game's button: grey, its text grey (or the row's own: red when it can't be undone); hover the game's red, the text white -->
+        <Style x:Key="GameButton" TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="MinHeight" Value="22"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Button.Foreground}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="Back" Background="{DynamicResource Brush.Button.Background}"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Button.BackgroundOver}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.Button.ForegroundOver}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- A row's Run: the game's button, its text red when the test can't be undone (white under the mouse) -->
+        <Style x:Key="RunButton" TargetType="{x:Type Button}" BasedOn="{StaticResource GameButton}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="Back" Background="{DynamicResource Brush.Button.Background}"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Destructive}" Value="True">
+                                <Setter Property="Foreground" Value="#FFE48A7E"/>
+                            </DataTrigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Button.BackgroundOver}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.Button.ForegroundOver}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- A folded row's choice: the game's button, its text orange while what it switches is on (white under the mouse) -->
+        <Style x:Key="ChoiceButton" TargetType="{x:Type Button}" BasedOn="{StaticResource GameButton}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="Back" Background="{DynamicResource Brush.Button.Background}"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding On}" Value="True">
+                                <Setter Property="Foreground" Value="#FFF0A030"/>
+                            </DataTrigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Button.BackgroundOver}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.Button.ForegroundOver}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- A bare button: its content as drawn (the pins, the search's clear) -->
+        <Style x:Key="Bare" TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid Background="Transparent">
+                            <ContentPresenter/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- A switch row's tick box: the game's, drawn from the row's On (its click runs the row) -->
+        <Style x:Key="RowSwitch" TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid Background="Transparent">
+                            <Border x:Name="Box" Width="20" Height="20" Background="{DynamicResource Brush.TextBox.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1"/>
+                            <Path x:Name="Check" Data="{DynamicResource Geometry.CheckBox.Check}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource Brush.Window.Header}"
+                                  Visibility="Hidden" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Brush.Border.FocusAccent}"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding On}" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="#FFF0A030"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#FFF0A030"/>
+                                <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- A panel's header bar: the game's button grey, its title in the highlight -->
+        <Style x:Key="PanelHead" TargetType="{x:Type Border}">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Background" Value="{DynamicResource Brush.Button.Background}"/>
+        </Style>
+        <Style x:Key="PanelTitle" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Panel" TargetType="{x:Type Border}">
+            <Setter Property="Background" Value="{DynamicResource Brush.Window.BackgroundDark}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border.Normal}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Grid.Resources>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="6"/>
+        <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- The hazard stripe, in the game's red -->
+    <Rectangle Grid.Row="0">
+        <Rectangle.Fill>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="20,20" MappingMode="Absolute" SpreadMethod="Repeat">
+                <GradientStop Color="#FFC04A3C" Offset="0"/>
+                <GradientStop Color="#FFC04A3C" Offset="0.5"/>
+                <GradientStop Color="#FF1E1F22" Offset="0.5"/>
+                <GradientStop Color="#FF1E1F22" Offset="1"/>
+            </LinearGradientBrush>
+        </Rectangle.Fill>
+    </Rectangle>
+
+    <Grid Grid.Row="1" Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="14"/>
+            <ColumnDefinition Width="380"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===================== LEFT: the search, the target, the tests ===================== -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <!-- The search: the game's text box -->
+            <Border Background="{DynamicResource Brush.TextBox.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1" Height="34" Padding="10,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Path Data="M 8,2 A 6,6 0 1 1 7.99,2 Z M 12.3,12.3 L 17,17" Stroke="{DynamicResource Brush.Foreground.Normal}" StrokeThickness="1.6" Width="18" Height="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Grid.Column="1" Text="Type to find a test: &quot;promote&quot;, &quot;war will&quot;, &quot;sink&quot;" FontSize="13"
+                               VerticalAlignment="Center" Margin="4,0,0,0" IsHitTestVisible="False" Visibility="{Binding HintVisibility}"/>
+                    <TextBox Grid.Column="1" Text="{Binding Query, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" FontSize="13" Background="Transparent" BorderThickness="0"
+                             Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center"/>
+                    <Button Grid.Column="2" Style="{StaticResource Bare}" Command="{Binding ClearSearchCommand}" ToolTip="Clear the search" Margin="8,0,0,0">
+                        <Path Data="M 0,0 L 10,10 M 10,0 L 0,10" Stroke="{DynamicResource Brush.Foreground.Normal}" StrokeThickness="1.6" Width="10" Height="10" Margin="6"/>
+                    </Button>
+                </Grid>
+            </Border>
+            <!-- The target: the builder's situation box -->
+            <Border Grid.Row="1" Style="{StaticResource Panel}" MinHeight="40" Margin="0,10,0,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0" Padding="14,0">
+                        <TextBlock Text="TARGET" FontSize="13" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="{Binding Target}" FontSize="13" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextTrimming="CharacterEllipsis"
+                               VerticalAlignment="Center" Margin="12,0"/>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="rows marked" FontSize="11" VerticalAlignment="Center"/>
+                        <Path Data="M 6,0.5 A 5.5,5.5 0 1 1 5.99,0.5 Z M 6,4 A 2,2 0 1 1 5.99,4 Z" Stroke="#FFF0A030" StrokeThickness="1.3" Width="12" Height="12" Margin="5,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="act on it" FontSize="11" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <!-- The group cards -->
+            <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Grid>
+                    <TextBlock Text="No test matches: try another word." FontSize="13" Visibility="{Binding NothingVisibility}" Margin="4,8"/>
+                    <!-- ((M1f-3b) Three columns of cards, each its own stack) -->
+                    <ItemsControl ItemsSource="{Binding Columns}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="3" Rows="1"/></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                    <ItemsControl ItemsSource="{Binding}" Margin="0,0,12,0" VerticalAlignment="Top">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Panel}" Margin="0,0,0,12" VerticalAlignment="Top" Visibility="{Binding Visibility}">
+                                    <StackPanel>
+                                        <Border Style="{StaticResource PanelHead}">
+                                            <Grid>
+                                                <TextBlock Text="{Binding Title}" Style="{StaticResource PanelTitle}"/>
+                                                <TextBlock Text="{Binding Count}" FontSize="11" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                        <ItemsControl ItemsSource="{Binding Rows}" Margin="8,4">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Border BorderBrush="#FF303237" BorderThickness="0,0,0,1" Padding="0,4" Visibility="{Binding Visibility}" Background="Transparent" ToolTip="{Binding Detail}">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <!-- The pin: a star, orange when pinned -->
+                                                            <Button Style="{StaticResource Bare}" Command="{Binding PinCommand}" ToolTip="{Binding PinTip}" VerticalAlignment="Top" Margin="0,1,6,0">
+                                                                <Path Data="M 6,0.5 L 7.6,4.4 L 11.6,4.6 L 8.5,7.2 L 9.5,11.3 L 6,9 L 2.5,11.3 L 3.5,7.2 L 0.4,4.6 L 4.4,4.4 Z" Stroke="{Binding PinInk}" Fill="{Binding PinFill}"
+                                                                      StrokeThickness="1" Width="12" Height="12" Margin="1"/>
+                                                            </Button>
+                                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                                <StackPanel Orientation="Horizontal">
+                                                                    <TextBlock Text="{Binding Label}" Foreground="{Binding LabelInk}" TextWrapping="Wrap" MaxWidth="200"/>
+                                                                    <Path Visibility="{Binding TargetVisibility}" Data="M 6,0.5 A 5.5,5.5 0 1 1 5.99,0.5 Z M 6,4 A 2,2 0 1 1 5.99,4 Z" Stroke="#FFF0A030"
+                                                                          StrokeThickness="1.3" Width="12" Height="12" Margin="6,0,0,0" VerticalAlignment="Center"/>
+                                                                </StackPanel>
+                                                                <TextBlock Text="{Binding Small}" Visibility="{Binding SmallVisibility}" FontSize="11" TextWrapping="Wrap"/>
+                                                                <!-- A folded row's choices: small game buttons -->
+                                                                <ItemsControl ItemsSource="{Binding Choices}" Visibility="{Binding ChoicesVisibility}" Margin="0,4,0,0">
+                                                                    <ItemsControl.ItemsPanel>
+                                                                        <ItemsPanelTemplate><WrapPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                                                                    </ItemsControl.ItemsPanel>
+                                                                    <ItemsControl.ItemTemplate>
+                                                                        <DataTemplate>
+                                                                            <Button Style="{StaticResource ChoiceButton}" Command="{Binding Command}" ToolTip="{Binding Detail}" Padding="7,0" Margin="0,0,4,4">
+                                                                                <TextBlock Text="{Binding Label}"/>
+                                                                            </Button>
+                                                                        </DataTemplate>
+                                                                    </ItemsControl.ItemTemplate>
+                                                                </ItemsControl>
+                                                            </StackPanel>
+                                                            <!-- Run, or the switch -->
+                                                            <Button Grid.Column="2" Style="{StaticResource RunButton}" Command="{Binding RunCommand}" Visibility="{Binding RunVisibility}" VerticalAlignment="Center" Margin="8,0,0,0">
+                                                                <TextBlock Text="Run"/>
+                                                            </Button>
+                                                            <Button Grid.Column="2" Style="{StaticResource RowSwitch}" Command="{Binding RunCommand}" Visibility="{Binding SwitchVisibility}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ===================== RIGHT: pinned, the log, the state ===================== -->
+        <Grid Grid.Column="2">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="12"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="12"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border Style="{StaticResource Panel}">
+                <StackPanel>
+                    <Border Style="{StaticResource PanelHead}"><TextBlock Text="Pinned" Style="{StaticResource PanelTitle}"/></Border>
+                    <Grid Margin="10,6">
+                        <TextBlock Text="Nothing pinned: the star beside a test puts it here, kept for your next sessions." FontSize="11" TextWrapping="Wrap"
+                                   Visibility="{Binding NoPinsVisibility}"/>
+                        <ItemsControl ItemsSource="{Binding Pinned}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <!-- (The orange edge: pinned; the name orange while what it switches is on) -->
+                                    <Border BorderBrush="#FFF0A030" BorderThickness="2,0,0,0" Padding="8,0,0,0" Margin="0,0,0,3" ToolTip="{Binding Detail}" Background="Transparent">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Label}" Foreground="{Binding Ink}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                            <Button Grid.Column="1" Style="{StaticResource GameButton}" Command="{Binding Command}" Margin="8,0,0,0">
+                                                <TextBlock Text="{Binding Verb}"/>
+                                            </Button>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </StackPanel>
+            </Border>
+            <Border Grid.Row="2" Style="{StaticResource Panel}">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Border Style="{StaticResource PanelHead}"><TextBlock Text="Exercise log" Style="{StaticResource PanelTitle}"/></Border>
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="10,6">
+                        <Grid>
+                            <TextBlock Text="Nothing run yet in this session." FontSize="11" Visibility="{Binding NoLogVisibility}"/>
+                            <ItemsControl ItemsSource="{Binding Log}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,0,0,4">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="86"/>
+                                                <ColumnDefinition Width="18"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding When}" Opacity="0.55" VerticalAlignment="Top"/>
+                                            <Path Grid.Column="1" Data="{Binding Mark}" Fill="{Binding MarkInk}" Width="11" Height="11" Stretch="Uniform" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="0,2,0,0"/>
+                                            <TextBlock Grid.Column="2" TextWrapping="Wrap">
+                                                <Run Text="{Binding What}" Foreground="{DynamicResource Brush.Foreground.Highlight}"/><Run Text=" · "/><Run Text="{Binding Result}"/>
+                                            </TextBlock>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+            <!-- The state now -->
+            <Border Grid.Row="4" Style="{StaticResource Panel}">
+                <StackPanel>
+                    <Border Style="{StaticResource PanelHead}"><TextBlock Text="State" Style="{StaticResource PanelTitle}"/></Border>
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Text="Mode" FontSize="13" Margin="0,0,0,6"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Mode}" FontSize="13" Foreground="{DynamicResource Brush.Foreground.Highlight}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Row="1" Text="Rank" FontSize="13" Margin="0,0,0,6"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Rank}" FontSize="13" Foreground="{DynamicResource Brush.Foreground.Highlight}" HorizontalAlignment="Right"
+                                   TextTrimming="CharacterEllipsis" MaxWidth="260"/>
+                        <TextBlock Grid.Row="2" Text="War will" FontSize="13" Margin="0,0,0,6"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" FontSize="13" HorizontalAlignment="Right">
+                            <Run Text="{Binding OurWill}" Foreground="#FF6FB7FF"/><Run Text=" · " Foreground="{DynamicResource Brush.Foreground.Highlight}"/><Run Text="{Binding TheirWill}" Foreground="#FFFF6B5E"/>
+                        </TextBlock>
+                        <TextBlock Grid.Row="3" Text="Day" FontSize="13"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Day}" FontSize="13" Foreground="{DynamicResource Brush.Foreground.Highlight}" HorizontalAlignment="Right"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Grid>

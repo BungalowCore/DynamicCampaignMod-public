@@ -1,0 +1,615 @@
+<!-- (Rework Q2.2) The shared AIR OPS window for
+     fields and carriers (CampaignUI.ShowAirOps and ShowDeckOps, the game's window under the "panel" key, floating bottom-right as before,
+     draggable, its spot kept), about 1100 x 760 (less where the screen is smaller: ViewHeight), bound to AirOpsViewModel. The Q rules' shared
+     styles (Kit/StripStyles.xaml):
+     - header: a field's flags or the carrier's profile, the name (24 light), one line, the KPIs (KpiBox: BASED, READY, RUNWAY; DECK, ABOARD,
+       MAGAZINE); the carrier switch (a segmented switch) when her group has two;
+     - left: the types, one squadron each, as profile rows (96 x 38), the chosen one the orange tint and edge; a helicopter greyed;
+     - right: "Loadout · <type>" and the Unit reference; the loadout cards (the chosen one's orange edge; what arms it amber when short); How many
+       (− and + with "of n ready" and max), Callsign, READY, LAUNCH (sand), ALERT (fields), one (i) with the rules; the runway or deck block;
+     - bottom: Alert lines (a field's), Relieved patrols, the Flight line (tags, Launch, Cancel, Show).
+     One scroll per column: the types, the loadout, the lines below. Cut (the red boxes): the Type and Squadron combos, Assigned and ALL, the
+     income, the five-line tooltips, the alert rows' loadout in a squadron column, the carrier's subtitle repeating her group and side, the wing
+     table's columns, the second loadout column. Its buttons are not focusable (a click leaves the keyboard to the map); the callsign's combo
+     box keeps it. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}" TextElement.FontSize="12"
+      Width="{Binding ViewWidth}" Height="{Binding ViewHeight}" Background="{DynamicResource Brush.Window.Background}">
+    <Grid.Resources>
+        <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+    </Grid.Resources>
+    <Grid>
+        <Grid.Resources>
+            <Style x:Key="RefButton" TargetType="{x:Type Button}" BasedOn="{StaticResource GameButton}">
+                <Setter Property="Padding" Value="8,0"/>
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="Content" Value="UNIT REFERENCE"/>
+                <Setter Property="ToolTip" Value="The game's unit reference: description, dimensions, weapons, sensors, loadouts"/>
+            </Style>
+            <!-- A stepper's − or + (22 wide) -->
+            <Style x:Key="StepButton" TargetType="{x:Type Button}" BasedOn="{StaticResource TableButton}">
+                <Setter Property="Width" Value="24"/>
+                <Setter Property="Padding" Value="0"/>
+            </Style>
+            <!-- A row's main action, 22 high -->
+            <Style x:Key="RowMainButton" TargetType="{x:Type Button}" BasedOn="{StaticResource MainButton}">
+                <Setter Property="Height" Value="22"/>
+                <Setter Property="Padding" Value="8,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+            <!-- A loadout card: the dark panel, the chosen one's 1 px orange edge -->
+            <Style x:Key="CardButton" TargetType="{x:Type Button}">
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                <Setter Property="Margin" Value="0,0,0,6"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border x:Name="Frame" Background="{DynamicResource Brush.Window.BackgroundDark}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1" Padding="10,7">
+                                <ContentPresenter/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Frame" Property="Background" Value="{DynamicResource Brush.Item.BackgroundOver}"/>
+                                </Trigger>
+                                <DataTrigger Binding="{Binding Selected}" Value="True">
+                                    <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Brush.Chosen}"/>
+                                    <Setter TargetName="Frame" Property="Background" Value="{StaticResource Brush.ChosenTint}"/>
+                                </DataTrigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <!-- A small profile (the flight line's, an alert line's, a relief's): 64 x 26, else its letters faded -->
+            <DataTemplate x:Key="SmallPicture">
+                <Grid Width="64" Height="26" ClipToBounds="True">
+                    <Image Source="{Binding Profile}" Stretch="Uniform" Visibility="{Binding ProfileVisibility}"/>
+                    <TextBlock Text="{Binding Placeholder}" Visibility="{Binding PlaceholderVisibility}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               FontSize="12" FontWeight="Bold" Opacity="0.25" Foreground="White"/>
+                </Grid>
+            </DataTemplate>
+            <!-- A type's picture: the game's profile 96 x 38 -->
+            <DataTemplate x:Key="Picture">
+                <Grid Width="96" Height="38" ClipToBounds="True">
+                    <Image Source="{Binding Profile}" Stretch="Uniform" Visibility="{Binding ProfileVisibility}"/>
+                    <TextBlock Text="{Binding Placeholder}" Visibility="{Binding PlaceholderVisibility}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               FontSize="16" FontWeight="Bold" Opacity="0.25" Foreground="White"/>
+                </Grid>
+            </DataTemplate>
+            <!-- A flight line's tag: 10 bold caps in its colour's 1 px frame -->
+            <DataTemplate x:Key="TagBox">
+                <Border x:Name="Frame" BorderThickness="1" BorderBrush="{StaticResource Brush.Good}" Padding="5,1" HorizontalAlignment="Left" VerticalAlignment="Center">
+                    <TextBlock x:Name="Text" Text="{Binding Tag}" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Brush.Good}"/>
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Tag}" Value="ARMED">
+                        <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Brush.Foreground.Emphasis}"/>
+                        <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource Brush.Foreground.Emphasis}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag}" Value="MAINTENANCE">
+                        <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Brush.Strained}"/>
+                        <Setter TargetName="Text" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag}" Value="COOLING">
+                        <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Brush.Strained}"/>
+                        <Setter TargetName="Text" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag}" Value="AIRBORNE">
+                        <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Brush.Ours}"/>
+                        <Setter TargetName="Text" Property="Foreground" Value="{StaticResource Brush.Ours}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Tag}" Value="REBASING">
+                        <Setter TargetName="Frame" Property="BorderBrush" Value="{StaticResource Brush.Ours}"/>
+                        <Setter TargetName="Text" Property="Foreground" Value="{StaticResource Brush.Ours}"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===================== The header ===================== -->
+        <Grid Margin="16,12,16,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ItemsControl ItemsSource="{Binding Flags}" ItemsPanel="{StaticResource RowPanel}" Visibility="{Binding FlagsVisibility}" VerticalAlignment="Center" Margin="0,0,14,0" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Image Source="{Binding Flag}" Width="30" Height="20" Margin="0,0,6,0" Stretch="Uniform" ToolTip="{Binding Tip}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Grid Width="170" Height="56" ClipToBounds="True" Visibility="{Binding ProfileVisibility}" Margin="0,0,14,0" VerticalAlignment="Center">
+                <Image Source="{Binding Profile}" Stretch="Uniform"/>
+            </Grid>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Name}" FontSize="24" FontWeight="Light" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Context}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Normal}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Context}"/>
+            </StackPanel>
+            <ItemsControl Grid.Column="2" ItemsSource="{Binding Kpis}" ItemTemplate="{StaticResource KpiBox}" ItemsPanel="{StaticResource RowPanel}" VerticalAlignment="Center" Margin="14,0,0,0" Focusable="False"/>
+            <!-- The carrier switch: her group's carriers -->
+            <ItemsControl Grid.Row="1" Grid.ColumnSpan="3" ItemsSource="{Binding Carriers}" ItemTemplate="{StaticResource SegmentItem}" ItemsPanel="{StaticResource RowPanel}"
+                          Visibility="{Binding CarriersVisibility}" Margin="0,8,0,0" HorizontalAlignment="Left" Focusable="False"/>
+        </Grid>
+
+        <!-- ===================== Types | Loadout ===================== -->
+        <Grid Grid.Row="1" Margin="16,10,16,0">
+            <Border Height="1" VerticalAlignment="Top" Background="{DynamicResource Brush.Border.Normal}"/>
+            <Grid Margin="0,12,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="400"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="{Binding TypesHead}" Style="{StaticResource Head}" Margin="0,0,0,8" TextTrimming="CharacterEllipsis"/>
+                    <ScrollViewer x:Name="TypesScroll" Grid.Row="1" Style="{StaticResource ColumnScroll}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding NoTypes}" Style="{StaticResource Secondary}" Visibility="{Binding NoTypesVisibility}" TextWrapping="Wrap"/>
+                            <ItemsControl ItemsSource="{Binding Types}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Focusable="False" Style="{StaticResource RowButton}" Command="{Binding Command}" IsEnabled="{Binding Flies}" ToolTip="{Binding Tip}" ToolTipService.ShowOnDisabled="True">
+                                            <ContentControl Style="{StaticResource TableRow}" Padding="12,6,8,6" Opacity="{Binding Opacity}">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="96"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Picture}" Focusable="False" VerticalAlignment="Center"/>
+                                                    <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding TypeName}" Style="{StaticResource CardTitle}" FontWeight="Bold" TextTrimming="CharacterEllipsis" ToolTip="{Binding TypeName}"/>
+                                                        <TextBlock Text="{Binding Line}" Style="{StaticResource Secondary}" Margin="0,1,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Line}"/>
+                                                        <TextBlock Text="{Binding Second}" Style="{StaticResource Secondary}" Visibility="{Binding SecondVisibility}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Second}"/>
+                                                        <TextBlock Text="{Binding Tanker}" Style="{StaticResource Secondary}" Visibility="{Binding TankerVisibility}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Tanker}"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </ContentControl>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+                <!-- Rebase (Sim/Rebases): the fields of ours (and our carriers at sea: decks and fields) in the loadouts' place, nearest first, the chosen one's whole way under the list -->
+                <Grid Grid.Column="2" Visibility="{Binding RebaseListVisibility}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding RebaseHead}" Style="{StaticResource Head}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Grid.Column="1" Text="{Binding RebaseNote}" Style="{StaticResource Secondary}"/>
+                    </Grid>
+                    <Grid Grid.Row="1" Margin="6,0,6,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="64"/>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="72"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="FIELD OR CARRIER" Style="{StaticResource Head}"/>
+                        <TextBlock Grid.Column="1" Text="NM" Style="{StaticResource Head}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="2" Text="WAY" Style="{StaticResource Head}" Margin="10,0,0,0"/>
+                        <TextBlock Grid.Column="3" Text="ARRIVES" Style="{StaticResource Head}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="4" Text="THERE" Style="{StaticResource Head}" Margin="10,0,0,0"/>
+                    </Grid>
+                    <ScrollViewer x:Name="RebaseScroll" Grid.Row="2" Style="{StaticResource ColumnScroll}">
+                        <ItemsControl ItemsSource="{Binding RebaseRows}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Focusable="False" Style="{StaticResource RowButton}" Command="{Binding Command}" IsEnabled="{Binding Reaches}" ToolTip="{Binding Tip}" ToolTipService.ShowOnDisabled="True">
+                                        <ContentControl Style="{StaticResource TableRow}" Padding="6,4" Opacity="{Binding Opacity}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="150"/>
+                                                    <ColumnDefinition Width="64"/>
+                                                    <ColumnDefinition Width="200"/>
+                                                    <ColumnDefinition Width="72"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding Field}" Style="{StaticResource Cell}" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding Nm}" Style="{StaticResource Number}" Margin="0"/>
+                                                <TextBlock x:Name="Way" Grid.Column="2" Text="{Binding Way}" Style="{StaticResource Secondary}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="3" Text="{Binding Arrives}" Style="{StaticResource Number}" Margin="0"/>
+                                                <StackPanel Grid.Column="4" Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                    <TextBlock x:Name="Room" Text="{Binding Room}" Style="{StaticResource Secondary}" Foreground="{StaticResource Brush.Good}" Visibility="{Binding RoomVisibility}"/>
+                                                    <TextBlock Text=" · " Style="{StaticResource Secondary}" Visibility="{Binding RoomVisibility}"/>
+                                                    <TextBlock x:Name="Stocks" Text="{Binding Stocks}" Style="{StaticResource Secondary}" Foreground="{StaticResource Brush.Good}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </ContentControl>
+                                    </Button>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Warned}" Value="True">
+                                            <Setter TargetName="Way" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding StocksShort}" Value="True">
+                                            <Setter TargetName="Stocks" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding RoomShort}" Value="True">
+                                            <Setter TargetName="Room" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="3" Margin="0,8,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding RebaseWay}" Style="{StaticResource Body}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding RebaseWay}"/>
+                            <Button Grid.Column="1" Focusable="False" Style="{StaticResource GameButton}" Content="BACK" Command="{Binding RebaseBackCommand}" Width="64" Margin="8,0,0,0"/>
+                            <Button Grid.Column="2" Focusable="False" Style="{StaticResource MainButton}" Content="REBASE" Command="{Binding RebaseGoCommand}" IsEnabled="{Binding RebaseGoEnabled}" Width="96" Margin="8,0,0,0"
+                                    ToolTip="{Binding RebaseGoTip}" ToolTipService.ShowOnDisabled="True"/>
+                        </Grid>
+                        <TextBlock Text="{Binding RebaseRoomWarn}" Style="{StaticResource Secondary}" Foreground="{StaticResource Brush.Strained}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Visibility="{Binding RebaseRoomWarnVisibility}"/>
+                        <TextBlock Text="{Binding Message}" Style="{StaticResource Secondary}" Foreground="{DynamicResource Brush.Foreground.Emphasis}" TextWrapping="Wrap" Margin="0,6,0,0"
+                                   Visibility="{Binding MessageVisibility}"/>
+                    </StackPanel>
+                </Grid>
+                <!-- ((Rework G10) Front support: the fronts in the loadouts' place, as REBASE's list; greyed with its reason where it can't go -->
+                <Grid Grid.Column="2" Visibility="{Binding FrontListVisibility}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding FrontHead}" Style="{StaticResource Head}" TextTrimming="CharacterEllipsis" ToolTip="{Binding FrontHead}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding FrontNote}" Style="{StaticResource Secondary}"/>
+                    </Grid>
+                    <Grid Grid.Row="1" Margin="6,0,6,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="150"/>
+                            <ColumnDefinition Width="64"/>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="72"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="FRONT" Style="{StaticResource Head}"/>
+                        <TextBlock Grid.Column="1" Text="NM" Style="{StaticResource Head}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="2" Text="ORDER" Style="{StaticResource Head}" Margin="10,0,0,0"/>
+                        <TextBlock Grid.Column="3" Text="ON IT" Style="{StaticResource Head}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="4" Text="IT WOULD GIVE" Style="{StaticResource Head}" Margin="10,0,0,0"/>
+                    </Grid>
+                    <ScrollViewer x:Name="FrontScroll" Grid.Row="2" Style="{StaticResource ColumnScroll}">
+                        <ItemsControl ItemsSource="{Binding FrontRows}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Focusable="False" Style="{StaticResource RowButton}" Command="{Binding Command}" IsEnabled="{Binding Can}" ToolTip="{Binding Tip}" ToolTipService.ShowOnDisabled="True">
+                                        <ContentControl Style="{StaticResource TableRow}" Padding="6,4" Opacity="{Binding Opacity}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="150"/>
+                                                    <ColumnDefinition Width="64"/>
+                                                    <ColumnDefinition Width="200"/>
+                                                    <ColumnDefinition Width="72"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock Text="{Binding Front}" Style="{StaticResource Cell}" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                                                <TextBlock Grid.Column="1" Text="{Binding Nm}" Style="{StaticResource Number}" Margin="0"/>
+                                                <TextBlock x:Name="Order" Grid.Column="2" Text="{Binding Order}" Style="{StaticResource Secondary}" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Grid.Column="3" Text="{Binding OnIt}" Style="{StaticResource Number}" Margin="0"/>
+                                                <TextBlock Grid.Column="4" Text="{Binding Gives}" Style="{StaticResource Secondary}" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                            </Grid>
+                                        </ContentControl>
+                                    </Button>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Warned}" Value="True">
+                                            <Setter TargetName="Order" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                                        </DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                    <StackPanel Grid.Row="3" Margin="0,8,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding FrontFoot}" Style="{StaticResource Body}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding FrontFoot}"/>
+                            <Button Grid.Column="1" Focusable="False" Style="{StaticResource GameButton}" Content="BACK" Command="{Binding FrontBackCommand}" Width="64" Margin="8,0,0,0"/>
+                            <Button Grid.Column="2" Focusable="False" Style="{StaticResource MainButton}" Content="ASSIGN" Command="{Binding FrontGoCommand}" IsEnabled="{Binding FrontGoEnabled}" Width="96" Margin="8,0,0,0"
+                                    ToolTip="{Binding FrontGoTip}" ToolTipService.ShowOnDisabled="True"/>
+                        </Grid>
+                        <TextBlock Text="{Binding FrontHint}" Style="{StaticResource Secondary}" Foreground="{DynamicResource Brush.Foreground.Emphasis}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Grid>
+                <Grid Grid.Column="2" Visibility="{Binding LoadoutColumnVisibility}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding LoadoutHead}" Style="{StaticResource Head}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                        <Button Grid.Column="1" Focusable="False" Style="{StaticResource RefButton}" Command="{Binding ReferenceCommand}" Visibility="{Binding ReferenceVisibility}" Height="22"/>
+                    </Grid>
+                    <ScrollViewer x:Name="LoadoutScroll" Grid.Row="1" Style="{StaticResource ColumnScroll}">
+                        <StackPanel>
+                            <ItemsControl ItemsSource="{Binding Loadouts}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Focusable="False" Style="{StaticResource CardButton}" Command="{Binding Command}" ToolTip="{Binding Tip}" Opacity="{Binding Opacity}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock Text="{Binding Weapons}" Style="{StaticResource Secondary}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"/>
+                                                    <TextBlock x:Name="Arms" Text="{Binding Arms}" Style="{StaticResource Secondary}" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="{Binding Range}" Style="{StaticResource Secondary}" Margin="10,0,0,0" VerticalAlignment="Top"/>
+                                            </Grid>
+                                        </Button>
+                                        <DataTemplate.Triggers>
+                                            <DataTrigger Binding="{Binding Short}" Value="True">
+                                                <Setter TargetName="Arms" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                                            </DataTrigger>
+                                        </DataTemplate.Triggers>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </ScrollViewer>
+                    <!-- ((1.0.1 frontSupport, item 8: the blue box does not scroll with the
+                         loadouts) How many, Callsign, the buttons and the line under them stay fixed below the loadout list; only the list scrolls.
+                         ((2c) The red lines and the message of the last button pressed stay with the buttons, in their place.) -->
+                    <StackPanel Grid.Row="2">
+                        <Grid Visibility="{Binding PickVisibility}" Margin="0,6,0,0">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="8"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="12"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="86"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="How many" Style="{StaticResource Secondary}" VerticalAlignment="Center"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <Button Focusable="False" Style="{StaticResource StepButton}" Content="−" Command="{Binding LessCommand}" ToolTip="One fewer"/>
+                                <TextBlock Text="{Binding CountText}" FontSize="14" FontWeight="Bold" Foreground="White" Width="36" TextAlignment="Center" VerticalAlignment="Center"/>
+                                <Button Focusable="False" Style="{StaticResource StepButton}" Content="+" Command="{Binding MoreCommand}" ToolTip="One more"/>
+                                <TextBlock Text="{Binding OfReady}" Style="{StaticResource Secondary}" Margin="10,0,10,0" VerticalAlignment="Center"/>
+                                <Button Focusable="False" Style="{StaticResource TableButton}" Content="max" Command="{Binding MostCommand}" ToolTip="As many as can go"/>
+                            </StackPanel>
+                            <TextBlock Grid.Row="2" Text="Callsign" Style="{StaticResource Secondary}" VerticalAlignment="Center"/>
+                            <ComboBox Grid.Row="2" Grid.Column="1" Width="180" Height="30" HorizontalAlignment="Left" ItemsSource="{Binding Callsigns}" SelectedItem="{Binding SelectedCallsign, Mode=TwoWay}"/>
+                            <StackPanel Grid.Row="4" Grid.ColumnSpan="2" Orientation="Horizontal">
+                                <Button Focusable="False" Style="{StaticResource GameButton}" Content="READY" Command="{Binding ReadyCommand}" Width="80"/>
+                                <Button Focusable="False" Style="{StaticResource MainButton}" Content="LAUNCH" Command="{Binding LaunchCommand}" Width="96" Margin="8,0,0,0"
+                                        IsEnabled="{Binding LaunchEnabled}" ToolTip="{Binding LaunchTip}" ToolTipService.ShowOnDisabled="True"/>
+                                <Button Focusable="False" Style="{StaticResource GameButton}" Content="ALERT" Command="{Binding AlertCommand}" Width="80" Margin="8,0,0,0" Visibility="{Binding AlertVisibility}"/>
+                                <Border BorderBrush="{StaticResource Brush.Chosen}" BorderThickness="1" Margin="8,0,0,0">
+                                    <Button Focusable="False" Style="{StaticResource GameButton}" Content="REBASE" Command="{Binding RebaseCommand}" Width="84"
+                                            IsEnabled="{Binding RebaseEnabled}" ToolTip="{Binding RebaseTip}" ToolTipService.ShowOnDisabled="True"/>
+                                </Border>
+                                <Button Focusable="False" Style="{StaticResource GameButton}" Content="FRONT SUPPORT" Command="{Binding FrontCommand}" Width="120" Margin="8,0,0,0"
+                                        IsEnabled="{Binding FrontEnabled}" ToolTip="{Binding FrontTip}" ToolTipService.ShowOnDisabled="True"/>
+                                <ContentControl Style="{StaticResource Info}" ToolTip="{Binding ActionsTip}" Margin="10,0,0,0"/>
+                            </StackPanel>
+                            <!-- ((1.0.1 frontSupport, item 8) Some of the type on a front, the rest free -->
+                            <TextBlock Grid.Row="5" Grid.ColumnSpan="2" Text="{Binding FrontHeld}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,8,0,0"
+                                       Visibility="{Binding FrontHeldVisibility}"/>
+                        </Grid>
+                        <!-- ((Rework G10)On a front: the game's blocked line in the buttons' place -->
+                        <Border Background="{StaticResource Brush.WarnTint}" BorderBrush="{StaticResource Brush.Warn}" BorderThickness="2,0,0,0" Padding="10,6" Margin="0,12,0,0"
+                                Visibility="{Binding FrontBlockedVisibility}">
+                            <TextBlock Text="{Binding FrontBlocked}" TextWrapping="Wrap" Foreground="#FFF0B0A6"/>
+                        </Border>
+                        <!-- The runway out, her deck closed or her in port -->
+                        <Border Background="{StaticResource Brush.WarnTint}" BorderBrush="{StaticResource Brush.Warn}" BorderThickness="2,0,0,0" Padding="10,6" Margin="0,12,0,0"
+                                Visibility="{Binding BlockedVisibility}">
+                            <TextBlock Text="{Binding Blocked}" TextWrapping="Wrap" Foreground="#FFF0B0A6"/>
+                        </Border>
+                        <TextBlock Text="{Binding Message}" Style="{StaticResource Secondary}" Foreground="{DynamicResource Brush.Foreground.Emphasis}" TextWrapping="Wrap" Margin="0,10,0,0"
+                                   Visibility="{Binding MessageVisibility}"/>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- ===================== Alert lines, relieved patrols, the flight line ===================== -->
+        <Grid Grid.Row="2" Margin="16,8,16,12">
+            <Border Height="1" VerticalAlignment="Top" Background="{DynamicResource Brush.Border.Normal}"/>
+            <ScrollViewer x:Name="LinesScroll" Style="{StaticResource ColumnScroll}" MaxHeight="{Binding LinesMaxHeight}" Margin="0,10,0,0">
+                <StackPanel>
+                    <StackPanel Visibility="{Binding AlertsVisibility}" Margin="0,0,0,10">
+                        <Grid Margin="0,0,0,4">
+                            <TextBlock Text="Alert lines" Style="{StaticResource Section}"/>
+                            <TextBlock Text="{Binding AlertsCount}" Style="{StaticResource Secondary}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding Alerts}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource RowLine}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="64"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource SmallPicture}" Focusable="False" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,10,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Aircraft}" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding Loadout}" Style="{StaticResource Secondary}" Margin="8,0,0,0" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{Binding State}" Style="{StaticResource Secondary}" Margin="8,0,0,0" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                                                <TextBlock Text="keep" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                <Button Focusable="False" Style="{StaticResource StepButton}" Content="−" Command="{Binding KeepDownCommand}" ToolTip="Keep one fewer armed"/>
+                                                <TextBlock Text="{Binding Keep}" Width="26" TextAlignment="Center" VerticalAlignment="Center"/>
+                                                <Button Focusable="False" Style="{StaticResource StepButton}" Content="+" Command="{Binding KeepUpCommand}" ToolTip="Keep one more armed (at most the type's aircraft here)"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0" Visibility="{Binding SendVisibility}">
+                                                <TextBlock Text="send" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                                <Button Focusable="False" Style="{StaticResource StepButton}" Content="−" Command="{Binding SendDownCommand}" ToolTip="Send one fewer at each raid"/>
+                                                <TextBlock Text="{Binding Send}" Width="26" TextAlignment="Center" VerticalAlignment="Center"/>
+                                                <Button Focusable="False" Style="{StaticResource StepButton}" Content="+" Command="{Binding SendUpCommand}" ToolTip="Send one more at each raid"/>
+                                            </StackPanel>
+                                            <ItemsControl Grid.Column="4" ItemsSource="{Binding Auto}" ItemTemplate="{StaticResource SegmentItem}" ItemsPanel="{StaticResource RowPanel}"
+                                                          Visibility="{Binding AutoVisibility}" VerticalAlignment="Center" Margin="0,0,12,0" Focusable="False"/>
+                                            <Button Grid.Column="5" Focusable="False" Style="{StaticResource TableButton}" Content="Delete" Command="{Binding DeleteCommand}"
+                                                    ToolTip="Stand the line's armed aircraft down: their weapons and fuel go back into the stock"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding ReliefsVisibility}" Margin="0,0,0,10">
+                        <Grid Margin="0,0,0,4">
+                            <TextBlock Text="Relieved patrols" Style="{StaticResource Section}"/>
+                            <TextBlock Text="{Binding ReliefsCount}" Style="{StaticResource Secondary}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding Reliefs}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource RowLine}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="64"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource SmallPicture}" Focusable="False" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,10,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Aircraft}" Foreground="White"/>
+                                                <TextBlock Text="{Binding Loadout}" Style="{StaticResource Secondary}" Margin="8,0,0,0"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="{Binding Info}" Style="{StaticResource Secondary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Info}"/>
+                                            <Button Grid.Column="3" Focusable="False" Style="{StaticResource TableButton}" Content="Stop" Command="{Binding StopCommand}" Margin="10,0,0,0"
+                                                    ToolTip="Stop relieving: the flight on station finishes its patrol and goes home; a relief arming is stood down"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <!-- ((Rework G10)The squadrons on a front -->
+                    <StackPanel Visibility="{Binding FrontsVisibility}" Margin="0,0,0,10">
+                        <Grid Margin="0,0,0,4">
+                            <TextBlock Text="Front support" Style="{StaticResource Section}"/>
+                            <TextBlock Text="{Binding FrontsCount}" Style="{StaticResource Secondary}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding FrontLines}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource RowLine}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="64"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource SmallPicture}" Focusable="False" VerticalAlignment="Center"/>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,10,0" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Aircraft}" Foreground="White"/>
+                                                <TextBlock Text="{Binding Loadout}" Style="{StaticResource Secondary}" Margin="8,0,0,0"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="{Binding Info}" Style="{StaticResource Secondary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Info}"/>
+                                            <StackPanel Grid.Column="3" Orientation="Horizontal" Margin="10,0,0,0">
+                                                <Button Focusable="False" Style="{StaticResource TableButton}" Content="Show" Command="{Binding ShowCommand}" Visibility="{Binding ShowVisibility}" Margin="0,0,6,0" ToolTip="Centre the map on the flight"/>
+                                                <Button Focusable="False" Style="{StaticResource TableButton}" Content="Recall" Command="{Binding RecallCommand}" ToolTip="Stops new launches; a flight in the air turns for home at once"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <Grid Margin="0,0,0,4">
+                        <TextBlock Text="Flight line" Style="{StaticResource Section}"/>
+                        <TextBlock Text="{Binding FlightNote}" Style="{StaticResource Secondary}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                    </Grid>
+                    <TextBlock Text="Nothing arming, in maintenance or airborne." Style="{StaticResource Secondary}" Visibility="{Binding NoFlightsVisibility}" Margin="0,2,0,0"/>
+                    <ItemsControl ItemsSource="{Binding FlightLine}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource RowLine}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="64"/>
+                                            <ColumnDefinition Width="110"/>
+                                            <ColumnDefinition Width="200"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource SmallPicture}" Focusable="False" VerticalAlignment="Center"/>
+                                        <ContentControl Grid.Column="1" Content="{Binding}" ContentTemplate="{StaticResource TagBox}" Focusable="False" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding Aircraft}" Foreground="White" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Aircraft}"/>
+                                        <TextBlock Grid.Column="3" Text="{Binding Info}" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="10,0,10,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Info}"/>
+                                        <StackPanel Grid.Column="4" Orientation="Horizontal">
+                                            <!-- ((1.0.4) A flight still on the ground given its mission now: the MISSION panel for it.) -->
+                                            <Button Focusable="False" Style="{StaticResource TableButton}" Content="Mission" Command="{Binding MissionCommand}" Visibility="{Binding MissionVisibility}"
+                                                    ToolTip="{Binding MissionTip}" Margin="0,0,6,0"/>
+                                            <Button Focusable="False" Style="{StaticResource RowMainButton}" Content="Launch" Command="{Binding LaunchCommand}" Visibility="{Binding LaunchVisibility}"
+                                                    IsEnabled="{Binding LaunchEnabled}" ToolTip="{Binding LaunchTip}" ToolTipService.ShowOnDisabled="True" Margin="0,0,6,0"/>
+                                            <Button Focusable="False" Style="{StaticResource TableButton}" Content="{Binding CancelLabel}" Command="{Binding CancelCommand}" Visibility="{Binding CancelVisibility}"
+                                                    ToolTip="{Binding CancelTip}" Margin="0,0,6,0"/>
+                                            <Button Focusable="False" Style="{StaticResource TableButton}" Content="Show" Command="{Binding ShowCommand}" Visibility="{Binding ShowVisibility}"
+                                                    ToolTip="Centre the map on the flight"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Grid>

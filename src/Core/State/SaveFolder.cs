@@ -1,0 +1,72 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+
+namespace DynamicCampaignMod.Core.State
+{
+    // ((Rework Q4.3) What a save list row draws over the theatre's chart (Sim/SaveChart): pairs of hundredths of a degree, latitude then longitude.)
+    public sealed class SaveMarks
+    {
+        public int[] Ours, Theirs, Groups;
+        public int FocusLat, FocusLon;
+        public bool HasFocus;
+    }
+
+    // One save in a campaign's folder: its header, its slot (the files' name) and the folder.
+    internal sealed class SaveEntry
+    {
+        public CampaignSave.Header Header;
+        public string Slot;
+        public string Folder;
+    }
+
+    // ((Rework Q4.3) A campaign's saves folder read, the headers only: moved here from Game/Session/Saves so that the screens' tests read real
+    // files. No Unity call and no state parsed: the list's own small files, or the first bytes of a save that has none (ReadHeaderOf stops after
+    // the header). What can't be read is left out and told through `warn`.)
+    internal static class SaveFolder
+    {
+        public const string MetaSuffix = ".meta.json", StateSuffix = ".json";
+
+        // The saves in `folder`, newest first; `write` puts a header's small file back (safely, in the game), `told` hears that it did.
+        public static List<SaveEntry> List(string folder, Action<string, string> write, Action<string> warn, Action<string> told = null)
+        {
+            var entries = new List<SaveEntry>();
+            if (!Directory.Exists(folder))
+                return entries;
+            foreach (string state in Directory.GetFiles(folder, "*" + StateSuffix).Where(f => !f.EndsWith(MetaSuffix, StringComparison.OrdinalIgnoreCase)))
+            {
+                string slot = Path.GetFileName(state);
+                slot = slot.Substring(0, slot.Length - StateSuffix.Length);
+                try
+                {
+                    CampaignSave.Header header = HeaderOf(state, Path.Combine(folder, slot + MetaSuffix), write, told);
+                    if (header != null)
+                        entries.Add(new SaveEntry { Header = header, Slot = slot, Folder = folder });
+                }
+                catch (Exception e)
+                {
+                    warn?.Invoke($"Save {slot} not listed: {e.Message}");
+                }
+            }
+            return entries.OrderByDescending(e => e.Header.SavedAt).ToList();
+        }
+
+        // A save's header: its small file when that is as new as the state, else read from the state and its small file written again.
+        private static CampaignSave.Header HeaderOf(string state, string meta, Action<string, string> write, Action<string> told)
+        {
+            if (File.Exists(meta) && File.GetLastWriteTimeUtc(meta) >= File.GetLastWriteTimeUtc(state))
+                return CampaignSave.ReadHeader(File.ReadAllText(meta, Encoding.UTF8));
+            CampaignSave.Header header;
+            using (var reader = new StreamReader(state, Encoding.UTF8))
+                header = CampaignSave.ReadHeaderOf(reader);
+            if (header != null)
+            {
+                write(meta, CampaignSave.WriteHeader(header));
+                told?.Invoke($"Save {Path.GetFileName(state)}: its header file made again from the save.");
+            }
+            return header;
+        }
+    }
+}

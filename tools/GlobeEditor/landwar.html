@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campaign editor 1.1, P2d: the enemy's groups, base defences, the land war and lessons (mockup)</title>
+<style>
+/* Design page, package P2d of the Campaign Editor 1.1, A-E built as shown (F lessons: the editor needs no tutorials, so F is NOT built;
+   reinforcements other than waves added to the Reinforcements table; ground units list and garrison strength left out). Every value shown is copied from a shipped campaign (named in each section);
+   every default and refusal named is the loader's (src/Core/Data/CampaignDefinition.cs, LessonsDefinition.cs). Unit names are the
+   editor host's own (/api/units). Orange bar = new control; the rest is the editor as it is today. Nothing is saved. */
+:root{--back:#2b2d31;--contrast:#242629;--header:#1e1f22;--lines:#3f4147;--button:#393d40;--ink:#949aa1;--white:#d7d7d7;--sand:#d5a876;--red:#c04a3c;--green:#63b970;--blue:#277dcd;--orange:#f0a030;--ours:#277dcd;--theirs:#d35b55;--sea:#22354a;--land:#4a4a3e}
+*{box-sizing:border-box}
+html,body{margin:0;background:#101214;color:var(--ink);font:13px/1.35 Roboto,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1180px;margin:18px auto 60px;display:flex;flex-direction:column;gap:22px}
+.intro{background:var(--back);border:1px solid var(--header);padding:12px 16px;font-size:12.5px;line-height:1.5}
+.intro b{color:var(--white);font-weight:500}
+.intro .key{display:inline-block;width:10px;height:10px;background:var(--orange);margin:0 4px 0 2px;vertical-align:-1px}
+.sec{background:var(--back);border:1px solid var(--header)}
+.sec>h2{margin:0;padding:9px 14px;background:var(--header);color:var(--white);font-size:13px;font-weight:400;letter-spacing:.06em}
+.sec>h2 b{color:var(--orange);font-weight:400;margin-right:8px}
+.sec>h2 span{color:var(--ink);font-size:11.5px;letter-spacing:0;margin-left:8px}
+.sec>p{margin:10px 14px 10px;font-size:12px;line-height:1.5;max-width:1100px}
+.sec>p em{font-style:normal;color:var(--sand)}
+.stage{display:flex;gap:0;margin:0 14px 14px;border:1px solid var(--header);background:#000;min-height:540px}
+.globe{flex:1;position:relative;overflow:hidden;background:var(--sea)}
+.globe svg{position:absolute;inset:0;width:100%;height:100%}
+.globe .cap{position:absolute;left:10px;bottom:8px;font-size:10.5px;color:#c8ced4;background:rgba(16,20,24,.7);padding:3px 8px;border:1px solid #505860}
+.win{width:350px;flex:none;background:var(--back);border-left:1px solid var(--header);display:flex;flex-direction:column}
+.win header{height:26px;background:var(--header);display:flex;align-items:center;padding:0 8px;color:var(--white);font-size:13px;flex:none}
+.win header span{flex:1} .win header i{font-style:normal}
+.win .body{padding:8px 10px 12px 14px;overflow-y:auto;overflow-x:hidden;max-height:720px}
+.note{font-size:11.5px;line-height:1.45;margin:2px 0 8px}
+h4{margin:12px 0 6px;font-size:10.5px;font-weight:400;letter-spacing:.08em;color:var(--ink)}
+.row{display:flex;align-items:center;gap:8px;min-height:30px;margin:2px 0;position:relative}
+.row>label{width:112px;flex:none;font-size:12px}
+.row>.v{flex:1;display:flex;gap:6px;align-items:center;min-width:0}
+.new::before{content:"";position:absolute;left:-10px;top:3px;bottom:3px;width:3px;background:var(--orange)}
+input,select,textarea{height:26px;background:var(--contrast);border:1px solid var(--lines);color:var(--white);padding:0 7px;width:100%;min-width:0;font:inherit;font-size:12.5px}
+textarea{height:auto;padding:5px 7px;resize:none;line-height:1.4}
+input.n{width:62px;text-align:right;flex:none}
+small.u{font-size:11px;color:var(--ink);white-space:nowrap}
+.sub{font-size:11px;color:var(--ink);margin:-1px 0 5px 120px;line-height:1.4}
+.sub.full{margin-left:0}
+.tick{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--white);min-height:26px}
+.tick i{width:14px;height:14px;border:1px solid var(--lines);background:var(--contrast);display:inline-block;flex:none;position:relative}
+.tick i.on{background:var(--red);border-color:var(--red)}
+.tick i.on::after{content:"✓";position:absolute;left:1px;top:-3px;color:#fff;font-size:12px;font-style:normal}
+.chips{display:flex;flex-wrap:wrap;gap:5px;padding:2px 0}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 4px 0 8px;background:var(--contrast);border:1px solid var(--lines);color:var(--white);font-size:11.5px;white-space:nowrap}
+.chip x{color:var(--ink);padding:0 4px 0 6px}
+.chip.add{border-style:dashed;color:var(--ink);padding:0 9px}
+.chip.w{padding:0 0 0 8px;overflow:hidden}
+.chip.w b{font-weight:400;color:var(--white);background:var(--back);padding:0 7px;height:100%;display:flex;align-items:center;border-left:1px solid var(--lines);margin-left:6px}
+.tiles{display:flex;gap:4px;margin:6px 0}
+.tile{flex:1;height:32px;background:var(--button);color:var(--white);display:flex;align-items:center;padding:0 10px;font-size:12.5px}
+.tile.off{color:var(--lines);background:var(--contrast)}
+.tabs{display:flex;margin:4px 0 8px;border-bottom:1px solid var(--lines)}
+.tabs span{flex:1;text-align:center;padding:6px 0;font-size:12px;color:var(--ink);white-space:nowrap}
+.tabs span.on{color:var(--orange);box-shadow:inset 0 -2px 0 var(--orange)}
+.list{display:flex;flex-direction:column}
+.list div{display:flex;align-items:center;height:24px;padding:0 6px;font-size:12.5px;color:var(--white)}
+.list div small{margin-left:auto;color:var(--ink);font-size:11px}
+.list div.on{background:var(--button);box-shadow:inset 2px 0 0 var(--orange)}
+.dot{width:8px;height:8px;margin-right:9px;flex:none}
+.card{border-left:2px solid var(--orange);background:var(--contrast);padding:6px 10px 8px;margin:8px 0;position:relative}
+.card b{color:var(--white);font-weight:500}
+.btn{display:inline-flex;align-items:center;height:26px;padding:0 11px;background:var(--button);color:var(--ink);font-size:11px;letter-spacing:.05em;white-space:nowrap}
+/* Tables window */
+.tablewin{flex:1;background:var(--back);display:flex;min-width:0}
+.tside{width:190px;flex:none;background:var(--contrast);border-right:1px solid var(--header);padding:8px 0;font-size:12px}
+.tside h5{margin:10px 12px 4px;font-size:10px;font-weight:400;letter-spacing:.08em;color:var(--ink)}
+.tside div{display:flex;padding:4px 12px;color:var(--white);position:relative}
+.tside div small{margin-left:auto;color:var(--ink)}
+.tside div.on{background:var(--button);box-shadow:inset 2px 0 0 var(--orange)}
+.tside div.new::before{left:2px}
+.tmain{flex:1;min-width:0;display:flex;flex-direction:column}
+.tmain header{height:26px;background:var(--header);display:flex;align-items:center;padding:0 10px;color:var(--white);font-size:13px}
+.tmain .body{padding:10px 12px;overflow-x:auto}
+.tmain h3{margin:2px 0 4px;font-size:14px;font-weight:400;color:var(--white)}
+table{border-collapse:collapse;width:100%;background:var(--contrast)}
+th{background:var(--header);color:var(--ink);font-weight:400;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:7px 7px;white-space:nowrap}
+td{padding:3px 5px;border-bottom:1px solid var(--back);vertical-align:top;color:var(--white);font-size:12.5px}
+td input,td select{background:none;border-color:transparent} td input:hover{border-color:var(--lines)}
+td small{display:block;color:var(--ink);font-size:10.5px;padding:1px 2px 0}
+td.r input{text-align:right}
+td.t{padding-top:8px}
+tr.open td{background:#2f3136}
+.detail{padding:10px 12px 12px;border-left:2px solid var(--orange);background:#2f3136;display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+.detail .full{grid-column:1/3}
+.detail input,.detail select{background:var(--contrast);border-color:var(--lines)}
+.detail .row>label{width:96px}
+.slot{display:grid;grid-template-columns:86px 118px 1fr 18px;gap:8px;align-items:start;padding:5px 0;border-top:1px solid var(--back)}
+.slot:first-of-type{border-top:0}
+.slot .cnt{display:flex;gap:4px;align-items:center}
+.slot .cnt input{width:40px;text-align:right;padding:0 5px}
+.hint{font-size:11px;color:var(--ink);line-height:1.45;margin-top:8px}
+.hint b{color:var(--sand);font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tag{position:fixed;left:14px;bottom:10px;font-size:10px;letter-spacing:.08em;color:var(--orange);border:1px solid var(--orange);padding:2px 7px;background:rgba(0,0,0,.6)}
+.task{padding:5px 0;border-top:1px solid var(--back)} .task>div{display:flex;align-items:center;gap:8px;margin-top:4px} .task select{flex:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="intro">
+  <b>P2d: the last per-campaign blocks get controls.</b> Six parts, A to F. Each shows the editor's own window with real values from a shipped campaign.
+  <span class="key"></span>An orange bar marks a new control; everything else is how the editor already looks.<br>
+  <b>Already built in P2b, nothing new here:</b> war will (Tables › Rule numbers › War will, every number with the game's refusals, talks below pressure below the lowest start),
+  land unit types (add and remove), the reinforcement waves, and How it ends. Divisions, corps, the front line and the railways stay in their tools; only the small additions in E touch them.
+</div>
+
+<!-- A ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>A</b>THE ENEMY'S GROUPS, OPENED<span>Hold the Gap · Tables window</span></h2>
+  <p>Today the table edits a group's name, kind, size and missions, and shows its ships only as "core 1, asw 1, escort 1-2". A click on a row now opens it:
+     <em>leader's name</em>, <em>nations</em>, <em>coastal</em>, <em>how often</em> it is picked, and its <em>ships</em>, slot by slot: each slot a role, how many (least to most) and the classes it draws from with their weights.
+     Classes are chosen from the side's own ships (its catalogue and its surface forces), the only ones the game takes. <em>+ ADD A GROUP</em> copies the open one.</p>
+  <div class="stage" style="min-height:0;background:var(--back)">
+    <div class="tablewin">
+      <div class="tside">
+        <h5>THE LAND WAR</h5><div>Land unit types<small>59</small></div><div>Reinforcements<small>1</small></div><div>How it ends<small>2</small></div>
+        <h5>THE WAR</h5><div class="on">The enemy's groups<small>54</small></div><div>Spy ships<small>2</small></div><div>Bases taken out<small>5</small></div><div>War plan<small>0</small></div>
+        <h5>RULE NUMBERS</h5><div>War will<small>2 changed</small></div>
+      </div>
+      <div class="tmain">
+        <header>Tables</header>
+        <div class="body">
+          <h3>The enemy's groups</h3>
+          <div class="note">How the AI's admirals make up their task groups: what each is called, its kind, how many ships and for which missions.</div>
+          <table>
+            <tr><th style="width:24px"></th><th style="width:200px">Group</th><th style="width:150px">Side</th><th style="width:150px">Kind</th><th style="width:70px">Ships from</th><th style="width:50px">To</th><th>Missions</th><th style="width:150px">Made of</th></tr>
+            <tr class="open"><td class="t">▾</td><td><input value="ASW Cruiser Group {n}"></td><td class="t">Soviet Union / Warsaw Pact</td><td><select><option>Capital ship group</option></select></td><td class="r"><input value="3"></td><td class="r"><input value="6"></td><td class="t">Submarine hunting, Hunt, Escort, Landing</td><td class="t" style="color:var(--ink)">core 1, asw 1, escort 1-2, frigate 0-2</td></tr>
+            <tr><td colspan="8" style="padding:0"><div class="detail new" style="position:relative">
+            <div class="row"><label>Leader's name</label><div class="v"><input value="{leader} Group"></div></div>
+            <div class="row"><label>Nations</label><div class="v chips"><span class="chip">Soviet<x>×</x></span><span class="chip add">+</span></div></div>
+            <div class="row"><label>How often</label><div class="v"><input class="n" value="1"><small class="u">× · the game's: 1</small></div></div>
+            <div class="row"><div class="v"><span class="tick"><i></i>Coastal: kept near its own coast, as a patrol group</span></div></div>
+            <div class="full">
+              <h4 style="margin-top:6px">SHIPS · 4 SLOTS · 3 TO 6 SHIPS</h4>
+              <div class="slot"><input value="core"><span class="cnt"><input value="1">to<input value="1"></span><span class="chips"><span class="chip w">Prj.1123 «Kondor»<b>1</b></span><span class="chip add">+ class</span></span><span></span></div>
+              <div class="slot"><input value="asw"><span class="cnt"><input value="1">to<input value="1"></span><span class="chips"><span class="chip w">Prj.1134-A «Berkut-A»<b>3</b></span><span class="chip w">Prj.1134-B «Berkut-B»<b>2</b></span><span class="chip w">Prj.1134 «Berkut»<b>1</b></span><span class="chip add">+ class</span></span><span>×</span></div>
+              <div class="slot"><input value="escort"><span class="cnt"><input value="1">to<input value="2"></span><span class="chips"><span class="chip w">Prj.61 «Komsomolets Ukrainy»<b>2</b></span><span class="chip w">Prj.57-A «Gnevnyy»<b>1</b></span><span class="chip add">+ class</span></span><span>×</span></div>
+              <div class="slot"><input value="frigate"><span class="cnt"><input value="0">to<input value="2"></span><span class="chips"><span class="chip w">Prj.1135 «Burevestnik»<b>2</b></span><span class="chip add">+ class</span></span><span>×</span></div>
+              <div style="margin-top:6px"><span class="btn">+ SLOT</span></div>
+              <div class="hint"><b>The game's rules, mirrored as refusals:</b> the name holds {n} or {nth}, a leader's name holds {leader}; at least one nation, each the side's;
+                1 ≤ least ≤ most ships; every slot has a class, weights above 0; the first slot is the core and the leader, so at least 1; the slots must be able to make the size
+                (here 3 to 6 ships, least to most, against a size of 3 to 6). "aaw" as a role also takes the side's escorts rated AAW 5 or more. A weight is how often a class is drawn against the others in its slot.</div>
+            </div>
+          </div></td></tr>
+            <tr><td class="t">▸</td><td><input value="KUG-{n}"></td><td class="t" style="width:150px">Soviet Union / Warsaw Pact</td><td style="width:150px"><select><option>Surface action group</option></select></td><td class="r" style="width:70px"><input value="2"></td><td class="r" style="width:50px"><input value="4"></td><td class="t">Strike, Raid, Blockade</td><td class="t" style="width:150px;color:var(--ink)">core 1-2, escort 1-2</td></tr>
+          </table>
+          <div style="margin-top:8px;position:relative" class="new"><span class="btn">+ ADD A GROUP</span> <small class="u">&nbsp;a copy of the open group, named "… (copy)"</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- B ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>B</b>THE BASES' DEFENCES: FOUR NEW TABLES<span>Hold the Gap · Tables window, new group "THE BASES"</span></h2>
+  <p>Who defends a base in battle, by nation, and what the Defences shop offers. <em>Defenders</em>: the coast guns and missile sites (as many as the base's stocks allow, up to 4), the SAM sites and the troops a base of that nation fields.
+     <em>Defences shop</em>: what a side can buy for a base, its tier setting the price and build time. <em>Garrison size</em>: how many SAM sites and troops each kind of base fields; a depot row may name a side.
+     <em>Landing ships</em>: how many battalions each class lifts (the landing's size is counted from it). Units are chosen from the game's land units; the editor host already warns about a name the game lacks.</p>
+  <div class="stage" style="min-height:0;background:var(--back)">
+    <div class="tablewin">
+      <div class="tside">
+        <h5>THE BASES</h5><div class="new on">Defenders<small>19</small></div><div class="new">Defences shop<small>19</small></div><div class="new">Garrison size<small>4</small></div><div class="new">Landing ships<small>6</small></div>
+        <h5>THE LAND WAR</h5><div>Land unit types<small>59</small></div><div>Reinforcements<small>1</small></div>
+      </div>
+      <div class="tmain">
+        <header>Tables</header>
+        <div class="body">
+          <h3>Defenders</h3>
+          <div class="note">Who fights for a base in battle, by its owner's nation.</div>
+          <table class="new" style="position:relative">
+            <tr><th style="width:90px">Nation</th><th>Coast guns and missile sites</th><th>SAM sites</th><th>Troops</th></tr>
+            <tr><td class="t">US</td><td><span class="chips"><span class="chip">M110A1<x>×</x></span><span class="chip add">+</span></span></td><td><span class="chips"><span class="chip">Nike Hercules SAM site<x>×</x></span><span class="chip add">+</span></span></td><td><span class="chips"><span class="chip">M60<x>×</x></span><span class="chip">M163A1 Vulcan<x>×</x></span><span class="chip">M113<x>×</x></span><span class="chip add">+</span></span></td></tr>
+            <tr><td class="t">Soviet</td><td><span class="chips"><span class="chip">Redut AShM Site<x>×</x></span><span class="chip">2S3M Akatsiya<x>×</x></span><span class="chip add">+</span></span></td><td><span class="chips"><span class="chip">S-75 SAM Site<x>×</x></span><span class="chip">S-125 SAM Site<x>×</x></span><span class="chip add">+</span></span></td><td><span class="chips"><span class="chip">T-55A<x>×</x></span><span class="chip">ZSU-57-2<x>×</x></span><span class="chip">PT-76<x>×</x></span><span class="chip add">+</span></span></td></tr>
+            <tr><td class="t" colspan="4" style="color:var(--ink)">… UK, Canada, Norway, Denmark, Germany, Netherlands, France, Portugal, Italy, Greece, Turkey, DDR, Poland, Bulgaria, Romania, Egypt, Syria</td></tr>
+          </table>
+          <div class="two" style="margin-top:16px">
+            <div>
+              <h3 style="display:flex;align-items:center;gap:8px">Defences shop <select style="width:110px;height:24px"><option>US</option></select><small class="u">10 offers</small></h3>
+              <table class="new" style="position:relative">
+                <tr><th>Unit</th><th>Name in the shop</th><th style="width:178px">Tier</th></tr>
+                <tr><td class="t">Nike Hercules SAM site</td><td><input value="Nike Hercules"></td><td><select><option>long · 40 pts, 3 days</option></select></td></tr>
+                <tr><td class="t">MIM-23 Hawk</td><td><input value="Hawk battery"></td><td><select><option>hawk · 60 pts, 4 days</option></select></td></tr>
+                <tr><td class="t">Radar TPS-43</td><td><input value="AN/TPS-43"></td><td><select><option>radar · 15 pts, 2 days</option></select></td></tr>
+                <tr><td class="t">M163A1 Vulcan</td><td><input value="M163 Vulcan"></td><td><select><option>aa · 10 pts, 1 day</option></select></td></tr>
+                <tr><td class="t">M110A1</td><td><input value="M110 203 mm"></td><td><select><option>coastal · 15 pts, 1.5 days</option></select></td></tr>
+                <tr><td class="t" colspan="3" style="color:var(--ink)">… 5 more · + ADD AN OFFER</td></tr>
+              </table>
+              <div class="hint">Tiers are the game's seven: long, hawk, short, antiship, radar, aa, coastal. The game takes any tier word and prices an unknown one at 40 points, 3 days: the editor offers only the seven.</div>
+            </div>
+            <div>
+              <h3>Garrison size</h3>
+              <table class="new" style="position:relative">
+                <tr><th>Base kind</th><th style="width:80px">SAM sites</th><th style="width:70px">Troops</th></tr>
+                <tr><td class="t">Naval base</td><td class="r"><input value="2"></td><td class="r"><input value="3"></td></tr>
+                <tr><td class="t">Port</td><td class="r"><input value="1"></td><td class="r"><input value="2"></td></tr>
+                <tr><td class="t">Air base</td><td class="r"><input value="2"></td><td class="r"><input value="2"></td></tr>
+                <tr><td class="t">Depot, Soviet side's</td><td class="r"><input value="3"></td><td class="r"><input value="5"></td></tr>
+              </table>
+              <div class="hint">The game's: naval base 2 and 3, port 1 and 2, air base 2 and 2. A depot uses its own side's row, else a plain depot row, else its base kind's.</div>
+              <h3 style="margin-top:14px">Landing ships</h3>
+              <table class="new" style="position:relative">
+                <tr><th>Ship class</th><th style="width:90px">Battalions</th></tr>
+                <tr><td class="t">Austin-class</td><td class="r"><input value="2"></td></tr>
+                <tr><td class="t">Charleston-class</td><td class="r"><input value="1"></td></tr>
+                <tr><td class="t">Newport-class</td><td class="r"><input value="1"></td></tr>
+                <tr><td class="t">Fearless-class</td><td class="r"><input value="2"></td></tr>
+                <tr><td class="t">Round Table-class</td><td class="r"><input value="1"></td></tr>
+                <tr><td class="t">Prj.1171 «Tapir»</td><td class="r"><input value="2"></td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>C</b>THE LAND WAR: SETTINGS, COUNTRIES, KEY CITIES<span>Hold the Gap · Tables window, group "THE LAND WAR"</span></h2>
+  <p><em>Settings</em>: the pocket round each base taken at the start, the light garrison in every cell away from where the war starts, and each side's land supply from its rear.
+     <em>Countries</em>: a country's own numbers over those (a blank takes the setting), who holds it at the start, its territorial reserve with their names, and the places its land supply comes from (set on the globe).
+     <em>Key cities</em>: every key city by name and tier, also those with no railway station (today only the Railways window's City tick makes one, always "minor").</p>
+  <div class="stage" style="min-height:0;background:var(--back)">
+    <div class="tablewin">
+      <div class="tside">
+        <h5>THE LAND WAR</h5><div class="new">Settings<small>4</small></div><div class="new on">Countries<small>23</small></div><div class="new">Key cities<small>54</small></div><div>Land unit types<small>59</small></div><div>Reinforcements<small>1</small></div><div>How it ends<small>2</small></div>
+      </div>
+      <div class="tmain">
+        <header>Tables</header>
+        <div class="body">
+          <div class="two" style="grid-template-columns:300px 1fr">
+            <div>
+              <h3>Settings</h3>
+              <table class="new" style="position:relative">
+                <tr><th>Number</th><th style="width:80px">Value</th></tr>
+                <tr><td class="t">Pocket round a base taken at the start<small>km · 0-300 · the game's: 50</small></td><td class="r"><input value="50"></td></tr>
+                <tr><td class="t">Garrison in each cell<small>defence · 0 or more · the game's: 3</small></td><td class="r"><input value="3"></td></tr>
+                <tr><td class="t">Land supply, Soviet side<small>share 0-1 of full supply</small></td><td class="r"><input value="1"></td></tr>
+                <tr><td class="t">Land supply, NATO side<small>share 0-1 of full supply</small></td><td class="r"><input value="0"></td></tr>
+              </table>
+            </div>
+            <div>
+              <h3>Key cities</h3>
+              <table class="new" style="position:relative">
+                <tr><th>Name</th><th style="width:110px">Tier</th><th style="width:130px">Place</th><th>Station</th></tr>
+                <tr><td><input value="Washington"></td><td><select><option>capital</option></select></td><td class="t">38.90° N, 77.04° W</td><td class="t">Washington</td></tr>
+                <tr><td><input value="Birmingham"></td><td><select><option>major</option></select></td><td class="t">52.48° N, 1.89° W</td><td class="t" style="color:var(--ink)">none · <span style="color:var(--orange)">⌖ on the globe</span></td></tr>
+                <tr><td><input value="Reykjavik"></td><td><select><option>capital</option></select></td><td class="t">64.15° N, 21.94° W</td><td class="t" style="color:var(--ink)">none · ⌖</td></tr>
+                <tr><td class="t" colspan="4" style="color:var(--ink)">… 51 more (capital 20, major 16, minor 18 in all; 16 have no station) · + ADD A CITY, placed on the globe</td></tr>
+              </table>
+              <div class="hint">A city's tier sets what taking it does to war will. Names unique across key cities and the fronts' cities (D). A city with a station moves with it; one without is dragged on the globe.</div>
+            </div>
+          </div>
+          <h3 style="margin-top:16px">Countries</h3>
+          <table class="new" style="position:relative">
+            <tr><th>Country</th><th style="width:96px">Its units</th><th style="width:110px">Held at start</th><th style="width:70px">Land sup.</th><th style="width:70px">Island sup.</th><th style="width:66px">Garrison</th><th style="width:62px">Tempo</th><th style="width:66px">Territ.</th><th>Supply from</th></tr>
+            <tr><td class="t">West Germany</td><td><select><option>Germany</option></select></td><td><select><option>its side</option></select></td><td class="r"><input value="0.5"></td><td class="r"><input placeholder="none"></td><td class="r"><input placeholder="3"></td><td class="r"><input placeholder="30"></td><td class="r"><input value="6"></td><td class="t" style="color:var(--ink)">its capital</td></tr>
+            <tr class="open"><td class="t">Norway ▾</td><td><select><option>Norway</option></select></td><td><select><option>Soviet side</option></select></td><td class="r"><input value="0.3"></td><td class="r"><input placeholder="none"></td><td class="r"><input placeholder="3"></td><td class="r"><input placeholder="30"></td><td class="r"><input value="6"></td><td class="t" style="color:var(--ink)">its capital</td></tr>
+            <tr class="open"><td colspan="9" style="padding:6px 10px 10px 26px"><small style="padding:0 0 4px">Territorial names, taken in turn</small>
+              <span class="chips"><span class="chip">Østlandet Home Guard<x>×</x></span><span class="chip">Vestlandet Home Guard<x>×</x></span><span class="chip">Trøndelag Home Guard<x>×</x></span><span class="chip">Agder Home Guard<x>×</x></span><span class="chip">Nord-Norge Home Guard<x>×</x></span><span class="chip">Rogaland Home Guard<x>×</x></span><span class="chip add">+ name</span></span></td></tr>
+            <tr><td class="t">Denmark</td><td><select><option>Denmark</option></select></td><td><select><option>its side</option></select></td><td class="r"><input value="0.3"></td><td class="r"><input placeholder="none"></td><td class="r"><input placeholder="3"></td><td class="r"><input placeholder="30"></td><td class="r"><input value="2"></td><td class="t">1 place · <span style="color:var(--orange)">⌖ on the globe</span></td></tr>
+            <tr><td class="t">United Kingdom</td><td><select><option>UK</option></select></td><td><select><option>its side</option></select></td><td class="r"><input placeholder="0"></td><td class="r"><input value="0.3"></td><td class="r"><input placeholder="3"></td><td class="r"><input placeholder="30"></td><td class="r"><input value="4"></td><td class="t" style="color:var(--ink)">its capital</td></tr>
+            <tr><td class="t">USSR</td><td><select><option>Soviet</option></select></td><td><select><option>its side</option></select></td><td class="r"><input placeholder="1"></td><td class="r"><input placeholder="none"></td><td class="r"><input placeholder="3"></td><td class="r"><input placeholder="30"></td><td class="r"><input value="32"></td><td class="t" style="color:var(--ink)">its capital</td></tr>
+            <tr><td class="t">Luxembourg</td><td><select><option>Luxembourg</option></select></td><td><select><option>its side</option></select></td><td class="r"><input value="0.5"></td><td class="r"><input placeholder="none"></td><td class="r"><input placeholder="3"></td><td class="r"><input placeholder="30"></td><td class="r"><input placeholder="0"></td><td class="t" style="color:var(--ink)">its capital</td></tr>
+            <tr><td class="t" colspan="9" style="color:var(--ink)">… 17 more. A country is a land of a side (Setup › land nations); a neutral one has no row.</td></tr>
+          </table>
+          <div class="hint"><b>The game's rules, mirrored as refusals:</b> supplies 0-1, garrison 0 or more, tempo 1-365 days (the days a clearly superior side takes to overrun it), territorials 0-200 and only with a land unit type for its units' nation, no blank territorial name.
+            Grey = blank, the setting or the game's value shows through. <b>Island supply</b>: the land supply of the country's island cells (an island has none otherwise).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>D</b>A NEW TOOL UNDER LAND: "FRONTS"<span>Hold the Gap · Central Front</span></h2>
+  <p>The regions where the land war is set: each an <em>area</em> on the globe, a <em>start line</em> with a side left and right of it, <em>pockets</em> of one side inside it, its <em>cities</em> with their weight, the <em>ports</em> that feed it across the sea for each side,
+     whether the war <em>starts here</em> (its armies are its divisions, no garrison), its <em>tempo</em> and the side that <em>attacks</em> from the first hour. Its divisions stay in the Land units tool, its reinforcement waves in Tables.
+     The second tab sets the <em>mainland places</em>: a dot on each continent; land not joined to one is an island, with only its ports' supply.</p>
+  <div class="stage">
+    <div class="globe">
+      <svg viewBox="0 0 760 640" preserveAspectRatio="xMidYMid meet">
+        <path d="M0 0 L760 0 L760 640 L0 640 Z" fill="var(--land)"/>
+        <path d="M0 0 L300 0 L290 40 L250 70 L230 120 L180 150 L120 140 L60 180 L0 170 Z" fill="var(--sea)"/>
+        <path d="M330 0 L520 0 L500 60 L440 80 L380 70 L350 40 Z" fill="var(--sea)"/>
+        <polygon points="150,170 300,95 470,90 560,130 600,300 590,500 470,560 260,560 130,470 110,300" fill="rgba(240,160,48,.08)" stroke="var(--orange)" stroke-width="2" stroke-dasharray="7 4"/>
+        <g fill="var(--orange)"><rect x="146" y="166" width="8" height="8"/><rect x="296" y="91" width="8" height="8"/><rect x="466" y="86" width="8" height="8"/><rect x="556" y="126" width="8" height="8"/><rect x="596" y="296" width="8" height="8"/><rect x="586" y="496" width="8" height="8"/><rect x="466" y="556" width="8" height="8"/><rect x="256" y="556" width="8" height="8"/><rect x="126" y="466" width="8" height="8"/><rect x="106" y="296" width="8" height="8"/></g>
+        <path d="M330 100 L345 170 L330 240 L360 300 L340 360 L370 420 L355 480 L380 555" stroke="var(--theirs)" stroke-width="6" fill="none" opacity=".55" transform="translate(5,0)"/>
+        <path d="M330 100 L345 170 L330 240 L360 300 L340 360 L370 420 L355 480 L380 555" stroke="var(--ours)" stroke-width="6" fill="none" opacity=".55" transform="translate(-5,0)"/>
+        <path d="M330 100 L345 170 L330 240 L360 300 L340 360 L370 420 L355 480 L380 555" stroke="#e8e8e8" stroke-width="1.5" fill="none"/>
+        <text x="150" y="330" fill="#9fc3e8" font-size="12">right of the line: NATO</text>
+        <text x="400" y="285" fill="#e8b0ab" font-size="12">left of the line: Soviet</text>
+        <g font-size="12" fill="#e8e8e8">
+          <circle cx="215" cy="330" r="0"/>
+          <g transform="translate(205,380)"><circle r="5" fill="#e8e8e8"/><text x="9" y="4">Bonn · 4</text></g>
+          <g transform="translate(290,150)"><circle r="4.5" fill="#e8e8e8"/><text x="9" y="4">Hamburg · 3</text></g>
+          <g transform="translate(250,430)"><circle r="4.5" fill="#e8e8e8"/><text x="9" y="4">Frankfurt · 3</text></g>
+          <g transform="translate(470,210)"><circle r="4.5" fill="#e8e8e8"/><text x="9" y="4">Berlin · 3</text></g>
+          <g transform="translate(330,520)"><circle r="4" fill="#e8e8e8"/><text x="9" y="4">Munich · 2</text></g>
+          <g transform="translate(285,230)"><circle r="4" fill="#e8e8e8"/><text x="9" y="4">Hanover · 2</text></g>
+          <g transform="translate(450,330)"><circle r="3.5" fill="#e8e8e8"/><text x="9" y="4">Leipzig · 1</text></g>
+        </g>
+        <g transform="translate(232,118)"><rect x="-7" y="-7" width="14" height="14" fill="var(--ours)"/><text x="-10" y="-12" fill="#e8e8e8" font-size="11" text-anchor="end">Wilhelmshaven</text></g>
+        <g transform="translate(340,72)"><rect x="-7" y="-7" width="14" height="14" fill="var(--theirs)"/><text x="12" y="4" fill="#e8e8e8" font-size="11">Kiel</text></g>
+        <text x="600" y="610" fill="var(--orange)" font-size="12" text-anchor="end">Central Front · area 21 points</text>
+      </svg>
+      <div class="cap">The chosen front: its area with handles, the start line shaded by side, its cities with weights, its ports. Other fronts show as thin outlines.</div>
+    </div>
+    <div class="win">
+      <header><span>Fronts</span><i>X</i></header>
+      <div class="body">
+        <div class="tabs new" style="position:relative"><span class="on">Fronts · 2</span><span>Mainland places · 11</span></div>
+        <div class="tiles"><span class="tile">Draw a front</span><span class="tile off">Delete</span></div>
+        <div class="list">
+          <div><span class="dot" style="background:var(--theirs)"></span>North Norway<small>8 units · Soviet attacks</small></div>
+          <div class="on"><span class="dot" style="background:var(--orange)"></span>Central Front<small>46 units · war starts here</small></div>
+        </div>
+        <div class="card new">
+          <div class="row"><label>Name</label><div class="v"><input value="Central Front"></div></div>
+          <div class="row"><label>Area</label><div class="v"><small class="u">21 points</small><span class="btn">RESHAPE</span></div></div>
+          <div class="row"><div class="v"><span class="tick"><i class="on"></i>The war starts here: its divisions, no garrison</span></div></div>
+          <div class="row"><label>Attacker</label><div class="v"><select><option>Soviet Union / Warsaw Pact</option></select></div></div>
+          <div class="row"><label>Tempo</label><div class="v"><input class="n" value="45"><small class="u">days · the game's: 30</small></div></div>
+          <div class="sub">The days a well-supplied, clearly superior side takes to overrun it.</div>
+          <h4>START LINE</h4>
+          <div class="row"><label>17 points</label><div class="v"><span class="btn">RESHAPE</span><span class="btn">SWAP SIDES</span></div></div>
+          <div class="sub">Left of it: Soviet. Right of it: NATO. Its ends may run outside the area; its inner points must be inside.</div>
+          <h4>POCKETS · NONE</h4>
+          <div class="row"><div class="v"><span class="btn">+ DRAW A POCKET</span></div></div>
+          <h4>CITIES · 13 · WEIGHT</h4>
+          <div class="chips"><span class="chip w">Bonn<b>4</b></span><span class="chip w">Hamburg<b>3</b></span><span class="chip w">Frankfurt<b>3</b></span><span class="chip w">Berlin<b>3</b></span><span class="chip w">Munich<b>2</b></span><span class="chip w">Hanover<b>2</b></span><span class="chip w">Cologne<b>2</b></span><span class="chip w">The Ruhr<b>2</b></span><span class="chip w">Bremen<b>1</b></span><span class="chip">… 4 more</span><span class="chip add">+ city</span></div>
+          <h4>PORTS FEEDING IT</h4>
+          <div class="row"><label>NATO</label><div class="v chips"><span class="chip">Wilhelmshaven<x>×</x></span><span class="chip">Den Helder<x>×</x></span><span class="chip add">+</span></div></div>
+          <div class="row"><label>Soviet</label><div class="v chips"><span class="chip">Kiel<x>×</x></span><span class="chip">Wilhelmshaven<x>×</x></span><span class="chip add">+</span></div></div>
+          <div class="hint">Refusals as the game's: area 3+ points, cities and pockets inside it, a pocket of a known side, ports only a port or naval base, tempo 1-365, the start line's two sides different.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- E ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>E</b>SMALL ADDITIONS TO THE TOOLS AS THEY ARE<span>Hold the Gap</span></h2>
+  <p>Two fields the game reads that no tool sets yet: a corps' <em>support</em> mark (a command that is no field army: far out, its divisions go with the nearest field army of its side on its front) and a station's <em>kind</em> (junctions and depots are what air strikes on the railway hit; today the kind can't be chosen).</p>
+  <div class="stage" style="min-height:0;background:var(--back);gap:14px;padding:14px">
+    <div class="win" style="border:1px solid var(--header)">
+      <header><span>Land units · corps</span><i>X</i></header>
+      <div class="body">
+        <div class="card"><b>VDV (AIRBORNE TROOPS)</b>
+          <div class="row"><label>Name</label><div class="v"><input value="VDV (AIRBORNE TROOPS)"></div></div>
+          <div class="row"><label>Echelon</label><div class="v"><select><option>army</option></select></div></div>
+          <div class="row new"><div class="v"><span class="tick"><i class="on"></i>Support: no field army (airborne, marines, special forces)</span></div></div>
+        </div>
+        <div class="note">On in Hold the Gap: VDV, Northern Fleet and Baltic Fleet naval infantry.</div>
+      </div>
+    </div>
+    <div class="win" style="border:1px solid var(--header)">
+      <header><span>Railways · station</span><i>X</i></header>
+      <div class="body">
+        <div class="card"><b>Hamburg</b>
+          <div class="row"><label>Name</label><div class="v"><input value="Hamburg"></div></div>
+          <div class="row new"><label>Kind</label><div class="v"><select><option>Depot</option></select></div></div>
+          <div class="sub">City, junction, port or depot (the game's: city). Junctions and depots are targets.</div>
+          <div class="row"><label>Country</label><div class="v"><select><option>West Germany</option></select></div></div>
+        </div>
+        <div class="note">Hold the Gap's 86 stations: depot 22, port 28, city 14, junction 6, 16 with no kind (= city).</div>
+      </div>
+    </div>
+    <div style="flex:1;font-size:12px;line-height:1.5;padding:4px 6px">
+      <b style="color:var(--white);font-weight:500">Not in this mockup:</b><br>
+      · Reinforcements other than waves: a country's or a front's steady flow every few days, by convoy or not. The game reads them; no shipped campaign has one, so today's table lists waves only.<br>
+      · The ground units list and garrison strength: the list is empty in every campaign and no force uses it; garrison strength feeds only the old landing battle, which nothing runs any more.
+    </div>
+  </div>
+</div>
+
+<!-- F ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>F</b>LESSONS (ONLY THE BLACK SEA TUTORIAL HAS THEM)<span>Black Sea 1985 · new "Lessons" window under CAMPAIGN, texts in the Texts window</span></h2>
+  <p>A lesson campaign is a list of <em>steps</em>. Each step has a card text, <em>tasks</em> each ticked by one of the game's done tests, what it <em>opens</em> of the screen, a <em>mark</em> on the globe, the bases and names it shows, and <em>endings</em> when a ship or plane is lost.
+     Its forces are named once as short keys (alpha = Surface Group Alpha). The <em>contact</em> is the scripted enemy pair that appears between two steps. The start page, last page and "lost" line go into the Texts window.</p>
+  <div class="stage" style="min-height:0">
+    <div class="globe" style="min-height:560px">
+      <svg viewBox="0 0 760 560" preserveAspectRatio="xMidYMid meet">
+        <path d="M0 0 L760 0 L760 120 L600 150 L470 110 L330 140 L180 110 L0 140 Z" fill="var(--land)"/>
+        <path d="M0 440 L120 410 L300 430 L470 400 L620 420 L760 400 L760 560 L0 560 Z" fill="var(--land)"/>
+        <circle cx="300" cy="230" r="80" fill="rgba(240,160,48,.07)" stroke="var(--orange)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="300" y="234" fill="var(--orange)" font-size="13" text-anchor="middle">SEARCH HERE</text>
+        <text x="300" y="330" fill="var(--orange)" font-size="11" text-anchor="middle">mark · 40 nm</text>
+        <g transform="translate(250,135)"><rect x="-7" y="-7" width="14" height="14" fill="var(--theirs)"/><text x="12" y="4" fill="#e8e8e8" font-size="12">Varna</text></g>
+        <g transform="translate(470,420)"><rect x="-7" y="-7" width="14" height="14" fill="var(--ours)"/><text x="12" y="4" fill="#e8e8e8" font-size="12">Sinop Airfield</text></g>
+      </svg>
+      <div class="cap">The chosen step's mark: dragged on the globe, its radius by a handle.</div>
+    </div>
+    <div class="win">
+      <header><span>Lessons</span><i>X</i></header>
+      <div class="body">
+        <div class="tabs new" style="position:relative"><span class="on">Steps · 14</span><span>Names</span><span>Contact</span></div>
+        <div class="list">
+          <div>1 The map</div><div>2 Time</div><div>3 Your ships</div><div>4 Orders at sea</div>
+          <div class="on">5 Search<small>3 tasks</small></div><div>6 First battle</div><div style="color:var(--ink)">… 8 more</div>
+        </div>
+        <div class="card new">
+          <div class="row"><label>Title</label><div class="v"><input value="Search"></div></div>
+          <div class="row"><label>Short</label><div class="v"><input value="launch a P-3C from Sinop and search the orange ring"></div></div>
+          <div class="sub full" style="margin:4px 0 2px">Card text</div><div><textarea rows="3">Aircraft find the enemy long before ships can. Double-click the plane beside Sinop to open AIR OPS, pick the P-3C…</textarea></div>
+          <h4>TASKS</h4>
+          <div class="task"><input value="Launch one P-3C from Sinop Airfield (AIR OPS, LAUNCH)"><div><small class="u">done when</small><select><option>launched · VP-11 Detachment</option></select></div></div>
+          <div class="task"><input value="Give it Search an area inside the orange ring (MISSION, Order search)"><div><small class="u">done when</small><select><option>search · VP-11 Detachment</option></select></div></div>
+          <div class="task"><input value="Find the enemy"><div><small class="u">done when</small><select><option>found</option></select></div></div><div style="margin-top:4px"><span class="btn">+ TASK</span></div>
+          <h4>OPENS · 8</h4>
+          <div class="chips"><span class="chip">airops: Sinop Airfield<x>×</x></span><span class="chip">launch: VP-11<x>×</x></span><span class="chip">loadout: P-3C AntiShip<x>×</x></span><span class="chip">bar.mission<x>×</x></span><span class="chip">order: search<x>×</x></span><span class="chip">… 3 more</span><span class="chip add">+</span></div>
+          <h4>MARK</h4>
+          <div class="row"><label>Label</label><div class="v"><input value="SEARCH HERE"></div></div>
+          <div class="row"><label>Place</label><div class="v"><small class="u">43.1° N, 30.8° E</small><input class="n" value="40"><small class="u">nm</small></div></div>
+          <h4>IF LOST</h4>
+          <div class="sub full" style="margin:4px 0 2px">Plane lost</div><div><textarea rows="3">The search plane was lost before it found anything, but a merchant ship has reported two Soviet missile boats…</textarea></div>
+          <div class="hint">Done tests, opens and endings are the game's lists (served to the page already). Refusals as the game's: every step a title and tasks, a known done test per task, {keys} only of named forces, a mark for course, search and in-mark tasks.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="tag">MOCKUP P2d · F NOT BUILT ·REAL VALUES (HOLD THE GAP, BLACK SEA 1985) · NOTHING IS SAVED</div>
+</body>
+</html>

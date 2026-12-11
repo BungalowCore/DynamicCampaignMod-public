@@ -1,0 +1,34 @@
+<!-- (Rework Q1.0) A strip panel's header under the game's window strip, the same in every strip window
+     (Strategy/Panels/*Window.xaml) and in the Fleet's docked panel: the strip's glyph at 40 px, the title 24 light white, ONE line of context
+     (12, IconGrey, cut with an ellipsis), up to five KPI boxes on the right on the window's background (Kit/StripStyles.xaml's KpiBox), then the
+     panel's tabs (TabRow) over the 2 px orange rule; a panel without tabs a 1 px rule instead. Put in with "include: StripHeader.xaml" where
+     StripStyles.xaml's resources are in scope; bound to a PanelHeader (Kit/PanelHeader.cs) as {Binding Header}. -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            DataContext="{Binding Header}" Margin="16,12,16,0">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid VerticalAlignment="Center">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="14"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Path Data="{Binding Icon}" Width="40" Height="40" Stretch="Uniform" Stroke="{DynamicResource Brush.Foreground.Highlight}" StrokeThickness="1.4"
+                  StrokeLineJoin="Round" VerticalAlignment="Center"/>
+            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title}" FontSize="24" FontWeight="Light" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                <TextBlock Text="{Binding Context}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Normal}" Margin="0,2,0,0" TextTrimming="CharacterEllipsis"
+                           ToolTip="{Binding Context}"/>
+            </StackPanel>
+        </Grid>
+        <!-- (The KPI boxes on the window's own background, each with its 1 px rule on the left: no panel round them) -->
+        <ItemsControl Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center" Visibility="{Binding KpisVisibility}"
+                      ItemsSource="{Binding Kpis}" ItemTemplate="{StaticResource KpiBox}" ItemsPanel="{StaticResource RowPanel}" Focusable="False"/>
+    </Grid>
+    <ContentControl Content="{Binding Tabs}" ContentTemplate="{StaticResource TabRow}" Visibility="{Binding TabsVisibility}" Margin="0,12,0,0" Focusable="False"/>
+    <Border Height="2" Background="{StaticResource Brush.Chosen}" Visibility="{Binding TabsVisibility}"/>
+    <Border Height="1" Background="{DynamicResource Brush.Border.Normal}" Visibility="{Binding RuleVisibility}" Margin="0,12,0,0"/>
+</StackPanel>

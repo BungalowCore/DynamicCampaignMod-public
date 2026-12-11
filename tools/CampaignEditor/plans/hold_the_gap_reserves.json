@@ -1,0 +1,15 @@
+{"id":"plan2","commands":[
+{"op":"placeUnits","units":[
+["Soviet 8th Guards Tank",52.2,11.0],["Soviet 29th Tank",51.9,12.2],["Soviet 193rd Tank",51.5,12.9],
+["Soviet 37th Guards Tank",52.7,11.6],["Soviet 3rd Guards Tank",53.1,11.2],
+["Soviet 6th Guards Tank",52.5,13.6],["Soviet 50th Guards Motor",52.0,14.2],
+["Soviet 1st Guards Tank",53.8,9.9],["Soviet 18th Guards Motor Rifle Division (Gus",54.0,10.9],["Soviet 3rd Guards Motor",53.6,11.6],["Soviet 1st Guards Motor",54.6,9.7],["Soviet 40th Guards Tank",54.2,12.2],
+["Soviet 117th Guards Tank",51.2,14.0],["Soviet 23rd Tank",50.9,14.9],["Soviet 30th Guards Tank",51.4,15.4],
+["Soviet 25th Guards Motor",50.7,15.9],["Soviet 72nd Guards Motor",50.4,16.6],["Soviet 75th Guards Tank",50.1,18.0],
+["Soviet 161st Motor",49.2,16.6],["Soviet 97th Guards Motor",49.6,17.2],["Soviet 128th Guards Motor",49.9,16.2],["Soviet 24th Motor",48.9,17.2],["Soviet 70th Guards Motor",48.6,18.3],
+["Soviet 180th Motor",41.7,26.6],["Soviet 59th Guards Motor",41.6,25.4],["Soviet 86th Guards Motor",41.3,25.0],["Soviet 98th Guards Airborne",41.2,27.5],
+["Soviet 17th Guards Tank",42.2,26.9],["Soviet 41st Guards Tank",42.7,27.3],
+["Soviet 19th Motor",41.0,43.2],["Soviet 9th Motor",41.4,42.5],
+["Soviet 120th Guards Motor",52.2,20.9],["Soviet 107th Motor",54.4,18.7],["Soviet 64th Guards Motor",68.44,17.43]
+]}
+]}

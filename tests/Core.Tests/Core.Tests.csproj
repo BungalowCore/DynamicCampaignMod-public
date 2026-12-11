@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests for src/Core. Core is compiled here without Unity or game assemblies, so a Unity or game
+       reference creeping into Core fails this build. How to run: see the README. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <SeaPowerDir Condition="'$(SeaPowerDir)' == ''">F:\SteamLibrary\steamapps\common\Sea Power</SeaPowerDir>
+    <ManagedDir>$(SeaPowerDir)\Sea Power_Data\Managed</ManagedDir>
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+    <!-- The mod builds on the game's framework, where these aren't obsolete; fields set by the save reader through reflection. -->
+    <NoWarn>$(NoWarn);SYSLIB0050;CS0649</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- The battle's mission writer, pure but for its files (0.22: MissionWriterTests read what it writes as the game does). -->
+    <Compile Include="..\..\src\Game\Battle\MissionWriter.cs" Link="Game\MissionWriter.cs" />
+    <Compile Include="..\..\src\Game\Battle\MissionWriter.Insertion.cs" Link="Game\MissionWriter.Insertion.cs" />
+    <Reference Include="$(ManagedDir)\Newtonsoft.Json.dll" />
+  </ItemGroup>
+
+  <!-- Where the tests find the game's heightmap and the campaign data. -->
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>SeaPowerDir</_Parameter1>
+      <_Parameter2>$(SeaPowerDir)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RepoDir</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)..\..</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

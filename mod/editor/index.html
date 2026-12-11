@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DCM Campaign Editor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="editor.css">
+</head>
+<body>
+<canvas id="map"></canvas>
+<canvas id="over"></canvas>
+<div id="loading">Reading the game's lists…</div>
+
+<div id="top">
+  <div id="who" title="Open another campaign"><small>CAMPAIGN EDITOR</small><b id="title">…</b><i>▾</i></div>
+  <div class="stat"><small>START</small><b id="sDate">…</b><span id="sSides">…</span></div>
+  <div class="stat"><small>BASES</small><b id="sBases">…</b><span id="sBases2">…</span></div>
+  <div class="stat"><small>FORCES</small><b id="sForces">…</b><span id="sForces2">…</span></div>
+  <div class="stat"><small>LAND UNITS</small><b id="sLand">…</b><span id="sLand2">…</span></div>
+  <div class="stat"><small>FLEETS</small><b id="sFleets">…</b><span id="sFleets2">…</span></div>
+  <div class="stat gate" id="checkStat" title="What the game would refuse or warn about"><small>CHECK</small><b id="sCheck">…</b><span id="sCheck2">by the game's own rules</span></div>
+  <div id="topRight">
+    <span id="ownBadge"></span>
+    <span id="changes"></span>
+    <button class="btn" id="undo" disabled title="Ctrl+Z">UNDO</button>
+    <button class="btn" id="redo" disabled title="Ctrl+Y">REDO</button>
+    <button class="btn main" id="save" disabled>SAVE</button>
+  </div>
+</div>
+
+<div id="rail"></div>
+<div id="tip"></div>
+<div id="ghost"></div>
+
+<div id="bottom">
+  <div id="where">Move over the globe</div>
+  <button class="bbtn" id="layersButton"><svg viewBox="0 0 20 20"><path d="M10 3 2 7l8 4 8-4-8-4ZM2 10.5l8 4 8-4M2 14l8 4 8-4"/></svg>LAYERS</button>
+  <button class="bbtn" id="notesButton"><svg viewBox="0 0 20 20"><path d="M10 18s6-5.5 6-10A6 6 0 0 0 4 8c0 4.500 6 10 6 10Z"/><circle cx="10" cy="8" r="2"/></svg>NOTES</button>
+  <button class="bbtn" id="guideButton"><svg viewBox="0 0 20 20"><path d="M10 5c-2-1.500-5-1.500-7-1v12c2-.5 5-.5 7 1 2-1.500 5-1.500 7-1V4c-2-.5-5-.5-7 1ZM10 5v12"/></svg>GUIDE</button>
+</div>
+
+<div class="win" id="panel"><header><span id="panelTitle"></span><button id="panelClose">X</button></header><div class="body" id="panelBody"></div></div>
+<div class="win" id="layers"><header><span>Layers</span><button id="layersClose">X</button></header><div class="body two" id="layersBody"></div></div>
+<div class="win" id="campaigns"><header><span>Campaigns</span><button id="campaignsClose">X</button></header><div class="body" id="campaignsBody"></div></div>
+<div class="win" id="newWin"><header><span>New campaign, on an empty map</span><button id="newClose" title="Esc">X</button></header><div class="body" id="newBody"></div></div>
+<div class="win" id="noteWin"><header><span id="noteTitle">Note</span><button id="noteClose">X</button></header><div class="body" id="noteBody"></div></div>
+<div id="textsDim"></div>
+<div class="win" id="texts">
+  <header><span>Texts</span><small id="txTotal"></small><button id="txClose" title="Esc">X</button></header>
+  <div id="txTabs"></div>
+  <div id="txCols">
+    <div id="txLeft">
+      <input type="text" id="txSearch" placeholder="Search">
+      <div id="txList"></div>
+      <div id="txAdd"><div id="txMenu"></div><button class="btn" id="txAddButton">+ ADD</button></div>
+    </div>
+    <div id="txMid">
+      <div id="txWhat"><b id="txTitle"></b><small id="txState"></small></div>
+      <div id="txWhere"></div>
+      <div id="txFields"></div>
+      <div id="txProblem"></div>
+      <div id="txBar">
+        <span class="count" id="txCount"></span>
+        <span id="txChips"></span>
+        <button class="btn" id="txRemove"></button>
+        <button class="btn" id="txPrev" title="Alt+Up">PREVIOUS</button>
+        <button class="btn" id="txNext" title="Alt+Down">NEXT</button>
+      </div>
+    </div>
+    <div id="txRight">
+      <h4>As the player reads it</h4>
+      <div id="txPaperWrap"><div id="txPaper"></div></div>
+    </div>
+  </div>
+</div>
+<div id="tablesDim"></div>
+<div class="win" id="tables">
+  <header><span>Tables</span><small id="tbTotal"></small><button id="tbClose" title="Esc">X</button></header>
+  <div id="tbCols">
+    <div id="tbList"></div>
+    <div id="tbMid">
+      <div id="tbWhat"><button class="btn" id="tbFold" title="Show the list of tables">TABLES ▾</button><b id="tbTitle"></b><select id="tbPick" style="display:none"></select><small id="tbPickNote"></small><i id="tbKind"></i></div>
+      <div id="tbWhere"></div>
+      <div id="tbBlock"></div>
+      <div id="tbTools"><div id="tbTabs"></div><button id="tbOnly">ONLY WHAT THIS CAMPAIGN CHANGES</button><input type="text" id="tbFind" placeholder="Find in this table"></div>
+      <div id="tbGrid"></div>
+      <div id="tbBar"><span class="count" id="tbCount"></span><span class="key" id="tbKey"><i>●</i> changed by this campaign</span><button class="btn" id="tbAdd">+ ADD A ROW</button><small class="addnote" id="tbAddNote"></small></div>
+    </div>
+  </div>
+  <datalist id="tbShips"></datalist><datalist id="tbAir"></datalist><datalist id="tbAll"></datalist><datalist id="tbGround"></datalist><datalist id="tbLand"></datalist>
+</div>
+<div id="veil"></div>
+<div class="win" id="dialog"><header><span id="dialogTitle"></span><button id="dialogClose">X</button></header><div class="body" id="dialogBody"></div></div>
+<input type="file" id="editFile" accept=".json,application/json" hidden>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

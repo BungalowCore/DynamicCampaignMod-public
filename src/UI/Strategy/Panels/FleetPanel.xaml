@@ -1,0 +1,368 @@
+<!-- (Rework Q1.0: the Fleet stays a 600-wide panel docked at full height beside the strip) The Fleet's docked panel, put into
+     StrategyBar.xaml's docked Border (include: FleetPanel.xaml): the game's window strip (26 high, its X red on hover), the shared header
+     (Kit/StripHeader.xaml: the ship, the title, the context line, the tabs) and the body in its own scroll (FleetScroll), in the Q rules'
+     styles (Kit/StripStyles.xaml). Bound to StrategyViewModel (its Fleet, FleetViewModel).
+     (Rework Q1.2) The body: on Ships the filter's segmented switch and the sort by name over the scroll,
+     each task force a full-width card (its name, the player's own "· you"; where · speed · mission on one line; Details and Show) with its
+     ships as the game's task force builder rows (the profile 96 x 38 or the Shipyard's placeholder, the flag, the name, the game's damage
+     pill; class · type and the crew's skill in the game's colour; the wing or air group line; fuel and ammunition with 60 x 4 bars, amber
+     under 30 %); on Aircraft the flights in the air in the same rows (profile, callsign, aircraft, mission and status, fuel, Show) and the
+     airfields as cards with their squadrons, AIR OPS (sand) and Show. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.FontSize="12" Background="{DynamicResource Brush.Window.Background}" Visibility="{Binding FleetVisibility}">
+    <Grid.Resources>
+        <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+    </Grid.Resources>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <!-- The game's window strip: 26 high, the title, the X (the game's red under the mouse) -->
+    <Border Background="{DynamicResource Brush.Window.Header}" Height="26" Padding="10,0,0,0">
+        <Grid>
+            <TextBlock Text="Fleet" FontSize="13" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center"/>
+            <Button Focusable="False" HorizontalAlignment="Right" Width="26" Height="26" Command="{Binding CloseCommand}" ToolTip="Close">
+                <Button.Template>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid x:Name="Back" Background="Transparent">
+                            <Path x:Name="Cross" Data="M 0,0 L 9,9 M 9,0 L 0,9" Stroke="{DynamicResource Brush.Foreground.Normal}" StrokeThickness="1.5" Width="9" Height="9"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Button.BackgroundOver}"/>
+                                <Setter TargetName="Cross" Property="Stroke" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+    </Border>
+    <StackPanel Grid.Row="1" DataContext="{Binding Fleet}">
+        <!-- include: StripHeader.xaml (the glyph, the title, the context line; the tabs) -->
+    </StackPanel>
+
+    <Grid Grid.Row="2">
+        <Grid.Resources>
+            <!-- (Rework Q1.2) The bars' inks: fuel the game's sand-amber, ammunition the game's green, either amber under 30 % (amber
+                 #d8a03a, the game's Damage amber); the wing line's blue. ((Rework Q1.6) The green and the track are the shared Brush.GoodBar and
+                 Brush.BarTrack, Kit/StripStyles.xaml.) -->
+            <SolidColorBrush x:Key="Brush.Fleet.Fuel" Color="#FFD9A441"/>
+            <SolidColorBrush x:Key="Brush.Fleet.Wing" Color="#FF9FC3E8"/>
+            <!-- (The Q rules: the unit reference button wherever a class is named) "Ref" after a class: the game's button, 22 high as a row's buttons (DETAILS' Ref) -->
+            <Style x:Key="RefButton" TargetType="{x:Type Button}" BasedOn="{StaticResource GameButton}">
+                <Setter Property="Height" Value="22"/>
+                <Setter Property="Padding" Value="5,0"/>
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="Margin" Value="6,0,0,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Content" Value="Ref"/>
+                <Setter Property="ToolTip" Value="The game's unit reference: description, dimensions, weapons, sensors, loadouts"/>
+            </Style>
+
+            <!-- A figure with its 60 x 4 bar (FleetGauge): its text 11, amber when short; no bar for "nuclear" or "unarmed" -->
+            <DataTemplate x:Key="FuelGauge">
+                <StackPanel VerticalAlignment="Center" ToolTip="Fuel">
+                    <TextBlock x:Name="Text" Text="{Binding Text}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Normal}" TextTrimming="CharacterEllipsis"/>
+                    <Grid Height="4" Width="60" HorizontalAlignment="Left" Margin="0,2,0,0" Visibility="{Binding BarVisibility}">
+                        <Border Background="{StaticResource Brush.BarTrack}"/>
+                        <Border x:Name="Bar" Background="{StaticResource Brush.Fleet.Fuel}" HorizontalAlignment="Left" Width="{Binding Width}"/>
+                    </Grid>
+                </StackPanel>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Short}" Value="True">
+                        <Setter TargetName="Text" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                        <Setter TargetName="Bar" Property="Background" Value="{StaticResource Brush.Strained}"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+            <DataTemplate x:Key="AmmoGauge">
+                <StackPanel VerticalAlignment="Center" ToolTip="Ammunition">
+                    <TextBlock x:Name="Text" Text="{Binding Text}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Normal}" TextTrimming="CharacterEllipsis"/>
+                    <Grid Height="4" Width="60" HorizontalAlignment="Left" Margin="0,2,0,0" Visibility="{Binding BarVisibility}">
+                        <Border Background="{StaticResource Brush.BarTrack}"/>
+                        <Border x:Name="Bar" Background="{StaticResource Brush.GoodBar}" HorizontalAlignment="Left" Width="{Binding Width}"/>
+                    </Grid>
+                </StackPanel>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Short}" Value="True">
+                        <Setter TargetName="Text" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                        <Setter TargetName="Bar" Property="Background" Value="{StaticResource Brush.Strained}"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <!-- A unit's picture (FleetPictureRow): the game's profile 96 x 38, else its type's letters faded (the Shipyard's placeholder) -->
+            <DataTemplate x:Key="Picture">
+                <Grid Width="96" Height="38" ClipToBounds="True">
+                    <Image Source="{Binding Profile}" Stretch="Uniform" Visibility="{Binding ProfileVisibility}"/>
+                    <TextBlock Text="{Binding Placeholder}" Visibility="{Binding PlaceholderVisibility}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               FontSize="16" FontWeight="Bold" Opacity="0.25" Foreground="White"/>
+                </Grid>
+            </DataTemplate>
+
+            <!-- A ship's row (FleetShipRow), as the game's task force builder rows -->
+            <DataTemplate x:Key="ShipRow">
+                <Border Style="{StaticResource RowLine}" Padding="0,5">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="96"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="70"/>
+                            <ColumnDefinition Width="66"/>
+                        </Grid.ColumnDefinitions>
+                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Picture}" Focusable="False" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                            <!-- The flag, the name (trimmed), the damage pill after it (the game's: its fill, its edge, the dark text) -->
+                            <DockPanel LastChildFill="False">
+                                <Image DockPanel.Dock="Left" Width="18" Height="12" Margin="0,0,6,0" Stretch="Uniform" Source="{Binding Flag}" Visibility="{Binding FlagVisibility}"/>
+                                <TextBlock DockPanel.Dock="Left" Text="{Binding Name}" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Highlight}" MaxWidth="190"
+                                           TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                <Border x:Name="Pill" DockPanel.Dock="Left" Margin="6,0,0,0" Padding="4,0" BorderThickness="1" VerticalAlignment="Center"
+                                        Background="{DynamicResource Brush.Damage.Light}" BorderBrush="{DynamicResource Brush.Damage.Border.Light}"
+                                        Visibility="{Binding DamageVisibility}" ToolTip="{Binding DamageTip}">
+                                    <TextBlock Text="{Binding Damage}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource Brush.Damage.Foreground}"/>
+                                </Border>
+                            </DockPanel>
+                            <!-- Class · type, then the crew's skill: the game's crew-skill ink on its diamond -->
+                            <DockPanel LastChildFill="False" Margin="0,2,0,0">
+                                <TextBlock DockPanel.Dock="Left" Text="{Binding Type}" Style="{StaticResource Secondary}" MaxWidth="170" ToolTip="{Binding Type}" VerticalAlignment="Center"/>
+                                <Button DockPanel.Dock="Left" Focusable="False" Style="{StaticResource RefButton}" Command="{Binding ReferenceCommand}" Visibility="{Binding ReferenceVisibility}"/>
+                                <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Visibility="{Binding CrewVisibility}" ToolTip="{Binding CrewTip}">
+                                    <TextBlock Text=" · " Style="{StaticResource Secondary}"/>
+                                    <Rectangle x:Name="Skill" Width="7" Height="7" Margin="1,0,4,0" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"
+                                               Fill="{DynamicResource Brush.CrewSkill.Default}">
+                                        <Rectangle.RenderTransform>
+                                            <RotateTransform Angle="45"/>
+                                        </Rectangle.RenderTransform>
+                                    </Rectangle>
+                                    <TextBlock Text="{Binding Crew}" Style="{StaticResource Secondary}"/>
+                                </StackPanel>
+                            </DockPanel>
+                            <!-- (0.22, N32) A carrier's "Wing 18/21 · magazine 40 %"; a helicopter ship's air group -->
+                            <TextBlock Text="{Binding Wing}" FontSize="11" Foreground="{StaticResource Brush.Fleet.Wing}" Visibility="{Binding WingVisibility}" Margin="0,1,0,0"
+                                       TextTrimming="CharacterEllipsis" ToolTip="Its air wing: aircraft aboard of its full wing; its magazine: the weapons its aircraft arm from"/>
+                        </StackPanel>
+                        <ContentControl Grid.Column="2" Content="{Binding Fuel}" ContentTemplate="{StaticResource FuelGauge}" Focusable="False" Margin="0,0,8,0"/>
+                        <ContentControl Grid.Column="3" Content="{Binding Ammo}" ContentTemplate="{StaticResource AmmoGauge}" Focusable="False"/>
+                    </Grid>
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding DamageLevel}" Value="Moderate">
+                        <Setter TargetName="Pill" Property="Background" Value="{DynamicResource Brush.Damage.Moderate}"/>
+                        <Setter TargetName="Pill" Property="BorderBrush" Value="{DynamicResource Brush.Damage.Border.Moderate}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding DamageLevel}" Value="Heavy">
+                        <Setter TargetName="Pill" Property="Background" Value="{DynamicResource Brush.Damage.Heavy}"/>
+                        <Setter TargetName="Pill" Property="BorderBrush" Value="{DynamicResource Brush.Damage.Border.Heavy}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding CrewKey}" Value="Green">
+                        <Setter TargetName="Skill" Property="Fill" Value="{DynamicResource Brush.CrewSkill.Green}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding CrewKey}" Value="Trained">
+                        <Setter TargetName="Skill" Property="Fill" Value="{DynamicResource Brush.CrewSkill.Trained}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding CrewKey}" Value="Seasoned">
+                        <Setter TargetName="Skill" Property="Fill" Value="{DynamicResource Brush.CrewSkill.Seasoned}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding CrewKey}" Value="Veterans">
+                        <Setter TargetName="Skill" Property="Fill" Value="{DynamicResource Brush.CrewSkill.Veterans}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding CrewKey}" Value="Ultra">
+                        <Setter TargetName="Skill" Property="Fill" Value="{DynamicResource Brush.CrewSkill.Ultra}"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+
+            <!-- A unit's flag and name in a row (flights, squadrons) -->
+            <DataTemplate x:Key="FlagName">
+                <DockPanel>
+                    <Image DockPanel.Dock="Left" Width="18" Height="12" Margin="0,0,6,0" Stretch="Uniform" Source="{Binding Flag}" Visibility="{Binding FlagVisibility}"/>
+                    <TextBlock Text="{Binding Name}" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                </DockPanel>
+            </DataTemplate>
+
+            <!-- ((1.0.1 package 7, item 3) The cards and rows below shared by Ships, Aircraft and Your command, as they were) -->
+            <!-- A task force's card, the panel's full width (the player's own group "· you" in its name, no orange edge: orange is for the selected
+                 only, the Q rules) -->
+            <DataTemplate x:Key="GroupCard">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="0">
+                    <StackPanel>
+                        <Border Padding="10,8" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,0,1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                    <TextBlock Text="{Binding Line}" Style="{StaticResource Secondary}" Margin="0,1,0,0" ToolTip="{Binding LineTip}"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Focusable="False" Style="{StaticResource TableButton}" Content="Details" Margin="0,0,4,0"
+                                        Command="{Binding DetailsCommand}" ToolTip="Ships, fuel, weapons, formation"/>
+                                <Button Grid.Column="2" Focusable="False" Style="{StaticResource TableButton}" Content="{Binding ShowText}"
+                                        Command="{Binding ShowCommand}" ToolTip="{Binding ShowTip}"/>
+                            </Grid>
+                        </Border>
+                        <ItemsControl Margin="10,0" ItemsSource="{Binding Ships}" ItemTemplate="{StaticResource ShipRow}" Focusable="False"/>
+                    </StackPanel>
+                </Border>
+            </DataTemplate>
+
+            <!-- A flight in the air: profile, callsign, aircraft, mission and status, fuel, Show -->
+            <DataTemplate x:Key="FlightRow">
+                <Border Style="{StaticResource RowLine}" Padding="0,5">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="96"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="70"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Picture}" Focusable="False" VerticalAlignment="Center"/>
+                        <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource FlagName}" Focusable="False"/>
+                            <DockPanel Margin="0,2,0,0">
+                                <Button DockPanel.Dock="Right" Focusable="False" Style="{StaticResource RefButton}" Command="{Binding ReferenceCommand}" Visibility="{Binding ReferenceVisibility}"/>
+                                <TextBlock Text="{Binding Aircraft}" Style="{StaticResource Secondary}" VerticalAlignment="Center" ToolTip="{Binding Aircraft}"/>
+                            </DockPanel>
+                            <TextBlock Text="{Binding Status}" Style="{StaticResource Secondary}" Margin="0,1,0,0" ToolTip="{Binding Status}"/>
+                        </StackPanel>
+                        <ContentControl Grid.Column="2" Content="{Binding Fuel}" ContentTemplate="{StaticResource FuelGauge}" Focusable="False" Margin="0,0,8,0"/>
+                        <Button Grid.Column="3" Focusable="False" Style="{StaticResource TableButton}" Content="Show"
+                                Command="{Binding ShowCommand}" ToolTip="Select it on the map"/>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+
+            <!-- A squadron of an airfield's card; ((1.0.1 package 7, item 3) on Your command a detachment of his landed at another
+                 field, under its squadron, indented, a smaller picture: AWAY (the TEMPORARY tag's amber), one line, Fly home and Show) -->
+            <DataTemplate x:Key="SquadronRow">
+                <Border Style="{StaticResource RowLine}" Padding="0,5">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="96"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Picture}" Focusable="False" VerticalAlignment="Center" Visibility="{Binding HomeVisibility}"/>
+                        <Viewbox Width="72" Height="29" Margin="22,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center" Visibility="{Binding AwayVisibility}">
+                            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Picture}" Focusable="False"/>
+                        </Viewbox>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <DockPanel LastChildFill="False">
+                                <ContentControl DockPanel.Dock="Left" Content="{Binding}" ContentTemplate="{StaticResource FlagName}" Focusable="False"/>
+                                <Border DockPanel.Dock="Left" BorderBrush="{StaticResource Brush.Strained}" BorderThickness="1" Padding="5,0" Height="16" Margin="6,0,0,0" VerticalAlignment="Center"
+                                        Visibility="{Binding AwayVisibility}" ToolTip="Landed at another field: it stays that field's until it flies home, but Fly home is yours to order">
+                                    <TextBlock Text="AWAY" FontSize="10" FontWeight="Bold" Foreground="{StaticResource Brush.Strained}" VerticalAlignment="Center"/>
+                                </Border>
+                            </DockPanel>
+                            <DockPanel Margin="0,2,0,0" Visibility="{Binding HomeVisibility}">
+                                <Button DockPanel.Dock="Right" Focusable="False" Style="{StaticResource RefButton}" Command="{Binding ReferenceCommand}" Visibility="{Binding ReferenceVisibility}"/>
+                                <TextBlock Text="{Binding Type}" Style="{StaticResource Secondary}" VerticalAlignment="Center" ToolTip="{Binding Type}"/>
+                            </DockPanel>
+                            <TextBlock Text="{Binding Status}" Style="{StaticResource Secondary}" Margin="0,1,0,0" ToolTip="{Binding Status}" Visibility="{Binding HomeVisibility}"/>
+                            <TextBlock Text="{Binding AwayLine}" Style="{StaticResource Secondary}" TextTrimming="None" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="{Binding AwayVisibility}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0" Visibility="{Binding AwayVisibility}">
+                            <Button Focusable="False" Style="{StaticResource TableButton}" Content="Fly home" Margin="0,0,4,0" Command="{Binding FlyHomeCommand}"
+                                    ToolTip="Back to its squadron's field (AIR OPS' REBASE, that field chosen): its ready aircraft, unarmed; there it rejoins its squadron"/>
+                            <Button Focusable="False" Style="{StaticResource TableButton}" Content="Show" Command="{Binding ShowCommand}" ToolTip="Centre the map on the field it is at"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </DataTemplate>
+
+            <!-- An airfield's card, the panel's full width: its squadrons, AIR OPS (its one main action, sand) and Show -->
+            <DataTemplate x:Key="FieldCard">
+                <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="0">
+                    <StackPanel>
+                        <Border Padding="10,8" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,0,1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                    <TextBlock Text="{Binding Name}" FontSize="14" FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                    <TextBlock Text="{Binding Summary}" Style="{StaticResource Secondary}" Margin="0,1,0,0" ToolTip="{Binding Summary}"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Focusable="False" Style="{StaticResource MainButton}" Height="22" Padding="8,0" Content="AIR OPS" Margin="0,0,4,0"
+                                        Command="{Binding AirOpsCommand}" ToolTip="AIR OPS: arm and launch flights from this airfield"/>
+                                <Button Grid.Column="2" Focusable="False" Style="{StaticResource TableButton}" Content="Show"
+                                        Command="{Binding ShowCommand}" ToolTip="Centre the map on it and select it"/>
+                            </Grid>
+                        </Border>
+                        <ItemsControl Margin="10,0" ItemsSource="{Binding Squadrons}" ItemTemplate="{StaticResource SquadronRow}" Focusable="False"/>
+                    </StackPanel>
+                </Border>
+            </DataTemplate>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Ships: the filter (All, At sea, In port, Short of fuel or ammo) and the sort by name, over the scroll -->
+        <Grid DataContext="{Binding Fleet}" Margin="16,10,16,0" Visibility="{Binding ShipsTab.Visibility}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ItemsControl ItemsSource="{Binding Filters}" ItemTemplate="{StaticResource SegmentItem}" ItemsPanel="{StaticResource RowPanel}" Focusable="False"
+                          HorizontalAlignment="Left" ClipToBounds="True"/>
+            <Button Grid.Column="1" Focusable="False" Style="{StaticResource SortHead}" Content="NAME" Tag="{Binding SortTag}" Command="{Binding SortCommand}"
+                    VerticalAlignment="Center" Margin="8,0,0,0" ToolTip="Sort by name (again: the other way); the player's own group stays first"/>
+        </Grid>
+
+        <!-- (Named: back to its top when another tab is shown, CampaignUI, StrategyViewModel.Switched.) -->
+        <ScrollViewer x:Name="FleetScroll" Grid.Row="1" Style="{StaticResource ColumnScroll}" Margin="16,10,8,12">
+            <StackPanel DataContext="{Binding Fleet}">
+                <!-- ((1.0.1 package 7, item 3, Your command) Career: everything that takes his orders, in the cards and rows
+                     of the other tabs: his task forces, his squadrons by airfield (a detachment under its squadron, AWAY, Fly home), his flights -->
+                <StackPanel Visibility="{Binding LedgerTab.Visibility}">
+                    <StackPanel Visibility="{Binding LedgerGroupsVisibility}">
+                        <TextBlock Style="{StaticResource Section}" Text="{Binding LedgerGroupsHead}"/>
+                        <ItemsControl ItemsSource="{Binding LedgerGroups}" ItemTemplate="{StaticResource GroupCard}" Focusable="False"/>
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding LedgerFieldsVisibility}">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="{Binding LedgerAircraft}" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="8,0,0,8"/>
+                            <TextBlock Style="{StaticResource Section}" Text="{Binding LedgerSquadronsHead}"/>
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding LedgerFields}" ItemTemplate="{StaticResource FieldCard}" Focusable="False"/>
+                        <TextBlock Text="{Binding LedgerMessage}" Style="{StaticResource Secondary}" TextTrimming="None" TextWrapping="Wrap" Margin="0,0,0,10" Visibility="{Binding LedgerMessageVisibility}"/>
+                    </StackPanel>
+                    <StackPanel Visibility="{Binding LedgerFlightsVisibility}">
+                        <TextBlock Style="{StaticResource Section}" Text="{Binding LedgerFlightsHead}"/>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="10,0">
+                            <ItemsControl ItemsSource="{Binding LedgerFlights}" ItemTemplate="{StaticResource FlightRow}" Focusable="False"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding ShipsTab.Visibility}">
+                    <TextBlock Text="{Binding Empty}" Style="{StaticResource Secondary}" Visibility="{Binding EmptyVisibility}" Margin="0,4,0,0"/>
+                    <ItemsControl ItemsSource="{Binding Groups}" ItemTemplate="{StaticResource GroupCard}" Focusable="False"/>
+                </StackPanel>
+
+                <StackPanel Visibility="{Binding AircraftTab.Visibility}">
+                    <TextBlock Text="{Binding AirSummary}" Style="{StaticResource Body}" Margin="0,0,0,10"/>
+                    <StackPanel Visibility="{Binding FlightsVisibility}" Margin="0,0,0,6">
+                        <TextBlock Style="{StaticResource Section}" Text="In the air"/>
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,10" Padding="10,0">
+                            <ItemsControl ItemsSource="{Binding Flights}" ItemTemplate="{StaticResource FlightRow}" Focusable="False"/>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Style="{StaticResource Section}" Text="Airfields" Visibility="{Binding AirBasesVisibility}"/>
+                    <ItemsControl ItemsSource="{Binding AirBases}" ItemTemplate="{StaticResource FieldCard}" Focusable="False"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Grid>

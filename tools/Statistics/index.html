@@ -1,0 +1,116 @@
+<title>DCM 1.0.3 War Statistics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a staff study. One sticky row of settings scopes everything; under it tabs, each a column of chart panels on a quiet chart-table ground. */
+:root {
+  --bg: #f4f5f3; --surface: #fcfcfb; --ink: #0d1114; --ink2: #4b5257; --muted: #858a8c; --grid: #e2e4e0; --axis: #c2c6c2; --ring: rgba(13,17,20,.10);
+  --blue: #2a78d6; --red: #e34948; --c1: #6250d6; --c2: #1baf7a; --c3: #eb6834; --c4: #eda100; --c5: #e87ba4; --c6: #008300; --other: #9a9d9b;
+  --land: #dfe2dc; --sea: #eef1f2; --blueland: #c9dcf3; --redland: #f3cfcd; --mid: #ecebe7;
+  --accent: #184f95; --wash: rgba(24,79,149,.08);
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1012; --surface: #181a1b; --ink: #eef0ee; --ink2: #c1c5c2; --muted: #898d8b; --grid: #2a2d2d; --axis: #3a3e3e; --ring: rgba(255,255,255,.10);
+  --blue: #3987e5; --red: #e66767; --c1: #9085e9; --c2: #199e70; --c3: #d95926; --c4: #c98500; --c5: #d55181; --c6: #0ca30c; --other: #6f7372;
+  --land: #2b2f2e; --sea: #141719; --blueland: #1d3552; --redland: #522624; --mid: #383835;
+  --accent: #86b6ef; --wash: rgba(134,182,239,.10); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0e1012; --surface: #181a1b; --ink: #eef0ee; --ink2: #c1c5c2; --muted: #898d8b; --grid: #2a2d2d; --axis: #3a3e3e; --ring: rgba(255,255,255,.10);
+  --blue: #3987e5; --red: #e66767; --c1: #9085e9; --c2: #199e70; --c3: #d95926; --c4: #c98500; --c5: #d55181; --c6: #0ca30c; --other: #6f7372;
+  --land: #2b2f2e; --sea: #141719; --blueland: #1d3552; --redland: #522624; --mid: #383835;
+  --accent: #86b6ef; --wash: rgba(134,182,239,.10); color-scheme: dark }
+html, body { height: auto }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.45 }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg) }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 }
+header.top { padding-block: 22px 10px }
+h1 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -.01em; text-wrap: balance }
+.sub { color: var(--ink2); margin: 4px 0 0; max-width: 78ch }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--grid) }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; padding-block: 8px }
+.f { display: flex; flex-direction: column; gap: 3px; min-width: 0 }
+.f > span { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+select, button { font: inherit; color: var(--ink) }
+select { background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 5px 8px; max-width: 100% }
+.seg { display: inline-flex; border: 1px solid var(--axis); border-radius: 6px; overflow: hidden; background: var(--surface); flex-wrap: wrap }
+.seg button { border: 0; background: transparent; padding: 5px 10px; cursor: pointer; border-right: 1px solid var(--grid) }
+.seg button:last-child { border-right: 0 }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--surface) }
+.seg button:hover:not([aria-pressed="true"]) { background: var(--wash) }
+button:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+nav.tabs { display: flex; gap: 2px; overflow-x: auto; padding-block: 0; scrollbar-width: none }
+@media (max-width: 760px) { .bar { position: static } }
+nav.tabs a { padding: 8px 12px; color: var(--ink2); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; font-weight: 500 }
+nav.tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent) }
+main { padding-block: 16px 60px; display: flex; flex-direction: column; gap: 16px }
+.panel { background: var(--surface); border: 1px solid var(--ring); border-radius: 8px; padding: 14px 16px; min-width: 0 }
+.panel h2 { font-size: 15px; font-weight: 600; margin: 0 }
+.panel .note { color: var(--ink2); margin: 2px 0 10px; max-width: 86ch; font-size: 13px }
+.cols { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)) }
+.cols.wide { grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)) }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) }
+.tile { border-left: 2px solid var(--axis); padding: 2px 0 2px 10px; min-width: 0 }
+.tile b { display: block; font-size: 24px; font-weight: 600; line-height: 1.15 }
+.tile span { color: var(--ink2); font-size: 12px }
+.tile i { display: block; font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--muted) }
+svg text { font-family: var(--sans); font-size: 11px; fill: var(--muted) }
+svg .lab { fill: var(--ink2) }
+.chart { position: relative; min-width: 0 }
+.chart h3 { font-size: 13px; font-weight: 600; margin: 0 0 2px }
+.chart p { margin: 0 0 4px; color: var(--muted); font-size: 12px }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink2); margin: 2px 0 4px }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px }
+.legend i.box { height: 10px; width: 10px; border-radius: 2px }
+details.tv { margin-top: 4px; font-size: 12px }
+details.tv summary { cursor: pointer; color: var(--muted); width: max-content }
+.scroll { overflow-x: auto; max-width: 100% }
+table { border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums }
+th, td { padding: 3px 8px; text-align: right; border-bottom: 1px solid var(--grid); white-space: nowrap }
+th { color: var(--muted); font-weight: 500 }
+th:first-child, td:first-child { text-align: left }
+table.grid td { text-align: center; cursor: pointer; border: 2px solid var(--surface); border-radius: 4px; padding: 5px 6px; min-width: 52px }
+table.grid td small { display: block; font-size: 10px; opacity: .8 }
+table.grid td.sel { outline: 2px solid var(--ink); outline-offset: -2px }
+table.grid th { text-align: center }
+table.grid th:first-child, table.grid td:first-child { text-align: left; cursor: default }
+#tip { position: fixed; z-index: 20; pointer-events: none; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 6px 9px; font-size: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.14); max-width: 300px }
+#tip b { font-weight: 600 }
+#tip .row { display: flex; gap: 8px; align-items: baseline; justify-content: space-between }
+#tip .row i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 5px; vertical-align: middle }
+#tip .k { color: var(--ink2) }
+.mapwrap { position: relative }
+canvas { display: block; max-width: 100%; border-radius: 6px }
+.mapctl { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 8px 0 }
+.mapctl label { display: inline-flex; gap: 5px; align-items: center; font-size: 13px }
+input[type=range] { width: min(100%, 420px); accent-color: var(--accent) }
+.btn { border: 1px solid var(--axis); background: var(--surface); border-radius: 6px; padding: 5px 12px; cursor: pointer }
+.btn:hover { background: var(--wash) }
+.findings { display: grid; gap: 10px 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); margin: 8px 0 0; padding: 0; list-style: none }
+.findings li { border-top: 1px solid var(--grid); padding-top: 8px; max-width: 70ch }
+.findings li b { font-weight: 600 }
+.loading { color: var(--muted); padding: 30px 0 }
+.dim { opacity: .45; transition: opacity .15s }
+@media (prefers-reduced-motion: reduce) { .dim { transition: none } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow" id="eyebrow">Dynamic Campaign Mod · 1.0.3 (unreleased, test 719e63ee) · simulated wars</div>
+    <h1>DCM 1.0.3 War Statistics</h1>
+    <p class="sub" id="lede">Loading the runs…</p>
+  </header>
+</div>
+<div class="bar">
+  <div class="wrap">
+    <div class="filters" id="filters"></div>
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+  </div>
+</div>
+<div class="wrap">
+  <main id="main"><div class="loading">Loading…</div></main>
+</div>
+<div id="tip" hidden></div>
+<script src="findings.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>

@@ -1,0 +1,24 @@
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using DynamicCampaignMod.Core.Data;
+using DynamicCampaignMod.Core.State;
+using Store = DynamicCampaignMod.Game.Session.Saves;
+
+namespace DynamicCampaignMod.UI.Saves
+{
+    // ((Rework Q4.3) A campaign's saves for the screens: Game/Session/Saves, in the game's user folder.)
+    internal sealed class GameSaveStore : ISaveStore
+    {
+        private readonly CampaignDefinition _definition;
+
+        public GameSaveStore(CampaignDefinition definition)
+        {
+            _definition = definition;
+        }
+
+        public Task<List<SaveEntry>> List() => Store.ListOffFrame(_definition);
+        public string Save(string name) => Store.Save(name);
+        public string Load(SaveEntry entry) => Store.Load(entry, _definition);
+        public string Delete(SaveEntry entry) => Store.Delete(entry);
+    }
+}

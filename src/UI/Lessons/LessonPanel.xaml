@@ -1,0 +1,164 @@
+<!-- (Tutorial lessons: a card)
+     The lesson card, a window of the window service with no frame of its own (WindowLayout.Bare: the view's BareWindow),
+     opening docked at the bottom right above the bottom bar, dragged anywhere by its header strip (or its folded line), and back in the dock,
+     left of the contact screen's panel, while that screen is up (CampaignUI.Lessons). 452 wide on the game's
+     dark header grey, its edge the line grey with a black hairline outside it, the mod's 3 px orange left edge (the operation planner's
+     banner, Map/PlanPickBanner); a 30 px header strip on the button grey: "LESSON n OF N" (14) and the campaign's short name (11) at its right;
+     the last ending and the parts skipped; the title (18, white), two or three sentences (13 on 19), YOUR TASK (the kit's Head) with its ticks
+     in the game's tick box (16, ticked orange with its check; done lines dimmed, the one to do now white, the rest the game's white); lesson 6's
+     lines on Sea Power's battle controls; at the foot the pips (14 x 5, 3 apart: done the game's sand, now orange, to come the line grey), the
+     last page's Free play (the kit's MainButton) and Hide (22 high). Hide folds it to one 30 px line: the edge, "LESSON 4", the task in a few
+     words, Show. The body scrolls when the card is taller than the screen leaves (MaxHeight); the header and the foot stay. Its margin round the
+     card is clear: only the card takes clicks, never the map round it. Nothing is animated. Bound to LessonPanelViewModel. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}" TextElement.FontSize="13"
+      Margin="0,0,16,12" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+    <Grid.Resources>
+        <!-- No window frame: the card draws its own header strip (WindowLayout.Bare) -->
+        <ControlTemplate x:Key="BareWindow" TargetType="{x:Type HeaderedContentControl}">
+            <ContentPresenter/>
+        </ControlTemplate>
+    </Grid.Resources>
+    <Grid>
+        <Grid.Resources>
+            <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+        </Grid.Resources>
+        <Grid>
+            <Grid.Resources>
+                <!-- A tick of YOUR TASK: the game's tick box (16 x 16 on the dark grey; done, the mod's orange with the game's check in dark), its line
+                     beside it; done dimmed to the icon grey, the one to do now white -->
+                <DataTemplate x:Key="LessonTickItem">
+                    <Grid Margin="0,5,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Width="16" Height="16" VerticalAlignment="Top" Margin="0,2,0,0">
+                            <Border x:Name="Box" Background="{DynamicResource Brush.TextBox.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1"/>
+                            <Path x:Name="Check" Data="{DynamicResource Geometry.CheckBox.Check}" Width="11" Height="11" Stretch="Uniform" Fill="{DynamicResource Brush.Window.Header}" Visibility="Hidden"/>
+                        </Grid>
+                        <TextBlock x:Name="Line" Grid.Column="1" Text="{Binding Text}" FontSize="13" LineHeight="19" TextWrapping="Wrap" Margin="10,0,0,0"
+                                   Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                    </Grid>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Done}" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{StaticResource Brush.Chosen}"/>
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Brush.Chosen}"/>
+                            <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="Line" Property="Foreground" Value="{DynamicResource Brush.Foreground.Normal}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Now}" Value="True">
+                            <Setter TargetName="Line" Property="Foreground" Value="White"/>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+                <!-- A pip: to come the line grey, done the game's sand, now the mod's orange -->
+                <DataTemplate x:Key="LessonPipItem">
+                    <Border x:Name="Pip" Width="14" Height="5" Margin="0,0,3,0" Background="{DynamicResource Brush.Border.Normal}" ToolTip="{Binding Tip}" VerticalAlignment="Center"/>
+                    <DataTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Done}" Value="True">
+                            <Setter TargetName="Pip" Property="Background" Value="{DynamicResource Brush.Foreground.Emphasis}"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Current}" Value="True">
+                            <Setter TargetName="Pip" Property="Background" Value="{StaticResource Brush.Chosen}"/>
+                        </DataTrigger>
+                    </DataTemplate.Triggers>
+                </DataTemplate>
+                <!-- A line on Sea Power's own battle controls (lesson 6): the kit's sand square before it, as the start screen's lines -->
+                <DataTemplate x:Key="LessonControlLine">
+                    <Grid Margin="0,4,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Width="5" Height="5" Background="{DynamicResource Brush.Foreground.Emphasis}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,7,0,0"/>
+                        <TextBlock Grid.Column="1" Text="{Binding}" FontSize="12" LineHeight="18" TextWrapping="Wrap"/>
+                    </Grid>
+                </DataTemplate>
+            </Grid.Resources>
+
+            <!-- ===================== The card ===================== -->
+            <Border x:Name="Card" Width="452" MaxHeight="{Binding MaxHeight}" Visibility="{Binding CardVisibility}" BorderBrush="Black" BorderThickness="1">
+                <Border Background="{DynamicResource Brush.Window.Header}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <!-- The header strip: LESSON n OF N, the campaign's short name at its right; the card is dragged by it (WindowService.DragBy:
+                             a small movable window) -->
+                        <Border x:Name="DragHandle" Background="{DynamicResource Brush.Button.Background}" Padding="14,0,10,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Header}" FontSize="14" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Name}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Normal}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                            </Grid>
+                        </Border>
+                        <!-- The body: scrolls when the card is taller than the screen leaves -->
+                        <ScrollViewer x:Name="LessonScroll" Grid.Row="1" Style="{StaticResource ColumnScroll}" Padding="0">
+                            <StackPanel Margin="16,12,14,0">
+                                <!-- How the last lesson ended, and a part skipped for a unit lost -->
+                                <TextBlock Text="{Binding Ending}" Visibility="{Binding EndingVisibility}" FontSize="12" LineHeight="18" TextWrapping="Wrap"
+                                           Foreground="{DynamicResource Brush.Foreground.Emphasis}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{Binding SkippedText}" Visibility="{Binding SkippedVisibility}" FontSize="12" LineHeight="18" TextWrapping="Wrap"
+                                           Foreground="{StaticResource Brush.Strained}" Margin="0,0,0,8"/>
+                                <TextBlock Text="{Binding Title}" FontSize="18" Foreground="White" TextWrapping="Wrap"/>
+                                <TextBlock Text="{Binding Text}" FontSize="13" LineHeight="19" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                <StackPanel Visibility="{Binding TasksVisibility}" Margin="0,12,0,0">
+                                    <TextBlock Text="YOUR TASK" Style="{StaticResource Head}" Margin="0"/>
+                                    <ItemsControl ItemsSource="{Binding Ticks}" ItemTemplate="{StaticResource LessonTickItem}" Focusable="False"/>
+                                </StackPanel>
+                                <!-- (Lesson 6) Sea Power's own battle controls, four lines: no primer card -->
+                                <StackPanel Visibility="{Binding BattleControlsVisibility}" Margin="0,12,0,0">
+                                    <TextBlock Text="IN THE BATTLE" Style="{StaticResource Head}" Margin="0"/>
+                                    <ItemsControl ItemsSource="{Binding BattleControls}" ItemTemplate="{StaticResource LessonControlLine}" Focusable="False"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                        <!-- The foot: the pips; Free play on the last page; Hide -->
+                        <Grid Grid.Row="2" Margin="16,14,14,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <ItemsControl ItemsSource="{Binding Pips}" ItemTemplate="{StaticResource LessonPipItem}" ItemsPanel="{StaticResource RowPanel}" Focusable="False"
+                                          VerticalAlignment="Center" HorizontalAlignment="Left"/>
+                            <Button Grid.Column="1" Style="{StaticResource MainButton}" Content="{Binding Button}" Command="{Binding FreePlayCommand}" Visibility="{Binding FreePlayVisibility}"
+                                    Height="22" Margin="12,0,6,0" ToolTip="End the lessons: the Soviet side wakes, and everything is yours to command"/>
+                            <Button Grid.Column="2" Style="{StaticResource TableButton}" Content="Hide" Command="{Binding HideCommand}" ToolTip="Fold the lesson card to one line"/>
+                        </Grid>
+                        <!-- The mod's orange edge, over the header strip -->
+                        <Border Grid.RowSpan="3" Width="3" HorizontalAlignment="Left" Background="{StaticResource Brush.Chosen}"/>
+                    </Grid>
+                </Border>
+            </Border>
+
+            <!-- ===================== Hidden: the one line ===================== -->
+            <Border x:Name="Folded" Height="30" MaxWidth="452" HorizontalAlignment="Right" Visibility="{Binding FoldedVisibility}" BorderBrush="Black" BorderThickness="1">
+                <!-- (Dragged by the whole line but its Show button, as the card by its header strip) -->
+                <Border x:Name="FoldedDragHandle" Background="{DynamicResource Brush.Window.Header}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1">
+                    <Grid>
+                        <Border Width="3" HorizontalAlignment="Left" Background="{StaticResource Brush.Chosen}"/>
+                        <Grid Margin="14,0,8,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding FoldedHead}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Normal}" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Short}" FontSize="13" Foreground="White" VerticalAlignment="Center" Margin="10,0,10,0" TextTrimming="CharacterEllipsis"
+                                       ToolTip="{Binding Short}"/>
+                            <Button Grid.Column="2" Style="{StaticResource TableButton}" Content="Show" Command="{Binding ShowCommand}" ToolTip="Open the lesson card again"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+            </Border>
+        </Grid>
+    </Grid>
+</Grid>

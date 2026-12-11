@@ -1,0 +1,3 @@
+* text=auto
+# (Rework H1b) The baked land cells (tools/LandBake): binary, never a line end changed.
+*.bin binary

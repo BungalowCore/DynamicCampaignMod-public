@@ -1,0 +1,68 @@
+<!-- ((Rework Q3.1: one paper template) The docked papers' one window: an Admiralty order's briefing, the opening
+     SITREP, an order's outcome and a peace offer, docked on the left of the campaign map, full height (CampaignUI.BriefingLayoutNow, 760 wide).
+     A slim heading line (the paper's kind in its tone, "n more waiting" where more papers wait), the naval message on the game's paper (Core/
+     Sim/BriefingPaper.Paper, the issuing navy's crest at its head and the order's area pinned beside its text where it has one: Report/
+     PaperViewModel, built once a paper) in the one scroll, then the buttons as each paper has them in the shared styles: Show on map on the left
+     with one short line and its (i), the paper's own on the right (Later or Close, Decline, ACCEPT; Open the Guide, UNDERSTOOD; NEXT or CLOSE;
+     Fight on, ACCEPT TERMS), its main one in sand. Bound to a PaperViewModel (BriefingViewModel, SitrepViewModel, OutcomeViewModel,
+     PeaceViewModel). -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}">
+    <Grid.Resources>
+        <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+    </Grid.Resources>
+    <Grid Margin="16,10,16,12">
+        <Grid.Resources>
+            <!-- include: PaperStyles.xaml (the papers' inks, type and tones) -->
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- The heading line: the kind in its tone, the papers waiting -->
+        <Grid Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="{Binding Heading}" Style="{StaticResource ToneHeading}"/>
+            <TextBlock Grid.Column="1" Text="{Binding Waiting}" Visibility="{Binding WaitingVisibility}" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="10,0,0,0"/>
+        </Grid>
+
+        <!-- The paper, the window's one scroll; at least the scroll's height -->
+        <ScrollViewer x:Name="PaperScroll" Grid.Row="1" Style="{StaticResource ColumnScroll}">
+            <ContentControl Content="{Binding Paper}" Focusable="False" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
+                            MinHeight="{Binding ViewportHeight, ElementName=PaperScroll}" Margin="0,0,6,8"/>
+        </ScrollViewer>
+
+        <!-- The buttons: Show on map and the line with its (i) on the left; the paper's own on the right, the main one in sand -->
+        <Grid Grid.Row="2" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button Style="{StaticResource GameButton}" Content="Show on map" Margin="0,0,10,0" Command="{Binding ShowCommand}" Visibility="{Binding ShowVisibility}"
+                    ToolTip="{Binding ShowTip}"/>
+            <Grid Grid.Column="1" Visibility="{Binding NoteVisibility}" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Note}" Style="{StaticResource Secondary}" VerticalAlignment="Center"/>
+                <ContentControl Grid.Column="1" Style="{StaticResource Info}" ToolTip="{Binding NoteTip}"/>
+            </Grid>
+            <Button Grid.Column="2" Style="{StaticResource GameButton}" Content="{Binding SecondText}" Margin="8,0,0,0" MinWidth="80" Command="{Binding SecondCommand}"
+                    Visibility="{Binding SecondVisibility}" ToolTip="{Binding SecondTip}"/>
+            <Button Grid.Column="3" Style="{StaticResource GameButton}" Content="{Binding ThirdText}" Margin="8,0,0,0" MinWidth="80" Command="{Binding ThirdCommand}"
+                    Visibility="{Binding ThirdVisibility}" ToolTip="{Binding ThirdTip}"/>
+            <Button Grid.Column="4" Style="{StaticResource MainButton}" Content="{Binding MainText}" Margin="8,0,0,0" MinWidth="120" Padding="20,0" Command="{Binding MainCommand}"
+                    Visibility="{Binding MainVisibility}" ToolTip="{Binding MainTip}"/>
+        </Grid>
+    </Grid>
+</Grid>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Offline check of a campaign's sea routing and data: builds the nav grid from the game's heightmap,
+       routes between bases, renders a PNG and writes the game-engine files. Usage in the README. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <SeaPowerDir Condition="'$(SeaPowerDir)' == ''">F:\SteamLibrary\steamapps\common\Sea Power</SeaPowerDir>
+    <ManagedDir>$(SeaPowerDir)\Sea Power_Data\Managed</ManagedDir>
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The mod's Core (no Unity, no game types) plus the game-data and mission generators, compiled as-is. -->
+    <Compile Include="..\..\src\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\src\Game\Session\TriassicCampaignFiles.cs" Link="Game\TriassicCampaignFiles.cs" />
+    <Compile Include="..\..\src\Game\Battle\MissionWriter.cs" Link="Game\MissionWriter.cs" />
+    <Reference Include="$(ManagedDir)\Newtonsoft.Json.dll" />
+  </ItemGroup>
+
+</Project>

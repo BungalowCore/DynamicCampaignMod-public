@@ -1,0 +1,34 @@
+<!-- (Rework G5) The placing banner, laid over the campaign screen under the top bar
+     while a planned operation's hold area is placed on the map (Map/PlanPick.Lay): the game's dark strip with the mod's orange edge, what is
+     placed (the operation and phase), how (click the sea), Esc and the game's Cancel. Only the banner takes clicks: the map stays the map's.
+     Bound to PlanBanner. -->
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}" TextElement.FontSize="12"
+        HorizontalAlignment="Center" VerticalAlignment="Top" Width="840" MinHeight="54"
+        Background="#F51E1F22" BorderBrush="#FF3F4147" BorderThickness="1">
+    <Border.Resources>
+        <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+    </Border.Resources>
+    <Grid>
+        <Border Width="3" HorizontalAlignment="Left" Background="{StaticResource Brush.Chosen}"/>
+        <Grid Margin="20,8,12,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding Heading}" FontSize="10" Foreground="{DynamicResource Brush.Foreground.Normal}" TextTrimming="CharacterEllipsis"/>
+                <TextBlock FontSize="15" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"><Run Text="{Binding What}" FontWeight="Bold" Foreground="White"/><Run Text="{Binding How}"/></TextBlock>
+            </StackPanel>
+            <Border Grid.Column="1" BorderBrush="{DynamicResource Brush.Foreground.Normal}" BorderThickness="1" CornerRadius="2" Padding="7,1" VerticalAlignment="Center" Margin="12,0,0,0">
+                <TextBlock Text="Esc"/>
+            </Border>
+            <TextBlock Grid.Column="2" Text="to cancel" Foreground="{DynamicResource Brush.Foreground.Normal}" VerticalAlignment="Center" Margin="6,0,14,0"/>
+            <Button Grid.Column="3" Focusable="False" Style="{StaticResource GameButton}" Content="Cancel" Command="{Binding CancelCommand}" VerticalAlignment="Center"
+                    ToolTip="Leave the area where it was and bring the Admiralty window back"/>
+        </Grid>
+    </Grid>
+</Border>

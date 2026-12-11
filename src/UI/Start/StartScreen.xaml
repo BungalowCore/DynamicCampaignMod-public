@@ -1,0 +1,560 @@
+<!-- Start screen of a dynamic campaign, in the game's menu: the briefing, then Back or NEXT; Continue (the newest save) and All saves (this campaign's
+     saves, the save list on its own menu page: Saves/SavesPage.xaml).
+     0.25: the campaign's difficulty stars beside its title; a campaign coming soon shown greyed, COMING SOON, its button disabled, no Load.
+     (Rework M1d) Each campaign keeps its one playable side, no difficulty; "How do you want to fight this
+     war?" with two big cards, CAREER (chosen first) and THEATRE COMMANDER, the chosen one told by its orange edge and name (no
+     dot); Theatre Commander's delegation preset (F5's four) under them; NEXT: YOUR COMMANDER opens the setup screen (CareerSetup.xaml).
+     (Rework Q4.3) On the game's menu page as
+     the Career setup that follows: the 62 px header with the 36 px title, the rules, the button pane with Back and NEXT, the game's loading-screen
+     backdrop (the menu's BackgroundImage) under a dark veil. Left, large: the campaign, its sides' flags, dates and stars, briefing, its figures,
+     Continue pinned under its own scroll (the briefings run to 1800 characters). Right: the modes as big picture cards with what each means, the preset and the rules in (i)s, a strip that wraps; the picture row gives way first. Under 1100 wide the margins and the left column give way and the cards' lines trim (StartScreenViewModel.Sized; their whole words on hover). Bound to StartScreenViewModel. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Normal}" TextElement.FontSize="12" Background="Transparent">
+    <Grid.Resources>
+        <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+    </Grid.Resources>
+
+    <!-- The whole layout in one root, scaled as one by the mod's UI scale (UI/Kit/UiScale "start") -->
+    <Grid x:Name="StartRoot">
+        <Grid.Resources>
+            <!-- include: MenuPageStyles.xaml -->
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="62"/>
+            <RowDefinition Height="1"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="1"/>
+            <RowDefinition Height="62"/>
+        </Grid.RowDefinitions>
+        <!-- The game's loading-screen backdrop (the menu's own BackgroundImage shows through) under a veil -->
+        <Rectangle Grid.RowSpan="5" Fill="{StaticResource PageVeil}" IsHitTestVisible="False"/>
+        <!-- ===================== The menu page's header ===================== -->
+        <StackPanel Orientation="Horizontal" Margin="60,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="NEW CAMPAIGN" FontSize="36" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+            <!-- The mod's version (0.23.3) -->
+            <TextBlock Text="{Binding ModVersion}" Style="{StaticResource Secondary}" VerticalAlignment="Bottom" Margin="24,0,0,6"/>
+        </StackPanel>
+        <Rectangle Grid.Row="1" Fill="{DynamicResource Brush.Border.Normal}"/>
+
+        <!-- ===================== The body: a scroll a column, the left one's the campaign, the right one's only when the screen is very small ===================== -->
+            <Grid Grid.Row="2">
+                <Grid.Resources>
+        <!-- A mode card: its frame as drawn (StartChoice's Edge), the game's red frame over it on hover -->
+        <Style x:Key="ModeButton" TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+                            <Border x:Name="Hover" BorderBrush="{DynamicResource Brush.Border.FocusAccent}" BorderThickness="2" Visibility="Collapsed" IsHitTestVisible="False"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Hover" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- A flag -->
+        <DataTemplate x:Key="FlagItem">
+            <Image Source="{Binding Flag}" ToolTip="{Binding Tip}" Width="{Binding FlagWidth}" Height="{Binding FlagHeight}" Stretch="Uniform" Margin="0,0,8,4"/>
+        </DataTemplate>
+        <ItemsPanelTemplate x:Key="WrapRow"><WrapPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+        <ItemsPanelTemplate x:Key="ThreeBoxes"><UniformGrid Rows="1"/></ItemsPanelTemplate>
+        <!-- What a mode means, its lines with the game's small arrow, orange when chosen -->
+        <DataTemplate x:Key="ModeLines">
+            <ItemsControl ItemsSource="{Binding Lines}" Margin="{Binding LinesMargin}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="18"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Path Data="M 0,0 L 5,3.5 L 0,7 Z" Fill="{Binding DataContext.Edge, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="{Binding}" Foreground="{DynamicResource Brush.Foreground.Highlight}" ToolTip="{Binding}" LineHeight="19">
+                                <TextBlock.Style>
+                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Body}">
+                                        <Setter Property="TextWrapping" Value="Wrap"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding DataContext.Compact, RelativeSource={RelativeSource AncestorType={x:Type ItemsControl}}}" Value="True">
+                                                <Setter Property="TextWrapping" Value="NoWrap"/>
+                                                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </DataTemplate>
+        <!-- The mode's name on the picture's foot; CHOSEN at its top right -->
+        <DataTemplate x:Key="ModeName">
+            <Grid>
+                <Border Height="96" VerticalAlignment="Bottom" Background="{StaticResource PictureFoot}"/>
+                <StackPanel VerticalAlignment="Bottom" Margin="20,0,20,12">
+                    <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding Name}" FontSize="30" Foreground="{Binding Ink}"/>
+                    </Viewbox>
+                    <TextBlock Text="{Binding Sub}" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                </StackPanel>
+                <TextBlock Text="CHOSEN" Style="{StaticResource Head}" Foreground="{DynamicResource Brush.Foreground.Highlight}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                           Margin="0,14,16,0" Visibility="{Binding ChosenVisibility}"/>
+            </Grid>
+        </DataTemplate>
+        <!-- A command flag as the map flies it over our units (Core/Sim/CommandFlags: its outline and stars), drawn in gold -->
+        <DataTemplate x:Key="CommandFlag">
+            <Viewbox Width="46" Height="26" Stretch="Uniform" ToolTip="{Binding FlagTip}">
+                <Canvas Width="26" Height="15">
+                    <Path Data="{Binding Outline}" Stroke="{DynamicResource Brush.Foreground.Emphasis}" StrokeThickness="0.9" StrokeLineJoin="Round"/>
+                    <Path Data="{Binding Stars}" Fill="{DynamicResource Brush.Foreground.Emphasis}"/>
+                </Canvas>
+            </Viewbox>
+        </DataTemplate>
+        <!-- A rung of RANK IS COMMAND: its dot on the line, its flag, the rank and what it commands; the start's dot larger, its
+             rank orange and bold. Every word whole: what it commands wraps (the start's "· you start here" on a second line, its rung
+             58 high; a rung whose lines wrap grows by the few pixels it needs), a rank longer than its column on two lines
+             (Admiral Flota Sovetskogo Soyuza) -->
+        <DataTemplate x:Key="LadderRung">
+            <Grid MinHeight="{Binding Height}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="18"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <!-- The line's halves above and below this rung's dot, so it starts and ends at the real dots however tall
+                     the rung's words make it (StartRung.LineAboveVisibility, LineBelowVisibility); from the dot above the start's to the start's it
+                     turns from grey to orange (LadderTurnHead, LadderTurnFoot) -->
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <Rectangle x:Name="LineAbove" Width="2" HorizontalAlignment="Left" Margin="8,0,0,0" Fill="{StaticResource LadderLine}" Visibility="{Binding LineAboveVisibility}"/>
+                    <Rectangle x:Name="LineBelow" Grid.Row="1" Width="2" HorizontalAlignment="Left" Margin="8,0,0,0" Fill="{StaticResource LadderLine}" Visibility="{Binding LineBelowVisibility}"/>
+                </Grid>
+                <Ellipse x:Name="Dot" Width="8" Height="8" Fill="{StaticResource RungDot}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <ContentControl Grid.Column="1" Content="{Binding}" ContentTemplate="{StaticResource CommandFlag}" Focusable="False" Margin="12,0,0,0" VerticalAlignment="Center"/>
+                <StackPanel Grid.Column="2" Margin="12,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="RankName" Text="{Binding Rank}" FontSize="15" Foreground="White" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding What}" Style="{StaticResource Secondary}" FontSize="12" TextWrapping="Wrap" TextTrimming="None"/>
+                </StackPanel>
+            </Grid>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Start}" Value="True">
+                    <Setter TargetName="Dot" Property="Width" Value="12"/>
+                    <Setter TargetName="Dot" Property="Height" Value="12"/>
+                    <Setter TargetName="Dot" Property="Fill" Value="{StaticResource Brush.Chosen}"/>
+                    <Setter TargetName="RankName" Property="Foreground" Value="{StaticResource Brush.Chosen}"/>
+                    <Setter TargetName="RankName" Property="FontWeight" Value="Bold"/>
+                    <Setter TargetName="LineAbove" Property="Fill" Value="{StaticResource LadderTurnFoot}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding AboveStart}" Value="True">
+                    <Setter TargetName="LineBelow" Property="Fill" Value="{StaticResource LadderTurnHead}"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+        <!-- (A1: Difficulty joins the row below) At the smallest page only (StartScreenViewModel.DifficultyInStrip, decided once at
+             layout) the strip that takes the Difficulty choice and the gaps around it are tighter, so the cards keep TheStartScreenFitsItsSizes'
+             199 px with every word kept (measured at 853 x 480: Theatre Commander 200): the gap under the title 8 to 4, above the strip 12 to 4, the
+             strip's padding 4 to 0, its pieces' gaps 3 to 1. Every larger size keeps the game's usual spacing, as built. -->
+        <Style x:Key="TitleGap" TargetType="{x:Type Border}">
+            <Setter Property="Padding" Value="0,0,0,8"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding DifficultyInStrip}" Value="True">
+                    <Setter Property="Padding" Value="0,0,0,4"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="CommandersStrip" TargetType="{x:Type Border}">
+            <Setter Property="Padding" Value="14,4"/>
+            <Setter Property="Margin" Value="0,12,0,0"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding DifficultyInStrip}" Value="True">
+                    <Setter Property="Padding" Value="14,0"/>
+                    <Setter Property="Margin" Value="0,4,0,0"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="StripHead" TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Head}">
+            <Setter Property="Margin" Value="0,3,14,3"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding DifficultyInStrip}" Value="True">
+                    <Setter Property="Margin" Value="0,1,14,1"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="StripGroup" TargetType="{x:Type FrameworkElement}">
+            <Setter Property="Margin" Value="0,3,18,3"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding DifficultyInStrip}" Value="True">
+                    <Setter Property="Margin" Value="0,1,18,1"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="StripLast" TargetType="{x:Type FrameworkElement}">
+            <Setter Property="Margin" Value="0,3,0,3"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding DifficultyInStrip}" Value="True">
+                    <Setter Property="Margin" Value="0,1,0,1"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+                </Grid.Resources>
+                <Grid Margin="{Binding BodyMargin}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- ===================== The campaign, large ===================== -->
+                    <Grid Width="{Binding LeftWidth}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <ScrollViewer x:Name="CampaignScroll" Style="{StaticResource ColumnScroll}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title}" FontSize="44" FontWeight="Light" Foreground="White" TextWrapping="Wrap"/>
+                            <!-- A campaign not playable yet (0.25, campaign.json "comingSoon") -->
+                            <TextBlock Text="COMING SOON" Style="{StaticResource Section}" Foreground="{DynamicResource Brush.Foreground.Normal}" Margin="0,4,0,0"
+                                       Visibility="{Binding ComingSoonVisibility}"/>
+                            <!-- (Rework M1d) The side he commands, its nations; (Q4.3) the flags against the others' -->
+                            <WrapPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                <ItemsControl ItemsSource="{Binding OurFlags}" ItemTemplate="{StaticResource FlagItem}" ItemsPanel="{StaticResource WrapRow}" Focusable="False"/>
+                                <TextBlock Text="against" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Highlight}" FontSize="13" Margin="2,0,10,4" VerticalAlignment="Center"
+                                           Visibility="{Binding TheirFlagsVisibility}"/>
+                                <ItemsControl ItemsSource="{Binding TheirFlags}" ItemTemplate="{StaticResource FlagItem}" ItemsPanel="{StaticResource WrapRow}" Focusable="False"/>
+                            </WrapPanel>
+                            <TextBlock Text="{Binding SideLine}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                            <WrapPanel Orientation="Horizontal" Margin="0,8,0,0">
+                                <TextBlock Text="{Binding Dates}" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Highlight}" FontSize="13" VerticalAlignment="Center"/>
+                                <!-- The campaign's difficulty stars, out of 5 (0.25, campaign.json "stars"): drawn, the game's own star shape (its Campaign menu's
+                                     RatingStars), not the star character (U+2605), which the menu's font may lack; "Difficulty 2 of 5" on hover -->
+                                <ItemsControl ItemsSource="{Binding Stars}" Visibility="{Binding StarsVisibility}" ToolTip="{Binding StarsTip}" Background="Transparent"
+                                              VerticalAlignment="Center" Margin="10,0,0,0" ItemsPanel="{StaticResource RowPanel}" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Path Data="M 7.7344 0.4688 L 9.4688 5.625 L 15 5.625 L 10.5938 8.9063 L 12.4219 14.5313 L 7.7344 11.0625 L 3.0469 14.5313 L 4.875 8.9063 L 0.4688 5.625 L 6 5.625 Z"
+                                                  Fill="{Binding}" Width="14" Height="14" Stretch="Uniform" Margin="0,0,2,0"/>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </WrapPanel>
+                            <Rectangle Height="1" Fill="{DynamicResource Brush.Border.Normal}" Margin="0,14"/>
+                            <TextBlock Text="{Binding Briefing}" FontSize="15" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextWrapping="Wrap" LineHeight="24" Opacity="{Binding BriefingOpacity}"/>
+                            <!-- The campaign's figures -->
+                            <ItemsControl ItemsSource="{Binding Facts}" ItemsPanel="{StaticResource ThreeBoxes}" Margin="0,14,-8,0" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="10,8" Margin="0,0,8,0">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Key}" Style="{StaticResource Head}"/>
+                                                <TextBlock Text="{Binding Value}" Style="{StaticResource Figure}"/>
+                                                <TextBlock Text="{Binding Sub}" Style="{StaticResource Secondary}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Sub}"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                        </ScrollViewer>
+                        <!-- Continue: the newest save; All saves: the list; both gone for a campaign coming soon. Pinned under the scroll -->
+                        <Border Grid.Row="1" Visibility="{Binding PlayableVisibility}" Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="14,12" Margin="0,12,0,0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Visibility="{Binding ContinueVisibility}" ToolTip="{Binding LatestTip}" Background="Transparent" Margin="0,0,10,0">
+                                    <TextBlock Text="Continue" Style="{StaticResource Head}"/>
+                                    <TextBlock Text="{Binding Latest}" Style="{StaticResource Cell}"/>
+                                    <TextBlock Text="{Binding LatestSaved}" Style="{StaticResource Secondary}"/>
+                                </StackPanel>
+                                <TextBlock Text="{Binding NoSavesText}" Style="{StaticResource Secondary}" TextWrapping="Wrap" Margin="0,0,10,0" Visibility="{Binding NoSavesVisibility}" VerticalAlignment="Center"/>
+                                <Button Grid.Column="1" Style="{StaticResource GameButton}" Content="Load" Margin="0,0,8,0" Command="{Binding ContinueCommand}"
+                                        Visibility="{Binding ContinueVisibility}" ToolTip="Load the newest save of this campaign"/>
+                                <Button Grid.Column="2" Style="{StaticResource GameButton}" Content="All saves" Command="{Binding LoadCommand}"
+                                        ToolTip="Pick a save of this campaign to load" Visibility="{Binding PlayableVisibility}"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- ===================== How he fights the war: the mode cards ===================== -->
+                    <ScrollViewer Grid.Column="1" Style="{StaticResource ColumnScroll}" Padding="0" Margin="{Binding RightMargin}">
+                    <Grid MinHeight="300" Height="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*" MaxHeight="562"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border Style="{StaticResource TitleGap}">
+                            <TextBlock Text="{Binding ModesHeading}" FontSize="18" Foreground="White"/>
+                        </Border>
+                        <Grid Grid.Row="1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <!-- (Tutorial lessons) A campaign with lessons: on the right
+                                 of the two places (the Theatre Commander card on the left, TheatreColumn) a plain panel, THE LESSONS, their titles from
+                                 the data numbered 01, 02 in orange mono figures, a hairline between rows (the list shrinks to the panel at
+                                 the smallest sizes, never a scroll in the column's scroll), the line from their real count. (Lessons 11 to 14: past
+                                 eight titles in two columns side by side, each as wide as its titles, 01-07 then 08-14, so fourteen rows stay at the
+                                 game's size from 1280 x 720 up) -->
+                            <Border Grid.Column="2" Style="{StaticResource Panel}" Padding="20,16" Visibility="{Binding LessonsVisibility}">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="*"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="THE LESSONS" Style="{StaticResource Head}" HorizontalAlignment="Left"/>
+                                    <TextBlock Grid.Row="1" Text="{Binding LessonsLine}" Style="{StaticResource Body}" FontSize="13" Foreground="{DynamicResource Brush.Foreground.Normal}" Margin="0,4,0,10"/>
+                                    <Viewbox Grid.Row="2" Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Top">
+                                        <Grid MinWidth="260">
+                                            <Grid.Resources>
+                                                <DataTemplate x:Key="LessonRow">
+                                                    <Border BorderBrush="{StaticResource Brush.RowRule}" BorderThickness="0,1,0,0" Height="34">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="26"/>
+                                                                <ColumnDefinition Width="*"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="{Binding Number}" FontFamily="Roboto Mono" FontSize="15" Foreground="{StaticResource Brush.Chosen}" VerticalAlignment="Center"/>
+                                                            <TextBlock Grid.Column="1" Text="{Binding Title}" FontSize="15" Foreground="White" VerticalAlignment="Center"/>
+                                                        </Grid>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </Grid.Resources>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <ItemsControl ItemsSource="{Binding LessonsLeft}" ItemTemplate="{StaticResource LessonRow}" Focusable="False"/>
+                                            <ItemsControl Grid.Column="1" ItemsSource="{Binding LessonsRight}" ItemTemplate="{StaticResource LessonRow}" Focusable="False" Margin="14,0,0,0"
+                                                          Visibility="{Binding LessonsRightVisibility}"/>
+                                        </Grid>
+                                    </Viewbox>
+                                </Grid>
+                            </Border>
+                            <!-- CAREER: his photograph and caption; the ladder he climbs, no ships -->
+                            <Grid Visibility="{Binding CareerCardVisibility}">
+                            <Button Style="{StaticResource ModeButton}" DataContext="{Binding Career}" Command="{Binding Command}" IsEnabled="{Binding Enabled}" ToolTip="{Binding Text}" ToolTipService.ShowOnDisabled="True">
+                                <Border BorderBrush="{Binding Edge}" BorderThickness="{Binding EdgeThickness}" Background="{Binding Fill}" Opacity="{Binding Opacity}">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid ClipToBounds="True" Background="{DynamicResource Brush.Window.Header}">
+                                            <Viewbox Stretch="UniformToFill" VerticalAlignment="Top">
+                                                <Canvas Width="610" Height="470">
+                                                    <!-- The photograph, tilted on the paper -->
+                                                    <Border Canvas.Left="36" Canvas.Top="28" Width="210" Height="300" Background="{StaticResource PhotoPaper}" Padding="8">
+                                                        <Border.RenderTransform>
+                                                            <RotateTransform Angle="-3" CenterX="105" CenterY="150"/>
+                                                        </Border.RenderTransform>
+                                                        <!-- A soft shadow, 3 px right and 4 down, 8 px blur, half black: one static
+                                                             effect as the Theatre line's glow -->
+                                                        <Border.Effect>
+                                                            <DropShadowEffect ShadowDepth="5" Direction="307" BlurRadius="8" Color="Black" Opacity="0.5"/>
+                                                        </Border.Effect>
+                                                        <StackPanel>
+                                                            <Grid Height="230" Background="{StaticResource Studio}" ClipToBounds="True">
+                                                                <TextBlock Text="NO PHOTO" Visibility="{Binding NoPhotoVisibility}" FontSize="14" Foreground="{DynamicResource Brush.Foreground.Normal}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                                <Image Source="{Binding Photo}" Visibility="{Binding PhotoVisibility}" Stretch="UniformToFill"/>
+                                                            </Grid>
+                                                            <!-- (No second line with the kind of command: it read like the captain's name) -->
+                                                            <TextBlock Text="{Binding PhotoRank}" FontSize="11" Foreground="{DynamicResource Brush.Window.Header}" Margin="0,6,0,0" TextWrapping="Wrap"/>
+                                                        </StackPanel>
+                                                    </Border>
+                                                    <!-- RANK IS COMMAND: the Career's real ladder, top rank first, each rung with its command flag
+                                                         in gold and what it commands; the start's rung at the foot, larger and orange -->
+                                                    <!-- 316 wide, 300 and the spare 16 px to the picture's edge: the
+                                                         text column has 228, so "Rear Admiral (lower half)" (226 in the game's font) stays on one line;
+                                                         nothing else moves -->
+                                                    <StackPanel Canvas.Left="286" Canvas.Top="26" Width="316" Visibility="{Binding LadderVisibility}">
+                                                        <TextBlock Text="RANK IS COMMAND" Style="{StaticResource Head}" Margin="30,0,0,4"/>
+                                                        <!-- (The line joining the dots is drawn in the rungs: LadderRung) -->
+                                                        <ItemsControl ItemsSource="{Binding Rungs}" ItemTemplate="{StaticResource LadderRung}" Focusable="False"/>
+                                                    </StackPanel>
+                                                </Canvas>
+                                            </Viewbox>
+                                            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ModeName}" Focusable="False"/>
+                                        </Grid>
+                                        <ContentControl Grid.Row="1" Content="{Binding}" ContentTemplate="{StaticResource ModeLines}" Focusable="False"/>
+                                    </Grid>
+                                </Border>
+                            </Button>
+                            </Grid>
+                            <!-- THEATRE COMMANDER: the theatre, its bases by side; his rank and figures, the commanders who report to him.
+                                 (Tutorial lessons) On the left with lessons, the right otherwise (TheatreColumn: the wrapper's, the card's own
+                                 DataContext being its mode) -->
+                            <Grid Grid.Column="{Binding TheatreColumn}">
+                            <Button Style="{StaticResource ModeButton}" DataContext="{Binding Theatre}" Command="{Binding Command}" IsEnabled="{Binding Enabled}" ToolTip="{Binding Text}" ToolTipService.ShowOnDisabled="True">
+                                <Border BorderBrush="{Binding Edge}" BorderThickness="{Binding EdgeThickness}" Background="{Binding Fill}" Opacity="{Binding Opacity}">
+                                    <Grid>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+                                        <Grid ClipToBounds="True" Background="{DynamicResource Brush.Window.Header}">
+                                            <Viewbox Stretch="UniformToFill">
+                                                <Canvas Width="800" Height="450">
+                                                    <Image Source="{Binding Chart}" Width="800" Height="450" Stretch="Fill"/>
+                                                    <Path Data="{Binding OursMarks}" Fill="{StaticResource Brush.Ours}"/>
+                                                    <Path Data="{Binding TheirsMarks}" Fill="{StaticResource Brush.Theirs}"/>
+                                                </Canvas>
+                                            </Viewbox>
+                                            <!-- The chart darkened; his flag and rank with the theatre's figures; THEY REPORT TO YOU: up to five
+                                                 fleet commanders drawn for the card (StartScreenViewModel.CardCommanders), none when the side has no fleets -->
+                                            <Rectangle Fill="{StaticResource ChartShade}" IsHitTestVisible="False"/>
+                                            <Viewbox Stretch="UniformToFill" VerticalAlignment="Top">
+                                                <Canvas Width="610" Height="470">
+                                                    <Grid Canvas.Left="20" Canvas.Top="22" Width="570">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="Auto"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <ContentControl Content="{Binding TopFlag}" ContentTemplate="{StaticResource CommandFlag}" Focusable="False" VerticalAlignment="Center"/>
+                                                        <TextBlock Grid.Column="1" Text="{Binding TheatreLine}" FontSize="13" Foreground="White" Margin="10,0,0,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">
+                                                            <!-- (A dark glow, so the line reads over the brightest chart) -->
+                                                            <TextBlock.Effect>
+                                                                <DropShadowEffect ShadowDepth="0" BlurRadius="3" Color="Black" Opacity="1"/>
+                                                            </TextBlock.Effect>
+                                                        </TextBlock>
+                                                    </Grid>
+                                                    <Border Canvas.Left="334" Canvas.Top="36" Width="262" Background="{StaticResource StaffPanel}" BorderBrush="{DynamicResource Brush.Border.Normal}"
+                                                            BorderThickness="1" Padding="10,8,10,4" Visibility="{Binding AdmiralsVisibility}">
+                                                        <StackPanel>
+                                                            <TextBlock Text="THEY REPORT TO YOU" Style="{StaticResource Head}" Margin="0,0,0,6"/>
+                                                            <ItemsControl ItemsSource="{Binding Admirals}" Focusable="False">
+                                                                <ItemsControl.ItemTemplate>
+                                                                    <DataTemplate>
+                                                                        <Grid Margin="0,0,0,6">
+                                                                            <Grid.ColumnDefinitions>
+                                                                                <ColumnDefinition Width="40"/>
+                                                                                <ColumnDefinition Width="*"/>
+                                                                            </Grid.ColumnDefinitions>
+                                                                            <Border Width="40" Height="50" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1" Background="{StaticResource Studio}" ClipToBounds="True">
+                                                                                <Image Source="{Binding Portrait}" Stretch="UniformToFill"/>
+                                                                            </Border>
+                                                                            <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                                                                                <!-- (Every name whole, a long one on two lines beside its portrait) -->
+                                                                                <TextBlock Text="{Binding Title}" FontSize="13" Foreground="White" TextWrapping="Wrap"/>
+                                                                                <TextBlock Text="{Binding Post}" Style="{StaticResource Secondary}" TextWrapping="Wrap" TextTrimming="None"/>
+                                                                            </StackPanel>
+                                                                        </Grid>
+                                                                    </DataTemplate>
+                                                                </ItemsControl.ItemTemplate>
+                                                            </ItemsControl>
+                                                        </StackPanel>
+                                                    </Border>
+                                                </Canvas>
+                                            </Viewbox>
+                                            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ModeName}" Focusable="False"/>
+                                        </Grid>
+                                        <ContentControl Grid.Row="1" Content="{Binding}" ContentTemplate="{StaticResource ModeLines}" Focusable="False"/>
+                                    </Grid>
+                                </Border>
+                            </Button>
+                            </Grid>
+                        </Grid>
+                        <!-- (Rework M1d) Theatre Commander's delegation preset (F5's CommandPresets), applied at the start; how the war is won and a word for
+                             newcomers in their (i)s (rework D1; F8: no rules choice, an older save on the classic rules keeps them) -->
+                        <!-- (The difficulty underneath, without telling exactly what it does, only that it is
+                             about points and the enemy's force and behaviour) The difficulty for the whole campaign, Normal first; gone where the campaign sets its own -->
+                        <!-- Each button now carries a tip in general terms
+                             (StartScreenViewModel.DifficultyTip): the segment template gives every segment a tooltip, and these showed an empty one -->
+                        <!-- (Difficulty joins the row below) On its own row at every size but the smallest, where it sits in
+                             the commanders' strip below so the cards keep their height (StartScreenViewModel.Sized, DifficultyInStrip) -->
+                        <Border Grid.Row="2" Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="14,4" MinHeight="44" Margin="0,12,0,0" Visibility="{Binding DifficultyRowVisibility}">
+                            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Difficulty" Style="{StaticResource Head}" VerticalAlignment="Center" Margin="0,3,14,3"/>
+                                <ItemsControl ItemsSource="{Binding Difficulties}" ItemTemplate="{StaticResource SegmentItem}" ItemsPanel="{StaticResource RowPanel}" Focusable="False"
+                                              VerticalAlignment="Center" Margin="0,3,14,3"/>
+                                <TextBlock Text="{Binding DifficultyLine}" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="0,3,0,3"/>
+                            </WrapPanel>
+                        </Border>
+                        <Border Grid.Row="3" Background="{DynamicResource Brush.Window.BackgroundDark}" Style="{StaticResource CommandersStrip}" MinHeight="44">
+                            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="At the start, commanders run" Style="{StaticResource StripHead}" VerticalAlignment="Center" Visibility="{Binding PresetVisibility}"/>
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding PresetVisibility}" VerticalAlignment="Center" Style="{StaticResource StripGroup}">
+                                    <ItemsControl ItemsSource="{Binding Presets}" ItemTemplate="{StaticResource SegmentItem}" ItemsPanel="{StaticResource RowPanel}" Focusable="False"/>
+                                    <ContentControl Style="{StaticResource Info}" Margin="8,0,0,0">
+                                        <ContentControl.ToolTip>
+                                            <TextBlock Text="{Binding PresetTip}" TextWrapping="Wrap" MaxWidth="360"/>
+                                        </ContentControl.ToolTip>
+                                    </ContentControl>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Visibility="{Binding PlayableVisibility}" VerticalAlignment="Center" Style="{StaticResource StripLast}">
+                                    <TextBlock Text="New to the campaign?" Style="{StaticResource Secondary}" VerticalAlignment="Center"/>
+                                    <ContentControl Style="{StaticResource Info}">
+                                        <ContentControl.ToolTip>
+                                            <TextBlock Text="It opens paused with a situation report; the Guide (the book at the bottom of the campaign map's left strip) walks you through your first hour."
+                                                       TextWrapping="Wrap" MaxWidth="360"/>
+                                        </ContentControl.ToolTip>
+                                    </ContentControl>
+                                    <TextBlock Text="War will decides the war" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="18,0,0,0"/>
+                                    <ContentControl Style="{StaticResource Info}">
+                                        <ContentControl.ToolTip>
+                                            <TextBlock Text="{Binding RulesNote}" TextWrapping="Wrap" MaxWidth="360"/>
+                                        </ContentControl.ToolTip>
+                                    </ContentControl>
+                                </StackPanel>
+                                <!-- (The smallest size) The Difficulty choice in this strip, its line whole beside the segments (wrapping to three
+                                     lines there: the place that leaves the cards the most height of the two measured) -->
+                                <Grid Visibility="{Binding DifficultyInStripVisibility}" VerticalAlignment="Center" Style="{StaticResource StripLast}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Difficulty" Style="{StaticResource Head}" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                    <ItemsControl Grid.Column="1" ItemsSource="{Binding Difficulties}" ItemTemplate="{StaticResource SegmentItem}" ItemsPanel="{StaticResource RowPanel}" Focusable="False" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding DifficultyLine}" Style="{StaticResource Secondary}" TextWrapping="Wrap" TextTrimming="None" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                                </Grid>
+                            </WrapPanel>
+                        </Border>
+                    </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Grid>
+
+        <Rectangle Grid.Row="3" Fill="{DynamicResource Brush.Border.Normal}"/>
+        <!-- ===================== The button pane: Back; what went wrong; NEXT, always on screen ===================== -->
+        <Grid Grid.Row="4" Margin="60,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button Style="{StaticResource PageButton}" Content="Back" Command="{Binding BackCommand}"/>
+            <TextBlock Grid.Column="1" Text="{Binding Problem}" Visibility="{Binding ProblemVisibility}" Style="{StaticResource Body}" Foreground="{StaticResource Brush.Strained}"
+                       TextWrapping="Wrap" VerticalAlignment="Center" Margin="20,0"/>
+            <!-- (0.25) Disabled for a campaign coming soon, saying so ("Coming soon" on hover too). (Rework M1d) NEXT: YOUR COMMANDER, the arrow drawn
+                 ("→" may not be in the menu's font) -->
+            <Button Grid.Column="2" Style="{StaticResource PrimaryButton}" Command="{Binding StartCommand}"
+                    IsEnabled="{Binding CanStart}" ToolTip="{Binding StartTip}" ToolTipService.ShowOnDisabled="True">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="{Binding StartText}" VerticalAlignment="Center"/>
+                    <Path Data="M 0,5 L 12,5 M 8,1 L 12,5 L 8,9" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round" Width="14" Height="10" Margin="10,1,0,0" VerticalAlignment="Center" Visibility="{Binding ArrowVisibility}"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+    </Grid>
+</Grid>

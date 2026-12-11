@@ -1,0 +1,72 @@
+h06 messages: 243 lines, 977bc28fbea8d590
+h06 war will: 3 lines, 91f833b99290df8e
+h06 stocks: 94 lines, fd11c1a115969e71
+h06 groups: 347 lines, b4eeee8363a4facf
+h06 losses: 20 lines, b4a158f0d665b71c
+h06 land: 2 lines, daa7aeb88a0b21f4
+h12 messages: 225 lines, 92da70ea4e2c4f24
+h12 war will: 3 lines, 3a41932039f85677
+h12 stocks: 94 lines, 71acbc3e6668d92c
+h12 groups: 328 lines, 2600c8289e800bc8
+h12 losses: 14 lines, 8fd362b006c3e931
+h12 land: 2 lines, 08e1ea51b681fc98
+h18 messages: 267 lines, 16018d8673c9a70d
+h18 war will: 3 lines, f4d3e69f0ebf76d6
+h18 stocks: 94 lines, 5e5d1b3ce75338e4
+h18 groups: 293 lines, 3ce21f4930ba81e8
+h18 losses: 28 lines, af33b4090da4edb6
+h18 land: 2 lines, 333021a3798e7f05
+h24 messages: 219 lines, f562255519efb63c
+h24 war will: 3 lines, f839501be336d2c2
+h24 stocks: 94 lines, e8f3cb1ae44849c1
+h24 groups: 283 lines, 3e36811c7ba93a05
+h24 losses: 7 lines, 7a4ddf89acce2984
+h24 land: 2 lines, 16f3932cd357d70c
+h30 messages: 219 lines, 58cb8f28734ee657
+h30 war will: 3 lines, f7a427f65ed2670b
+h30 stocks: 94 lines, a0468466bc7dface
+h30 groups: 261 lines, c5d444bb955168e4
+h30 losses: 6 lines, 319e3b18e45d4957
+h30 land: 2 lines, a2c365211f970735
+h36 messages: 174 lines, 713850066fce9110
+h36 war will: 3 lines, 68cfdb960366bf8e
+h36 stocks: 94 lines, cb37cbbb6087b267
+h36 groups: 258 lines, 79076aa74a01d87c
+h36 losses: 5 lines, abe03f42c13c34dc
+h36 land: 2 lines, ef4ebd1571b238ba
+h42 messages: 178 lines, 28765904491cd0f0
+h42 war will: 3 lines, 0699cc3369cd1adc
+h42 stocks: 94 lines, 07495c49c9d1942e
+h42 groups: 249 lines, e636385c9919b98b
+h42 losses: 12 lines, 6f76b43e92864a5b
+h42 land: 2 lines, 7b0b6c4f60040330
+h48 messages: 134 lines, b1ece2054b637d1e
+h48 war will: 3 lines, 19cf526f08bd2944
+h48 stocks: 94 lines, facaa5f15bf438a2
+h48 groups: 235 lines, 48ee16f6f5d5ce5d
+h48 losses: 5 lines, c49e573531572648
+h48 land: 2 lines, 941284e95287be35
+h54 messages: 109 lines, 971c4499de2cb110
+h54 war will: 3 lines, 987e056b082b129c
+h54 stocks: 94 lines, f451e44bd7ef26ee
+h54 groups: 251 lines, a8bbe6220d80bcb5
+h54 losses: 6 lines, ba4508704661ebad
+h54 land: 2 lines, 8692ed4676b47592
+h60 messages: 153 lines, 8651ef39cca6e96e
+h60 war will: 3 lines, f0341b24d42f8953
+h60 stocks: 94 lines, 827ea9a892ad17f3
+h60 groups: 246 lines, 22baadf4e3d00d43
+h60 losses: 10 lines, 8bb2a83af48cfe62
+h60 land: 3 lines, 8f5dbd0384525489
+h66 messages: 177 lines, 9b5cfd205d2fe836
+h66 war will: 3 lines, 644d89eae4db646d
+h66 stocks: 94 lines, 0f779a817bf2ef78
+h66 groups: 228 lines, b620d502dc15c10d
+h66 losses: 12 lines, cfbddd24418edd8d
+h66 land: 3 lines, 62b8bab6b72fe579
+h72 messages: 121 lines, ebd0ee6d3983bd7a
+h72 war will: 3 lines, cad1678ff7c21f02
+h72 stocks: 94 lines, e7208674e0544996
+h72 groups: 238 lines, abc5809830d5c9ba
+h72 losses: 1 lines, 7cdd7712f3607818
+h72 land: 3 lines, 68772a089f10bb20

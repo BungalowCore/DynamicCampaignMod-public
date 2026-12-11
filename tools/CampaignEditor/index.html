@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DCM Campaign Editor</title>
+<style>
+:root{--bg:#0f1b26;--panel:#16242f;--panel2:#1d2f3d;--line:#2d4252;--text:#dfe6ea;--muted:#8ea2b0;--accent:#e0a93b;--blue:#5aa2e6;--red:#e2605a;--warn:#f0b64a}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);font:13px/1.4 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+#app{display:grid;grid-template:44px auto 1fr 26px/1fr 350px;height:100%}
+#banner{grid-column:1/3;grid-row:2;max-height:40vh;overflow:auto}
+.alert{display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--panel2);border-bottom:1px solid var(--line)}.alert span{flex:1;min-width:0}
+.alert.skip{background:#3b3013;color:var(--warn)}
+.alertlist{max-height:150px;overflow:auto;padding:4px 10px;background:var(--panel);border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.alertrow{display:flex;align-items:center;gap:10px;padding:2px 0}.alertrow span{flex:1}
+@media(max-width:1300px){#top b,#link{display:none}#changes{margin-left:auto}}#campaign{max-width:230px;min-width:0}#top{min-width:0}
+#loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0f1b2699;font-size:18px;letter-spacing:.04em}body.loading #loading{display:flex}
+#top{grid-column:1/3;grid-row:1;display:flex;align-items:center;gap:8px;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line)}
+#top b{letter-spacing:.06em;font-size:12px;color:var(--accent);margin-right:6px;white-space:nowrap}#top button{white-space:nowrap}#changes{white-space:nowrap}
+#changes{color:var(--muted)}#noteButton.on{border-color:var(--accent);color:var(--accent)}
+#mapwrap{grid-row:3;position:relative;min-width:0;min-height:0;background:#101d29}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#side{grid-row:3;display:flex;flex-direction:column;min-height:0;background:var(--panel);border-left:1px solid var(--line)}
+#status{grid-column:1/3;grid-row:4;display:flex;gap:16px;align-items:center;padding:0 10px;background:var(--panel);border-top:1px solid var(--line);color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden}
+#msg{color:var(--warn)}
+select,input,button{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:3px 7px}
+input[type=checkbox]{accent-color:var(--accent)}
+button{cursor:pointer}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--accent);border-color:var(--accent);color:#1b1407;font-weight:600}
+label.toggle{display:flex;gap:4px;align-items:center;color:var(--muted);user-select:none}
+#inspector{padding:10px;border-bottom:1px solid var(--line);max-height:58%;overflow:auto;flex:none}
+#inspector h2{font-size:15px;margin:0 0 2px;font-weight:600}
+.sub{color:var(--muted);font-size:12px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:72px 1fr;gap:5px 8px;align-items:center}.grid label{color:var(--muted)}.grid input,.grid select{width:100%;min-width:0}
+.units{margin:8px 0;padding:6px 8px;background:var(--panel2);border-radius:3px;font-size:12px}.units div{padding:1px 0;overflow-wrap:anywhere}
+h3{font-size:11px;letter-spacing:.06em;color:var(--muted);margin:10px 0 4px;font-weight:600}
+#tabs{display:flex;gap:6px;padding:8px 10px 6px}#tabs button{flex:1}#tabs button.on{border-color:var(--accent);color:var(--accent)}
+#search{margin:0 10px 6px;width:calc(100% - 20px)}
+#list{flex:1;overflow:auto;min-height:0}
+.row{display:flex;align-items:center;gap:7px;padding:4px 10px;cursor:grab;border-top:1px solid #1f3140;user-select:none}
+.row:hover{background:var(--panel2)}.row.on{background:#2a3b47;box-shadow:inset 2px 0 var(--accent)}
+.row .n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .w{color:var(--muted);font-size:11px;white-space:nowrap}
+.dot.rail{background:#d9c27a}.dot.city{background:#f2efe6}.pad{padding:6px 10px}#tools{display:none;flex-wrap:wrap;align-items:center;gap:6px;padding:0 10px 6px}#tools button.on{border-color:var(--accent);color:var(--accent)}#tools input[type=range]{width:90px}.unit{padding:4px 0;border-bottom:1px solid var(--line)}.unithead{display:flex;align-items:center;gap:6px}.unithead .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.unit input{width:100%;margin-top:3px}.unit input.count{width:48px;margin:0;flex:none}.x{padding:0 6px}.warn{color:var(--warn);font-size:11px}.units>div:last-child input:not([type=checkbox]){width:100%;margin-top:6px}.results{max-height:170px;overflow:auto}.buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}.blue{background:var(--blue)}.red{background:var(--red)}
+.changed{color:var(--accent)}
+#layers{position:absolute;left:10px;top:10px;display:flex;gap:10px;padding:4px 8px;background:#0f1b26cc;border-radius:3px;flex-wrap:wrap;max-width:calc(100% - 20px)}#hint{position:absolute;left:10px;bottom:10px;padding:4px 8px;background:#0f1b26cc;border-radius:3px;color:var(--muted);font-size:12px;pointer-events:none}
+#ghost{position:fixed;display:none;pointer-events:none;padding:2px 7px;background:var(--accent);color:#1b1407;border-radius:3px;font-size:12px;z-index:5}
+#newBox{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:#0009;padding:16px}#newBox[hidden]{display:none}
+#new-panel{display:grid;grid-template-columns:minmax(0,1fr) 330px;width:min(1240px,100%);height:min(760px,100%);background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+#new-world{position:static;width:100%;height:100%;cursor:crosshair}#new-map{position:relative;min-width:0;min-height:0;background:#162a3c}#new-area{position:absolute;left:10px;bottom:10px;right:10px;padding:4px 8px;background:#0f1b26cc;border-radius:3px;color:var(--muted);font-size:12px;pointer-events:none}
+#new-form{display:flex;flex-direction:column;gap:6px;padding:12px;min-height:0;border-left:1px solid var(--line)}#new-form h2{font-size:15px;margin:0 0 4px;font-weight:600}#new-form label{color:var(--muted);font-size:12px;margin-top:4px}#new-form input,#new-form select{width:100%;min-width:0}
+#new-emptyOnly{display:flex;flex-direction:column;gap:6px;flex:1;min-height:0}#new-emptyOnly[hidden]{display:none}#new-nations{flex:1;min-height:80px;overflow:auto;background:var(--panel2);border-radius:3px}
+.nation{display:flex;align-items:center;gap:5px;padding:2px 6px}.nation span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nation.on span{color:var(--accent)}.nation button{max-width:76px;padding:0 5px;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.nation button.on{border-color:var(--accent);color:var(--accent)}
+#new-message{min-height:18px;color:var(--warn);font-size:12px}#new-buttons{display:flex;gap:6px;justify-content:flex-end}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <b>CAMPAIGN EDITOR</b>
+    <select id="campaign" aria-label="Campaign"></select><button id="newCampaign">New campaign</button>
+    <span id="link" style="white-space:nowrap;color:var(--muted);margin-left:auto">Not linked</span>
+    <button id="noteButton" title="Pin a note on the map for an agent. Click a note to remove it.">Note</button>
+    <span id="changes">No changes</span>
+    <button id="undo" disabled title="Ctrl+Z">Undo</button>
+    <button id="reset" disabled>Discard all</button>
+    <button id="quicksave" disabled title="Ctrl+S. Keeps this edit in the browser, one slot per campaign">Quicksave</button>
+    <button id="quickload" disabled>Quickload</button>
+    <button id="import" title="Puts an exported edit in place of the one on this page">Load edit</button><input type="file" id="importFile" accept=".json" hidden>
+    <button id="export" class="primary" disabled>Export edit</button>
+  </div>
+  <div id="banner"></div>
+  <div id="mapwrap"><canvas id="map"></canvas><div id="loading">Loading...</div><div id="layers">
+    <label class="toggle"><input type="checkbox" id="showBases" checked>Bases</label>
+    <label class="toggle"><input type="checkbox" id="showFleets" checked>Fleets</label>
+    <label class="toggle"><input type="checkbox" id="showForces" checked>Forces at sea</label>
+    <label class="toggle"><input type="checkbox" id="showLand" checked>Land units</label>
+    <label class="toggle"><input type="checkbox" id="showRail" checked>Rail</label>
+    <label class="toggle"><input type="checkbox" id="showSides" checked>Land sides</label>
+    <label class="toggle"><input type="checkbox" id="showCities" checked>Cities</label>
+    <label class="toggle"><input type="checkbox" id="showDepots" checked>Depots</label>
+    <label class="toggle"><input type="checkbox" id="showGrid" checked>Hex grid</label>
+    <label class="toggle"><input type="checkbox" id="showSectors" checked>Sea sectors</label>
+    <label class="toggle"><input type="checkbox" id="showNames" checked>Names</label>
+    <label class="toggle"><input type="checkbox" id="showBorders" checked>Borders</label>
+  </div><div id="hint">Drag a marker to move it. Wheel zooms. Drag empty map or right-drag to pan.</div></div>
+  <div id="side">
+    <div id="inspector"><div class="sub">Select something on the map or in the list.</div></div>
+    <div id="tabs"><button id="tabFleets">Fleets</button><button id="tabForces" class="on">Forces</button><button id="tabBases">Bases</button><button id="tabLand">Land</button><button id="tabRail">Nodes</button><button id="tabFront">Front</button></div>
+    <div id="tools"></div>
+    <input id="search" placeholder="Search" aria-label="Search">
+    <div id="list"></div>
+  </div>
+  <div id="status"><span id="pos"></span><span id="counts"></span><span id="msg"></span></div>
+</div>
+<div id="newBox" hidden><div id="new-panel">
+  <div id="new-map"><canvas id="new-world"></canvas><div id="new-area"></div></div>
+  <div id="new-form">
+    <h2>New campaign</h2>
+    <label for="new-from">Start from</label><select id="new-from"></select>
+    <label for="new-name">Name</label><input id="new-name" maxlength="80">
+    <label for="new-date">Start date</label><input id="new-date" type="date">
+    <div id="new-emptyOnly">
+      <label for="new-side0">First side</label><input id="new-side0" maxlength="60">
+      <label for="new-side1">Second side</label><input id="new-side1" maxlength="60">
+      <label for="new-filter">Nations: click a side beside each one</label><input id="new-filter" placeholder="Search" aria-label="Search nations">
+      <div id="new-nations"></div>
+    </div>
+    <div id="new-message"></div>
+    <div id="new-buttons"><button id="new-cancel">Cancel</button><button id="new-create" class="primary">Create</button></div>
+  </div>
+</div></div>
+
+<div id="ghost"></div>
+<script src="data/index.js"></script>
+<script src="data/units.js"></script>
+<script src="data/world.js"></script>
+<script src="editor.js"></script>
+<script src="quicksave.js"></script>
+<script src="new-campaign.js"></script>
+<script src="bridge.js"></script>
+</body>
+</html>

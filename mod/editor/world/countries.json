@@ -1,0 +1,35 @@
+{
+  "comment": [
+    "(Rework H1b) The countries of the land bake, made from Natural Earth 1:50m admin-0 (ADM0_A3 codes), adjusted to 1972/1985.",
+    "A campaign's landNations names these. A Natural Earth country listed nowhere here is a country of its own, named by its ADMIN field.",
+    "'inside': a code listed in more than one country goes to the one whose 'inside' [lat, lon] polygon holds the pixel (East Germany: east of the inner German border; West Berlin left out, so Berlin is East; the United Kingdom: Gibraltar, cut from Spain's 1:50m outline, a one-cell British enclave).",
+    "The country listing the code without 'inside' takes the rest (West Germany, Spain). 'dropPartsNorthOf': a part (ring) lying wholly north of it is left out (Canada's Arctic islands: the mainland only).",
+    "Greenland is Danish, Svalbard Norwegian (Natural Earth's Norway), the US's Pacific territories (Guam, the Northern Marianas, American Samoa) American.",
+    "Changing this file makes every campaign's bake stale (the tests say so): run tools/LandBake again (docs/ARCHITECTURE.md, Land map)."
+  ],
+  "countries": [
+    {"name": "USSR", "codes": ["RUS", "UKR", "BLR", "LTU", "LVA", "EST", "MDA", "GEO", "ARM", "AZE", "KAZ", "UZB", "TKM", "KGZ", "TJK"]},
+    {"name": "East Germany", "codes": ["DEU"], "inside": [
+      [54.20, 10.90], [53.96, 10.90], [53.88, 10.82], [53.70, 10.77], [53.58, 10.93], [53.45, 10.80], [53.36, 10.70], [53.29, 10.74],
+      [53.15, 11.05], [53.14, 11.25], [53.04, 11.57], [52.90, 11.30], [52.85, 11.05], [52.75, 10.95], [52.60, 10.95], [52.45, 10.93],
+      [52.33, 11.02], [52.22, 11.05], [52.10, 10.98], [51.98, 10.80], [51.88, 10.62], [51.72, 10.65], [51.60, 10.48], [51.50, 10.32],
+      [51.35, 10.18], [51.20, 10.12], [51.10, 10.20], [50.98, 10.20], [50.85, 10.00], [50.70, 10.00], [50.60, 10.07], [50.48, 10.25],
+      [50.38, 10.50], [50.33, 10.75], [50.32, 11.00], [50.35, 11.15], [50.40, 11.30], [50.55, 11.40], [50.42, 11.55], [50.40, 11.75],
+      [50.35, 11.95], [50.32, 12.10], [50.25, 12.18], [50.10, 12.40], [50.00, 16.00], [55.50, 16.00], [55.50, 12.00], [54.35, 11.60],
+      [54.15, 11.15]
+    ]},
+    {"name": "West Germany", "codes": ["DEU"]},
+    {"name": "Czechoslovakia", "codes": ["CZE", "SVK"]},
+    {"name": "Yugoslavia", "codes": ["SVN", "HRV", "BIH", "SRB", "MNE", "MKD", "KOS"]},
+    {"name": "Denmark", "codes": ["DNK", "FRO", "GRL"]},
+    {"name": "United Kingdom", "codes": ["GBR", "IMN", "JEY", "GGY", "BMU", "ESP"], "inside": [[36.20, -5.40], [36.20, -5.30], [36.10, -5.30], [36.10, -5.40]]},
+    {"name": "Spain", "codes": ["ESP"]},
+    {"name": "United States", "codes": ["USA", "GUM", "MNP", "ASM"]},
+    {"name": "Canada", "codes": ["CAN"], "dropPartsNorthOf": 60},
+    {"name": "Finland", "codes": ["FIN", "ALD"]},
+    {"name": "Cyprus", "codes": ["CYP", "CYN"]},
+    {"name": "Somalia", "codes": ["SOM", "SOL"]},
+    {"name": "Hong Kong", "codes": ["HKG"]},
+    {"name": "Macau", "codes": ["MAC"]}
+  ]
+}

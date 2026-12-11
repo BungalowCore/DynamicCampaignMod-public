@@ -1,0 +1,626 @@
+<!-- The MISSION panel (0.25: the mission context menu as its own draggable panel, like AIR OPS): the
+     missions and rules of the selected task force or flight of ours, in a window docked at the bottom beside AIR OPS and the task force
+     panel (WindowLayout.DockedBesideCorner). (Rework F0: a more polished and friendlier mission
+     panel) A header: the unit's picture, its name and size, "Now: <mission> · fuel · weapons" (and, from F1,
+     the commander's Automatic light, hidden now). Then two columns: on the left the six kinds of mission, the one shown outlined in the
+     game's orange, one with a mission under way lit; on the right the kind's missions as chips (the one chosen outlined, the one under way
+     lit, one that can't be given now dashed and greyed, its reason in its tip and in a line under the chips), the chosen one's line of
+     description, its choices (the sizes and Draw area… in a row, the convoys, groups, bases and tankers one under another) and settings
+     (Keep relieved, the salvo), what to do next, the PREVIEW (where, transit, on station, known threats) and Cancel / Order. Under them the
+     rules of engagement as a segmented control, and the commander's place (F1; hidden now). Bound to MissionPanelViewModel; the rows to
+     MissionRow, the kinds to MissionKindRow. (The buttons and the tick are not focusable, so a click leaves the keyboard
+     to the map: a focused button took Space (pause) and Enter (closing a drawn area) and gave its order again.) -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}"
+      Margin="8" Width="560">
+    <!-- (Rework F6: the panel's bottom was cut off below the screen, out of reach) The content scrolls inside the
+         window, never taller than the screen less the top bar (MissionPanelViewModel.ContentMaxHeight, from WindowService). -->
+    <ScrollViewer x:Name="PanelBody" MaxHeight="{Binding ContentMaxHeight}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+    <StackPanel Margin="0,0,6,0">
+        <!-- (Rework F6c: the commanders and Career are meant to make the simulation alive) The commander as
+             the panel's header, on top: the portrait, name, rank, grade, traits, Relieve, Direct control. Its steering stays
+             in the commander block at the bottom. -->
+        <!-- include: CommanderHeader.xaml (Rework F6c: the same header here, in the base screen and in DETAILS) -->
+        <!-- The header: picture, name and size, what it does now -->
+        <Grid Visibility="{Binding HeaderVisibility}" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Width="84" Height="40" Background="{DynamicResource Brush.Window.BackgroundDark}" Margin="0,0,10,0">
+                <Image Source="{Binding Icon}" Visibility="{Binding IconVisibility}" Stretch="Uniform" Margin="2"/>
+            </Border>
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <TextBlock FontSize="14" FontWeight="Bold" TextTrimming="CharacterEllipsis">
+                    <Run Text="{Binding UnitName}"/><Run Text="{Binding UnitCount}" FontWeight="Normal" Foreground="#FF9AA0A6"/>
+                </TextBlock>
+                <TextBlock Text="{Binding NowText}" FontSize="12" Foreground="#FFB8BEC4" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+                <!-- (Rework M1a) In Career, the standing orders from the sector's commander. -->
+                <TextBlock Text="{Binding OrdersFrom}" Visibility="{Binding OrdersFromVisibility}" FontSize="12" Foreground="#FFF0A030" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                <!-- (Rework F1) "Direct control" or "Commander: <title>"; (F6) its light drawn, an 8 px disc: filled blue
+                     when its commander runs it, a grey ring under direct control (UI/Kit/Lights), not a dot glyph. -->
+                <StackPanel Orientation="Horizontal" Visibility="{Binding AutomationVisibility}" Margin="0,2,0,0">
+                    <Ellipse Width="8" Height="8" Fill="{Binding AutomationFill}" Stroke="{Binding AutomationStroke}" StrokeThickness="1.2" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <TextBlock Text="{Binding AutomationText}" FontSize="11" Foreground="#FF78CD78"/>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Text="{Binding Hint}" Visibility="{Binding HintVisibility}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,4"/>
+
+        <!-- The body: the kinds on the left, the kind's missions on the right -->
+        <Grid Visibility="{Binding BodyVisibility}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="160"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <ItemsControl Grid.Column="0" ItemsSource="{Binding Kinds}" Margin="0,0,10,0">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderThickness="3,0,0,0" Margin="0,0,0,3">
+                            <Border.Style>
+                                <Style TargetType="{x:Type Border}">
+                                    <Setter Property="BorderBrush" Value="Transparent"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Selected}" Value="True">
+                                            <Setter Property="BorderBrush" Value="#FFF0A030"/>
+                                            <Setter Property="Background" Value="#33F0A030"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <Button Command="{Binding Command}" IsEnabled="{Binding Enabled}" ToolTip="{Binding ToolTip}" ToolTipService.ShowOnDisabled="True" Focusable="False"
+                                    MinHeight="28" Padding="6,0" HorizontalContentAlignment="Left">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Data="{Binding Icon}" Width="14" Height="14" Stretch="Uniform" StrokeThickness="1.5" Margin="0,0,8,0" VerticalAlignment="Center">
+                                        <Path.Style>
+                                            <Style TargetType="{x:Type Path}">
+                                                <Setter Property="Stroke" Value="#FFD0D4D8"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Checked}" Value="True">
+                                                        <Setter Property="Stroke" Value="#FFF0A030"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Path.Style>
+                                    </Path>
+                                    <TextBlock Text="{Binding Title}" VerticalAlignment="Center">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Checked}" Value="True">
+                                                        <Setter Property="Foreground" Value="#FFF0A030"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Button>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <StackPanel Grid.Column="1">
+                <!-- The kind's missions as chips: chosen outlined, under way lit, unavailable dashed and greyed -->
+                <ItemsControl ItemsSource="{Binding Chips}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,4,4">
+                                <Border BorderThickness="1">
+                                    <Border.Style>
+                                        <Style TargetType="{x:Type Border}">
+                                            <Setter Property="BorderBrush" Value="Transparent"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Selected}" Value="True">
+                                                    <Setter Property="BorderBrush" Value="#FFF0A030"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <Button Command="{Binding Command}" IsEnabled="{Binding Enabled}" ToolTip="{Binding ToolTip}" ToolTipService.ShowOnDisabled="True" Focusable="False"
+                                            MinHeight="24" Padding="10,0" Opacity="{Binding TitleOpacity}">
+                                        <TextBlock Text="{Binding Name}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="{x:Type TextBlock}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Checked}" Value="True">
+                                                            <Setter Property="Foreground" Value="#FFF0A030"/>
+                                                            <Setter Property="FontWeight" Value="Bold"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Button>
+                                </Border>
+                                <Rectangle Visibility="{Binding DashedVisibility}" Stroke="#FF8A9096" StrokeThickness="1" StrokeDashArray="3,2" IsHitTestVisible="False"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <!-- Why the greyed ones can't be given now -->
+                <TextBlock Text="{Binding Refusal}" Visibility="{Binding RefusalVisibility}" FontSize="11" FontStyle="Italic" Foreground="#FF9AA0A6" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                <Border Height="1" Background="{DynamicResource Brush.Border.Normal}" Margin="0,2,0,6"/>
+
+                <TextBlock Text="{Binding Description}" Visibility="{Binding DescriptionVisibility}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6"/>
+
+                <!-- Its choices: the sizes (and Draw area…) in a row -->
+                <ItemsControl ItemsSource="{Binding Choices}" Visibility="{Binding InlineVisibility}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderThickness="1" Margin="0,0,4,4">
+                                <Border.Style>
+                                    <Style TargetType="{x:Type Border}">
+                                        <Setter Property="BorderBrush" Value="Transparent"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Selected}" Value="True">
+                                                <Setter Property="BorderBrush" Value="#FFF0A030"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Button Command="{Binding Command}" IsEnabled="{Binding Enabled}" ToolTip="{Binding ToolTip}" ToolTipService.ShowOnDisabled="True" Focusable="False"
+                                        MinHeight="22" MinWidth="56" Padding="8,0">
+                                    <TextBlock Text="{Binding Title}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="{x:Type TextBlock}">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Checked}" Value="True">
+                                                        <Setter Property="Foreground" Value="#FFF0A030"/>
+                                                        <Setter Property="FontWeight" Value="Bold"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Button>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <!-- Its choices: units or bases to pick, one under another, nearest first. (Rework F6: Assign to sector listed all 18
+                     sectors as full-width rows and pushed everything down; the choice lists scroll inside their own fixed-height area)
+                     In their own scroll area, about seven rows high, so the panel keeps a height that fits the screen; a sector's line
+                     says its fleet ("7th Fleet North · Sasebo sector"). -->
+                <!-- At its top or bottom the wheel goes on to the panel (UI/Kit/WheelHandOff, attached by CampaignUI.ShowMission). -->
+                <ScrollViewer x:Name="ChoicesScroll" Visibility="{Binding ListVisibility}" MaxHeight="{Binding ChoicesMaxHeight}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                              Focusable="False" Margin="0,0,0,2">
+                <ItemsControl ItemsSource="{Binding Choices}" Margin="0,0,4,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderThickness="1" Margin="0,0,0,1">
+                                <Border.Style>
+                                    <Style TargetType="{x:Type Border}">
+                                        <Setter Property="BorderBrush" Value="Transparent"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Selected}" Value="True">
+                                                <Setter Property="BorderBrush" Value="#FFF0A030"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <Button Command="{Binding Command}" IsEnabled="{Binding Enabled}" ToolTip="{Binding ToolTip}" ToolTipService.ShowOnDisabled="True" Focusable="False"
+                                        MinHeight="22" Padding="8,0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                    <!-- ((Rework G7) The target of a strike order of his: the order's tag and "your order" at the right) -->
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontSize="12" VerticalAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="{x:Type TextBlock}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Ordered}" Value="True">
+                                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Checked}" Value="True">
+                                                            <Setter Property="Foreground" Value="#FFF0A030"/>
+                                                            <Setter Property="FontWeight" Value="Bold"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" Visibility="{Binding OrderedVisibility}" VerticalAlignment="Center" Margin="8,0,0,0">
+                                            <Border BorderBrush="#FFE07050" BorderThickness="1" Padding="5,1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding OrderTag}" FontSize="10" FontWeight="Bold" Foreground="#FFE07050"/>
+                                            </Border>
+                                            <TextBlock Text="your order" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Normal}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Button>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Its settings: the Keep relieved tick; the land-attack salvo and its numbers -->
+                <ItemsControl ItemsSource="{Binding Settings}" Margin="0,4,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <CheckBox Visibility="{Binding ToggleVisibility}" Content="{Binding Title}" IsChecked="{Binding IsOn, Mode=TwoWay}" IsEnabled="{Binding Enabled}"
+                                          ToolTip="{Binding ToolTip}" ToolTipService.ShowOnDisabled="True" FontSize="12" Margin="0,0,0,6" Focusable="False"/>
+                                <StackPanel Visibility="{Binding GroupVisibility}" Orientation="Horizontal" Margin="0,0,0,6">
+                                    <TextBlock Text="{Binding Title}" ToolTip="{Binding ToolTip}" Background="Transparent" FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <ItemsControl ItemsSource="{Binding Choices}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <WrapPanel Orientation="Horizontal"/>
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Button Command="{Binding Command}" IsEnabled="{Binding Enabled}" ToolTip="{Binding ToolTip}" ToolTipService.ShowOnDisabled="True" Focusable="False"
+                                                        MinHeight="22" MinWidth="30" Padding="6,0" Margin="0,0,3,0">
+                                                    <TextBlock Text="{Binding Title}">
+                                                        <TextBlock.Style>
+                                                            <Style TargetType="{x:Type TextBlock}">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding Checked}" Value="True">
+                                                                        <Setter Property="Foreground" Value="#FFF0A030"/>
+                                                                        <Setter Property="FontWeight" Value="Bold"/>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </TextBlock.Style>
+                                                    </TextBlock>
+                                                </Button>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <!-- What to do next; while an area is being placed, what the map's click does (as the bottom bar says it) -->
+                <Border Visibility="{Binding StepVisibility}" Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="6,3" Margin="0,0,0,6">
+                    <TextBlock Text="{Binding Step}" FontSize="12" TextWrapping="Wrap" Foreground="#FFF0A030"/>
+                </Border>
+
+                <!-- The preview of the mission chosen and not yet ordered (drawn dashed on the map too) -->
+                <Border Visibility="{Binding PreviewVisibility}" Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="8,5" Margin="0,0,0,6">
+                    <StackPanel>
+                        <TextBlock Text="{Binding PreviewTitle}" FontSize="10" Foreground="#FF9AA0A6" Margin="0,0,0,3"/>
+                        <ItemsControl ItemsSource="{Binding PreviewLines}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="92"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Grid.Column="0" Text="{Binding Label}" FontSize="12" Foreground="#FF9AA0A6"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="12" Foreground="#FFE8E8E8" TextWrapping="Wrap"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <!-- ((Rework G7) Whether this load or salvo would finish the order on the target picked) -->
+                        <StackPanel Visibility="{Binding VerdictVisibility}">
+                            <Border Height="1" Background="{DynamicResource Brush.Border.Normal}" Margin="0,3,0,5"/>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="92"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="Your order" FontSize="12" Foreground="#FF9AA0A6"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="{Binding Verdict}" FontSize="12" FontWeight="Bold" Foreground="{Binding VerdictBrush}" TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding VerdictLine}" FontSize="11" Foreground="#FFB8BEC4" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ((Rework G10) A flight on front support: Recall alone -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding RecallVisibility}" Margin="0,2,0,0">
+                    <Button Command="{Binding RecallCommand}" ToolTip="Takes the squadron off the front: no more launches, and this flight comes home" Focusable="False" MinHeight="26" Padding="12,0">
+                        <TextBlock Text="Recall" FontWeight="Bold"/>
+                    </Button>
+                </StackPanel>
+
+                <!-- Cancel / Order <mission> -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Visibility="{Binding OrderVisibility}" Margin="0,2,0,0">
+                    <Button Content="Cancel" Command="{Binding CancelCommand}" IsEnabled="{Binding CancelEnabled}" ToolTip="{Binding CancelTip}" ToolTipService.ShowOnDisabled="True"
+                            Focusable="False" MinHeight="26" Padding="12,0" Margin="0,0,6,0"/>
+                    <Button Command="{Binding OrderCommand}" IsEnabled="{Binding OrderEnabled}" ToolTip="{Binding OrderTip}" ToolTipService.ShowOnDisabled="True"
+                            Focusable="False" MinHeight="26" Padding="12,0">
+                        <TextBlock Text="{Binding OrderText}" FontWeight="Bold"/>
+                    </Button>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+
+        <!-- ((1.0.4: the mission panel was too tall) Its three standing orders as
+             three labelled rows, a label on the left as the steering's rows have (92 wide), no heading nor divider each: Engagement (the rules
+             of engagement), Contact ring (Far / Medium / Close with the distances in force for its waters; under it, on one line, the amber
+             "Now 60 nm: heavy rain" when something shrinks it and a carrier's or a submarine's grey line), EMCON (Default / Off / Full). Each
+             the same segmented control, the one in force lit. -->
+        <StackPanel Margin="0,8,0,0">
+            <Border Visibility="{Binding RulesVisibility}" Height="1" Background="{DynamicResource Brush.Border.Normal}" Margin="0,0,0,6"/>
+            <Grid Visibility="{Binding RulesVisibility}" Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="92"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="Engagement" ToolTip="Rules of engagement" FontSize="12" Foreground="#FF9AA0A6" VerticalAlignment="Center"/>
+                <ItemsControl Grid.Column="1" ItemsSource="{Binding Rules}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Command="{Binding Command}" IsEnabled="{Binding Enabled}" ToolTip="{Binding ToolTip}" ToolTipService.ShowOnDisabled="True" Focusable="False"
+                                    MinHeight="24" Margin="0,0,2,0">
+                                <TextBlock Text="{Binding Title}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="{x:Type TextBlock}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Checked}" Value="True">
+                                                    <Setter Property="Foreground" Value="#FFF0A030"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+            <Grid Visibility="{Binding RingVisibility}" Margin="0,0,0,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="92"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Column="0" Text="Contact ring" ToolTip="{Binding RingTip}" FontSize="12" Foreground="#FF9AA0A6" VerticalAlignment="Center"/>
+                <ItemsControl Grid.Column="1" ItemsSource="{Binding RingRows}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Command="{Binding Command}" IsEnabled="{Binding Enabled}" ToolTip="{Binding ToolTip}" ToolTipService.ShowOnDisabled="True" Focusable="False"
+                                    MinHeight="24" Margin="0,0,2,0">
+                                <TextBlock Text="{Binding Title}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="{x:Type TextBlock}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Checked}" Value="True">
+                                                    <Setter Property="Foreground" Value="#FFF0A030"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <WrapPanel Grid.Row="1" Grid.Column="1" Visibility="{Binding RingLinesVisibility}" Margin="0,3,0,0">
+                    <TextBlock Text="{Binding RingNow}" Visibility="{Binding RingNowVisibility}" FontSize="11" Foreground="#FFD8A03A" Margin="0,0,10,0"/>
+                    <TextBlock Text="{Binding RingRef}" Visibility="{Binding RingRefVisibility}" FontSize="11" FontStyle="Italic" Foreground="#FF9AA0A6"/>
+                </WrapPanel>
+            </Grid>
+            <Grid Visibility="{Binding EmconVisibility}">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="92"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="EMCON" ToolTip="Emission control: its radars on or off" FontSize="12" Foreground="#FF9AA0A6" VerticalAlignment="Center"/>
+                <ItemsControl Grid.Column="1" ItemsSource="{Binding EmconRows}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Rows="1"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Command="{Binding Command}" IsEnabled="{Binding Enabled}" ToolTip="{Binding ToolTip}" ToolTipService.ShowOnDisabled="True" Focusable="False"
+                                    MinHeight="24" Margin="0,0,2,0">
+                                <TextBlock Text="{Binding Title}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="{x:Type TextBlock}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Checked}" Value="True">
+                                                    <Setter Property="Foreground" Value="#FFF0A030"/>
+                                                    <Setter Property="FontWeight" Value="Bold"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </StackPanel>
+
+        <!-- (Rework F1: commanders always exist, the player chooses direct control or not) The commander: its title (F4 its badge
+             and traits), the Direct control tick, Release to commander after a direct order; its steering, always shown, dimmed with a note
+             under direct control: stance and Call me for as segmented controls, the four priorities ranked with up and down, the limits (the
+             carrier kept back and its escorts, a carrier's group only; a "don't go past" area drawn on the map). No setting here is an order.
+             (Rework F6c) The card, Direct control and Release moved up into the commander header (CommanderHeader.xaml); here
+             its steering ("Steering" with what its commander is doing). -->
+        <Border Visibility="{Binding SteeringVisibility}" Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="8,5" Margin="0,10,0,0">
+            <StackPanel>
+                <!-- ((1.0.4: the mission panel was too tall) Under direct control
+                     the steering is folded to this one line, its note beside the heading, Show opening it (Hide folding it again); while its
+                     commander runs the group it is open as before and there is no button. -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="COMMANDER'S STEERING" FontSize="10" Foreground="#FF9AA0A6" VerticalAlignment="Center"/>
+                        <TextBlock Text="Used when you release it." Visibility="{Binding SteeringNoteVisibility}" FontSize="11" FontStyle="Italic" Foreground="#FF9AA0A6" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="{Binding SteeringFoldText}" Command="{Binding ToggleSteeringCommand}" Visibility="{Binding SteeringFoldVisibility}"
+                            ToolTip="Its commander's stance, priorities and limits: what he goes by once you release the group to him." Focusable="False" MinHeight="20" Padding="10,0"/>
+                </Grid>
+                <StackPanel Visibility="{Binding SteeringBodyVisibility}" Margin="0,2,0,0">
+                <StackPanel Margin="0,0,0,4">
+                    <TextBlock Text="{Binding CommanderTitle}" FontSize="12" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding CommanderDoing}" Visibility="{Binding DoingVisibility}" FontSize="11" Foreground="#FFB8BEC4" TextWrapping="Wrap"/>
+                </StackPanel>
+                <StackPanel Opacity="{Binding SteeringOpacity}">
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="92"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Stance" FontSize="12" Foreground="#FF9AA0A6" VerticalAlignment="Center"/>
+                        <ItemsControl Grid.Column="1" ItemsSource="{Binding Stances}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding Command}" ToolTip="{Binding ToolTip}" Focusable="False" MinHeight="22" Margin="0,0,2,0">
+                                        <TextBlock Text="{Binding Title}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="{x:Type TextBlock}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Checked}" Value="True">
+                                                            <Setter Property="Foreground" Value="#FFF0A030"/>
+                                                            <Setter Property="FontWeight" Value="Bold"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="92"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Call me for" FontSize="12" Foreground="#FF9AA0A6" VerticalAlignment="Center"/>
+                        <ItemsControl Grid.Column="1" ItemsSource="{Binding CallMes}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Rows="1"/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding Command}" ToolTip="{Binding ToolTip}" Focusable="False" MinHeight="22" Margin="0,0,2,0">
+                                        <TextBlock Text="{Binding Title}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="{x:Type TextBlock}">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Checked}" Value="True">
+                                                            <Setter Property="Foreground" Value="#FFF0A030"/>
+                                                            <Setter Property="FontWeight" Value="Bold"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                    <Grid Margin="0,0,0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="92"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Priorities" FontSize="12" Foreground="#FF9AA0A6"/>
+                        <ItemsControl Grid.Column="1" ItemsSource="{Binding Priorities}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                        <!-- (Rework F6: the up/down buttons rendered as tiny empty squares with a dot) Drawn triangles, not
+                                             the ▲▼ glyphs (not in the game's font), on buttons wide enough for the template's padding. -->
+                                        <Button Command="{Binding UpCommand}" IsEnabled="{Binding UpEnabled}" ToolTip="{Binding UpTip}" ToolTipService.ShowOnDisabled="True"
+                                                Focusable="False" Width="30" MinHeight="24" Padding="0" Margin="0,0,2,0">
+                                            <Path Data="M 0,7 L 5,0 L 10,7 Z" Fill="#FFD0D4D8" Width="10" Height="7" Stretch="Fill"/>
+                                        </Button>
+                                        <Button Command="{Binding DownCommand}" IsEnabled="{Binding DownEnabled}" ToolTip="{Binding DownTip}" ToolTipService.ShowOnDisabled="True"
+                                                Focusable="False" Width="30" MinHeight="24" Padding="0" Margin="0,0,6,0">
+                                            <Path Data="M 0,0 L 10,0 L 5,7 Z" Fill="#FFD0D4D8" Width="10" Height="7" Stretch="Fill"/>
+                                        </Button>
+                                        <TextBlock Text="{Binding Title}" FontSize="12" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="92"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="Limits" FontSize="12" Foreground="#FF9AA0A6"/>
+                        <StackPanel Grid.Column="1">
+                            <StackPanel Visibility="{Binding CarrierVisibility}">
+                                <CheckBox Content="Don't commit the carrier" IsChecked="{Binding KeepCarrierBack, Mode=TwoWay}" FontSize="12" Focusable="False" Margin="0,0,0,2"
+                                          ToolTip="Its carrier chases no surface group and keeps 150 nm from the enemy surface groups it knows of."/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,2">
+                                    <Button Command="{Binding EscortsDownCommand}" Focusable="False" Width="30" MinHeight="24" Padding="0" Margin="0,0,2,0" ToolTip="One escort fewer to keep.">
+                                        <Path Data="M 0,4 L 10,4" Stroke="#FFD0D4D8" StrokeThickness="2" Width="10" Height="8"/>
+                                    </Button>
+                                    <Button Command="{Binding EscortsUpCommand}" Focusable="False" Width="30" MinHeight="24" Padding="0" Margin="0,0,6,0" ToolTip="One escort more to keep.">
+                                        <Path Data="M 0,4 L 10,4 M 5,0 L 5,8" Stroke="#FFD0D4D8" StrokeThickness="2" Width="10" Height="8"/>
+                                    </Button>
+                                    <TextBlock Text="{Binding EscortsText}" FontSize="12" VerticalAlignment="Center"
+                                               ToolTip="With fewer escorts than this with its carrier, it chases nothing."/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Draw area…" Command="{Binding DrawLimitCommand}" Focusable="False" MinHeight="20" Padding="6,0" Margin="0,0,2,0"
+                                        ToolTip="Click the corners of an area on the map: its commander chases nothing outside it."/>
+                                <Button Content="Clear" Command="{Binding ClearLimitCommand}" IsEnabled="{Binding ClearLimitEnabled}" ToolTip="No limit." ToolTipService.ShowOnDisabled="True"
+                                        Focusable="False" MinHeight="20" Padding="6,0" Margin="0,0,6,0"/>
+                                <TextBlock Text="{Binding LimitText}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+    </ScrollViewer>
+</Grid>

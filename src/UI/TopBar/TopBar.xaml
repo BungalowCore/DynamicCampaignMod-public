@@ -1,0 +1,436 @@
+<!-- Top bar of the campaign map. Bound to TopBarViewModel; every figure explains itself on hover. (Rework D3) Both war wills, ours in blue and
+     the enemy's in red, explained on hover (WarWillView.Tip); Offer terms while our terms can be offered (its paper comes up to confirm).
+     (Rework M1g-3) In the game's own design language: a flat strip in its window
+     colours (Brush.Window.Background, a 1 px LinesGrey foot), as high as the game's own time block that sits at its right end (58,
+     Core/Sim/TopBarView.BarHeight, at the mod's interface scale), no bevel, no shadow:
+     - the commander plate (a button: the Career panel; its hover the "Your command" card): the portrait, the game's flag and rank insignia (the
+       mod's drawn shoulder board where the game has none), the name with its rank, the post line, and the climb labelled as the NEXT rank
+       ("next: Commodore 41 / 60", "+12 today"); folded into one line when the bar is narrow;
+     - the war will as a tug-of-war: each side's name as it fits, never cut, the war's day in its title ("WAR WILL · DAY 28": the only time on
+       the bar, the clock is the game's), the rope in the game's blue and red with the talks' marks, the line under it; a click opens Victory;
+     - the status cards (a spaced label, the figure, a line under it; an alert tinted the game's red), the Messages bell;
+     - FAST-FORWARD in the game's button look with its own fast-forward triangles, then the room the game's time controls sit in (TimeRoom).
+     Under it the FLASH line: the one most urgent alert, a click shows it. Hover the game's red, chosen the mod's orange. Icons drawn as Paths. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      x:Name="TopBarRoot"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Normal}"
+      VerticalAlignment="Top" HorizontalAlignment="Stretch">
+    <Grid.Resources>
+        <!-- A clickable part of the strip: its content as drawn, the game's red over it on hover (a veil: the parts are large) -->
+        <Style x:Key="BarButton" TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid Background="Transparent">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            <Border x:Name="Hover" Background="{DynamicResource Brush.Button.BackgroundOver}" Opacity="0.22" Visibility="Collapsed" IsHitTestVisible="False"/>
+                            <Border x:Name="HoverFoot" Height="2" VerticalAlignment="Bottom" Background="{DynamicResource Brush.Button.BackgroundOver}" Visibility="Collapsed" IsHitTestVisible="False"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Hover" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="HoverFoot" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- The game's button (ButtonGrey, IconGrey; hover its red with white), as FAST-FORWARD and Offer terms -->
+        <Style x:Key="GameButton" TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Button.Foreground}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Plate" Background="{DynamicResource Brush.Button.Background}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Plate" Property="Background" Value="{DynamicResource Brush.Button.BackgroundOver}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.Button.ForegroundOver}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- A status card's spaced label, its figure, the line under it -->
+        <Style x:Key="CardKey" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Normal}"/>
+        </Style>
+        <Style x:Key="CardSub" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Normal}"/>
+        </Style>
+        <!-- A ribbon in the game's art (its stripes drawn where the art can't be read) -->
+        <DataTemplate x:Key="Ribbon">
+            <Grid Width="{Binding Width}" Height="{Binding Height}" Margin="0,0,2,0" ToolTip="{Binding ToolTip}">
+                <Image Source="{Binding Picture}" Visibility="{Binding PictureVisibility}" Stretch="Fill"/>
+                <ItemsControl ItemsSource="{Binding Stripes}" Visibility="{Binding StripesVisibility}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="{Binding Width}" Background="{Binding Brush}"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </DataTemplate>
+    </Grid.Resources>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="58"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- ===================== The strip: the game's window colour, a 1 px foot ===================== -->
+    <Border Grid.Row="0" Background="{DynamicResource Brush.Window.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,0,1"/>
+
+    <Grid Grid.Row="0" Margin="0,0,0,1">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===================== The commander plate ===================== -->
+        <!-- ((Rework M1e) His portrait and title open the Career panel; (Rework M1g-3) the plate in the game's button grey.) -->
+        <Border Grid.Column="0" Background="{DynamicResource Brush.Button.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0">
+            <Button x:Name="Plate" Style="{StaticResource BarButton}" Command="{Binding CareerCommand}" Padding="0">
+                <Button.ToolTip>
+                    <!-- The "Your command" card (on hover), the plate's own view model given explicitly; a window of the game's: its
+                         header strip, its background, a 1 px black edge -->
+                    <ToolTip DataContext="{Binding PlacementTarget.DataContext, RelativeSource={RelativeSource Self}}" Padding="0" Background="Transparent">
+                        <Border Background="{DynamicResource Brush.Window.Background}" BorderBrush="#FF000000" BorderThickness="1" Width="440">
+                            <StackPanel>
+                                <Border Height="26" Background="{DynamicResource Brush.Window.Header}" Padding="12,0">
+                                    <TextBlock Text="{Binding HoverHeader}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center"/>
+                                </Border>
+                                <Grid Margin="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="12"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <!-- (Sized by the Options' portrait size: 120 x 160 at Normal) -->
+                                    <Border Width="{Binding HoverPortraitWidth}" Height="{Binding HoverPortraitHeight}" VerticalAlignment="Top" ClipToBounds="True"
+                                            BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1">
+                                        <Border.Background>
+                                            <RadialGradientBrush Center="0.5,0.4" GradientOrigin="0.5,0.4" RadiusX="0.75" RadiusY="0.75">
+                                                <GradientStop Color="#FF2C3036" Offset="0"/>
+                                                <GradientStop Color="#FF131518" Offset="1"/>
+                                            </RadialGradientBrush>
+                                        </Border.Background>
+                                        <Grid DataContext="{Binding Portrait}">
+                                            <TextBlock Text="NO PHOTO" Visibility="{Binding NoPhotoVisibility}" FontSize="12" Foreground="#FF6F747B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <Image Source="{Binding Picture}" Visibility="{Binding PictureVisibility}" Stretch="UniformToFill"/>
+                                        </Grid>
+                                    </Border>
+                                    <StackPanel Grid.Column="2" TextElement.FontSize="12">
+                                        <TextBlock Text="{Binding HoverTitle}" FontSize="16" FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding HoverCharacter}" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextWrapping="Wrap"/>
+                                        <!-- (The current rank said as current, the next as next) -->
+                                        <TextBlock Text="{Binding CurrentRankLabel}" Margin="0,8,0,0"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Image Source="{Binding RankInsignia}" Visibility="{Binding InsigniaVisibility}" Width="36" Height="18" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding CurrentRankText}" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                        <TextBlock Margin="0,6,0,0" TextWrapping="Wrap">
+                                            <Run Text="{Binding NextRankLabel}"/><Run Text=" "/><Run Text="{Binding NextRankText}" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding HoverProgress}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                        <TextBlock Text="{Binding HoverCommand}" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                        <TextBlock Text="{Binding HoverOrders}" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextWrapping="Wrap"/>
+                                        <ItemsControl ItemsSource="{Binding Ribbons}" ItemTemplate="{StaticResource Ribbon}" Visibility="{Binding RibbonsVisibility}" Margin="0,8,0,0">
+                                            <ItemsControl.ItemsPanel>
+                                                <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                                            </ItemsControl.ItemsPanel>
+                                        </ItemsControl>
+                                        <TextBlock Text="{Binding HoverPoints}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                        <TextBlock Text="{Binding HoverCitations}" Visibility="{Binding CitationsVisibility}" Foreground="{DynamicResource Brush.Foreground.Emphasis}" Margin="0,4,0,0"/>
+                                        <TextBlock Text="Click: the Service Record" Opacity="0.75" Margin="0,6,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </ToolTip>
+                </Button.ToolTip>
+                <Grid Margin="6,0,12,0" VerticalAlignment="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <!-- The portrait, 40 x 50 in the game's 1 px frame -->
+                    <Border Width="40" Height="50" ClipToBounds="True" Background="#FF1B1D21" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1">
+                        <Grid DataContext="{Binding Portrait}">
+                            <StackPanel Visibility="{Binding NoPhotoVisibility}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                <TextBlock Text="NO" FontSize="8" Foreground="#FF6F747B" HorizontalAlignment="Center"/>
+                                <TextBlock Text="PHOTO" FontSize="8" Foreground="#FF6F747B" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                            <Image Source="{Binding Picture}" Visibility="{Binding PictureVisibility}" Stretch="UniformToFill"/>
+                        </Grid>
+                    </Border>
+                    <!-- The nation's flag, the game's -->
+                    <Image Grid.Column="1" Source="{Binding NationFlag}" Visibility="{Binding FlagVisibility}" Width="28" Height="18" Stretch="Uniform" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                    <!-- The rank's insignia (the game's) or the drawn board, the name with its rank; the post line, or folded the climb on one line -->
+                    <StackPanel Grid.Column="2" Margin="10,0,0,0" VerticalAlignment="Center" MaxWidth="230">
+                        <StackPanel Orientation="Horizontal" ToolTip="{Binding RankTip}" Background="Transparent">
+                            <Image Source="{Binding RankInsignia}" Visibility="{Binding InsigniaVisibility}" Width="30" Height="15" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                            <Viewbox Width="40" Height="12" Stretch="Uniform" Margin="0,0,6,0" VerticalAlignment="Center" Visibility="{Binding BoardVisibility}">
+                                <Border Width="62" Height="20" Background="#FF0F1A33" BorderBrush="#FF6E5A2E" BorderThickness="1" CornerRadius="0,6,6,0">
+                                    <Canvas Width="60" Height="18">
+                                        <Ellipse Canvas.Left="3" Canvas.Top="6" Width="6" Height="6" Fill="#FFB89A4A"/>
+                                        <Path Data="{Binding BoardMarks}" Fill="#FFD9B354"/>
+                                    </Canvas>
+                                </Border>
+                            </Viewbox>
+                            <!-- (A name past the column's width: trimmed, the last resort; the hover card has it whole) -->
+                            <TextBlock Text="{Binding PlayerTitle}" FontSize="14" FontWeight="Bold" Foreground="White" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="194"/>
+                        </StackPanel>
+                        <!-- ((M1g-3a: the fold oscillated) The post line and the folded climb in one cell, the one not shown Hidden: the column as
+                             wide folded as not. Each line chosen to fit the column (TopBarViewModel.TextColumnWidth). -->
+                        <Grid Margin="0,3,0,0">
+                            <TextBlock Text="{Binding PostLine}" Visibility="{Binding PostVisibility}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                            <StackPanel Visibility="{Binding ProgressThinVisibility}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding ProgressCompact}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                                    <TextBlock Text="{Binding ProgressToday}" Visibility="{Binding TodayVisibility}" FontSize="11" Foreground="{DynamicResource Brush.Glyph.SeaPowerGreen}" Margin="6,0,0,0"/>
+                                </StackPanel>
+                                <Grid Width="120" Height="3" Margin="0,3,0,0" HorizontalAlignment="Left">
+                                    <Border Background="{DynamicResource Brush.Window.BackgroundDark}"/>
+                                    <Border Background="#FFF0A030" HorizontalAlignment="Left" Width="{Binding ThinWidth}"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                    <!-- The climb to the NEXT rank (Theatre Commander: the next catalogue tier, renown) -->
+                    <StackPanel Grid.Column="3" Width="132" Margin="12,0,0,0" VerticalAlignment="Center" Visibility="{Binding ProgressBlockVisibility}"
+                                ToolTip="{Binding HoverPromotion}" Background="Transparent">
+                        <!-- ((M1g-3a) The figure its own width; the head the form that fits beside it, TopBarView.ClimbHead) -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="{Binding ProgressHead}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Grid.Column="1" Text="{Binding ProgressFigure}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Highlight}" Margin="6,0,0,0"/>
+                        </Grid>
+                        <Grid Height="6" Margin="0,4,0,0">
+                            <Border Background="{DynamicResource Brush.Window.BackgroundDark}"/>
+                            <Border Background="#FFF0A030" HorizontalAlignment="Left" Width="{Binding ProgressWidth}"/>
+                        </Grid>
+                        <TextBlock Text="{Binding ProgressToday}" Visibility="{Binding TodayVisibility}" FontSize="11" Foreground="{DynamicResource Brush.Glyph.SeaPowerGreen}" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Button>
+        </Border>
+
+        <!-- ===================== The war will (Rework D3; M1f-3: the tug-of-war; M1g-3: its labels fitted, never cut) ===================== -->
+        <Border Grid.Column="1" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0" Visibility="{Binding WarWillVisibility}">
+            <Button Style="{StaticResource BarButton}" Command="{Binding WarWillCommand}" ToolTip="{Binding WarWillTip}" Width="{Binding WillWidth}" Padding="0">
+                <StackPanel Margin="14,7" VerticalAlignment="Center">
+                    <!-- Our name, value and trend; the title with the war's day; the enemy's trend, value and name (each placed apart: never cut) -->
+                    <Grid>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+                            <TextBlock Text="{Binding OurSides}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Highlight}" Margin="0,0,6,2" VerticalAlignment="Bottom"/>
+                            <TextBlock Text="{Binding OurWill}" FontSize="15" FontWeight="Bold" Foreground="White" VerticalAlignment="Bottom"/>
+                            <Path Data="{Binding OurArrow}" Fill="{Binding OurTrendBrush}" Width="9" Height="7" Margin="6,0,2,4" VerticalAlignment="Bottom"/>
+                            <TextBlock Text="{Binding OurTrend}" FontSize="11" Foreground="{Binding OurTrendBrush}" Margin="0,0,0,2" VerticalAlignment="Bottom"/>
+                        </StackPanel>
+                        <TextBlock Text="{Binding WillCentre}" FontSize="11" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                            <Path Data="{Binding TheirArrow}" Fill="{Binding TheirTrendBrush}" Width="9" Height="7" Margin="0,0,2,4" VerticalAlignment="Bottom"/>
+                            <TextBlock Text="{Binding TheirTrend}" FontSize="11" Foreground="{Binding TheirTrendBrush}" Margin="0,0,6,2" VerticalAlignment="Bottom"/>
+                            <TextBlock Text="{Binding TheirWill}" FontSize="15" FontWeight="Bold" Foreground="White" VerticalAlignment="Bottom"/>
+                            <TextBlock Text="{Binding TheirSides}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Highlight}" Margin="6,0,0,2" VerticalAlignment="Bottom"/>
+                        </StackPanel>
+                    </Grid>
+                    <!-- The rope: ours in the game's blue from the left, theirs in its red from the right, where they meet a dark tick; the talks' marks -->
+                    <Grid Width="{Binding TugWidth}" Height="8" Margin="0,6,0,0" HorizontalAlignment="Left">
+                        <Border Background="{DynamicResource Brush.Window.BackgroundDark}"/>
+                        <Border HorizontalAlignment="Left" Width="{Binding OurWidth}" Background="{DynamicResource Brush.Glyph.SeaPowerBlue}"/>
+                        <Border HorizontalAlignment="Right" Width="{Binding TheirWidth}" Background="{DynamicResource Brush.Glyph.SeaPowerRed}"/>
+                        <Canvas ClipToBounds="False">
+                            <Rectangle Canvas.Left="{Binding MiddleMark}" Canvas.Top="0" Width="2" Height="8" Fill="{DynamicResource Brush.Window.Header}"/>
+                            <Rectangle Canvas.Left="{Binding TalksOursMark}" Canvas.Top="-3" Width="1" Height="14" Fill="{DynamicResource Brush.Foreground.Highlight}" Opacity="0.6"/>
+                            <Rectangle Canvas.Left="{Binding TalksTheirsMark}" Canvas.Top="-3" Width="1" Height="14" Fill="{DynamicResource Brush.Foreground.Highlight}" Opacity="0.6"/>
+                        </Canvas>
+                    </Grid>
+                    <Grid Margin="0,3,0,0">
+                        <TextBlock Text="{Binding TalksText}" FontSize="10.5" Opacity="0.75" HorizontalAlignment="Left"/>
+                        <TextBlock Text="{Binding WearyText}" Visibility="{Binding WearyVisibility}" FontSize="10.5" Opacity="0.75" HorizontalAlignment="Center"/>
+                        <!-- (Rework D3) Offer terms while our terms can be offered, in the weariness' place -->
+                        <Button Style="{StaticResource GameButton}" Content="OFFER TERMS" FontSize="10.5" Padding="8,0" Height="15" HorizontalAlignment="Center"
+                                Visibility="{Binding OfferTermsVisibility}" Command="{Binding OfferTermsCommand}" ToolTip="{Binding OfferTermsTip}"/>
+                        <TextBlock Text="{Binding TalksText}" FontSize="10.5" Opacity="0.75" HorizontalAlignment="Right"/>
+                    </Grid>
+                </StackPanel>
+            </Button>
+        </Border>
+        <!-- ((M1f-3) Classic rules, no war will: the side's name in its place, with the war's day) -->
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Visibility="{Binding SideFallbackVisibility}" VerticalAlignment="Center" Margin="16,0">
+            <TextBlock Text="{Binding SideName}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding DayTitle}" FontSize="11" Margin="12,0,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- ===================== The status cards and the bell ===================== -->
+        <StackPanel x:Name="Cards" Grid.Column="2" Orientation="Horizontal">
+            <!-- At sea -->
+            <Border BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0">
+                <Button Style="{StaticResource BarButton}" Command="{Binding AtSeaCommand}" ToolTip="{Binding AtSeaTip}" Width="{Binding StatusCardWidth}">
+                    <StackPanel Margin="9,8" VerticalAlignment="Center">
+                        <TextBlock Text="AT SEA" Style="{StaticResource CardKey}"/>
+                        <TextBlock Text="{Binding AtSeaGroups}" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Style="{StaticResource CardSub}"><Run Text="groups · "/><Run Text="{Binding AtSeaAir}"/><Run Text=" air"/></TextBlock>
+                    </StackPanel>
+                </Button>
+            </Border>
+            <!-- Supply (tinted red under half) -->
+            <Border BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0" Background="{Binding SupplyBack}">
+                <Grid>
+                    <Button Style="{StaticResource BarButton}" Command="{Binding SupplyCommand}" ToolTip="{Binding SupplyTip}" Width="{Binding StatusCardWidth}">
+                        <StackPanel Margin="9,8" VerticalAlignment="Center">
+                            <TextBlock Text="SUPPLY" Style="{StaticResource CardKey}"/>
+                            <TextBlock Text="{Binding SupplyValue}" FontSize="16" FontWeight="Bold" Foreground="{Binding SupplyInk}"/>
+                            <TextBlock Text="lanes" Style="{StaticResource CardSub}"/>
+                        </StackPanel>
+                    </Button>
+                    <Border Height="2" VerticalAlignment="Bottom" Background="{Binding SupplyEdge}" IsHitTestVisible="False"/>
+                </Grid>
+            </Border>
+            <!-- (Rework I1c, round I-12) The land war: our pockets (red), the enemy's attacks on our line, else the fronts in contact; opens the
+                 Fronts panel. Only with a land war. -->
+            <Border BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0" Background="{Binding FrontsBack}" Visibility="{Binding FrontsCardVisibility}">
+                <Grid>
+                    <Button Style="{StaticResource BarButton}" Command="{Binding FrontsCommand}" ToolTip="{Binding FrontsTip}" Width="{Binding StatusCardWidth}">
+                        <StackPanel Margin="9,8" VerticalAlignment="Center">
+                            <TextBlock Text="FRONTS" Style="{StaticResource CardKey}"/>
+                            <TextBlock Text="{Binding FrontsValue}" FontSize="16" FontWeight="Bold" Foreground="{Binding FrontsInk}"/>
+                            <TextBlock Text="{Binding FrontsSub}" Style="{StaticResource CardSub}"/>
+                        </StackPanel>
+                    </Button>
+                    <Border Height="2" VerticalAlignment="Bottom" Background="{Binding FrontsEdge}" IsHitTestVisible="False"/>
+                </Grid>
+            </Border>
+            <!-- The sector (Career) or the command: red with raids inbound or a base threatened -->
+            <Border BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0" Background="{Binding SectorBack}">
+                <Grid>
+                    <Button Style="{StaticResource BarButton}" Command="{Binding SectorCommand}" ToolTip="{Binding SectorTip}" Width="{Binding StatusCardWidth}">
+                        <StackPanel Margin="9,8" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding SectorTitle}" Style="{StaticResource CardKey}"/>
+                            <TextBlock Text="{Binding SectorValue}" FontSize="16" FontWeight="Bold" Foreground="{Binding SectorInk}"/>
+                            <TextBlock Text="{Binding SectorSub}" Style="{StaticResource CardSub}"/>
+                        </StackPanel>
+                    </Button>
+                    <Border Height="2" VerticalAlignment="Bottom" Background="{Binding SectorEdge}" IsHitTestVisible="False"/>
+                </Grid>
+            </Border>
+            <!-- The shipyard's points (greyed with the rank that opens it) -->
+            <Border BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0">
+                <Button Style="{StaticResource BarButton}" Command="{Binding YardCommand}" ToolTip="{Binding YardTip}" Width="{Binding StatusCardWidth}">
+                    <StackPanel Margin="9,8" VerticalAlignment="Center" Opacity="{Binding YardOpacity}">
+                        <TextBlock Text="YARD" Style="{StaticResource CardKey}"/>
+                        <TextBlock Text="{Binding YardValue}" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                        <TextBlock Text="{Binding YardUnit}" Style="{StaticResource CardSub}"/>
+                    </StackPanel>
+                </Button>
+            </Border>
+            <!-- The Messages bell and its count (the strategy strip's own: red with an alert unread) -->
+            <Border BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0">
+                <Button Style="{StaticResource BarButton}" Command="{Binding BellCommand}" ToolTip="Messages: everything that happened, by category" Width="44">
+                    <Grid>
+                        <Path Data="M 9,2 Q 4,2 4,8 L 4,12 L 2,14 L 16,14 L 14,12 L 14,8 Q 14,2 9,2 Z M 7,15 Q 9,18 11,15 Z"
+                              Fill="{DynamicResource Brush.Foreground.Normal}" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <Border DataContext="{Binding Messages}" Visibility="{Binding UnreadVisibility}" Background="{Binding UnreadBrush}" Padding="4,0" MinWidth="15" Height="15"
+                                HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,5,0" IsHitTestVisible="False">
+                            <TextBlock Text="{Binding Unread}" FontSize="10" FontWeight="Bold" Foreground="#FF1E1F22" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </Button>
+            </Border>
+        </StackPanel>
+
+        <!-- ===================== FAST-FORWARD (Rework E2), beside the game's time controls ===================== -->
+        <!-- (Its menu: FastForwardMenu.xaml. (Rework M1g-3) The game's button look and its own fast-forward triangles: one control with its clock.) -->
+        <Button x:Name="FastForwardButton" Grid.Column="4" Style="{StaticResource GameButton}" Command="{Binding FastForwardCommand}" Width="{Binding FastForwardButtonWidth}" Height="40"
+                Margin="8,0" Padding="10,0" VerticalAlignment="Center"
+                ToolTip="Fast-forward: run the campaign on, as fast as it can go, until something needs you, until a date, or until an operation is ready">
+            <StackPanel Orientation="Horizontal">
+                <Path Data="M 0 0 L 6 6 L 0 12 L 0 0 M 6 0 L 12 6 L 6 12 L 6 0 M 12 0 L 18 6 L 12 12 L 12 0" Width="18" Height="12" VerticalAlignment="Center"
+                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"/>
+                <TextBlock Text="FAST-FORWARD" FontSize="12" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="{Binding FastForwardWordVisibility}"/>
+                <Path Data="M 0,0 L 7,0 L 3.5,4 Z" Width="7" Height="4" Margin="7,1,0,0" VerticalAlignment="Center"
+                      Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"/>
+            </StackPanel>
+        </Button>
+
+        <!-- The game's own time controls sit here, over the strip's right end (its date and time the only clock) -->
+        <Border Grid.Column="5" Width="{Binding TimeRoom}" IsHitTestVisible="False"/>
+    </Grid>
+
+    <!-- ===================== The FLASH line: the one urgent thing, folded away when nothing is (beside the left strip, 56) ===================== -->
+    <Button Grid.Row="1" Style="{StaticResource BarButton}" Command="{Binding FlashCommand}" Visibility="{Binding FlashVisibility}" Margin="56,0,0,0"
+            HorizontalAlignment="Stretch" VerticalAlignment="Top" ToolTip="The most urgent alert now. Click: show it on the map.">
+        <Border Height="26" Background="{DynamicResource Brush.Window.BackgroundDark}" Opacity="0.97" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,0,1" Padding="10,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="{DynamicResource Brush.Glyph.SeaPowerRed}" Padding="8,2" VerticalAlignment="Center">
+                        <TextBlock Text="FLASH" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                    </Border>
+                    <TextBlock Text="{Binding FlashText}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center" Margin="10,0,0,0"
+                               TextTrimming="CharacterEllipsis" MaxWidth="1100"/>
+                    <TextBlock Text="{Binding FlashMore}" FontSize="12" Opacity="0.75" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </StackPanel>
+                <TextBlock Text="click: show on the map" FontSize="12" Opacity="0.75" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Button>
+
+    <!-- ===================== The PAUSED line (a clock stopped must always show a warning and its reason to the player): the FLASH
+         line's twin under it, while the campaign itself has paused the clock, with why; gone once the clock runs, and never for the player's
+         own pause. Its tag in the mod's orange; a click shows where, when it has a place. ===================== -->
+    <Button Grid.Row="2" Style="{StaticResource BarButton}" Command="{Binding PausedCommand}" Visibility="{Binding PausedVisibility}" Margin="56,0,0,0"
+            HorizontalAlignment="Stretch" VerticalAlignment="Top" ToolTip="{Binding PausedTip}">
+        <Border Height="26" Background="{DynamicResource Brush.Window.BackgroundDark}" Opacity="0.97" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,0,1" Padding="10,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Background="#FFF0A030" Padding="8,2" VerticalAlignment="Center">
+                        <TextBlock Text="PAUSED" FontSize="12" FontWeight="Bold" Foreground="#FF1B1D21"/>
+                    </Border>
+                    <TextBlock Text="{Binding PausedText}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center" Margin="10,0,0,0"
+                               TextTrimming="CharacterEllipsis" MaxWidth="1100"/>
+                </StackPanel>
+                <TextBlock Text="{Binding PausedHint}" FontSize="12" Opacity="0.75" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+    </Button>
+
+    <!-- ===================== The LESSON line (tutorial lessons): a click the lessons refuse, its one
+         line ("The Shipyard opens in lesson 11, The yard. Now: ..."), the PAUSED line's twin under it in place of the game's alert; its tag the
+         orange of the lesson card's edge with dark text. Nothing to click; gone after a few seconds (UI/Lessons/LessonLine). ===================== -->
+    <Border Grid.Row="3" Visibility="{Binding LessonVisibility}" Margin="56,0,0,0" HorizontalAlignment="Stretch" VerticalAlignment="Top"
+            Height="26" Background="{DynamicResource Brush.Window.BackgroundDark}" Opacity="0.97" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,0,1" Padding="10,0">
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Border Background="#FFF0A030" Padding="8,2" VerticalAlignment="Center">
+                <TextBlock Text="LESSON" FontSize="12" FontWeight="Bold" Foreground="#FF1B1D21"/>
+            </Border>
+            <TextBlock Text="{Binding LessonText}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center" Margin="10,0,0,0"
+                       TextTrimming="CharacterEllipsis" MaxWidth="1100"/>
+        </StackPanel>
+    </Border>
+</Grid>

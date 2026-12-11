@@ -1,0 +1,183 @@
+<!-- (Rework I1c) The corps card, in the DETAILS panel's frame and style
+     (TaskForceDetails.xaml: the game's window docked bottom-right, its header, its grey labels and white values, the game's orange for a
+     section): the corps' counter (its APP-6 frame and symbol, the count in the dark box beside it), its name and line; four figures in the
+     game's dark boxes; the lead; the last 72 h of strength (green) and organisation (light blue); its divisions (frame and symbol, name and
+     line, posture as a chip, strength and organisation as bars, supply); the front's last 24 h; Show. Bound to CorpsCardViewModel. Buttons
+     not focusable, no fixed heights on text (the game's template clipped it). -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}"
+      Margin="10" Width="540">
+    <StackPanel>
+        <TextBlock Text="This corps has no division on this front now." Visibility="{Binding GoneVisibility}" FontSize="12" FontStyle="Italic" Foreground="#FF9AA0A6" Margin="0,4"/>
+
+        <StackPanel Visibility="{Binding BodyVisibility}">
+            <!-- The header: the counter (two frames stacked behind it, the formation's look), the name and its line -->
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Canvas Grid.Column="0" Width="74" Height="44" Margin="4,0,12,0" VerticalAlignment="Center">
+                    <TextBlock Canvas.Left="6" Canvas.Top="-2" Width="40" TextAlignment="Center" Text="{Binding Mark}" FontSize="9" FontWeight="Bold" Foreground="White"/>
+                    <Rectangle Canvas.Left="0" Canvas.Top="10" Width="44" Height="28" Fill="#FF56A9C4" Stroke="Black" StrokeThickness="1"/>
+                    <Rectangle Canvas.Left="2" Canvas.Top="12" Width="44" Height="28" Fill="#FF6CC5E2" Stroke="Black" StrokeThickness="1"/>
+                    <Rectangle Canvas.Left="4" Canvas.Top="14" Width="44" Height="28" Fill="{Binding FrameFill}" Stroke="Black" StrokeThickness="1.5"/>
+                    <!-- (The symbols are drawn in the frame's 22 x 13 inside, as on the map: FrontLayer.SymbolOf) -->
+                    <Viewbox Canvas.Left="6" Canvas.Top="16" Width="40" Height="24" Stretch="Fill">
+                        <Grid Width="22" Height="13">
+                            <Path Data="{Binding Symbol}" Stretch="None" Stroke="Black" StrokeThickness="0.8"/>
+                        </Grid>
+                    </Viewbox>
+                    <Border Canvas.Left="48" Canvas.Top="14" Width="22" Height="28" Background="#FF15171A" BorderBrush="Black" BorderThickness="1.5">
+                        <TextBlock Text="{Binding Count}" FontSize="16" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Canvas>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Name}" FontSize="20" Foreground="White" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Line}" FontSize="12" Foreground="#FF9EA3A8" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                    <TextBlock Text="{Binding CutOffText}" Visibility="{Binding CutOffVisibility}" FontSize="12" FontWeight="Bold" Foreground="#FFFFD75E" Margin="0,3,0,0"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- The four figures -->
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="4"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="4"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="4"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="8,6">
+                    <StackPanel>
+                        <TextBlock Text="DIVISIONS" FontSize="10" Foreground="#FF9EA3A8"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock Text="{Binding DivisionsValue}" FontSize="18" Foreground="White"/>
+                            <TextBlock Text="{Binding OnLineText}" FontSize="11" Foreground="#FF9EA3A8" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="8,6">
+                    <StackPanel>
+                        <TextBlock Text="FRONT" FontSize="10" Foreground="#FF9EA3A8"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock Text="{Binding FrontValue}" FontSize="18" Foreground="White"/>
+                            <TextBlock Text="cells" FontSize="11" Foreground="#FF9EA3A8" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="4" Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="8,6">
+                    <StackPanel>
+                        <TextBlock Text="STRENGTH" FontSize="10" Foreground="#FF9EA3A8"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock Text="{Binding StrengthValue}" FontSize="18" Foreground="White"/>
+                            <TextBlock Text="{Binding StrengthChange}" FontSize="11" Foreground="{Binding StrengthChangeInk}" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="6" Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="8,6">
+                    <StackPanel>
+                        <TextBlock Text="SUPPLY" FontSize="10" Foreground="#FF9EA3A8"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
+                            <TextBlock Text="{Binding SupplyValue}" FontSize="18" Foreground="White"/>
+                            <TextBlock Text="{Binding SupplyChange}" FontSize="11" Foreground="{Binding SupplyChangeInk}" VerticalAlignment="Bottom" Margin="5,0,0,2"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <TextBlock Text="{Binding Lead}" FontSize="12.5" Foreground="#FFCFD0CC" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+            <!-- The last 72 h -->
+            <Grid Margin="0,0,0,6">
+                <TextBlock Text="LAST 72 HOURS" FontSize="10" FontWeight="Bold" Foreground="#FFF0A030"/>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Border Width="12" Height="2" Background="#FF86CF6C" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <TextBlock Text="strength" FontSize="10" Foreground="#FF9EA3A8" Margin="0,0,10,0"/>
+                    <Border Width="12" Height="2" Background="#FFBFE6FF" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                    <TextBlock Text="organisation" FontSize="10" Foreground="#FF9EA3A8"/>
+                </StackPanel>
+            </Grid>
+            <Border Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="10,8" Margin="0,0,0,4" Visibility="{Binding TrendVisibility}">
+                <Grid Width="480" Height="56" HorizontalAlignment="Left">
+                    <Border Height="1" VerticalAlignment="Top" Background="#FF3A3E43"/>
+                    <Border Height="1" VerticalAlignment="Center" Background="#FF3A3E43"/>
+                    <Border Height="1" VerticalAlignment="Bottom" Background="#FF3A3E43"/>
+                    <Path Data="{Binding OrganisationTrend}" Stroke="#FFBFE6FF" StrokeThickness="1.6" StrokeLineJoin="Round"/>
+                    <Path Data="{Binding StrengthTrend}" Stroke="#FF86CF6C" StrokeThickness="1.6" StrokeLineJoin="Round"/>
+                </Grid>
+            </Border>
+            <TextBlock Text="{Binding TrendNote}" FontSize="10.5" Foreground="#FF7D8287" Margin="0,0,0,10"/>
+
+            <!-- The divisions -->
+            <Grid Margin="0,0,0,5">
+                <TextBlock Text="DIVISIONS" FontSize="10" FontWeight="Bold" Foreground="#FFF0A030"/>
+                <TextBlock Text="STR · ORG · SUPPLY IN %" FontSize="10" Foreground="#FF6C7176" HorizontalAlignment="Right"/>
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Rows}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="#FF34373C" BorderThickness="0,1,0,0" Padding="0,5">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="34"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="96"/>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="80"/>
+                                    <ColumnDefinition Width="34"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid Grid.Column="0" Width="26" Height="17" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <Rectangle Fill="#FF80E0FF" Stroke="Black" StrokeThickness="1"/>
+                                    <Viewbox Stretch="Fill" Margin="1.5">
+                                        <Grid Width="22" Height="13">
+                                            <Path Data="{Binding Symbol}" Stretch="None" Stroke="Black" StrokeThickness="1"/>
+                                        </Grid>
+                                    </Viewbox>
+                                </Grid>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,6,0">
+                                    <TextBlock Text="{Binding Name}" FontSize="12.5" Foreground="#FFEEEDE9" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Detail}" FontSize="10.5" Foreground="#FF9EA3A8" TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                                <Border Grid.Column="2" Background="{Binding PostureBack}" Padding="6,3" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Posture}" FontSize="9.5" FontWeight="Bold" Foreground="{Binding PostureInk}"/>
+                                </Border>
+                                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Grid Width="46" Height="5" VerticalAlignment="Center">
+                                        <Border Background="#FF17191B"/>
+                                        <Border Width="{Binding StrengthWidth}" Background="{Binding StrengthFill}" HorizontalAlignment="Left"/>
+                                    </Grid>
+                                    <TextBlock Text="{Binding StrengthText}" FontSize="11.5" Width="28" TextAlignment="Right"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Grid Width="46" Height="5" VerticalAlignment="Center">
+                                        <Border Background="#FF17191B"/>
+                                        <Border Width="{Binding OrganisationWidth}" Background="{Binding OrganisationFill}" HorizontalAlignment="Left"/>
+                                    </Grid>
+                                    <TextBlock Text="{Binding OrganisationText}" FontSize="11.5" Width="28" TextAlignment="Right"/>
+                                </StackPanel>
+                                <TextBlock Grid.Column="5" Text="{Binding SupplyText}" FontSize="11.5" Foreground="{Binding SupplyInk}" TextAlignment="Right" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- The front's last 24 h; Show -->
+            <Border BorderBrush="#FF3A3E43" BorderThickness="0,1,0,0" Padding="0,8,0,0" Margin="0,6,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="{Binding Recent}" FontSize="11.5" Foreground="#FF9EA3A8" TextWrapping="Wrap" Margin="0,0,10,0"/>
+                    <Button Grid.Column="1" Focusable="False" Content="Show" MinHeight="26" Padding="10,2" VerticalAlignment="Top" Command="{Binding ShowCommand}"
+                            ToolTip="Centre the map on the corps; its cells of front are ticked on the map while this card is open"/>
+                </Grid>
+            </Border>
+        </StackPanel>
+    </StackPanel>
+</Grid>

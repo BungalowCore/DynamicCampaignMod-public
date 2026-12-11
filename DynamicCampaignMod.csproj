@@ -1,0 +1,99 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>DynamicCampaignMod</AssemblyName>
+    <RootNamespace>DynamicCampaignMod</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <!-- The mod's version, written for the code into BuildInfo.Version (WriteBuildInfo below; Plugin.Version). -->
+    <Version>1.0.5</Version>
+    <!-- Line numbers in players' stack traces (0.22): the portable PDB inside the DLL. -->
+    <DebugType>embedded</DebugType>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- Game DLLs reference slightly newer System.* facades than netstandard2.1; harmless at runtime. -->
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+
+    <!-- Override from the command line if your install lives elsewhere:
+         dotnet build -p:SeaPowerDir="D:\Games\Sea Power" -->
+    <SeaPowerDir Condition="'$(SeaPowerDir)' == ''">F:\SteamLibrary\steamapps\common\Sea Power</SeaPowerDir>
+    <ManagedDir>$(SeaPowerDir)\Sea Power_Data\Managed</ManagedDir>
+    <!-- The Anchor Chain library the plugin is built against: Anchor Chain's own Workshop item if subscribed, else the copy the
+         mod loader Keel ships unchanged (Workshop item 3835527459, lib\AnchorChain.keel.bin). -->
+    <AnchorChainDll Condition="'$(AnchorChainDll)' == ''">$(SeaPowerDir)\..\..\workshop\content\1286220\3380210757\AnchorChain.dll</AnchorChainDll>
+    <AnchorChainDll Condition="!Exists('$(AnchorChainDll)')">$(SeaPowerDir)\..\..\workshop\content\1286220\3835527459\lib\AnchorChain.keel.bin</AnchorChainDll>
+    <!-- The in-game Mod Manager treats this StreamingAssets folder as the mod. -->
+    <ModDir>$(SeaPowerDir)\Sea Power_Data\StreamingAssets\Dynamic Campaign Mod</ModDir>
+  </PropertyGroup>
+
+  <!-- The developer tools (the F7 test menu, the Battle AI tests in Options, the map's timing overlay, the devtools file's
+       "classic battle ai" line, timing lines in the log): on in a Debug build (dotnet build -c Debug), off in Release. Otherwise
+       the same mod: one assembly, plugin GUID, mod folder and saves folder. BuildInfo.DevTools below; README "Developer tools". -->
+  <PropertyGroup>
+    <DevTools Condition="'$(Configuration)' == 'Debug'">true</DevTools>
+    <DevTools Condition="'$(DevTools)' != 'true'">false</DevTools>
+  </PropertyGroup>
+
+  <!-- Game, Unity and loader assemblies: compile against them, never ship them. -->
+  <ItemGroup>
+    <Reference Include="$(ManagedDir)\Seapower-Scripts.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.CoreModule.dll" Private="false" />
+    <!-- (Rework F4b) A commander's portrait read from mod/portraits: ImageConversion.LoadImage (UI/Kit/UnitImages.Portrait). -->
+    <Reference Include="$(ManagedDir)\UnityEngine.ImageConversionModule.dll" Private="false" />
+    <!-- (0.26, battle viewer) The game's UI sounds: AudioSource, AudioMixer (UI/Viewer/ViewerSounds). -->
+    <Reference Include="$(ManagedDir)\UnityEngine.AudioModule.dll" Private="false" />
+    <!-- (Allied battle AI, package 4) A gun's round's hit, RaycastHit, read by Patches/AlliedKillPatch (Projectile.ProcessCollision). -->
+    <Reference Include="$(ManagedDir)\UnityEngine.PhysicsModule.dll" Private="false" />
+    <!-- IniHandler.readValue has overloads for particle curves; the compiler needs the type to pick one. -->
+    <Reference Include="$(ManagedDir)\UnityEngine.ParticleSystemModule.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Unity.Mathematics.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Unity.Entities.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\UniRx.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Newtonsoft.Json.dll" Private="false" />
+    <Reference Include="$(ManagedDir)\Noesis.NoesisGUI.dll" Private="false" />
+    <Reference Include="$(SeaPowerDir)\BepInEx\core\BepInEx.dll" Private="false" />
+    <Reference Include="$(SeaPowerDir)\BepInEx\core\0Harmony.dll" Private="false" />
+    <Reference Include="$(AnchorChainDll)" Private="false" />
+  </ItemGroup>
+
+  <!-- Everything under mod\ (_info.ini) is copied into the mod folder as-is. -->
+  <ItemGroup>
+    <ModFile Include="mod\**" />
+  </ItemGroup>
+
+  <!-- Views (Noesis XAML) are embedded next to their view models and parsed at runtime (UI/Kit/XamlLoader). -->
+  <ItemGroup>
+    <EmbeddedResource Include="src\UI\**\*.xaml" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- Tools and tests are separate projects: keep their sources and build output out of the mod. -->
+  <ItemGroup>
+    <Compile Remove="tools\**;tests\**" />
+    <None Remove="tools\**;tests\**" />
+  </ItemGroup>
+
+  <!-- The version as a constant for the code (the [ACPlugin] attribute needs a constant): one place for it, <Version>. -->
+  <Target Name="WriteBuildInfo" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <BuildInfoFile>$(IntermediateOutputPath)BuildInfo.g.cs</BuildInfoFile>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(BuildInfoFile)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="namespace DynamicCampaignMod { internal static class BuildInfo { public const string Version = &quot;$(Version)&quot;%3B public const bool DevTools = $(DevTools)%3B } }" />
+    <ItemGroup>
+      <Compile Include="$(BuildInfoFile)" />
+      <FileWrites Include="$(BuildInfoFile)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="DeployToGame" AfterTargets="Build" Condition="Exists('$(SeaPowerDir)')">
+    <MakeDir Directories="$(ModDir)" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(ModDir)" />
+    <Copy SourceFiles="@(ModFile)" DestinationFolder="$(ModDir)\%(RecursiveDir)" />
+    <Message Importance="high" Text="Deployed to $(ModDir)" />
+  </Target>
+
+</Project>

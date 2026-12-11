@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tables (mockup 2)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Design page: the editor's Tables window for 1.1.0. Three parts in one list: this campaign's own tables
+   (white rows), the mod's tables and the rule numbers (grey rows: the same for every campaign; a change is saved in this campaign
+   only, marked with a dot, and can be given back). The page behind is the editor, dimmed. Nothing is saved. */
+:root{--back:#2b2d31;--contrast:#242629;--header:#1e1f22;--lines:#3f4147;--button:#393d40;--ink:#949aa1;--white:#d7d7d7;--sand:#d5a876;--red:#c04a3c;--green:#63b970;--orange:#f0a030;--ours:#277dcd;--theirs:#d35b55}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;color:var(--ink);font:13px/1.35 Roboto,"Segoe UI",Arial,sans-serif;overflow:hidden}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+#dim{position:absolute;inset:0;background:rgba(8,10,14,.62)}
+#win{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1400px,calc(100% - 80px));height:min(840px,calc(100% - 60px));background:var(--back);border:1px solid var(--header);box-shadow:0 12px 48px rgba(0,0,0,.6);display:flex;flex-direction:column}
+header{height:30px;background:var(--header);display:flex;align-items:center;padding:0 10px;color:var(--white);font-size:13px;flex:none}
+header span{flex:1} header small{color:var(--ink);margin-right:14px}
+header button{background:none;border:0;color:var(--ink);cursor:pointer;font-size:13px}
+#cols{flex:1;display:grid;grid-template-columns:290px minmax(0,1fr);min-height:0}
+#list{border-right:1px solid var(--header);overflow:auto;padding:0 0 12px}
+::-webkit-scrollbar{width:9px;height:9px} ::-webkit-scrollbar-thumb{background:var(--lines)}
+.part{position:sticky;top:0;background:var(--header);padding:8px 12px 7px;z-index:1;border-top:1px solid var(--back)}
+.part b{display:block;font-weight:400;font-size:12px;letter-spacing:.07em;color:var(--white)}
+.part small{display:block;font-size:11px;line-height:1.3;margin-top:2px}
+h4{font-size:11px;font-weight:400;letter-spacing:.06em;margin:10px 12px 4px;color:var(--ink);text-transform:uppercase}
+.row{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer;color:var(--white);border-left:2px solid transparent}
+.row:hover{background:var(--button)} .row.sel{background:var(--button);border-left-color:var(--orange)}
+.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{margin-left:auto;color:var(--ink);font-size:11px;white-space:nowrap}
+.row small.own{color:var(--orange)}
+.row.later{color:var(--ink);cursor:default} .row.later:hover{background:none}
+#mid{display:flex;flex-direction:column;min-width:0;min-height:0;padding:12px 16px 12px}
+#what{display:flex;align-items:baseline;gap:12px;margin-bottom:2px}
+#what b{font-size:19px;font-weight:400;color:var(--white)}
+#what i{font-style:normal;font-size:11px;letter-spacing:.06em;padding:1px 7px;border:1px solid var(--lines)}
+#where{font-size:12px;margin-bottom:10px;max-width:1020px;line-height:1.45}
+#where em{font-style:normal;color:var(--sand)}
+#tools{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+#tools input{width:260px}
+#tabs{display:flex;gap:2px;margin-right:auto}
+#tabs button,#only{height:28px;padding:0 14px;background:var(--contrast);border:0;border-bottom:2px solid transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:12px}
+#tabs button.on,#only.on{color:var(--orange);border-bottom-color:var(--orange);background:var(--button)}
+#only{letter-spacing:.05em}
+input,select{font:inherit;color:var(--white);background:var(--contrast);border:1px solid var(--lines);outline:0;padding:4px 6px;user-select:text;width:100%}
+input:focus,select:focus{border-color:var(--red)}
+#grid{flex:1;overflow:auto;border:1px solid var(--header);background:var(--contrast);min-height:0}
+table{border-collapse:collapse;width:100%}
+th{position:sticky;top:0;background:var(--header);color:var(--ink);font-weight:400;font-size:11px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:7px 8px;cursor:pointer;white-space:nowrap;z-index:1}
+th.sorted{color:var(--orange)}
+td{padding:2px 4px;border-bottom:1px solid var(--back);vertical-align:middle;color:var(--white)}
+td input,td select{border-color:transparent;background:none;padding:5px 6px}
+td input:hover,td select:hover{border-color:var(--lines)}
+td.num{width:150px} td.num input{text-align:right}
+td.num small,td.txt small{display:block;color:var(--ink);font-size:11px;padding:0 6px 3px;text-align:right}
+td.txt small{text-align:left}
+td.unit{min-width:260px} td.unit small{display:block;color:var(--ink);font-size:11px;padding:0 6px 3px}
+td.x{width:34px;text-align:center} td.x button{background:none;border:0;color:var(--ink);cursor:pointer;font-size:14px} td.x button:hover{color:var(--red)}
+td.dot{width:18px;padding:0 0 0 8px;color:var(--orange);font-size:10px}
+tr:hover td{background:#2a2c30}
+tr.mod td, tr.mod td input, tr.mod td select, tr.mod .chip{color:var(--ink)}
+tr.mod td.lab{color:var(--ink)}
+td.lab{padding:6px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:4px;padding:3px 4px}
+.chip{background:var(--back);border:1px solid var(--lines);padding:1px 7px;font-size:11.500px;color:var(--white);white-space:nowrap}
+.chip.add{color:var(--ink);cursor:pointer;border-style:dashed}
+#bar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;min-height:30px;flex:none}
+#bar span.count{margin-right:auto}
+#bar .key{display:flex;align-items:center;gap:6px;margin-right:14px}
+#bar .key i{font-style:normal;color:var(--orange);font-size:10px}
+.btn{height:30px;padding:0 14px;background:var(--button);border:0;color:var(--ink);font:inherit;font-size:12px;letter-spacing:.05em;cursor:pointer}
+.btn:hover{background:var(--red);color:var(--white)}
+#later{flex:1;display:none;align-items:center;justify-content:center;border:1px dashed var(--lines);font-size:13px}
+#mockTag{position:absolute;left:14px;bottom:10px;font-size:10px;letter-spacing:.08em;color:var(--orange);border:1px solid var(--orange);padding:2px 7px;background:rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<iframe src="index.html" title="The editor behind"></iframe>
+<div id="dim"></div>
+<div id="win">
+  <header><span>Tables</span><small id="total"></small><button title="Esc">X</button></header>
+  <div id="cols">
+    <div id="list"></div>
+    <div id="mid">
+      <div id="what"><b id="title"></b><i id="kind"></i></div>
+      <div id="where"></div>
+      <div id="tools"><div id="tabs"></div><button id="only">ONLY WHAT THIS CAMPAIGN CHANGES</button><input id="filter" placeholder="Find in this table"></div>
+      <div id="grid"></div>
+      <div id="later"></div>
+      <div id="bar"><span class="count" id="count"></span><span class="key" id="key"><i>●</i> changed by this campaign</span><button class="btn" id="add">+ ADD A ROW</button></div>
+    </div>
+  </div>
+</div>
+<div id="mockTag">MOCKUP 2 · REAL DATA · NOTHING IS SAVED</div>
+
+<script src="data/units.js"></script>
+<script>
+'use strict';
+// Each table: where its rows come from, its columns, and one line on what the game does with it. part: 'own' (this campaign's own
+// table), 'mod' (a table of the mod's) or 'rule' (rule numbers). In 'mod' and 'rule' tables every row is the mod's (grey) until this
+// campaign changes it (white, a dot, the mod's value under it, ↺ gives it back).
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const UNIT = Object.fromEntries((window.DCM_UNITS || []).map(u => [u.id, u]));
+let C = null, tables = [], at = 0, side = 0, sort = null, find = '', only = false;
+const baseName = id => (C.bases.find(b => b.id === String(id).trim()) || { name: id }).name;
+const bases = text => String(text || '').split(',').map(s => s.trim()).filter(Boolean);
+// The war-will numbers: their plain names and the mod's own values (CampaignDefinition's WarWillDefinition).
+const WILL = [['start', 'War will at the start', 1000], ['keyBase', 'A key base lost', 50], ['majorBase', 'A major base lost', 20], ['minorBase', 'A minor base lost', 6],
+  ['keyRetaken', 'A key base retaken', 25], ['majorRetaken', 'A major base retaken', 10], ['minorRetaken', 'A minor base retaken', 3],
+  ['carrier', 'A carrier lost', 20], ['capitalShip', 'A capital ship lost', 8], ['warship', 'A warship lost', 0.5], ['nuclearSubmarine', 'A nuclear submarine lost', 1], ['submarine', 'A submarine lost', 0.5],
+  ['aircraftPerPoint', 'Aircraft lost for one point', 10], ['convoy', 'A convoy lost', 3], ['convoyLostShare', 'Share of a convoy sunk that counts it lost', 0.5],
+  ['operation', 'An operation failed', 5], ['operationHandedFailed', 'A handed-down operation failed', 1], ['aiLanding', 'An enemy landing ashore', 15], ['lanePerDay', 'A sea lane cut, a day', 3], ['airliner', 'An airliner shot down', 8],
+  ['wearinessPerDay', 'Weariness a day', 2], ['behindBy', 'Behind by this much…', 15], ['behindFactor', '…weariness is multiplied by', 1.5], ['messageAt', 'A message from this loss on', 3],
+  ['pressureAt', 'Pressure to talk at', 100], ['talksAt', 'Talks at', 25], ['termsLead', 'Lead needed for terms', 10], ['offerEveryDays', 'An offer every (days)', 3], ['switchHours', 'Hours to change the answer', 12]];
+// The navies (mod/commanders/navies.json) and how their flights are called today (Core/Sim/Callsigns).
+const NAVIES = [['US Navy', 'US'], ['JMSDF', 'Japan'], ['Royal Australian Navy', 'Australia'], ['Royal Navy', 'UK'], ['Royal Canadian Navy', 'Canada'], ['Bundesmarine', 'Germany'], ['Royal Norwegian Navy', 'Norway'],
+  ['Royal Netherlands Navy', 'Netherlands'], ['French Navy', 'France'], ['Italian Navy', 'Italy'], ['ROK Navy', 'South_Korea'], ['ROC Navy', 'RoC'], ['Soviet Navy', 'Soviet'], ['PLA Navy', 'China'], ['Volksmarine', 'DDR'], ['Polish Navy', 'Poland']];
+const WESTERN = ['US', 'Japan', 'Australia', 'UK', 'Canada'], NAMES = ['Eagle', 'Viper', 'Hawk', 'Falcon', 'Cobra', 'Raven', 'Tiger', 'Wolf', 'Lancer', 'Ghost', 'Jester', 'Bulldog'];
+const modRow = o => Object.assign(o, { _state: 'mod', _was: {} });
+
+window.DCM_LOADED = data => {
+  C = data.campaign;
+  const T = (part, group, name, where, cols, rows, more) => tables.push(Object.assign({ part, group, name, where, cols, rows }, more));
+  const later = (part, group, name, step) => tables.push({ part, group, name, later: step, rows: () => [] });
+  const col = (key, label, type, more) => Object.assign({ key, label, type: type || 'text' }, more);
+  const map = (key, make) => () => C['_' + key] || (C['_' + key] = make());
+  const sides = C.sides.map(s => s.id), nations = [...new Set(C.sides.flatMap(s => s.nations))];
+
+  // ======== THIS CAMPAIGN ========
+  T('own', 'Career and renown', 'Ranks', 'The ranks a player climbs by renown, lowest first. A rank opens the classes of its number in "What can be bought".',
+    [col('name', 'Rank'), col('renown', 'Renown needed', 'num')], () => C.ranks[sides[side]], { bySide: true });
+  T('own', 'Career and renown', 'Career starts', 'The commands a Career can begin with. Its place is set on the globe; its first order is written in Texts.',
+    [col('name', 'Name'), col('nations', 'Nations', 'chips'), col('kind', 'Command', 'pick', { options: ['tf', 'sub', 'air'] }), col('difficulty', 'Difficulty', 'pick', { options: ['easy', 'medium', 'hard'] }), col('place', 'Starts at', 'text')],
+    () => ((C.careerStarts || {}).starts || []).map(s => Object.assign(s, { place: s.base ? baseName(s.base) : `${s.lat}°, ${s.lon}°` })));
+  T('own', 'Yards and prices', 'What can be bought', 'The classes a side can buy, from which rank on, and how many. A class not listed here cannot be bought.',
+    [col('unit', 'Class', 'unit'), col('side', 'Side', 'pick', { options: sides }), col('nation', 'Nation', 'pick', { options: nations }), col('tier', 'From rank', 'rank'), col('limit', 'At most', 'num'), col('pool', 'Shared pool')], () => C.catalogue);
+  T('own', 'Yards and prices', 'Prices', 'What a class costs in points. A class not listed takes the game\'s own worked-out price.',
+    [col('unit', 'Class', 'unit'), col('points', 'Points', 'num')], map('values', () => Object.entries(C.values || {}).map(([unit, points]) => ({ unit, points }))));
+  T('own', 'Yards and prices', 'Shipyards', 'Where each nation\'s ships are built and delivered.',
+    [col('nation', 'Nation', 'pick', { options: nations }), col('bases', 'Built at', 'bases')], map('yards', () => Object.entries(C.yards || {}).map(([nation, b]) => ({ nation, bases: b }))));
+  T('own', 'Yards and prices', 'Yards for one class', 'A class built somewhere else than its nation\'s yards.',
+    [col('unit', 'Class', 'unit'), col('bases', 'Built at', 'bases')], map('choices', () => Object.entries(C.yardChoices || {}).map(([unit, b]) => ({ unit, bases: b }))));
+  T('own', 'Yards and prices', 'Aircraft delivered at', 'Where each nation\'s new aircraft arrive.',
+    [col('nation', 'Nation', 'pick', { options: nations }), col('bases', 'Delivered at', 'bases')], map('air', () => Object.entries(C.aircraftYards || {}).map(([nation, b]) => ({ nation, bases: b }))));
+  T('own', 'Ships and aircraft', 'Carrier air wings', 'The squadrons a carrier class starts with.',
+    [col('ship', 'Carrier', 'unit'), col('unit', 'Aircraft', 'unit'), col('squadrons', 'Squadrons'), col('each', 'Aircraft in each', 'num')],
+    map('wings', () => Object.entries(C.airWings || {}).flatMap(([ship, w]) => Object.entries(w.aircraft || w).filter(([, v]) => v).map(([unit, v]) => ({ ship, unit, squadrons: String(v).split('|').length, each: (String(v).split('|')[0].split(',')[1] || '') })))));
+  T('own', 'Ships and aircraft', 'Wing strength at the start', 'A named carrier that starts with part of her wing only (1 is the full wing).',
+    [col('ship', 'Ship'), col('share', 'Share of the wing', 'num')], map('strength', () => Object.entries(C.startingWingStrength || {}).map(([ship, share]) => ({ ship, share }))));
+  T('own', 'Ships and aircraft', 'Stand-ins', 'A ship the game has no model for, played by another class under her own name.',
+    [col('unit', 'Played by', 'unit'), col('name', 'Her name')], map('standins', () => (C.standIns || []).map(s => ({ unit: s.split(' named ')[0], name: s.split(' named ')[1] || '' }))));
+  T('own', 'Ships and aircraft', 'Replenishment ships', 'What each replenishment class carries for the groups it meets.',
+    [col('unit', 'Class', 'unit'), col('fuelT', 'Fuel (t)', 'num'), col('ammoT', 'Ammunition (t)', 'num')], map('rep', () => Object.entries(C.replenishment || {}).map(([unit, v]) => Object.assign({ unit }, v))));
+  T('own', 'Ships and aircraft', 'Tanker aircraft', 'The fuel each tanker class gives away in the air.',
+    [col('unit', 'Class', 'unit'), col('fuelT', 'Fuel (t)', 'num')], map('tankers', () => Object.entries(C.tankers || {}).map(([unit, v]) => Object.assign({ unit }, v))));
+  T('own', 'Ships and aircraft', 'Convoy ships', 'The merchant ships, escorts and transport aircraft each nation\'s convoys and airlifts are made of.',
+    [col('nation', 'Nation', 'pick', { options: nations }), col('kind', 'Used as', 'pick', { options: ['merchants', 'escorts', 'airlifts'] }), col('unit', 'Class', 'unit')],
+    map('convoys', () => Object.entries(C.convoys || {}).flatMap(([kind, by]) => (by && typeof by === 'object' ? Object.entries(by) : []).flatMap(([nation, list]) => (Array.isArray(list) ? list : String(list || '').split(',').map(s => s.trim()).filter(Boolean)).map(unit => ({ nation, kind, unit }))))));
+  later('own', 'Ships and aircraft', 'Ship names for new hulls', 'A');
+  later('own', 'Ships and aircraft', 'Weapons a class gets later', 'A');
+  T('own', 'The land war', 'Land unit types', 'How strong each nation\'s divisions are, by type. A land unit needs a row for its nation and type.',
+    [col('nation', 'Nation'), col('type', 'Type', 'pick', { options: ['infantry', 'mechanised', 'armour', 'marines', 'airborne'] }), col('attack', 'Attack', 'num'), col('defence', 'Defence', 'num'), col('armour', 'Armour (0 to 1)', 'num'), col('organisation', 'Organisation', 'num')], () => C.divisionTemplates || []);
+  T('own', 'The land war', 'Reinforcements', 'Divisions that arrive on a front during the war.',
+    [col('name', 'From'), col('front', 'Front'), col('side', 'Side', 'pick', { options: sides }), col('nation', 'Nation'), col('types', 'Types', 'chips'), col('count', 'Divisions', 'num'), col('everyDays', 'One every (days)', 'num')], () => (C.landWar || {}).pools || []);
+  T('own', 'The land war', 'How it ends', 'What ends the war ashore for a side.',
+    [col('loser', 'Loses', 'pick', { options: sides }), col('rule', 'When', 'pick', { options: ['noLand', 'capital'] }), col('name', 'Called'), col('countries', 'Countries', 'chips')], () => (C.landWar || {}).ends || []);
+  later('own', 'The land war', 'Troops and base defences', 'A');
+  T('own', 'The war', 'The enemy\'s groups', 'How the enemy\'s admirals make up their task groups: which classes lead, which escort, how many.',
+    [col('name', 'Group'), col('side', 'Side', 'pick', { options: sides }), col('kind', 'Kind', 'pick', { options: ['capital', 'sag', 'asw', 'patrol', 'landing', 'sub'] }), col('sizeText', 'Ships'), col('missions', 'Missions', 'chips'), col('slotsText', 'Made of')],
+    () => (C.groupTemplates || []).map(g => Object.assign(g, { sizeText: (g.size || []).join(' to '), slotsText: (g.slots || []).map(s => s.role).join(', ') })), { note: 'A row opens its own form for the ships of each role.' });
+  T('own', 'The war', 'Spy ships', 'The trawlers that shadow the shipping lanes.',
+    [col('unit', 'Class', 'unit')], map('spy', () => ((C.spyShips || {}).units || []).map(unit => ({ unit }))));
+  later('own', 'The war', 'Civil ships and airliners', 'A');
+
+  // ======== THE MOD'S TABLES ========
+  T('mod', 'Nations and navies', 'Flight callsigns', 'How each navy\'s flights are called on the map and in the battle. <em>Today this is fixed in the mod: names for five navies, numbers for all the others.</em>',
+    [col('navy', 'Navy', 'label'), col('fighters', 'Flights are called', 'chips'), col('transport', 'Transport flights')],
+    map('calls', () => NAVIES.map(([navy, nation]) => modRow({ navy, fighters: WESTERN.includes(nation) ? NAMES.slice(0, 6).concat('+ 6') : ['Flight 101', 'Flight 102', '…'], transport: nation === 'US' ? 'Reach 1, 2 …' : nation === 'Soviet' ? 'Aeroflot 101, 102 …' : 'as its flights' }))), { fixed: true });
+  T('mod', 'Nations and navies', 'Nations', 'What a nation is called in reports and on the Service Record. <em>A nation the mod does not know prints its bare code today.</em>',
+    [col('code', 'Nation', 'label'), col('adjective', 'In a sentence'), col('full', 'Written out')],
+    map('nat', () => [['China', 'Chinese', 'People\'s Republic of China'], ['RoC', 'Taiwanese', 'Republic of China'], ['South_Korea', 'South Korean', 'South Korea'], ['Germany', 'West German', 'West Germany'], ['DDR', 'East German', 'East Germany']].map(([code, adjective, full]) => modRow({ code, adjective, full }))));
+  for (const name of ['Staff names and code words', 'Battle doctrines']) later('mod', 'Nations and navies', name, 'B');
+  for (const name of ['Classes by kind', 'Fuel and endurance', 'Weapons by year', 'What a loadout is for']) later('mod', 'Ships, aircraft and weapons', name, 'B');
+  for (const name of ['Battalions and their weapons', 'Base defences on sale', 'Division types']) later('mod', 'Ashore', name, 'B');
+  for (const name of ['Weather by sea', 'Orders and operations', 'The Career ladder', 'Awards: what earns them', 'The enemy\'s pace by difficulty']) later('mod', 'The war', name, 'B');
+
+  // ======== RULE NUMBERS ========
+  // (The page's campaign data is an older export; the war will shown is today's Black Sea tutorial's, the one shipped campaign
+  // whose numbers differ from the mod's.)
+  const TUTORIAL = { start: 60, keyBase: 25, majorBase: 12, minorBase: 2, keyRetaken: 12, majorRetaken: 6, minorRetaken: 1, carrier: 10, capitalShip: 5, warship: 1, nuclearSubmarine: 2, submarine: 1, aiLanding: 5, pressureAt: 35, talksAt: 12 };
+  T('rule', 'The war', 'War will', 'What each loss costs a side\'s will to fight, and when talks begin. <em>Shown: the Black Sea tutorial\'s numbers, a short war.</em>',
+    [col('label', 'What', 'label'), col('value', 'Points', 'num')],
+    map('will', () => WILL.map(([key, label, mod]) => { const mine = TUTORIAL[key]; return mine != null && mine !== mod ? { key, label, value: mine, _state: 'changed', _was: { value: mod } } : modRow({ key, label, value: mod }); })), { fixed: true });
+  T('rule', 'Battles', 'Contact ranges', 'How far away two forces meet, in nautical miles, by where they are and how the group is set to meet the enemy.',
+    [col('where', 'Where', 'label'), col('far', 'Far', 'num'), col('medium', 'Medium', 'num'), col('close', 'Close', 'num')],
+    map('rings', () => [['Open sea', 110, 80, 50], ['Near a coast', 65, 50, 40], ['A carrier group', 130, 100, 70], ['A submarine', 30, 15, 8]].map(([where, far, medium, close]) => modRow({ where, far, medium, close }))), { fixed: true });
+  T('rule', 'Battles', 'What shortens a contact range', 'The range is multiplied by each of these that applies.',
+    [col('label', 'When', 'label'), col('value', 'Multiplied by', 'num')],
+    map('short', () => [['Rain', 0.85], ['Fog', 0.6], ['A rough sea (state 6 and up)', 0.7], ['Night', 0.8], ['Radars off', 0.5], ['A submarine faster than 12 knots', 0.5]].map(([label, value]) => modRow({ label, value }))), { fixed: true });
+  for (const name of ['Who joins a battle', 'Breaking off']) later('rule', 'Battles', name, 'D');
+  for (const name of ['Shipyards: prices and build times', 'Supply and stocks', 'Sea lanes', 'Airlift']) later('rule', 'Supply and yards', name, 'D');
+  for (const name of ['Landings', 'The land war', 'Strikes on bases']) later('rule', 'Ashore', name, 'D');
+  for (const name of ['The enemy\'s commanders', 'The allied commanders', 'Weather effects']) later('rule', 'The war', name, 'D');
+  list();
+  show(tables.findIndex(t => t.name === 'War will'));
+};
+
+const PARTS = { own: ['THIS CAMPAIGN', 'Its own tables. Every row is this campaign\'s.'], mod: ['THE MOD\'S TABLES', 'The same for every campaign. A change is saved in this campaign only.'], rule: ['RULE NUMBERS', 'The same for every campaign. A change is saved in this campaign only.'] };
+const changed = t => t.part === 'own' || t.later ? 0 : t.rows().filter(r => r._state !== 'mod').length;
+
+function list() {
+  let html = '', group = null, part = null;
+  tables.forEach((t, i) => {
+    if (t.part !== part) { part = t.part; group = null; html += `<div class="part"><b>${PARTS[part][0]}</b><small>${esc(PARTS[part][1])}</small></div>`; }
+    if (t.group !== group) { group = t.group; html += `<h4>${esc(group)}</h4>`; }
+    const n = changed(t);
+    html += t.later ? `<div class="row later"><span>${esc(t.name)}</span><small>step ${t.later}</small></div>`
+      : `<div class="row${i === at ? ' sel' : ''}" data-i="${i}"><span>${esc(t.name)}</span><small class="${n ? 'own' : ''}">${t.part === 'own' ? t.rows().length : n ? n + ' changed' : 'the mod\'s'}</small></div>`;
+  });
+  html += `<div class="part"><b>TEXTS</b><small>Orders, papers, messages and reports are reworded in the Texts window, the same way.</small></div>`;
+  $('list').innerHTML = html;
+  const real = tables.filter(t => !t.later);
+  $('total').textContent = `${tables.length} tables · ${real.reduce((n, t) => n + changed(t), 0)} of the mod's values changed by this campaign`;
+}
+
+function cell(t, c, row, i) {
+  const v = row[c.key], was = row._was && c.key in row._was ? row._was[c.key] : null;
+  const under = was != null ? `<small>the mod's: ${esc(was)}</small>` : '';
+  // (In a changed row only the changed cells are white: the others are still the mod's.)
+  const grey = row._state === 'changed' && was == null ? ' style="color:var(--ink)"' : '';
+  if (c.type === 'unit') { const u = UNIT[v]; return `<td class="unit"><input data-r="${i}" data-c="${c.key}" value="${esc(u ? u.name : v)}" title="Pick from the game's list"><small>${esc(v)}${u ? ' · ' + esc(u.type || '') + (u.from ? ' · ' + u.from + (u.to ? '–' + u.to : '') : '') : ' · not in the game\'s list'}</small></td>`; }
+  if (c.type === 'num') return `<td class="num"><input data-r="${i}" data-c="${c.key}" type="number" step="any" value="${esc(v == null ? '' : v)}"${grey}>${under}</td>`;
+  if (c.type === 'pick') return `<td><select data-r="${i}" data-c="${c.key}">${c.options.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></td>`;
+  if (c.type === 'rank') { const ranks = (C.ranks[row.side] || []); return `<td><select data-r="${i}" data-c="${c.key}">${ranks.map((r, k) => `<option value="${k}"${k === (v || 0) ? ' selected' : ''}>${esc(r.name)}</option>`).join('')}</select></td>`; }
+  if (c.type === 'bases') return `<td><div class="chips">${bases(v).map(b => `<span class="chip">${esc(baseName(b))}</span>`).join('')}<span class="chip add">+ base</span></div></td>`;
+  if (c.type === 'chips') return `<td><div class="chips">${(v || []).map(x => `<span class="chip">${esc(String(x).replace(/_/g, ' '))}</span>`).join('')}<span class="chip add">+</span></div></td>`;
+  if (c.type === 'label') return `<td class="lab">${esc(String(v).replace(/_/g, ' '))}</td>`;
+  return `<td class="txt"><input data-r="${i}" data-c="${c.key}" value="${esc(v == null ? '' : v)}"${grey}>${under}</td>`;
+}
+
+function show(i) {
+  if (i != null) { at = i; sort = null; find = ''; only = false; $('filter').value = ''; }
+  const t = tables[at], shared = t.part !== 'own';
+  $('title').textContent = t.name;
+  $('kind').textContent = t.part === 'own' ? 'THIS CAMPAIGN\'S' : t.part === 'mod' ? 'THE MOD\'S TABLE' : 'RULE NUMBERS';
+  $('where').innerHTML = t.where + (t.note ? ' ' + esc(t.note) : '') + (shared ? ' Grey rows are the mod\'s and the same in every campaign. Type over one and the change is saved in this campaign only; the mod\'s own value stays under it, and ↺ gives it back.' : '');
+  $('tabs').innerHTML = t.bySide ? C.sides.map((s, k) => `<button data-side="${k}" class="${k === side ? 'on' : ''}">${esc(s.name.split(/[ /]/)[0])}</button>`).join('') : '';
+  $('only').style.display = shared ? '' : 'none';
+  $('only').classList.toggle('on', only);
+  $('key').style.display = shared ? '' : 'none';
+  let rows = t.rows().map((r, k) => [r, k]);
+  if (only) rows = rows.filter(([r]) => r._state !== 'mod');
+  if (find) rows = rows.filter(([r]) => t.cols.some(c => { const v = r[c.key], u = UNIT[v]; return (String(v) + ' ' + (u ? u.name : '')).toLowerCase().includes(find); }));
+  if (sort) rows.sort((a, b) => { const x = a[0][sort.key], y = b[0][sort.key]; return (typeof x === 'number' && typeof y === 'number' ? x - y : String(x).localeCompare(String(y))) * sort.dir; });
+  const action = (r, k) => !shared ? (t.fixed ? '' : `<button data-x="${k}" title="Remove this row">×</button>`)
+    : r._state === 'changed' ? `<button data-back="${k}" title="Use the mod's value again">↺</button>` : r._state === 'added' ? `<button data-x="${k}" title="Remove this row">×</button>` : '';
+  $('grid').innerHTML = `<table><thead><tr>${shared ? '<th></th>' : ''}${t.cols.map(c => `<th data-k="${c.key}" class="${sort && sort.key === c.key ? 'sorted' : ''}">${esc(c.label)}${sort && sort.key === c.key ? (sort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}<th></th></tr></thead><tbody>`
+    + rows.map(([r, k]) => `<tr class="${shared && r._state === 'mod' ? 'mod' : ''}">${shared ? `<td class="dot">${r._state === 'mod' ? '' : '●'}</td>` : ''}${t.cols.map(c => cell(t, c, r, k)).join('')}<td class="x">${action(r, k)}</td></tr>`).join('') + '</tbody></table>';
+  const n = changed(t);
+  $('count').textContent = shared ? `${n} of ${t.rows().length} changed by this campaign · the rest is the mod's` : `${rows.length} of ${t.rows().length} rows`;
+  $('add').style.display = t.fixed ? 'none' : '';
+  $('add').textContent = shared ? '+ ADD A ROW FOR THIS CAMPAIGN' : '+ ADD A ROW';
+  for (const row of $('list').querySelectorAll('.row[data-i]')) row.classList.toggle('sel', +row.dataset.i === at);
+}
+
+$('list').onclick = e => { const r = e.target.closest('.row[data-i]'); if (r) show(+r.dataset.i); };
+$('tabs').onclick = e => { const b = e.target.closest('[data-side]'); if (b) { side = +b.dataset.side; show(); list(); } };
+$('only').onclick = () => { only = !only; show(); };
+$('filter').oninput = () => { find = $('filter').value.toLowerCase(); show(); };
+$('grid').addEventListener('click', e => {
+  const th = e.target.closest('th[data-k]'), x = e.target.closest('[data-x]'), back = e.target.closest('[data-back]');
+  if (th) { sort = sort && sort.key === th.dataset.k ? { key: sort.key, dir: -sort.dir } : { key: th.dataset.k, dir: 1 }; show(); }
+  if (x) { tables[at].rows().splice(+x.dataset.x, 1); show(); list(); }
+  if (back) { const row = tables[at].rows()[+back.dataset.back]; Object.assign(row, row._was); row._was = {}; row._state = 'mod'; show(); list(); }
+});
+$('grid').addEventListener('change', e => {
+  const el = e.target;
+  if (el.dataset.r == null) return;
+  const t = tables[at], row = t.rows()[+el.dataset.r], key = el.dataset.c, value = el.type === 'number' ? (el.value === '' ? null : +el.value) : el.value;
+  if (t.part !== 'own' && row._state !== 'added') {
+    // A mod's row typed over: this campaign's own from now on, the mod's value kept under it; typed back to the mod's value, it is the mod's again.
+    if (!(key in row._was)) row._was[key] = row[key];
+    if (row._was[key] === value) delete row._was[key];
+    row._state = Object.keys(row._was).length ? 'changed' : 'mod';
+  }
+  row[key] = value;
+  if (t.part !== 'own') { show(); list(); }
+});
+$('add').onclick = () => {
+  const t = tables[at], rows = t.rows(), fresh = {};
+  for (const c of t.cols) fresh[c.key] = c.type === 'num' ? null : c.type === 'pick' ? c.options[0] : c.type === 'chips' ? [] : '';
+  if (t.part !== 'own') { fresh._state = 'added'; fresh._was = {}; }
+  rows.push(fresh);
+  sort = null;
+  show();
+  list();
+  $('grid').scrollTop = $('grid').scrollHeight;
+  const first = $('grid').querySelector('tbody tr:last-child input');
+  if (first) first.focus();
+};
+</script>
+<script src="data/east_asia_1985.js"></script>
+</body>
+</html>

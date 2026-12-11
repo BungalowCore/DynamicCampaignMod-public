@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campaign Editor Tests</title>
+<base href="../">
+<style>
+#testPanel{position:fixed;right:0;top:0;bottom:0;width:560px;z-index:50;display:flex;flex-direction:column;background:#0b141c;color:#dfe6ea;font:13px/1.4 "Segoe UI",system-ui,sans-serif;border-left:2px solid #2d4252}
+#testSummary{padding:14px 18px;font-size:44px;font-weight:700;letter-spacing:.02em;background:#2d4252;color:#fff}
+#testSummary.pass{background:#1f7a4d}#testSummary.fail{background:#b03a35}
+#testCounts{padding:8px 18px;font-size:15px;border-bottom:1px solid #2d4252}
+#testFailures{flex:1;overflow:auto;padding:8px 18px}
+#testFailures .f{padding:6px 0;border-bottom:1px solid #1f3140;overflow-wrap:anywhere}#testFailures .f b{color:#f0b64a;font-weight:600}
+#testFailures .s{padding:4px 0;color:#8ea2b0}#testFailures h2{font-size:13px;margin:12px 0 4px;color:#8ea2b0;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div id="testPanel"><div id="testSummary">WAIT</div><div id="testCounts">Loading the page.</div><div id="testFailures"></div></div>
+<script>
+'use strict';
+// The editor's own page and scripts, under test. Nothing here may touch a user's quicksave: it runs on the test copy's port alone, the page's localStorage
+// is replaced by a store in memory, and the link with an agent is cut. <base> above makes the page's own relative paths work from this folder.
+(async () => {
+    const TEST_PORT = '8771';
+    const fatal = text => {
+        document.getElementById('testSummary').textContent = 'FAIL';
+        document.getElementById('testSummary').className = 'fail';
+        document.getElementById('testCounts').textContent = text;
+        window.testResults = { passed: 0, failed: 1, failures: [text], skipped: [], finished: true };
+    };
+    if (location.port !== TEST_PORT) return fatal(`These tests run only on the test copy, port ${TEST_PORT}: this page is on port ${location.port}. Nothing was run.`);
+
+    const real = window.localStorage, fingerprint = () => JSON.stringify(Object.keys(real).sort().map(k => [k, real.getItem(k)]));
+    const before = fingerprint(), store = new Map();
+    const memory = {
+        getItem: k => store.has(k) ? store.get(k) : null, setItem: (k, v) => { store.set(k, String(v)); }, removeItem: k => { store.delete(k); }, clear: () => store.clear(),
+        key: i => [...store.keys()][i] ?? null, get length() { return store.size; },
+    };
+    Object.defineProperty(window, 'localStorage', { value: memory, configurable: true });
+    if (window.localStorage !== memory) return fatal('The page\'s storage could not be replaced. Nothing was run.');
+    window.testEnv = { memory, realUntouched: () => fingerprint() === before };
+
+    // (Hidden, the page leaves the link alone; and it could not reach it anyway.)
+    Object.defineProperty(document, 'hidden', { get: () => true, configurable: true });
+    const realFetch = window.fetch.bind(window);
+    window.fetch = (url, options) => String(url).includes('/api/') ? Promise.reject(new Error('No link in the tests.')) : realFetch(url, options);
+
+    // The real page: its markup, styles and scripts in its own order, so the tests can't drift from index.html.
+    const page = new DOMParser().parseFromString(await (await realFetch('index.html')).text(), 'text/html');
+    for (const style of page.querySelectorAll('style')) document.head.append(document.importNode(style, true));
+    const panel = document.getElementById('testPanel');
+    for (const node of [...page.body.children]) if (node.tagName !== 'SCRIPT') document.body.insertBefore(document.importNode(node, true), panel);
+    // (A size of its own: the browser pane is often hidden, 0 by 0.)
+    document.getElementById('app').style.cssText = 'position:fixed;left:0;top:0;width:1400px;height:900px';
+    const load = src => new Promise((done, fail) => {
+        const s = document.createElement('script');
+        s.src = src; s.async = false; s.onload = done; s.onerror = () => fail(new Error(`Could not load ${src}`));
+        document.body.append(s);
+    });
+    try {
+        for (const s of page.querySelectorAll('script[src]')) await load(s.getAttribute('src'));
+        await load('tests/tests.js');
+    } catch (error) { fatal(error.message); }
+})();
+</script>
+</body>
+</html>

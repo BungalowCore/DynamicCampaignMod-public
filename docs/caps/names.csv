@@ -1,0 +1,531 @@
+campaign_year,unit,class,nation,name,hull_number,commissioned,decommissioned,source,in_game,short_name,used
+1972,fgs_ss_type_205,Type 205 SS,Germany,S180 U-1,U-1,,,game vessel_names.ini (game ServiceDate years),true,U-1,true
+1972,fgs_ss_type_205,Type 205 SS,Germany,S181 U-2,U-2,,,game vessel_names.ini (game ServiceDate years),true,U-2,true
+1972,fgs_ss_type_205,Type 205 SS,Germany,S188 U-9,U-9,,,game vessel_names.ini (game ServiceDate years),true,U-9,true
+1972,fgs_ss_type_205,Type 205 SS,Germany,S189 U-10,U-10,,,game vessel_names.ini (game ServiceDate years),true,U-10,true
+1972,fgs_ss_type_205,Type 205 SS,Germany,S190 U-11,U-11,,,game vessel_names.ini (game ServiceDate years),true,U-11,true
+1972,fgs_ss_type_205,Type 205 SS,Germany,S191 U-12,U-12,,,game vessel_names.ini (game ServiceDate years),true,U-12,true
+1972,fgs_ss_type_205,Type 205 SS,Germany,S183 U-4,S183,1962-11-19,1974-08-01,https://de.wikipedia.org/wiki/U-Boot-Klasse_205,false,U-4,true
+1972,fgs_ss_type_205,Type 205 SS,Germany,S184 U-5,S184,1963-07-04,1974-05-17,https://de.wikipedia.org/wiki/U-Boot-Klasse_205,false,U-5,true
+1972,fgs_ss_type_205,Type 205 SS,Germany,S185 U-6,S185,1963-07-24,1974-08-22,https://de.wikipedia.org/wiki/U-Boot-Klasse_205,false,U-6,true
+1972,fgs_ss_type_205,Type 205 SS,Germany,S186 U-7,S186,1964-03-16,1974-07-12,https://de.wikipedia.org/wiki/U-Boot-Klasse_205,false,U-7,true
+1972,fgs_ss_type_205,Type 205 SS,Germany,S187 U-8,S187,1964-07-22,1974-10-09,https://de.wikipedia.org/wiki/U-Boot-Klasse_205,false,U-8,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Cove Tide,,,,game vessel_names.ini (game ServiceDate years),true,Cove Tide,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,David E. Day,,,,game vessel_names.ini (game ServiceDate years),true,David E. Day,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Fort Charlotte,,,,game vessel_names.ini (game ServiceDate years),true,Fort Charlotte,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Fort Schuyler,,,,game vessel_names.ini (game ServiceDate years),true,Fort Schuyler,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Hat Creek,,,,game vessel_names.ini (game ServiceDate years),true,Hat Creek,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Kettleman Hills,,,,game vessel_names.ini (game ServiceDate years),true,Kettleman Hills,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mission Capistrano,,,,game vessel_names.ini (game ServiceDate years),true,Mission Capistrano,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mission Carmel,,,,game vessel_names.ini (game ServiceDate years),true,Mission Carmel,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mission San Carlos,,,,game vessel_names.ini (game ServiceDate years),true,Mission San Carlos,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mission San Diego,,,,game vessel_names.ini (game ServiceDate years),true,Mission San Diego,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mission San Francisco,,,,game vessel_names.ini (game ServiceDate years),true,Mission San Francisco,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mission Santa Ynez,,,,game vessel_names.ini (game ServiceDate years),true,Mission Santa Ynez,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mission Santa Cruz,,,,game vessel_names.ini (game ServiceDate years),true,Mission Santa Cruz,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mission Santa Clara,,,,game vessel_names.ini (game ServiceDate years),true,Mission Santa Clara,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mission Santa Catalina,,,,game vessel_names.ini (game ServiceDate years),true,Mission Santa Catalina,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mission Santa Barbara,,,,game vessel_names.ini (game ServiceDate years),true,Mission Santa Barbara,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mission Santa Maria,,,,game vessel_names.ini (game ServiceDate years),true,Mission Santa Maria,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,USNS Paoli,,,,game vessel_names.ini (game ServiceDate years),true,USNS Paoli,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Badger State,,,,game vessel_names.ini (game ServiceDate years),true,Badger State,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Schuylkill,,,,game vessel_names.ini (game ServiceDate years),true,Schuylkill,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Ponce de Leon,,,,game vessel_names.ini (game ServiceDate years),true,Ponce de Leon,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Guadalupe,AO-32,1941-06-19,1975-05-15,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Guadalupe,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Suamico,AO-49,1942-08-10,1974,https://en.wikipedia.org/wiki/Suamico-class_oiler,false,Suamico,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Tallulah,AO-50,1942-09-05,1975,https://en.wikipedia.org/wiki/Suamico-class_oiler,false,Tallulah,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Pecos,AO-65,1942-10-05,1974,https://en.wikipedia.org/wiki/Suamico-class_oiler,false,Pecos,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Cache,AO-67,1942-11-03,1973,https://en.wikipedia.org/wiki/Suamico-class_oiler,false,Cache,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Saugatuck,AO-75,1943-02-19,1974,https://en.wikipedia.org/wiki/Suamico-class_oiler,false,Saugatuck,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Millicoma,AO-73,1943-03-05,1976,https://en.wikipedia.org/wiki/Suamico-class_oiler,false,Millicoma,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Cossatot,AO-77,1943-04-20,1974,https://en.wikipedia.org/wiki/Suamico-class_oiler,false,Cossatot,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Chepachet,AO-78,1943-04-27,1972,https://en.wikipedia.org/wiki/Suamico-class_oiler,false,Chepachet,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Cowanesque,AO-79,1943-05-01,1972,https://en.wikipedia.org/wiki/Suamico-class_oiler,false,Cowanesque,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Ashtabula,AO-51,1943-08-07,1982-09-30,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Ashtabula,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Cacapon,AO-52,1943-09-21,1973-08-14,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Cacapon,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Caliente,AO-53,1943-10-12,1973-12-15,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Caliente,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Marias,AO-57,1944-02-12,1982-11-22,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Marias,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Manatee,AO-58,1944-04-06,1973-08-14,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Manatee,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Nantahala,AO-60,1944-06-19,1973-07-02,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Nantahala,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Severn,AO-61,1944-07-19,1973-07-01,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Severn,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Taluga,AO-62,1944-08-25,1972-05-04,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Taluga,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Chipola,AO-63,1944-11-30,1973-08-14,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Chipola,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Tolovana,AO-64,1945-02-24,1975-04-15,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Tolovana,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Caloosahatchee,AO-98,1945-10-10,1990-02-28,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Caloosahatchee,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Canisteo,AO-99,1945-12-03,1989-10-02,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Canisteo,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mispillion,AO-105,1945-12-29,1990,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Mispillion,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Chukawan,AO-100,1946-01-22,1972-06-13,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Chukawan,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Navasota,AO-106,1946-02-27,1991,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Navasota,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Passumpsic,AO-107,1946-04-01,1991,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Passumpsic,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Pawcatuck,AO-108,1946-05-10,1991,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Pawcatuck,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Waccamaw,AO-109,1946-06-25,1989,https://en.wikipedia.org/wiki/Cimarron-class_oiler_(1939),false,Waccamaw,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Neosho,AO-143,1954-09-24,1978-05-25,https://en.wikipedia.org/wiki/Neosho-class_oiler,false,Neosho,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Mississinewa,AO-144,1955-01-18,1976-11-15,https://en.wikipedia.org/wiki/Neosho-class_oiler,false,Mississinewa,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Hassayampa,AO-145,1955-04-15,1991-10-02,https://en.wikipedia.org/wiki/Neosho-class_oiler,false,Hassayampa,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Kawishiwi,AO-146,1955-07-06,1992,https://en.wikipedia.org/wiki/Neosho-class_oiler,false,Kawishiwi,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Truckee,AO-147,1955-11-18,1980-01-30,https://en.wikipedia.org/wiki/Neosho-class_oiler,false,Truckee,true
+1972,usn_ao_t2,T2 oiler (generic AO),US,Ponchatoula,AO-148,1956-01-12,1980-09-05,https://en.wikipedia.org/wiki/Neosho-class_oiler,false,Ponchatoula,true
+1972,usn_cv_forrestal_75,Forrestal-class CV,US,Forrestal CV-59,CV-59,1968,1993,game vessel_names.ini (game ServiceDate years),true,Forrestal,true
+1972,usn_cv_forrestal_75,Forrestal-class CV,US,Ranger CV-61,CV-61,1971,1993,game vessel_names.ini (game ServiceDate years),true,Ranger,true
+1972,usn_cv_forrestal_75,Forrestal-class CV,US,Independence CV-62,CV-62,1972,1998,game vessel_names.ini (game ServiceDate years),true,Independence,true
+1972,usn_cv_forrestal_75,Forrestal-class CV,US,Saratoga CV-60,CV-60,1956-04-14,1994-08-20,https://en.wikipedia.org/wiki/USS_Saratoga_(CV-60),true,Saratoga,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Gearing DD-710,DD-710,1959,1973,game vessel_names.ini (game ServiceDate years),true,Gearing,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Eugene A. Greene DD-711,DD-711,1959,1972,game vessel_names.ini (game ServiceDate years),true,Greene,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,William R. Rush DD-714,DD-714,1959,1978,game vessel_names.ini (game ServiceDate years),true,Rush,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,William M. Wood DD-715,DD-715,1959,1976,game vessel_names.ini (game ServiceDate years),true,Wood,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Wiltsie DD-716,DD-716,1959,1976,game vessel_names.ini (game ServiceDate years),true,Wiltsie,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Theodore E. Chandler DD-717,DD-717,1959,1975,game vessel_names.ini (game ServiceDate years),true,Chandler,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Hamner DD-718,DD-718,1959,1979,game vessel_names.ini (game ServiceDate years),true,Hamner,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Epperson DD-719,DD-719,1959,1975,game vessel_names.ini (game ServiceDate years),true,Epperson,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Southerland DD-743,DD-743,1959,1981,game vessel_names.ini (game ServiceDate years),true,Southerland,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,William C. Lawe DD-763,DD-763,1959,1983,game vessel_names.ini (game ServiceDate years),true,Lawe,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Rowan DD-782,DD-782,1959,1975,game vessel_names.ini (game ServiceDate years),true,Rowan,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Gurke DD-783,DD-783,1959,1976,game vessel_names.ini (game ServiceDate years),true,Gurke,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,McKean DD-784,DD-784,1959,1981,game vessel_names.ini (game ServiceDate years),true,McKean,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Henderson DD-785,DD-785,1960,1980,game vessel_names.ini (game ServiceDate years),true,Henderson,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,James E. Kyes DD-787,DD-787,1960,1973,game vessel_names.ini (game ServiceDate years),true,Kyes,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Hollister DD-788,DD-788,1960,1979,game vessel_names.ini (game ServiceDate years),true,Hollister,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Eversole DD-789,DD-789,1960,1973,game vessel_names.ini (game ServiceDate years),true,Eversole,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Higbee DD-806,DD-806,1960,1979,game vessel_names.ini (game ServiceDate years),true,Higbee,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Dennis J. Buckley DD-808,DD-808,1960,1973,game vessel_names.ini (game ServiceDate years),true,Buckley,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Corry DD-817,DD-817,1960,1981,game vessel_names.ini (game ServiceDate years),true,Corry,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,New DD-818,DD-818,1960,1976,game vessel_names.ini (game ServiceDate years),true,New,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Holder DD-819,DD-819,1960,1976,game vessel_names.ini (game ServiceDate years),true,Holder,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Rich DD-820,DD-820,1960,1977,game vessel_names.ini (game ServiceDate years),true,Rich,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Johnston DD-821,DD-821,1960,1981,game vessel_names.ini (game ServiceDate years),true,Johnston,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Robert H. McCard DD-822,DD-822,1960,1980,game vessel_names.ini (game ServiceDate years),true,McCard,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Basilone DD-824,DD-824,1960,1977,game vessel_names.ini (game ServiceDate years),true,Basilone,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Carpenter DD-825,DD-825,1960,1981,game vessel_names.ini (game ServiceDate years),true,Carpenter,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Robert A. Owens DD-827,DD-827,1960,1978,game vessel_names.ini (game ServiceDate years),true,Owens,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Myles C. Fox DD-829,DD-829,1960,1979,game vessel_names.ini (game ServiceDate years),true,Fox,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Hanson DD-832,DD-832,1960,1973,game vessel_names.ini (game ServiceDate years),true,Hanson,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Charles P. Cecil DD-835,DD-835,1960,1979,game vessel_names.ini (game ServiceDate years),true,Cecil,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,George K. MacKenzie DD-836,DD-836,1960,1976,game vessel_names.ini (game ServiceDate years),true,MacKenzie,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Sarsfield DD-837,DD-837,1960,1977,game vessel_names.ini (game ServiceDate years),true,Sarsfield,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Power DD-839,DD-839,1960,1977,game vessel_names.ini (game ServiceDate years),true,Power,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Glennon DD-840,DD-840,1960,1976,game vessel_names.ini (game ServiceDate years),true,Glennon,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Fiske DD-842,DD-842,1960,1980,game vessel_names.ini (game ServiceDate years),true,Fiske,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Warrington DD-843,DD-843,1960,1972,game vessel_names.ini (game ServiceDate years),true,Warrington,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Ozbourn DD-846,DD-846,1961,1975,game vessel_names.ini (game ServiceDate years),true,Ozbourn,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Robert L. Wilson DD-847,DD-847,1961,1974,game vessel_names.ini (game ServiceDate years),true,Wilson,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Richard E. Kraus DD-849,DD-849,1961,1976,game vessel_names.ini (game ServiceDate years),true,Kraus,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Joseph P. Kennedy Jr. DD-850,DD-850,1961,1973,game vessel_names.ini (game ServiceDate years),true,Kennedy,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Rupertus DD-851,DD-851,1961,1973,game vessel_names.ini (game ServiceDate years),true,Rupertus,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Leonard F. Mason DD-852,DD-852,1961,1976,game vessel_names.ini (game ServiceDate years),true,Mason,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Charles H. Roan DD-853,DD-853,1961,1973,game vessel_names.ini (game ServiceDate years),true,Roan,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Vogelgesang DD-862,DD-862,1961,1982,game vessel_names.ini (game ServiceDate years),true,Vogelgesang,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Steinaker DD-863,DD-863,1961,1982,game vessel_names.ini (game ServiceDate years),true,Steinaker,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Harold J. Ellison DD-864,DD-864,1961,1983,game vessel_names.ini (game ServiceDate years),true,Ellison,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Charles R. Ware DD-865,DD-865,1961,1974,game vessel_names.ini (game ServiceDate years),true,Ware,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Cone DD-866,DD-866,1961,1982,game vessel_names.ini (game ServiceDate years),true,Cone,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Brownson DD-868,DD-868,1961,1976,game vessel_names.ini (game ServiceDate years),true,Brownson,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Arnold J. Isbell DD-869,DD-869,1961,1973,game vessel_names.ini (game ServiceDate years),true,Isbell,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Damato DD-871,DD-871,1961,1980,game vessel_names.ini (game ServiceDate years),true,Damato,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Forrest Royal DD-872,DD-872,1961,1979,game vessel_names.ini (game ServiceDate years),true,Royal,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Hawkins DD-873,DD-873,1961,1979,game vessel_names.ini (game ServiceDate years),true,Hawkins,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Henry W. Tucker DD-875,DD-875,1961,1973,game vessel_names.ini (game ServiceDate years),true,Tucker,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Rogers DD-876,DD-876,1961,1980,game vessel_names.ini (game ServiceDate years),true,Rogers,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Vesole DD-878,DD-878,1961,1976,game vessel_names.ini (game ServiceDate years),true,Vesole,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Leary DD-879,DD-879,1961,1973,game vessel_names.ini (game ServiceDate years),true,Leary,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Dyess DD-880,DD-880,1961,1981,game vessel_names.ini (game ServiceDate years),true,Dyess,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Bordelon DD-881,DD-881,1961,1977,game vessel_names.ini (game ServiceDate years),true,Bordelon,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Furse DD-882,DD-882,1961,1972,game vessel_names.ini (game ServiceDate years),true,Furse,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Newman K. Perry DD-883,DD-883,1961,1981,game vessel_names.ini (game ServiceDate years),true,Perry,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Floyd B. Parks DD-884,DD-884,1961,1973,game vessel_names.ini (game ServiceDate years),true,Parks,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,John R. Craig DD-885,DD-885,1961,1979,game vessel_names.ini (game ServiceDate years),true,Craig,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Orleck DD-886,DD-886,1962,1982,game vessel_names.ini (game ServiceDate years),true,Orleck,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Brinkley Bass DD-887,DD-887,1962,1973,game vessel_names.ini (game ServiceDate years),true,Brinkley,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Stickell DD-888,DD-888,1962,1972,game vessel_names.ini (game ServiceDate years),true,Stickell,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,O'Hare DD-889,DD-889,1962,1973,game vessel_names.ini (game ServiceDate years),true,O'Hare,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Stribling DD-867,DD-867,1945,1976-07-01,https://en.wikipedia.org/wiki/Gearing-class_destroyer,false,Stribling,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Richard B. Anderson DD-786,DD-786,1945,1975-12-20,https://en.wikipedia.org/wiki/Gearing-class_destroyer,false,Anderson,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Noa DD-841,DD-841,1945,1973-10-31,https://en.wikipedia.org/wiki/Gearing-class_destroyer,false,Noa,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Meredith DD-890,DD-890,1945,1979-06-29,https://en.wikipedia.org/wiki/Gearing-class_destroyer,false,Meredith,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Perry DD-844,DD-844,1946,1973-07-01,https://en.wikipedia.org/wiki/Gearing-class_destroyer,false,Perry,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Bausell DD-845,DD-845,1946,1978-05-30,https://en.wikipedia.org/wiki/Gearing-class_destroyer,false,Bausell,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Agerholm DD-826,DD-826,1946,1978-12-01,https://en.wikipedia.org/wiki/Gearing-class_destroyer,false,Agerholm,true
+1972,usn_dd_gearing,Gearing-class DD FRAM I,US,Shelton DD-790,DD-790,1946,1973-03-31,https://en.wikipedia.org/wiki/Gearing-class_destroyer,false,Shelton,true
+1972,usn_ff_knox_72,Knox-class DE,US,Knox DE-1052,DE-1052,1969,1980,game vessel_names.ini (game ServiceDate years),true,Knox,true
+1972,usn_ff_knox_72,Knox-class DE,US,Roark DE-1053,DE-1053,1969,1981,game vessel_names.ini (game ServiceDate years),true,Roark,true
+1972,usn_ff_knox_72,Knox-class DE,US,Gray DE-1054,DE-1054,1970,1981,game vessel_names.ini (game ServiceDate years),true,Gray,true
+1972,usn_ff_knox_72,Knox-class DE,US,Hepburn DE-1055,DE-1055,1969,1981,game vessel_names.ini (game ServiceDate years),true,Hepburn,true
+1972,usn_ff_knox_72,Knox-class DE,US,Connole DE-1056,DE-1056,1969,1980,game vessel_names.ini (game ServiceDate years),true,Connole,true
+1972,usn_ff_knox_72,Knox-class DE,US,Rathburne DE-1057,DE-1057,1970,1980,game vessel_names.ini (game ServiceDate years),true,Rathburne,true
+1972,usn_ff_knox_72,Knox-class DE,US,Meyerkord DE-1058,DE-1058,1969,1981,game vessel_names.ini (game ServiceDate years),true,Meyerkord,true
+1972,usn_ff_knox_72,Knox-class DE,US,W. S. Sims DE-1059,DE-1059,1970,1981,game vessel_names.ini (game ServiceDate years),true,Sims,true
+1972,usn_ff_knox_72,Knox-class DE,US,Lang DE-1060,DE-1060,1970,1981,game vessel_names.ini (game ServiceDate years),true,Lang,true
+1972,usn_ff_knox_72,Knox-class DE,US,Patterson DE-1061,DE-1061,1970,1981,game vessel_names.ini (game ServiceDate years),true,Patterson,true
+1972,usn_ff_knox_72,Knox-class DE,US,Whipple DE-1062,DE-1062,1970,1980,game vessel_names.ini (game ServiceDate years),true,Whipple,true
+1972,usn_ff_knox_72,Knox-class DE,US,Reasoner DE-1063,DE-1063,1971,1983,game vessel_names.ini (game ServiceDate years),true,Reasoner,true
+1972,usn_ff_knox_72,Knox-class DE,US,Lockwood DE-1064,DE-1064,1970,1983,game vessel_names.ini (game ServiceDate years),true,Lockwood,true
+1972,usn_ff_knox_72,Knox-class DE,US,Stein DE-1065,DE-1065,1972,1980,game vessel_names.ini (game ServiceDate years),true,Stein,true
+1972,usn_ff_knox_72,Knox-class DE,US,Marvin Shields DE-1066,DE-1066,1971,1980,game vessel_names.ini (game ServiceDate years),true,Shields,true
+1972,usn_ff_knox_72,Knox-class DE,US,Francis Hammond DE-1067,DE-1067,1971,1980,game vessel_names.ini (game ServiceDate years),true,Hammond,true
+1972,usn_ff_knox_72,Knox-class DE,US,Vreeland DE-1068,DE-1068,1970,1980,game vessel_names.ini (game ServiceDate years),true,Vreeland,true
+1972,usn_ff_knox_72,Knox-class DE,US,Bagley DE-1069,DE-1069,1972,1981,game vessel_names.ini (game ServiceDate years),true,Bagley,true
+1972,usn_ff_knox_72,Knox-class DE,US,Badger DE-1071,DE-1071,1970,1981,game vessel_names.ini (game ServiceDate years),true,Badger,true
+1972,usn_ff_knox_72,Knox-class DE,US,Blakely DE-1072,DE-1072,1970,1981,game vessel_names.ini (game ServiceDate years),true,Blakely,true
+1972,usn_ff_knox_72,Knox-class DE,US,Robert E. Peary DE-1073,DE-1073,1972,1980,game vessel_names.ini (game ServiceDate years),true,Peary,true
+1972,usn_ff_knox_72,Knox-class DE,US,Harold E. Holt DE-1074,DE-1074,1971,1980,game vessel_names.ini (game ServiceDate years),true,Holt,true
+1972,usn_ff_knox_72,Knox-class DE,US,Trippe DE-1075,DE-1075,1970,1980,game vessel_names.ini (game ServiceDate years),true,Trippe,true
+1972,usn_ff_knox_72,Knox-class DE,US,Fanning DE-1076,DE-1076,1971,1983,game vessel_names.ini (game ServiceDate years),true,Fanning,true
+1972,usn_ff_knox_72,Knox-class DE,US,Ouellet DE-1077,DE-1077,1970,1983,game vessel_names.ini (game ServiceDate years),true,Ouellet,true
+1972,usn_ff_knox_72,Knox-class DE,US,Joseph Hewes DE-1078,DE-1078,1971,1979,game vessel_names.ini (game ServiceDate years),true,Hewes,true
+1972,usn_ff_knox_72,Knox-class DE,US,Bowen DE-1079,DE-1079,1971,1979,game vessel_names.ini (game ServiceDate years),true,Bowen,true
+1972,usn_ff_knox_72,Knox-class DE,US,Paul DE-1080,DE-1080,1971,1980,game vessel_names.ini (game ServiceDate years),true,Paul,true
+1972,usn_ff_knox_72,Knox-class DE,US,Aylwin DE-1081,DE-1081,1971,1980,game vessel_names.ini (game ServiceDate years),true,Aylwin,true
+1972,usn_ff_knox_72,Knox-class DE,US,Elmer Montgomery DE-1082,DE-1082,1971,1983,game vessel_names.ini (game ServiceDate years),true,Montgomery,true
+1972,usn_ff_knox_72,Knox-class DE,US,Cook DE-1083,DE-1083,1971,1980,game vessel_names.ini (game ServiceDate years),true,Cook,true
+1972,usn_ff_knox_72,Knox-class DE,US,Downes DE-1070,DE-1070,1971-08-28,1992,https://en.wikipedia.org/wiki/USS_Downes_(FF-1070),false,Downes,true
+1972,usn_ff_knox_72,Knox-class DE,US,McCandless DE-1084,DE-1084,1972-03-18,1994,https://en.wikipedia.org/wiki/USS_McCandless_(FF-1084),false,McCandless,true
+1972,usn_ff_knox_72,Knox-class DE,US,Brewton DE-1086,DE-1086,1972-07-08,1992,https://en.wikipedia.org/wiki/USS_Brewton,false,Brewton,true
+1972,usn_ff_knox_72,Knox-class DE,US,Donald B. Beary DE-1085,DE-1085,1972-07-22,1994,https://en.wikipedia.org/wiki/USS_Donald_B._Beary,false,Beary,true
+1972,usn_ff_knox_72,Knox-class DE,US,Kirk DE-1087,DE-1087,1972-09-09,1993,https://en.wikipedia.org/wiki/USS_Kirk_(FF-1087),false,Kirk,true
+1972,usn_ff_knox_72,Knox-class DE,US,Barbey DE-1088,DE-1088,1972-11-11,1992,https://en.wikipedia.org/wiki/USS_Barbey,false,Barbey,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Sturgeon SSN-637,SSN-637,1967,1978,game vessel_names.ini (game ServiceDate years),true,Sturgeon,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Whale SSN-638,SSN-638,1968,1978,game vessel_names.ini (game ServiceDate years),true,Whale,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Tautog SSN-639,SSN-639,1968,1977,game vessel_names.ini (game ServiceDate years),true,Tautog,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Grayling SSN-646,SSN-646,1969,1980,game vessel_names.ini (game ServiceDate years),true,Grayling,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Pogy SSN-647,SSN-647,1971,1980,game vessel_names.ini (game ServiceDate years),true,Pogy,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Aspro SSN-648,SSN-648,1969,1980,game vessel_names.ini (game ServiceDate years),true,Aspro,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Sunfish SSN-649,SSN-649,1969,1980,game vessel_names.ini (game ServiceDate years),true,Sunfish,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Pargo SSN-650,SSN-650,1968,1980,game vessel_names.ini (game ServiceDate years),true,Pargo,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Queenfish SSN-651,SSN-651,1966,1980,game vessel_names.ini (game ServiceDate years),true,Queenfish,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Puffer SSN-652,SSN-652,1969,1980,game vessel_names.ini (game ServiceDate years),true,Puffer,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Ray SSN-653,SSN-653,1967,1980,game vessel_names.ini (game ServiceDate years),true,Ray,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Sand Lance SSN-660,SSN-660,1971,1980,game vessel_names.ini (game ServiceDate years),true,Lance,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Lapon SSN-661,SSN-661,1967,1980,game vessel_names.ini (game ServiceDate years),true,Lapon,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Gurnard SSN-662,SSN-662,1968,1980,game vessel_names.ini (game ServiceDate years),true,Gurnard,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Hammerhead SSN-663,SSN-663,1968,1980,game vessel_names.ini (game ServiceDate years),true,Hammerhead,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Sea Devil SSN-664,SSN-664,1969,1980,game vessel_names.ini (game ServiceDate years),true,Sea Devil,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Guitarro SSN-665,SSN-665,1972,1980,game vessel_names.ini (game ServiceDate years),true,Guitarro,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Hawkbill SSN-666,SSN-666,1971,1980,game vessel_names.ini (game ServiceDate years),true,Hawkbill,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Bergall SSN-667,SSN-667,1969,1980,game vessel_names.ini (game ServiceDate years),true,Bergall,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Spadefish SSN-668,SSN-668,1969,1980,game vessel_names.ini (game ServiceDate years),true,Spadefish,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Seahorse SSN-669,SSN-669,1969,1980,game vessel_names.ini (game ServiceDate years),true,Seahorse,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Finback SSN-670,SSN-670,1970,1980,game vessel_names.ini (game ServiceDate years),true,Finback,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Pintado SSN-672,SSN-672,1971,1980,game vessel_names.ini (game ServiceDate years),true,Pintado,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Flying Fish SSN-673,SSN-673,1970,1980,game vessel_names.ini (game ServiceDate years),true,Flying Fish,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Trepang SSN-674,SSN-674,1970,1980,game vessel_names.ini (game ServiceDate years),true,Trepang,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Bluefish SSN-675,SSN-675,1971,1980,game vessel_names.ini (game ServiceDate years),true,Bluefish,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Billfish SSN-676,SSN-676,1971,1980,game vessel_names.ini (game ServiceDate years),true,Billfish,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Drum SSN-677,SSN-677,1972,1980,game vessel_names.ini (game ServiceDate years),true,Drum,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Archerfish SSN-678,SSN-678,1971-12-17,,https://en.wikipedia.org/wiki/List_of_Sturgeon-class_submarines,false,Archerfish,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Silversides SSN-679,SSN-679,1972-05-05,,https://en.wikipedia.org/wiki/List_of_Sturgeon-class_submarines,false,Silversides,true
+1972,usn_ssn_sturgeon_72,Sturgeon-class SSN,US,Batfish SSN-681,SSN-681,1972-09-01,,https://en.wikipedia.org/wiki/List_of_Sturgeon-class_submarines,false,Batfish,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Komsomolets Ukrainy BPK-714,BPK-714,1962,1991,game vessel_names.ini (game ServiceDate years),true,Komsomolets,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Krasny Kavkaz BPK-710,BPK-710,1963,1992,game vessel_names.ini (game ServiceDate years),true,Kavkaz,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Krasny Krym BPK-711,BPK-711,1964,1990,game vessel_names.ini (game ServiceDate years),true,Krym,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Obraztsovyy BPK-446,BPK-446,1965,1990,game vessel_names.ini (game ServiceDate years),true,Obraztsovyy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Odarennyy BPK-583,BPK-583,1965,1974,game vessel_names.ini (game ServiceDate years),true,Odarennyy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Otvazhnyy BPK-530,BPK-530,1966,1993,game vessel_names.ini (game ServiceDate years),true,Otvazhnyy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Provornyy BPK-724,BPK-724,1967,1998,game vessel_names.ini (game ServiceDate years),true,Provornyy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Reshitelnyy BPK-722,BPK-722,1967,1989,game vessel_names.ini (game ServiceDate years),true,Reshitelnyy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Skoryy BPK-729,BPK-729,1968,1993,game vessel_names.ini (game ServiceDate years),true,Skoryy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Slavnyy BPK-462,BPK-462,1966,1973,game vessel_names.ini (game ServiceDate years),true,Slavnyy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Smelyy BPK-739,BPK-739,1969,1972,game vessel_names.ini (game ServiceDate years),true,Smelyy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Smetlivy BPK-745,BPK-745,1969,2020,game vessel_names.ini (game ServiceDate years),true,Smetlivy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Smyshlenyy BPK-648,BPK-648,1968,1972,game vessel_names.ini (game ServiceDate years),true,Smyshlenyy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Soobrazitelnyy BPK-717,BPK-717,1970,1993,game vessel_names.ini (game ServiceDate years),true,Soobrazitelnyy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Sposobnyy BPK-522,BPK-522,1971,1993,game vessel_names.ini (game ServiceDate years),true,Sposobnyy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Steregushchiy BPK-563,BPK-563,1972,1997,game vessel_names.ini (game ServiceDate years),true,Steregushchiy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Strogiy BPK-574,BPK-574,1964,1989,game vessel_names.ini (game ServiceDate years),true,Strogiy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Stroynyy BPK-610,BPK-610,1966,1975,game vessel_names.ini (game ServiceDate years),true,Stroynyy,true
+1972,wp_bpk_kashin,Kashin (Prj 61) BPK,Soviet,Ognevoy BPK-296,BPK-296,1964-12-31,1989-04-25,https://ru.wikipedia.org/wiki/Большие_противолодочные_корабли_проекта_61,true,Ognevoy,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Max Reichpietsch S-31,S-31,1962-11-26,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Albin Köbis S-32,S-32,1962-11-26,1981-09-22,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Rudolf Egelhofer 751,751,1964-01-14,1981-11-26,https://russianships.info/katera/205.htm,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Richard Sorge S-33,S-33,1964-01-14,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,August Lütgens 732,732,1964-09-24,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Paul Eisenschneider 713,713,1964-10-16,1981-11-04,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Karl Meseberg 733,733,1964-10-24,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Walter Krämer 712,712,1964-12-05,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Paul Schulz 752,752,1964-12-24,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Paul Wieczorek 754,754,1965-09-24,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Fritz Gast 714,714,1965-11-29,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Albert Gast 734,734,1965-12-23,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Heinrich Dorrenbach 711,711,1971-09-03,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Otto Tost 731,731,1971-09-28,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa1,Osa I (Prj 205) PTG,DDR,Josef Schares 753,753,1971-10-06,1990-10-01,https://de.wikipedia.org/wiki/Projekt_205,false,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-255,R-255,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-161,R-161,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-163,R-163,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-173,R-173,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-178,R-178,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-180,R-180,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-183,R-183,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-147,R-147,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-218,R-218,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-194,R-194,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-193,R-193,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-81,R-81,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-84,R-84,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-169,R-169,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-496,R-496,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-195,R-195,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-189,R-189,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-7,R-7,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-175,R-175,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-196,R-196,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-42,R-42,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-103,R-103,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-185,R-185,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-87,R-87,,,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,Kaliningradskiy Komsomolets,,1966,,https://russianships.info/katera/205.htm,false,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,R-192,R-192,1966-12-31,,https://russianships.info/katera/205.htm,false,,true
+1972,wp_ptg_osa2,Osa II (Prj 205U) PTG,Soviet,Kalininskiy Komsomolets,,1968-08-30,,https://russianships.info/katera/205.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-38,SKR-38,1961-11-30,1990-04-19,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-47,SKR-47,1961-12-26,1992-10-29,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-26,SKR-26,1961-12-27,1993-06-30,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-1,SKR-1,1961-12-30,1986-10-01,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-17,SKR-17,1961-12-31,1990-09-28,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-9,SKR-9,1962-06-30,1990-04-19,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-22,SKR-22,1962-11-14,1991-06-24,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-33,SKR-33,1962-11-14,1995-08-04,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-18,SKR-18,1962-12-12,1989-05-04,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-27,SKR-27,1962-12-31,1992-07-03,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-30,SKR-30,1962-12-31,1990-09-28,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-41,SKR-41,1963-03-21,1987-06-20,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-34,SKR-34,1963-10-04,1990-04-19,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-11,SKR-11,1963-12-14,1991-02-15,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-43,SKR-43,1964-04-29,1989-05-04,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-40,SKR-40,1964-06-30,1994-01-25,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-3,SKR-3,1964-12-26,1990-04-19,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-46,SKR-46,1965-09-30,1989-05-04,http://russianships.info/eng/warships/project_159.htm,false,,true
+1972,wp_ssgn_charlie1,Charlie I (Prj 670) SSGN,Soviet,K-43,K-43,1967,1993,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ssgn_charlie1,Charlie I (Prj 670) SSGN,Soviet,K-212,K-212,1968,1993,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ssgn_charlie1,Charlie I (Prj 670) SSGN,Soviet,K-25,K-25,1968,1993,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ssgn_charlie1,Charlie I (Prj 670) SSGN,Soviet,K-121,K-121,1969,1993,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ssgn_charlie1,Charlie I (Prj 670) SSGN,Soviet,K-313,K-313,1969,1993,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ssgn_charlie1,Charlie I (Prj 670) SSGN,Soviet,K-308,K-308,1970,1993,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ssgn_charlie1,Charlie I (Prj 670) SSGN,Soviet,K-302,K-302,1971,1993,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ssgn_charlie1,Charlie I (Prj 670) SSGN,Soviet,K-320,K-320,1970,1993,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ssgn_charlie1,Charlie I (Prj 670) SSGN,Soviet,K-325,K-325,1971,1993,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ssgn_charlie1,Charlie I (Prj 670) SSGN,Soviet,K-201,K-201,1972,1993,game vessel_names.ini (game ServiceDate years),true,,true
+1972,wp_ssgn_charlie1,Charlie I (Prj 670) SSGN,Soviet,K-429,K-429,1972-09-15,1987-03,https://navypedia.org/ships/russia/ru_ss_k43.htm,false,,true
+1972,rn_dd_c-class,C-class DD,UK,Crescent,,1945,1971,game vessel_names.ini (game ServiceDate years; scrapped 1971) - not used,true,Crescent,false
+1972,rn_dd_c-class,C-class DD,UK,Cavalier D73,D73,1944-11-22,1972-07,https://en.wikipedia.org/wiki/HMS_Cavalier_(R73),false,Cavalier,true
+1972,rn_dd_c-class,C-class DD,UK,Caprice D01,D01,1944-04-05,1973,https://en.wikipedia.org/wiki/HMS_Caprice_(R01),false,Caprice,true
+1985,jmsdf_dd_takatsuki_84,Takatsuki-class DD (FRAM),Japan,Takatsuki DD-164,DD-164,1984,2002,game vessel_names.ini (game ServiceDate years),true,Takatsuki,true
+1985,jmsdf_dd_takatsuki_84,Takatsuki-class DD (FRAM),Japan,Kikuzuki DD-165,DD-165,1984,2003,game vessel_names.ini (game ServiceDate years),true,Kikuzuki,true
+1985,jmsdf_dd_takatsuki_84,Takatsuki-class DD (FRAM),Japan,Mochizuki DD-166,DD-166,1969-03-25,1999-03-19,https://en.wikipedia.org/wiki/Takatsuki-class_destroyer,false,Mochizuki,true
+1985,jmsdf_dd_takatsuki_84,Takatsuki-class DD (FRAM),Japan,Nagatsuki DD-167,DD-167,1970-02-12,1996-04-01,https://en.wikipedia.org/wiki/Takatsuki-class_destroyer,false,Nagatsuki,true
+1985,jmsdf_ddg_tachikaze_84,Tachikaze-class DDG,Japan,Tachikaze DDG-168,DDG-168,1984,2007,game vessel_names.ini (game ServiceDate years),true,Tachikaze,true
+1985,jmsdf_ddg_tachikaze_84,Tachikaze-class DDG,Japan,Asakaze DDG-169,DDG-169,1984,2008,game vessel_names.ini (game ServiceDate years),true,Asakaze,true
+1985,jmsdf_ddg_tachikaze_84,Tachikaze-class DDG,Japan,Sawakaze DDG-170,DDG-170,1983-03-30,2010,https://en.wikipedia.org/wiki/Tachikaze-class_destroyer,true,Sawakaze,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Xi'an DD-106,DD-106,1974,2007,game vessel_names.ini (game ServiceDate years),true,Xi'an,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Changsha DD-161,DD-161,1978,2008,game vessel_names.ini (game ServiceDate years),true,Changsha,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Yinchuan DD-107,DD-107,1971,2007,game vessel_names.ini (game ServiceDate years),true,Yinchuan,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Nanning DD-162,DD-162,1979,2012,game vessel_names.ini (game ServiceDate years),true,Nanning,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Nanjing DD-131,DD-131,1977,2012,game vessel_names.ini (game ServiceDate years),true,Nanjing,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Xining DD-108,DD-108,1980,2013,game vessel_names.ini (game ServiceDate years),true,Xining,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Nanchang DD-163,DD-163,1982,2016,game vessel_names.ini (game ServiceDate years),true,Nanchang,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Chongqing DD-133,DD-133,1982,2014,game vessel_names.ini (game ServiceDate years),true,Chongqing,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Zunyi DD-134,DD-134,1984,2019,game vessel_names.ini (game ServiceDate years),true,Zunyi,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Jinan DD-105,DD-105,1971-12-31,2007,https://en.wikipedia.org/wiki/Luda-class_destroyer,false,Jinan,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Hefei DD-132,DD-132,1980-03-18,2013-09-25,https://en.wikipedia.org/wiki/Luda-class_destroyer,false,Hefei,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Kaifeng DD-109,DD-109,1982-12-25,2019-05-16,https://en.wikipedia.org/wiki/Luda-class_destroyer,false,Kaifeng,true
+1985,plan_dd_luda1,Type 051 (Luda I) DD,China,Dalian DD-110,DD-110,1984-12-26,2019-05-16,https://en.wikipedia.org/wiki/Luda-class_destroyer,false,Dalian,true
+1985,plan_ff_jianghu3,Type 053H2 (Jianghu III) FF,China,Huangshi FF-535,FF-535,1986,2013,game vessel_names.ini (game ServiceDate years),true,Huangshi,true
+1985,plan_ff_jianghu3,Type 053H2 (Jianghu III) FF,China,Wuhu FF-536,FF-536,1987,2013,game vessel_names.ini (game ServiceDate years),true,Wuhu,true
+1985,plan_ff_jianghu3,Type 053H2 (Jianghu III) FF,China,Cangzhou FF-547,FF-547,1990,2019,game vessel_names.ini (game ServiceDate years),true,Cangzhou,true
+1985,ran_ffg_adelaide_shorthull,Adelaide-class FFG,Australia,Adelaide FFG-1,FFG-1,1980,2008,game vessel_names.ini (game ServiceDate years),true,Adelaide,true
+1985,ran_ffg_adelaide_shorthull,Adelaide-class FFG,Australia,Canberra FFG-2,FFG-2,1981,2005,game vessel_names.ini (game ServiceDate years),true,Canberra,true
+1985,ran_ffg_adelaide_shorthull,Adelaide-class FFG,Australia,Sydney FFG-3,FFG-3,1983,2015,game vessel_names.ini (game ServiceDate years),true,Sydney,true
+1985,ran_ffg_adelaide_shorthull,Adelaide-class FFG,Australia,Darwin FFG-4,FFG-4,1984-07-21,2017,https://en.wikipedia.org/wiki/Adelaide-class_frigate,false,Darwin,true
+1985,usn_ae_kilauea,Kilauea-class AE,US,Butte AE-27,AE-27,1968,1996,game vessel_names.ini (game ServiceDate years),true,Butte,true
+1985,usn_ae_kilauea,Kilauea-class AE,US,Santa Barbara AE-28,AE-28,1970,1998,game vessel_names.ini (game ServiceDate years),true,Santa Barbara,true
+1985,usn_ae_kilauea,Kilauea-class AE,US,Mount Hood AE-29,AE-29,1971,1996,game vessel_names.ini (game ServiceDate years),true,Hood,true
+1985,usn_ae_kilauea,Kilauea-class AE,US,Flint AE-32,AE-32,1970,1995,game vessel_names.ini (game ServiceDate years),true,Flint,true
+1985,usn_ae_kilauea,Kilauea-class AE,US,Shasta AE-33,AE-33,1972,1997,game vessel_names.ini (game ServiceDate years),true,Shasta,true
+1985,usn_ae_kilauea,Kilauea-class AE,US,Mount Baker AE-34,AE-34,1972,1996,game vessel_names.ini (game ServiceDate years),true,Baker,true
+1985,usn_ae_kilauea,Kilauea-class AE,US,Kiska AE-35,AE-35,1972,1996,game vessel_names.ini (game ServiceDate years),true,Kiska,true
+1985,usn_ae_kilauea,Kilauea-class AE,US,Kilauea AE-26,AE-26,1968-08-10,,https://en.wikipedia.org/wiki/Kilauea-class_ammunition_ship,true,Kilauea,true
+1985,usn_cg_belknap,Belknap-class CG,US,Josephus Daniels CG-27,CG-27,1980,1994,game vessel_names.ini (game ServiceDate years),true,Daniels,true
+1985,usn_cg_belknap,Belknap-class CG,US,Wainwright CG-28,CG-28,1979,1993,game vessel_names.ini (game ServiceDate years),true,Wainwright,true
+1985,usn_cg_belknap,Belknap-class CG,US,Jouett CG-29,CG-29,1980,1994,game vessel_names.ini (game ServiceDate years),true,Jouett,true
+1985,usn_cg_belknap,Belknap-class CG,US,Horne CG-30,CG-30,1981,1994,game vessel_names.ini (game ServiceDate years),true,Horne,true
+1985,usn_cg_belknap,Belknap-class CG,US,Sterett CG-31,CG-31,1980,1994,game vessel_names.ini (game ServiceDate years),true,Sterett,true
+1985,usn_cg_belknap,Belknap-class CG,US,William H. Standley CG-32,CG-32,1982,1994,game vessel_names.ini (game ServiceDate years),true,Standley,true
+1985,usn_cg_belknap,Belknap-class CG,US,Fox CG-33,CG-33,1982,1994,game vessel_names.ini (game ServiceDate years),true,Fox,true
+1985,usn_cg_belknap,Belknap-class CG,US,Biddle CG-34,CG-34,1981,1993,game vessel_names.ini (game ServiceDate years),true,Biddle,true
+1985,usn_cg_belknap,Belknap-class CG,US,Belknap CG-26,CG-26,1964-11-07,1995-02-15,https://en.wikipedia.org/wiki/USS_Belknap_(CG-26),false,Belknap,true
+1985,usn_cgn_alaska,Alaska-class CGN (paper),US,Alaska CGN-42,CGN-42,1982,,game vessel_names.ini (game ServiceDate years),true,Alaska,true
+1985,usn_cgn_alaska,Alaska-class CGN (paper),US,Hawaii CGN-43,CGN-43,1984,,game vessel_names.ini (game ServiceDate years),true,Hawaii,true
+1985,usn_cgn_alaska,Alaska-class CGN (paper),US,Puerto Rico CGN-44,CGN-44,1985,,game vessel_names.ini (game ServiceDate years),true,Puerto Rico,true
+1985,usn_cgn_alaska,Alaska-class CGN (paper),US,Samoa CGN-45,CGN-45,1986,,game vessel_names.ini (game ServiceDate years),true,Samoa,true
+1985,usn_cvn_enterprise,Enterprise CVN-65,US,Enterprise CVN-65,CVN-65,1961-11-25,2017-02-03,https://en.wikipedia.org/wiki/USS_Enterprise_(CVN-65),true,Enterprise,true
+1985,usn_cvn_nimitz,Nimitz-class CVN,US,Nimitz CVN-68,CVN-68,1983,,game vessel_names.ini (game ServiceDate years),true,Nimitz,true
+1985,usn_cvn_nimitz,Nimitz-class CVN,US,Dwight D. Eisenhower CVN-69,CVN-69,1977-10-18,,https://en.wikipedia.org/wiki/Nimitz-class_aircraft_carrier,true,Eisenhower,true
+1985,usn_cvn_nimitz,Nimitz-class CVN,US,Carl Vinson CVN-70,CVN-70,1982-03-13,,https://en.wikipedia.org/wiki/Nimitz-class_aircraft_carrier,false,Vinson,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Los Angeles SSN-688,SSN-688,1984,2011,game vessel_names.ini (game ServiceDate years),true,Los Angeles,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Baton Rouge SSN-689,SSN-689,1984,1995,game vessel_names.ini (game ServiceDate years),true,Baton Rouge,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Philadelphia SSN-690,SSN-690,1984,2010,game vessel_names.ini (game ServiceDate years),true,Philadelphia,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Memphis SSN-691,SSN-691,1985,2011,game vessel_names.ini (game ServiceDate years),true,Memphis,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Omaha SSN-692,SSN-692,1985,1995,game vessel_names.ini (game ServiceDate years),true,Omaha,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Cincinnati SSN-693,SSN-693,1985,1996,game vessel_names.ini (game ServiceDate years),true,Cincinnati,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Dallas SSN-700,SSN-700,1981,2019,game vessel_names.ini (game ServiceDate years),true,Dallas,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,La Jolla SSN-701,SSN-701,1981,1998,game vessel_names.ini (game ServiceDate years),true,La Jolla,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Phoenix SSN-702,SSN-702,1982,1999,game vessel_names.ini (game ServiceDate years),true,Phoenix,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Boston SSN-703,SSN-703,1982,1998,game vessel_names.ini (game ServiceDate years),true,Boston,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Baltimore SSN-704,SSN-704,1983,2017,game vessel_names.ini (game ServiceDate years),true,Baltimore,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,City of Corpus Christi SSN-705,SSN-705,1983,2017,game vessel_names.ini (game ServiceDate years),true,Corpus Christi,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Albuquerque SSN-706,SSN-706,1983,2004,game vessel_names.ini (game ServiceDate years),true,Albuquerque,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Portsmouth SSN-707,SSN-707,1984,2008,game vessel_names.ini (game ServiceDate years),true,Portsmouth,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Minneapolis–Saint Paul SSN-708,SSN-708,1984,2006,game vessel_names.ini (game ServiceDate years),true,Minneapolis,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Hyman G. Rickover SSN-709,SSN-709,1985,2009,game vessel_names.ini (game ServiceDate years),true,Rickover,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Augusta SSN-710,SSN-710,1985,2009,game vessel_names.ini (game ServiceDate years),true,Augusta,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,San Francisco SSN-711,SSN-711,1981,2022,game vessel_names.ini (game ServiceDate years),true,San Francisco,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Atlanta SSN-712,SSN-712,1982,1999,game vessel_names.ini (game ServiceDate years),true,Atlanta,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Houston SSN-713,SSN-713,1982,2016,game vessel_names.ini (game ServiceDate years),true,Houston,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Norfolk SSN-714,SSN-714,1983,2014,game vessel_names.ini (game ServiceDate years),true,Norfolk,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Buffalo SSN-715,SSN-715,1983,2019,game vessel_names.ini (game ServiceDate years),true,Buffalo,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Salt Lake City SSN-716,SSN-716,1984,2006,game vessel_names.ini (game ServiceDate years),true,Salt Lake,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Olympia SSN-717,SSN-717,1984,2021,game vessel_names.ini (game ServiceDate years),true,Olympia,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Honolulu SSN-718,SSN-718,1985,2007,game vessel_names.ini (game ServiceDate years),true,Honolulu,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Groton SSN-694,SSN-694,1978-07-08,1997-11-07,https://en.wikipedia.org/wiki/Los_Angeles-class_submarine,true,Groton,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Birmingham SSN-695,SSN-695,1978-12-16,1997-12-22,https://en.wikipedia.org/wiki/Los_Angeles-class_submarine,true,Birmingham,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,New York City SSN-696,SSN-696,1979-03-03,1997-04-30,https://en.wikipedia.org/wiki/Los_Angeles-class_submarine,true,New York City,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Indianapolis SSN-697,SSN-697,1980-01-05,1998-12-22,https://en.wikipedia.org/wiki/Los_Angeles-class_submarine,true,Indianapolis,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Bremerton SSN-698,SSN-698,1981-03-28,2021-05-21,https://en.wikipedia.org/wiki/Los_Angeles-class_submarine,true,Bremerton,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Jacksonville SSN-699,SSN-699,1981-05-16,2021-11-16,https://en.wikipedia.org/wiki/Los_Angeles-class_submarine,true,Jacksonville,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Providence SSN-719,SSN-719,1985-07-27,2022-08-22,https://en.wikipedia.org/wiki/Los_Angeles-class_submarine,false,Providence,true
+1985,usn_ssn_los_angeles,Los Angeles-class SSN Flight I,US,Pittsburgh SSN-720,SSN-720,1985-11-23,2020-04-15,https://en.wikipedia.org/wiki/Los_Angeles-class_submarine,false,Pittsburgh,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Sturgeon SSN-637,SSN-637,1979,1994,game vessel_names.ini (game ServiceDate years),true,Sturgeon,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Whale SSN-638,SSN-638,1979,1996,game vessel_names.ini (game ServiceDate years),true,Whale,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Tautog SSN-639,SSN-639,1978,1997,game vessel_names.ini (game ServiceDate years),true,Tautog,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Grayling SSN-646,SSN-646,1980,1997,game vessel_names.ini (game ServiceDate years),true,Grayling,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Pogy SSN-647,SSN-647,1980,1999,game vessel_names.ini (game ServiceDate years),true,Pogy,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Aspro SSN-648,SSN-648,1980,1995,game vessel_names.ini (game ServiceDate years),true,Aspro,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Sunfish SSN-649,SSN-649,1980,1997,game vessel_names.ini (game ServiceDate years),true,Sunfish,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Pargo SSN-650,SSN-650,1980,1995,game vessel_names.ini (game ServiceDate years),true,Pargo,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Queenfish SSN-651,SSN-651,1980,1992,game vessel_names.ini (game ServiceDate years),true,Queenfish,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Puffer SSN-652,SSN-652,1980,1996,game vessel_names.ini (game ServiceDate years),true,Puffer,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Ray SSN-653,SSN-653,1980,1993,game vessel_names.ini (game ServiceDate years),true,Ray,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Sand Lance SSN-660,SSN-660,1980,1998,game vessel_names.ini (game ServiceDate years),true,Lance,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Gurnard SSN-662,SSN-662,1980,1995,game vessel_names.ini (game ServiceDate years),true,Gurnard,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Hammerhead SSN-663,SSN-663,1981,1995,game vessel_names.ini (game ServiceDate years),true,Hammerhead,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Sea Devil SSN-664,SSN-664,1980,1991,game vessel_names.ini (game ServiceDate years),true,Sea Devil,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Guitarro SSN-665,SSN-665,1980,1992,game vessel_names.ini (game ServiceDate years),true,Guitarro,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Hawkbill SSN-666,SSN-666,1980,2000,game vessel_names.ini (game ServiceDate years),true,Hawkbill,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Bergall SSN-667,SSN-667,1980,1996,game vessel_names.ini (game ServiceDate years),true,Bergall,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Spadefish SSN-668,SSN-668,1981,1997,game vessel_names.ini (game ServiceDate years),true,Spadefish,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Seahorse SSN-669,SSN-669,1981,1995,game vessel_names.ini (game ServiceDate years),true,Seahorse,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Finback SSN-670,SSN-670,1981,1997,game vessel_names.ini (game ServiceDate years),true,Finback,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Pintado SSN-672,SSN-672,1981,1998,game vessel_names.ini (game ServiceDate years),true,Pintado,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Flying Fish SSN-673,SSN-673,1981,1996,game vessel_names.ini (game ServiceDate years),true,Flying Fish,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Trepang SSN-674,SSN-674,1981,1999,game vessel_names.ini (game ServiceDate years),true,Trepang,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Bluefish SSN-675,SSN-675,1981,1996,game vessel_names.ini (game ServiceDate years),true,Bluefish,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Billfish SSN-676,SSN-676,1981,1999,game vessel_names.ini (game ServiceDate years),true,Billfish,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Drum SSN-677,SSN-677,1981,1995,game vessel_names.ini (game ServiceDate years),true,Drum,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Archerfish SSN-678,SSN-678,1981,1998,game vessel_names.ini (game ServiceDate years),true,Archerfish,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Silversides SSN-679,SSN-679,1982,1994,game vessel_names.ini (game ServiceDate years),true,Silversides,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,William H. Bates SSN-680,SSN-680,1982,2000,game vessel_names.ini (game ServiceDate years),true,Bates,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Batfish SSN-681,SSN-681,1982,1999,game vessel_names.ini (game ServiceDate years),true,Batfish,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Tunny SSN-682,SSN-682,1982,1998,game vessel_names.ini (game ServiceDate years),true,Tunny,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Parche SSN-683,SSN-683,1982,2005,game vessel_names.ini (game ServiceDate years),true,Parche,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Cavalla SSN-684,SSN-684,1982,1998,game vessel_names.ini (game ServiceDate years),true,Cavalla,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,L. Mendel Rivers SSN-686,SSN-686,1982,2001,game vessel_names.ini (game ServiceDate years),true,Rivers,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Richard B. Russell SSN-687,SSN-687,1982,1994,game vessel_names.ini (game ServiceDate years),true,Russell,true
+1985,usn_ssn_sturgeon,Sturgeon-class SSN,US,Lapon SSN-661,SSN-661,1967-12-14,1992-08-08,https://en.wikipedia.org/wiki/USS_Lapon_(SSN-661),true,Lapon,true
+1985,wp_bpk_kara,Kara (Prj 1134B) BPK,Soviet,Nikolayev BPK-707,BPK-707,1971,1992,game vessel_names.ini (game ServiceDate years),true,Nikolayev,true
+1985,wp_bpk_kara,Kara (Prj 1134B) BPK,Soviet,Ochakov BPK-530,BPK-530,1973,2011,game vessel_names.ini (game ServiceDate years),true,Ochakov,true
+1985,wp_bpk_kara,Kara (Prj 1134B) BPK,Soviet,Kerch BPK-708,BPK-708,1974,2020,game vessel_names.ini (game ServiceDate years),true,Kerch,true
+1985,wp_bpk_kara,Kara (Prj 1134B) BPK,Soviet,Petropavlovsk BPK-591,BPK-591,1976,1992,game vessel_names.ini (game ServiceDate years),true,Petropavlovsk,true
+1985,wp_bpk_kara,Kara (Prj 1134B) BPK,Soviet,Tashkent BPK-712,BPK-712,1977,1992,game vessel_names.ini (game ServiceDate years),true,Tashkent,true
+1985,wp_bpk_kara,Kara (Prj 1134B) BPK,Soviet,Tallin BPK-597,BPK-597,1979,1994,game vessel_names.ini (game ServiceDate years),true,Tallin,true
+1985,wp_bpk_kara,Kara (Prj 1134B) BPK,Soviet,Azov BPK-701,BPK-701,1975-12-25,1998-05-30,http://russianships.info/eng/warships/project_1134b.htm,false,Azov,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Komsomolets Ukrainy BPK-714,BPK-714,1962,1991,game vessel_names.ini (game ServiceDate years),true,Komsomolets,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Krasny Kavkaz BPK-710,BPK-710,1963,1992,game vessel_names.ini (game ServiceDate years),true,Kavkaz,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Krasny Krym BPK-711,BPK-711,1964,1990,game vessel_names.ini (game ServiceDate years),true,Krym,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Obraztsovyy BPK-446,BPK-446,1965,1990,game vessel_names.ini (game ServiceDate years),true,Obraztsovyy,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Otvazhnyy BPK-530,BPK-530,1966,1993,game vessel_names.ini (game ServiceDate years),true,Otvazhnyy,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Provornyy BPK-724,BPK-724,1967,1998,game vessel_names.ini (game ServiceDate years),true,Provornyy,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Reshitelnyy BPK-722,BPK-722,1967,1989,game vessel_names.ini (game ServiceDate years),true,Reshitelnyy,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Skoryy BPK-729,BPK-729,1968,1993,game vessel_names.ini (game ServiceDate years),true,Skoryy,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Smetlivy BPK-745,BPK-745,1969,2020,game vessel_names.ini (game ServiceDate years),true,Smetlivy,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Soobrazitelnyy BPK-717,BPK-717,1970,1993,game vessel_names.ini (game ServiceDate years),true,Soobrazitelnyy,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Sposobnyy BPK-522,BPK-522,1971,1993,game vessel_names.ini (game ServiceDate years),true,Sposobnyy,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Steregushchiy BPK-563,BPK-563,1972,1997,game vessel_names.ini (game ServiceDate years),true,Steregushchiy,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Strogiy BPK-574,BPK-574,1964,1989,game vessel_names.ini (game ServiceDate years),true,Strogiy,true
+1985,wp_bpk_kashin,Kashin (Prj 61) BPK (pool kashin85),Soviet,Odarennyy BPK-583,BPK-583,1965-12-30,1990-04-19,https://ru.wikipedia.org/wiki/Большие_противолодочные_корабли_проекта_61,true,Odarennyy,true
+1985,wp_cv_orel,Orel (Prj 1160) CV (paper),Soviet,TAVKR Vilnius,,1982,,game vessel_names.ini (game ServiceDate years),true,Vilnius,true
+1985,wp_cv_orel,Orel (Prj 1160) CV (paper),Soviet,TAVKR Riga,,1985,,game vessel_names.ini (game ServiceDate years),true,Riga,true
+1985,wp_cv_orel,Orel (Prj 1160) CV (paper),Soviet,TAVKR Tbilisi,,1988,,game vessel_names.ini (game ServiceDate years),true,Tbilisi,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-31,MPK-31,1973-09-30,1995-02-07,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-117,MPK-117,1973-12-31,1992-02-28,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,Odesskiy Komsomolets,MPK-43,1974-12-28,1999,http://russianships.info/eng/warships/project_1124.htm,false,Komsomolets,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-81,MPK-81,1974-12-31,1994-02-11,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-40,MPK-40,1975-09-30,1994-01-25,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-122,MPK-122,1975-12-31,1994-07-05,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,Komsomolets Gruzii,MPK-127,1976-12-27,2005-06-22,http://russianships.info/eng/warships/project_1124.htm,false,Komsomolets,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-143,MPK-143,1976-12-31,1997-07-17,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-138,MPK-138,1976-12-31,1992-07-03,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-141,MPK-141,1977-09-30,1994-07-05,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-145,MPK-145,1977-11-30,1995-08-04,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-152,MPK-152,1977-12-30,1994-07-05,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-170,MPK-170,1978-10-14,1996-07-31,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-6,MPK-6,1978-12-12,1998-03-16,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-161,MPK-161,1978-12-30,1996-07-31,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-4,MPK-4,1979-07-27,1997-07-17,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-2,MPK-2,1979-11-28,1997-07-17,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-101,MPK-101,1979-12-23,1998-03-16,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-155,MPK-155,1980-09-30,1994-07-05,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,Komsomolets Latvii,MPK-44,1980-10-25,2008-10-22,http://russianships.info/eng/warships/project_1124.htm,false,Komsomolets,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-104,MPK-104,1980-10-30,1998-03-16,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-37,MPK-37,1980-12-19,1995-08-04,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-108,MPK-108,1981-09-25,2010-05,http://russianships.info/eng/warships/project_1124.htm,true,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-49,MPK-49,1982-08-31,2022,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-178,MPK-178,1984-12-21,2012,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-191,MPK-191,1985-11-21,,http://russianships.info/eng/warships/project_1124.htm,false,,true
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-44,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-64,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-118,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-139,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-190,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-199,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-202,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-113,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-207,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-217,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-214,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-82,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-142,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-198,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-69,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-194,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-196,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-197,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-203,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,Arkhangelskiy Komsomolets,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,Komsomolets,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-56,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-7,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-10,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-14,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-59,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-200,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-89,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-222,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-28,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,Irkutskiy Komsomolets,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,Komsomolets,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-64,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-17,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_mpk_grisha3,Grisha III (Prj 1124M) MPK,Soviet,MPK-20,,,,game vessel_names.ini: Prj 1124M (NATO Grisha V) - not used,true,,false
+1985,wp_rkr_kirov,Kirov (Prj 1144) TARKR,Soviet,Kirov RKR-181,RKR-181,1980,1990,game vessel_names.ini (game ServiceDate years),true,Kirov,true
+1985,wp_rkr_kirov,Kirov (Prj 1144) TARKR,Soviet,Frunze RKR-190,RKR-190,1984-10-31,,http://russianships.info/eng/warships/project_1144.htm,false,Frunze,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-38,SKR-38,1961-11-30,1990-04-19,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-47,SKR-47,1961-12-26,1992-10-29,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-26,SKR-26,1961-12-27,1993-06-30,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-9,SKR-9,1962-06-30,1990-04-19,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-22,SKR-22,1962-11-14,1991-06-24,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-33,SKR-33,1962-11-14,1995-08-04,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-18,SKR-18,1962-12-12,1989-05-04,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-27,SKR-27,1962-12-31,1992-07-03,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-41,SKR-41,1963-03-21,1987-06-20,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-34,SKR-34,1963-10-04,1990-04-19,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-11,SKR-11,1963-12-14,1991-02-15,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-43,SKR-43,1964-04-29,1989-05-04,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-40,SKR-40,1964-06-30,1994-01-25,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-3,SKR-3,1964-12-26,1990-04-19,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-46,SKR-46,1965-09-30,1989-05-04,http://russianships.info/eng/warships/project_159.htm,false,,true
+1985,wp_skr_petya3,Petya III (Prj 159AE export) SKR,Soviet,SKR-23,SKR-23,1965-12-30,1989-05-04,http://russianships.info/eng/warships/project_159.htm,false,,true

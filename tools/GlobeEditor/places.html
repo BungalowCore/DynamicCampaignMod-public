@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campaign editor 1.1, P2c: places, shapes and per-object fields (mockup)</title>
+<style>
+/* Design page (A-G built as shown; map labels as a small table in the Tables window,
+   not dragged on the globe; territories AND start areas; war plan in the Tables window): package P2c of the Campaign Editor 1.1. Every value shown is copied from a shipped campaign
+   (named in each section); every default named is the loader's. Orange bar = new control; the rest is the editor as it is today.
+   The globe parts are sketches of what is drawn, not the real globe. Nothing is saved. */
+:root{--back:#2b2d31;--contrast:#242629;--header:#1e1f22;--lines:#3f4147;--button:#393d40;--ink:#949aa1;--white:#d7d7d7;--sand:#d5a876;--red:#c04a3c;--green:#63b970;--blue:#277dcd;--orange:#f0a030;--ours:#277dcd;--theirs:#d35b55;--sea:#22354a;--land:#4a4a3e}
+*{box-sizing:border-box}
+html,body{margin:0;background:#101214;color:var(--ink);font:13px/1.35 Roboto,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1180px;margin:18px auto 60px;display:flex;flex-direction:column;gap:22px}
+.intro{background:var(--back);border:1px solid var(--header);padding:12px 16px;font-size:12.5px;line-height:1.5}
+.intro b{color:var(--white);font-weight:500}
+.intro .key{display:inline-block;width:10px;height:10px;background:var(--orange);margin:0 4px 0 2px;vertical-align:-1px}
+.sec{background:var(--back);border:1px solid var(--header)}
+.sec>h2{margin:0;padding:9px 14px;background:var(--header);color:var(--white);font-size:13px;font-weight:400;letter-spacing:.06em}
+.sec>h2 b{color:var(--orange);font-weight:400;margin-right:8px}
+.sec>h2 span{color:var(--ink);font-size:11.5px;letter-spacing:0;margin-left:8px}
+.sec>p{margin:10px 14px 10px;font-size:12px;line-height:1.5;max-width:1100px}
+.sec>p em{font-style:normal;color:var(--sand)}
+.stage{display:flex;gap:0;margin:0 14px 14px;border:1px solid var(--header);background:#000;min-height:540px}
+.globe{flex:1;position:relative;overflow:hidden;background:var(--sea)}
+.globe svg{position:absolute;inset:0;width:100%;height:100%}
+.globe .cap{position:absolute;left:10px;bottom:8px;font-size:10.5px;color:#c8ced4;background:rgba(16,20,24,.7);padding:3px 8px;border:1px solid #505860}
+/* The editor's tool window */
+.win{width:350px;flex:none;background:var(--back);border-left:1px solid var(--header);display:flex;flex-direction:column}
+.win header{height:26px;background:var(--header);display:flex;align-items:center;padding:0 8px;color:var(--white);font-size:13px;flex:none}
+.win header span{flex:1} .win header i{font-style:normal}
+.win .body{padding:8px 10px 12px 14px;overflow-y:auto;overflow-x:hidden;max-height:640px}
+.note{font-size:11.5px;line-height:1.45;margin:2px 0 8px}
+h4{margin:12px 0 6px;font-size:10.5px;font-weight:400;letter-spacing:.08em;color:var(--ink)}
+.row{display:flex;align-items:center;gap:8px;min-height:30px;margin:2px 0;position:relative}
+.row>label{width:118px;flex:none;font-size:12px}
+.row>.v{flex:1;display:flex;gap:6px;align-items:center;min-width:0}
+.new{}
+.new::before{content:"";position:absolute;left:-10px;top:3px;bottom:3px;width:3px;background:var(--orange)}
+input,select{height:26px;background:var(--contrast);border:1px solid var(--lines);color:var(--white);padding:0 7px;width:100%;min-width:0;font:inherit;font-size:12.5px}
+input::placeholder{color:#6c7178}
+input.n{width:70px;text-align:right;flex:none}
+small.u{font-size:11px;color:var(--ink);white-space:nowrap}
+.sub{font-size:11px;color:var(--ink);margin:-1px 0 5px 126px;line-height:1.4}
+.sub.full{margin-left:0}
+.tick{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--white);min-height:26px}
+.tick i{width:14px;height:14px;border:1px solid var(--lines);background:var(--contrast);display:inline-block;flex:none;position:relative}
+.tick i.on{background:var(--red);border-color:var(--red)}
+.tick i.on::after{content:"✓";position:absolute;left:1px;top:-3px;color:#fff;font-size:12px;font-style:normal}
+.chips{display:flex;flex-wrap:wrap;gap:5px;padding:2px 0}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 4px 0 8px;background:var(--contrast);border:1px solid var(--lines);color:var(--white);font-size:11.5px;white-space:nowrap}
+.chip x{color:var(--ink);padding:0 4px 0 6px;cursor:pointer}
+.chip.add{border-style:dashed;color:var(--ink);padding:0 9px}
+.chip.st{padding:0;overflow:hidden}
+.chip.st span{padding:0 6px 0 8px;color:var(--ink)}
+.chip.st b{font-weight:400;color:var(--white);background:var(--back);padding:0 8px;height:100%;display:flex;align-items:center;border-left:1px solid var(--lines)}
+.tiles{display:flex;gap:4px;margin:6px 0}
+.tile{flex:1;height:34px;background:var(--button);color:var(--white);display:flex;align-items:center;padding:0 10px;font-size:12.5px}
+.tile.off{color:var(--lines);background:var(--contrast)}
+.tabs{display:flex;margin:4px 0 8px;border-bottom:1px solid var(--lines)}
+.tabs span{flex:1;text-align:center;padding:6px 0;font-size:12px;color:var(--ink);white-space:nowrap}
+.tabs span.on{color:var(--orange);box-shadow:inset 0 -2px 0 var(--orange)}
+.list{display:flex;flex-direction:column}
+.list div{display:flex;align-items:center;height:24px;padding:0 6px;font-size:12.5px;color:var(--white)}
+.list div small{margin-left:auto;color:var(--ink);font-size:11px}
+.list div.on{background:var(--button);box-shadow:inset 2px 0 0 var(--orange)}
+.dot{width:8px;height:8px;margin-right:9px;flex:none}
+.card{border-left:2px solid var(--orange);background:var(--contrast);padding:6px 10px 8px;margin:8px 0}
+.card b{color:var(--white);font-weight:500}
+.btn{display:inline-flex;align-items:center;height:28px;padding:0 12px;background:var(--button);color:var(--ink);font-size:11.5px;letter-spacing:.05em}
+.btn.dim{background:var(--contrast);color:var(--lines)}
+/* Tables window */
+.tablewin{flex:1;background:var(--back);display:flex;flex-direction:column}
+.tablewin header{height:26px;background:var(--header);display:flex;align-items:center;padding:0 8px;color:var(--white);font-size:13px}
+.tablewin .body{padding:10px 12px}
+table{border-collapse:collapse;width:100%;background:var(--contrast)}
+th{background:var(--header);color:var(--ink);font-weight:400;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:7px 7px}
+td{padding:3px 5px;border-bottom:1px solid var(--back);vertical-align:top;color:var(--white)}
+td input{background:none;border-color:transparent} td input:hover{border-color:var(--lines)}
+td small{display:block;color:var(--ink);font-size:10.5px;padding:1px 2px 0}
+td.r input{text-align:right}
+tr.open td{background:#2f3136}
+.order{display:grid;grid-template-columns:repeat(6,auto);gap:6px 10px;align-items:center;padding:8px 10px 10px 10px;border-left:2px solid var(--orange);background:#2f3136}
+.order label{font-size:11px;color:var(--ink)} .order input,.order select{height:24px;background:var(--contrast);border:1px solid var(--lines)} .order>span{display:flex;align-items:center;gap:5px;white-space:nowrap}
+/* Check list */
+.checks{margin:0 14px 14px;background:var(--contrast);border:1px solid var(--header);padding:6px 12px 10px}
+.checks div{display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--back);font-size:12.5px;color:var(--white)}
+.checks div b{width:76px;flex:none;font-weight:400;color:var(--sand);font-size:11px;letter-spacing:.05em;padding-top:1px}
+.checks div span small{display:block;color:var(--ink);font-size:11px}
+.tag{position:fixed;left:14px;bottom:10px;font-size:10px;letter-spacing:.08em;color:var(--orange);border:1px solid var(--orange);padding:2px 7px;background:rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="intro">
+  <b>P2c: everything placed on the globe or held per base, force or side gets a control.</b> Seven parts, A to G. Each shows the editor's own window with real values from a shipped campaign.
+  <span class="key"></span>An orange bar marks a new control; everything else is how the editor already looks.
+  Shapes on the globe are drawn and reshaped the way patrol routes and sea sectors are today: click points, Enter ends, drag a square handle, Delete removes a point, a click on a leg adds one.
+</div>
+
+<!-- A ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>A</b>CAMPAIGN SETUP: SEED, TUTORIAL, ENEMY AI, CABLE TAP, MAP LABELS<span>Red Storm Rising</span></h2>
+  <p>The Campaign setup window gains three blocks. <em>Random seed</em>: today, renaming a campaign changes every random draw (weather, supply, convoys, intel, the AI). This field fixes them.
+     <em>Enemy AI</em>: the front latitude and the Atlantic crossing groups, which only a hand edit can set today. <em>Cable tap</em>: its story is already in Texts; its name, sea and place are now set here and on the globe.</p>
+  <div class="stage">
+    <div class="globe">
+      <svg viewBox="0 0 760 560" preserveAspectRatio="xMidYMid meet">
+        <path d="M0 0 L250 0 L240 60 L200 120 L150 150 L120 210 L60 260 L0 280 Z" fill="var(--land)"/>
+        <path d="M520 0 L760 0 L760 330 L700 360 L640 330 L600 260 L560 230 L530 160 L540 80 Z" fill="var(--land)"/>
+        <path d="M455 150 L500 140 L510 190 L480 215 L450 200 Z" fill="var(--land)"/>
+        <path d="M380 70 L420 60 L430 85 L395 95 Z" fill="var(--land)"/>
+        <line x1="0" y1="300" x2="760" y2="300" stroke="var(--orange)" stroke-width="1.5" stroke-dasharray="8 5"/>
+        <text x="290" y="318" fill="var(--orange)" font-size="12">47° N · the AI's front line: north and south fronts</text>
+        <g transform="translate(150,420)"><rect x="-8" y="-8" width="16" height="16" fill="var(--ours)"/><text x="14" y="5" fill="#e8e8e8" font-size="12">Norfolk</text></g>
+        <g transform="translate(225,300)"><rect x="-8" y="-8" width="16" height="16" fill="var(--ours)"/><text x="14" y="-6" fill="#e8e8e8" font-size="12">Halifax</text></g>
+        <path d="M160 410 Q 340 330 470 250" stroke="var(--ours)" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+        <path d="M235 296 Q 360 230 470 245" stroke="var(--ours)" stroke-width="1.5" fill="none" stroke-dasharray="3 4"/>
+        <text x="300" y="350" fill="#9fc3e8" font-size="11">crossing groups (sketch)</text>
+        <g transform="translate(445,222)"><circle r="11" fill="none" stroke="var(--orange)" stroke-width="2"/><path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="var(--orange)" stroke-width="2"/>
+          <text x="16" y="4" fill="var(--orange)" font-size="12">Cable tap: transatlantic</text></g>
+        <text x="350" y="125" fill="#cfd6dc" font-size="12" letter-spacing="2">NORTH ATLANTIC OCEAN</text>
+        
+      </svg>
+      <div class="cap">The tap's marker can be dragged; the front latitude shows as a dashed line while its field is in focus.</div>
+    </div>
+    <div class="win">
+      <header><span>Campaign setup</span><i>X</i></header>
+      <div class="body">
+        <h4>THE CAMPAIGN</h4>
+        <div class="row"><label>Name</label><div class="v"><input value="DCM Atlantic 1972: Red Storm Rising"></div></div>
+        <div class="row new"><label>Random seed</label><div class="v"><input placeholder="its name (none set)"></div></div>
+        <div class="sub">Every random draw starts from it. None set: the campaign's name, so a rename gives new weather, supply and AI. <span style="color:var(--sand)">KEEP TODAY'S DRAWS</span> writes the current name in.</div>
+        <div class="row new"><div class="v"><span class="tick"><i></i>Tutorial: top of the Campaign menu, tutorial stocks</span></div></div>
+        <div class="row new"><div class="v"><span class="tick"><i></i>Coming soon: listed greyed, cannot be started</span></div></div>
+        <h4>ENEMY AI</h4>
+        <div class="row new"><label>Front latitude</label><div class="v"><input class="n" value="47"><small class="u">° N · the game's: 25</small></div></div>
+        <div class="sub">North of it, one front; south of it, the other (landing ships, landings, air arm).</div>
+        <div class="row new"><div class="v"><span class="tick"><i class="on"></i>Game master: the enemy builds and reinforces</span></div></div>
+        <div class="row new"><div class="v"><span class="tick"><i></i>Starts held: attacks nothing until the hold is lifted</span></div></div>
+        <div class="row new"><label>Crossings from</label><div class="v chips"><span class="chip">Norfolk<x>×</x></span><span class="chip">Halifax<x>×</x></span><span class="chip add">+ base</span></div></div>
+        <div class="row new"><label>Bound for</label><div class="v chips"><span class="chip">Eastern Atlantic<x>×</x></span><span class="chip">GIUK Gap<x>×</x></span><span class="chip">Norwegian and Barents Seas<x>×</x></span><span class="chip">Channel and Western Approaches<x>×</x></span><span class="chip">North Sea<x>×</x></span><span class="chip">Baltic Sea and Approaches<x>×</x></span><span class="chip add">+ sea</span></div></div>
+        <div class="sub">The big groups bound for these seas form at these bases and sail across.</div>
+        <h4>CABLE TAP</h4>
+        <div class="row new"><label>Name</label><div class="v"><input value="transatlantic"></div></div>
+        <div class="row new"><label>Sea</label><div class="v"><input value="Eastern Atlantic"></div></div>
+        <div class="row new"><label>Place</label><div class="v"><span style="color:var(--white)">53.0° N, 15.0° W</span><small class="u">· drag it on the globe</small></div></div>
+        <div class="row new"><div class="v"><span class="btn">EDIT ITS STORY IN TEXTS</span><span class="btn">REMOVE THE TAP</span></div></div>
+        <h4>MAP LABELS · 20</h4>
+        <div class="row new"><div class="v"><span class="btn">OPEN THE TABLE</span></div></div>
+        <div class="sub full">A table in the Tables window: text, place, size. The game shows these only when no map-names file applies. This campaign uses "Atlantic", so they are its fallback.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- B ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>B</b>A BASE: STOCKS, OBJECTIVE, OUTPOST<span>East Asia 1985, Apra Harbor</span></h2>
+  <p>The Bases window gains a block under the ticks. <em>Stocks at the start</em>: the share of its stock target the base holds at the outbreak (it also arms its coastal batteries).
+     <em>Extra stores</em>: stock added to its target, one chip per supply class. <em>Not a target for</em>: never a victory objective or landing target of that side. <em>Outpost</em>: when a side has outposts, its homeland is spared big landings.</p>
+  <div class="stage" style="min-height:470px">
+    <div class="globe">
+      <svg viewBox="0 0 760 470" preserveAspectRatio="xMidYMid meet">
+        <path d="M330 170 L370 150 L395 175 L385 230 L350 250 L325 220 Z" fill="var(--land)"/>
+        <g transform="translate(355,200)"><rect x="-19" y="-11" width="38" height="22" fill="#cfe3f5" stroke="var(--orange)" stroke-width="2.5"/><text x="-12" y="5" fill="var(--ours)" font-size="13">⚓✈</text>
+          <text x="26" y="5" fill="#e8e8e8" font-size="13">Apra Harbor</text></g>
+      </svg>
+      <div class="cap">Nothing new on the globe for these: they are fields of the base.</div>
+    </div>
+    <div class="win">
+      <header><span>Bases</span><i>X</i></header>
+      <div class="body">
+        <h4>NAVAL BASE · FLEET BASE OF 7TH FLEET SOUTH</h4>
+        <div class="row"><label>Name</label><div class="v"><input value="Apra Harbor"></div></div>
+        <div class="row"><label>Weight</label><div class="v"><select><option>major</option></select></div></div>
+        <div class="row"><label>Supplied from</label><div class="v"><select><option>Pearl Harbor</option></select></div></div>
+        <div class="row"><div class="v"><span class="tick"><i></i>Depot</span><span class="tick" style="margin-left:40px"><i></i>Homeland</span></div></div>
+        <h4>SUPPLY AND WAR AIMS</h4>
+        <div class="row new"><label>Stocks at the start</label><div class="v"><input class="n" value="90"><small class="u">% of its target</small></div></div>
+        <div class="sub">Blank: the game draws 30 to 60 %, or 55 % if the base was taken before the start.</div>
+        <div class="row new" style="align-items:flex-start"><label style="padding-top:5px">Extra stores</label><div class="v chips">
+          <span class="chip st"><span>Anti-ship</span><b>160</b><x>×</x></span><span class="chip st"><span>Torpedo</span><b>80</b><x>×</x></span>
+          <span class="chip st"><span>Anti-submarine</span><b>40</b><x>×</x></span><span class="chip st"><span>Surface-to-air</span><b>150</b><x>×</x></span>
+          <span class="chip st"><span>Land attack</span><b>16</b><x>×</x></span><span class="chip add">+ class</span></div></div>
+        <div class="sub">Added to its stock target, so it is kept topped up to more. Each a whole number above 0.</div>
+        <div class="row new"><label>Not a target for</label><div class="v"><span class="tick"><i></i>Soviet Union / China</span></div></div>
+        <div class="row new"><div class="v"><span class="tick"><i></i>Outpost of US / Japan / Australia</span></div></div>
+        <h4>FORCES HERE · 1</h4>
+        <div class="list"><div>ARG Alpha<small>4 classes</small></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- C ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>C</b>AN AIRFIELD: ITS MODEL AND RUNWAY IN BATTLE<span>East Asia 1985, Misawa AB</span></h2>
+  <p>Which airbase the game builds in a battle, its variant, and how the runway lies. The runway is drawn on the globe: drag its middle to move it (at most 10 nm from the base), drag the round handle to turn it.
+     <em>Aircraft room</em> is the field limit for the player's aircraft. <em>One marker with its port</em> is the "colocated" flag, which only a hand edit can set today.</p>
+  <div class="stage" style="min-height:480px">
+    <div class="globe">
+      <svg viewBox="0 0 760 480" preserveAspectRatio="xMidYMid meet">
+        <path d="M0 0 L760 0 L760 140 L560 160 L470 230 L430 330 L380 480 L0 480 Z" fill="var(--land)"/>
+        <circle cx="330" cy="250" r="150" fill="none" stroke="#c8ced4" stroke-dasharray="4 5" stroke-width="1"/>
+        <text x="345" y="92" fill="#c8ced4" font-size="11">10 nm: the runway stays inside</text>
+        <g transform="translate(330,250) rotate(2)">
+          <rect x="-110" y="-9" width="220" height="18" fill="#5d5d58" stroke="var(--orange)" stroke-width="2"/>
+          <line x1="-100" y1="0" x2="100" y2="0" stroke="#e8e8e8" stroke-dasharray="10 8" stroke-width="1.5"/>
+          <rect x="-6" y="-6" width="12" height="12" fill="var(--orange)"/>
+          <line x1="110" y1="0" x2="140" y2="0" stroke="var(--orange)" stroke-width="1.5"/><circle cx="146" cy="0" r="6" fill="none" stroke="var(--orange)" stroke-width="2"/>
+        </g>
+        <text x="300" y="285" fill="var(--orange)" font-size="12">heading 92°</text>
+        <g transform="translate(250,195)"><rect x="-19" y="-11" width="38" height="22" fill="#cfe3f5"/><text x="-12" y="5" fill="var(--ours)" font-size="13">⚓✈</text>
+          <text x="26" y="5" fill="#e8e8e8" font-size="13">Misawa AB · Ominato</text></g>
+      </svg>
+      <div class="cap">Square: drag to move the runway's middle. Ring: drag to turn it. Shown while the base is open.</div>
+    </div>
+    <div class="win">
+      <header><span>Bases</span><i>X</i></header>
+      <div class="body">
+        <h4>AIRFIELD</h4>
+        <div class="row"><label>Name</label><div class="v"><input value="Misawa AB"></div></div>
+        <div class="row"><label>Its port</label><div class="v"><select><option>Ominato</option></select></div></div>
+        <div class="row new"><div class="v"><span class="tick"><i class="on"></i>One marker with its port, at any distance</span></div></div>
+        <h4>THE FIELD IN BATTLE</h4>
+        <div class="row new"><label>Airbase model</label><div class="v"><select><option>nato_small_airbase</option></select></div></div>
+        <div class="row new"><label>Variant</label><div class="v"><select><option>Default</option></select></div></div>
+        <div class="row new"><label>Runway heading</label><div class="v"><input class="n" value="92"><small class="u">° · 0 to 360</small></div></div>
+        <div class="row new"><label>Runway middle</label><div class="v"><span style="color:var(--white)">40.7031° N, 141.3681° E</span></div></div>
+        <div class="sub">Blank model: the game picks one by nation (Japan, China, Soviet each their own; others airfield_small_1). Blank place: the base's own.</div>
+        <div class="row new"><label>Aircraft room</label><div class="v"><input class="n" placeholder="blank"><small class="u">aircraft</small></div></div>
+        <div class="sub">Blank: two thirds of the airbase model's own room (48 when a field has no model).</div>
+        <div class="row new"><div class="v"><span class="tick"><i></i>Not a target for Soviet Union / China</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- D ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>D</b>CAREER STARTS: THE FIRST ORDER, AND STARTS ON THE GLOBE<span>Hold the Gap, Tables window</span></h2>
+  <p>The Career starts table already exists (name, nations, command, difficulty). New: a click on a row opens its <em>first order</em> under it: what kind, where, how far, how many hours, within how many days. Its title and briefing stay in Texts.
+     A sea start's place and its order's place are both drawn on the globe and dragged there; an air start names its airfield and its order may name a base.</p>
+  <div class="stage" style="min-height:400px">
+    <div class="tablewin">
+      <header><span>Tables · Career starts</span></header>
+      <div class="body">
+        <table>
+          <tr><th style="width:190px">Name</th><th style="width:110px">Nations</th><th style="width:120px">Command</th><th style="width:110px">Difficulty</th><th>Starts at</th><th style="width:150px">First order</th></tr>
+          <tr><td><input value="Black Sea"></td><td><span class="chip">US</span></td><td><input value="Submarine"></td><td><input value="medium"></td><td><small style="color:var(--white);font-size:12px;padding-top:5px">43.0° N, 33.5° E</small></td><td><small style="color:var(--white);font-size:12px;padding-top:5px">Raid · Istanbul</small></td></tr>
+          <tr class="open"><td><input value="Barents Sea"></td><td><span class="chip">US</span></td><td><input value="Submarine"></td><td><input value="medium"></td><td><small style="color:var(--white);font-size:12px;padding-top:5px">72.5° N, 35.0° E</small><small>drag it on the globe</small></td><td><small style="color:var(--orange);font-size:12px;padding-top:5px">Hold ▾</small></td></tr>
+          <tr><td colspan="6" style="padding:0">
+            <div class="order new">
+              <label>Order</label><select style="width:130px"><option>Hold</option></select>
+              <label>Place</label><span style="color:var(--white);font-size:12px">70.3° N, 33.8° E <small style="display:inline;color:var(--ink)">· drag on the globe</small></span>
+              <label>Base</label><select style="width:150px"><option>none</option></select>
+              <label>Within</label><span><input class="n" value="40" style="width:56px"> <small class="u">nm</small></span>
+              <label>Hours</label><span><input class="n" value="18" style="width:56px"> <small class="u">in all</small></span>
+              <label>Days</label><span><input class="n" value="2" style="width:56px"> <small class="u">to do it</small></span>
+              <span style="grid-column:1/-1;font-size:11px;color:var(--ink)">Blank: 60 nm, 12 hours, 2 days (the game's). Title "Watch the Kola Inlet" and its briefing: <span style="color:var(--sand)">EDIT IN TEXTS</span></span>
+            </div></td></tr>
+          <tr><td><input value="Iceland-Faroes Gap"></td><td><span class="chip">US</span></td><td><input value="Task force"></td><td><input value="easy"></td><td><small style="color:var(--white);font-size:12px;padding-top:5px">63.0° N, 10.0° W</small></td><td><small style="color:var(--white);font-size:12px;padding-top:5px">Intercept</small></td></tr>
+        </table>
+        <div class="note" style="margin-top:8px">20 starts in Hold the Gap. Order kinds in the shipped campaigns: hold, intercept, hunt, cover a lane, defend, raid.</div>
+      </div>
+    </div>
+    <div class="globe" style="flex:none;width:330px">
+      <svg viewBox="0 0 330 400" preserveAspectRatio="xMidYMid meet">
+        <path d="M0 260 L120 230 L210 250 L330 220 L330 400 L0 400 Z" fill="var(--land)"/>
+        <g transform="translate(150,110)"><rect x="-7" y="-7" width="14" height="14" fill="var(--orange)"/><text x="12" y="4" fill="#e8e8e8" font-size="12">Barents Sea (start)</text></g>
+        <line x1="150" y1="110" x2="170" y2="215" stroke="var(--orange)" stroke-dasharray="3 4"/>
+        <circle cx="170" cy="215" r="38" fill="rgba(240,160,48,.12)" stroke="var(--orange)" stroke-width="1.5"/>
+        <rect x="165" y="210" width="10" height="10" fill="var(--orange)"/>
+        <text x="96" y="275" fill="var(--orange)" font-size="11">Hold within 40 nm</text>
+      </svg>
+      <div class="cap">The open start and its order</div>
+    </div>
+  </div>
+</div>
+
+<!-- E ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>E</b>A NEW TOOL: TRAFFIC (SHIPPING LANES AND AIRWAYS)<span>Hold the Gap</span></h2>
+  <p>A new button on the rail under SEA. Shipping lanes (21 here) and airways (23 here) are the neutral traffic of a battle. Each is an open line of points, drawn and reshaped like a patrol route.
+     A lane has a name and a weight (how much traffic it gets). An airway also lists its airliners as chips: each is an aircraft and one of its squadrons, the same squadrons the air wing chips use.</p>
+  <div class="stage">
+    <div class="globe">
+      <svg viewBox="0 0 760 560" preserveAspectRatio="xMidYMid meet">
+        <path d="M0 0 L170 0 L160 120 L110 240 L60 330 L0 360 Z" fill="var(--land)"/>
+        <path d="M600 0 L760 0 L760 560 L640 560 L610 420 L640 330 L600 250 L580 170 Z" fill="var(--land)"/>
+        <path d="M560 160 L590 150 L595 200 L570 215 Z" fill="var(--land)"/>
+        <path d="M120 330 Q 300 250 420 230 T 640 280" stroke="#8aa3b8" stroke-width="1.2" fill="none" stroke-dasharray="6 5"/>
+        <text x="250" y="320" fill="#8aa3b8" font-size="11">New York - English Channel (lane)</text>
+        <polyline points="110,300 575,185 650,262" stroke="var(--orange)" stroke-width="2.2" fill="none"/>
+        <rect x="104" y="294" width="12" height="12" fill="var(--orange)"/><rect x="569" y="179" width="12" height="12" fill="var(--orange)"/><rect x="644" y="256" width="12" height="12" fill="var(--orange)"/>
+        <text x="118" y="290" fill="#e8e8e8" font-size="12">New York</text><text x="520" y="172" fill="#e8e8e8" font-size="12">Shannon</text><text x="660" y="250" fill="#e8e8e8" font-size="12">London</text>
+        <text x="300" y="232" fill="var(--orange)" font-size="12" transform="rotate(-14 300 232)">New York - Shannon - London</text>
+      </svg>
+      <div class="cap">The chosen airway in orange with its point handles; the other lanes and airways are thin grey lines.</div>
+    </div>
+    <div class="win">
+      <header><span>Traffic</span><i>X</i></header>
+      <div class="body">
+        <div class="note">Neutral ships and airliners in battle follow these lines. The more weight, the more traffic on it.</div>
+        <div class="tabs"><span>Shipping lanes · 21</span><span class="on">Airways · 23</span></div>
+        <div class="tiles"><span class="tile">New airway</span><span class="tile off">Delete airway</span></div>
+        <div class="list">
+          <div class="on"><span class="dot" style="background:var(--orange)"></span>New York - Shannon - London<small>3 points</small></div>
+          <div><span class="dot" style="background:#8aa3b8"></span>Montreal - Paris<small>2 points</small></div>
+          <div><span class="dot" style="background:#8aa3b8"></span>New York - Lisbon - Rome<small>3 points</small></div>
+        </div>
+        <div class="card">
+          <b>New York - Shannon - London</b>
+          <div class="row"><label>Name</label><div class="v"><input value="New York - Shannon - London"></div></div>
+          <div class="row"><label>Weight</label><div class="v"><input class="n" value="3"></div></div>
+          <div class="row" style="align-items:flex-start"><label style="padding-top:4px">Airliners</label><div class="v chips">
+            <span class="chip">civ_707 · Squadron 1<x>×</x></span><span class="chip">civ_707 · Squadron 4<x>×</x></span><span class="chip">civ_dc-10 · Squadron 6<x>×</x></span><span class="chip add">+ airliner</span></div></div>
+          <div class="sub" style="margin-left:0">None listed: the campaign's general airliner list.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- F ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>F</b>SHAPES: TERRITORIES, LAND WAR START AREAS, OUTLINED ON THE GLOBE<span>Hold the Gap; East Asia 1985</span></h2>
+  <p><em>Territories</em> (a new button on the rail under WAR): each side's home land, always known under fog of war, and the homeland its outposts protect. Hold the Gap has 19 for NATO and 12 for the Soviet side.
+     <em>Start areas</em> (in the Land tool): land a side holds when the war starts. Hold the Gap has 2 (Oslo fjord, Thrace and Macedonia), East Asia 1985 has 1 (Okinawa). Both are drawn and reshaped like a sea sector: at least 3 points, Enter or a double click closes it.</p>
+  <div class="stage" style="min-height:470px">
+    <div class="globe">
+      <svg viewBox="0 0 760 470" preserveAspectRatio="xMidYMid meet">
+        <path d="M120 60 L330 40 L400 120 L360 260 L220 320 L110 250 Z" fill="var(--land)"/>
+        <polygon points="140,80 320,60 380,125 345,250 225,300 125,240" fill="rgba(39,125,205,.18)" stroke="var(--orange)" stroke-width="2"/>
+        <g fill="var(--orange)"><rect x="134" y="74" width="12" height="12"/><rect x="314" y="54" width="12" height="12"/><rect x="374" y="119" width="12" height="12"/><rect x="339" y="244" width="12" height="12"/><rect x="219" y="294" width="12" height="12"/><rect x="119" y="234" width="12" height="12"/></g>
+        <text x="200" y="185" fill="#e8e8e8" font-size="13">Iceland (NATO, 8 points)</text>
+        <path d="M520 300 L640 290 L660 360 L540 380 Z" fill="var(--land)"/>
+        <polygon points="530,305 632,296 650,355 548,372" fill="rgba(211,91,85,.16)" stroke="var(--theirs)" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="500" y="400" fill="#e8b0ab" font-size="12">another side's: dashed, no handles</text>
+      </svg>
+      <div class="cap">The chosen shape has handles; the others show in their side's colour.</div>
+    </div>
+    <div class="win">
+      <header><span>Territories</span><i>X</i></header>
+      <div class="body">
+        <div class="note">A side's home land: always known to it under fog of war, and the homeland its outposts protect from big landings.</div>
+        <div class="tabs"><span class="on">NATO and its allies</span><span>Soviet Union / Warsaw Pact</span></div>
+        <div class="tiles"><span class="tile">Draw a territory</span><span class="tile off">Delete</span></div><h4>TERRITORIES · 19</h4>
+        <div class="list">
+          <div><span class="dot" style="background:var(--ours)"></span>United States<small>13 points</small></div>
+          <div><span class="dot" style="background:var(--ours)"></span>Canada<small>15 points</small></div>
+          <div><span class="dot" style="background:var(--ours)"></span>Greenland<small>9 points</small></div>
+          <div class="on"><span class="dot" style="background:var(--orange)"></span>Iceland<small>8 points</small></div>
+          <div><span class="dot" style="background:var(--ours)"></span>Malta<small>4 points</small></div>
+        </div>
+        <div class="card"><b>Iceland</b>
+          <div class="row"><label>Name</label><div class="v"><input value="Iceland"></div></div>
+          <div class="row"><div class="v"><span class="btn">RESHAPE ON THE GLOBE</span></div></div>
+        </div>
+        <h4>IN THE LAND TOOL: START AREAS · 2</h4>
+        <div class="list"><div><span class="dot" style="background:var(--ours)"></span>Oslo fjord<small>NATO · 8 points</small></div><div><span class="dot" style="background:var(--theirs)"></span>Thrace and Macedonia<small>Soviet · 14 points</small></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- G ───────────────────────────────────────────── -->
+<div class="sec">
+  <h2><b>G</b>WAR PLAN, AND THE NEW CHECKS<span>Red Storm Rising</span></h2>
+  <p><em>War plan</em>: the orders a side's staff gives its player in turn, each to take one enemy base. A new table in the Tables window. "From hour" is the earliest hour after the start it is given; "Days" the time to take it once accepted; points and renown what it pays; "Penalty" the renown a failure costs.
+     <em>Checks</em>: the five tests the developer's NavCheck tool runs today move into the editor's Check, so a campaign maker sees them without it.</p>
+  <div class="stage" style="min-height:0;background:var(--back)">
+    <div class="tablewin">
+      <header><span>Tables · War plan</span></header>
+      <div class="body">
+        <table class="new" style="position:relative">
+          <tr><th style="width:200px">Side</th><th>Name</th><th style="width:130px">Base to take</th><th style="width:80px">From hour</th><th style="width:60px">Days</th><th style="width:66px">Points</th><th style="width:66px">Renown</th><th style="width:70px">Penalty</th></tr>
+          <tr><td><input value="Soviet Union / Warsaw Pact"></td><td><input value="North Norway"></td><td><input value="Tromsø"></td><td class="r"><input value="0"></td><td class="r"><input value="4"></td><td class="r"><input value="150"></td><td class="r"><input value="100"></td><td class="r"><input value="30"></td></tr>
+          <tr><td><input value="Soviet Union / Warsaw Pact"></td><td><input value="the Danish Straits"></td><td><input value="Copenhagen"></td><td class="r"><input value="24"></td><td class="r"><input value="6"></td><td class="r"><input value="150"></td><td class="r"><input value="100"></td><td class="r"><input value="30"></td></tr>
+          <tr><td><input value="Soviet Union / Warsaw Pact"></td><td><input value="the Turkish Straits"></td><td><input value="Istanbul"></td><td class="r"><input value="48"></td><td class="r"><input value="8"></td><td class="r"><input value="150"></td><td class="r"><input value="100"></td><td class="r"><input value="30"></td></tr>
+          <tr><td><input value="Soviet Union / Warsaw Pact"></td><td><input value="central Norway"></td><td><input value="Trondheim"></td><td class="r"><input value="120"></td><td class="r"><input value="10"></td><td class="r"><input value="150"></td><td class="r"><input value="100"></td><td class="r"><input value="30"></td></tr>
+          <tr><td><input value="Soviet Union / Warsaw Pact"></td><td><input value="Iceland"></td><td><input value="Reykjavík"></td><td class="r"><input value="240"></td><td class="r"><input value="14"></td><td class="r"><input value="250"></td><td class="r"><input value="150"></td><td class="r"><input value="40"></td></tr>
+          <tr><td><input value="Soviet Union / Warsaw Pact"></td><td><input value="Crete"></td><td><input value="Souda Bay"></td><td class="r"><input value="240"></td><td class="r"><input value="14"></td><td class="r"><input value="200"></td><td class="r"><input value="120"></td><td class="r"><input value="30"></td></tr>
+        </table>
+        <div class="note" style="margin-top:8px">The game's rules, mirrored as refusals: an enemy base; hours never earlier than the entry before; days above 0; not for a side only the AI plays. Blank days: 10.</div>
+      </div>
+    </div>
+  </div>
+  <div class="checks">
+    <div><b>NEW CHECKS</b><span>How each would read in the Check list (the names here are placeholders)<small>Run when Check is opened, not on every edit.</small></span></div>
+    <div><b>WARNING</b><span>&lt;port&gt; has no water a ship can reach.<small>Water at bases (airfields are not checked)</small></span></div>
+    <div><b>WARNING</b><span>&lt;base&gt; has no room ashore for its garrison.<small>Garrison room</small></span></div>
+    <div><b>WARNING</b><span>Ships leaving &lt;port&gt; would sail out into shallow or no water.<small>Port egress afloat</small></span></div>
+    <div><b>WARNING</b><span>&lt;force&gt; starts at sea in a different sea from its home &lt;base&gt;.<small>Forces at sea in their home's sea (today's "sits on land" stays)</small></span></div>
+    <div><b>WARNING</b><span>&lt;patrol&gt; has a point its ships cannot reach.<small>Patrol reachability</small></span></div>
+  </div>
+</div>
+
+</div>
+<div class="tag">MOCKUP P2c ·REAL VALUES (RED STORM RISING, EAST ASIA 1985, HOLD THE GAP) · NOTHING IS SAVED</div>
+</body>
+</html>

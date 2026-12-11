@@ -1,0 +1,260 @@
+<!-- (Custom weapons) The weapons editor's look, shared by the
+     Shipyard (Strategy/Panels/ShipyardWindow.xaml), the base's Refits tab and the Career builder: the base game's stores editor's layout in our
+     windows, its view model Kit/StoresEditor.cs. Put into an element INSIDE the one holding StripStyles.xaml ("<Grid.Resources><!- - include:
+     StoresEditor.xaml - -></Grid.Resources>": these are based on its styles and brushes); the editor shown with
+     <ContentControl Content="{Binding Editor}" ContentTemplate="{StaticResource StoresEditor}" Focusable="False"/>, in the host's own scroll.
+     - The head: AMMUNITION / PER ROUND / ON MOUNT / IN MAGAZINE / ROOM (/ PORT HOLDS where the host gives it), 11 px caps in Head.
+     - A pool's group, 28 high on the game's dark panel: the game's chevron (folds it), the amber dot #E0A030 when it differs from the start, its
+       name, what it is and how full; Fill / Empty / Revert (Revert only when it differs), 20 high.
+     - A weapon's row, 28 high: the dot, the (i) on the game's reference (hidden where it has none), name and year, the price a round in the loadout
+       (72 wide; where the weapon has the game's premium, "x2 above 22" in amber on the amount's line, in the amount cell the row leaves empty:
+       her standard rounds of it, beyond which a round costs that many times; prices as the game's, P6), the stepper
+       − n + (20 + 38 + 20 wide, 22 high; the number in #F0C070 when it differs; named StoresRounds: the wheel over it steps, Kit/StoresWheel)
+       with the most that fits in brackets, under ON MOUNT for a launcher without a magazine and under IN MAGAZINE for a magazine (one number a
+       pool: the magazine's count holds the rounds on its mount), the room, the port's stock, R (or the cross that removes a weapon type she neither has as standard nor had at the start).
+     - Under the rows Add ammunition type…: the drop-down (the Options window's ComboBox, the game's) of the other weapons allowed, name · year
+       and price, and its +.
+     - The closing line. The status place is a template of its own, StoresStatus, which the host puts above its scroll.
+     Also StoresFitItem (a named fit as a segment of the Fit row, locked ones greyed with "at <rank>") and StoresRun (a weapon of the card's line,
+     its change in green or grey). -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="Brush.StoresDot" Color="#FFE0A030"/>
+    <SolidColorBrush x:Key="Brush.StoresChanged" Color="#FFF0C070"/>
+    <!-- (The game's tree chevron, drawn: right while folded, turned down open; as the Shipyard's catalogue's) -->
+    <Style x:Key="StoresChevron" TargetType="{x:Type Path}">
+        <Setter Property="Data" Value="M 0,0 L 5,5 L 0,10"/>
+        <Setter Property="Stroke" Value="{DynamicResource Brush.Foreground.Normal}"/>
+        <Setter Property="StrokeThickness" Value="1.5"/>
+        <Setter Property="Width" Value="7"/>
+        <Setter Property="Height" Value="12"/>
+        <Setter Property="Stretch" Value="Uniform"/>
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Expanded}" Value="True">
+                <Setter Property="Stroke" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+                <Setter Property="RenderTransform">
+                    <Setter.Value>
+                        <RotateTransform Angle="90"/>
+                    </Setter.Value>
+                </Setter>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+    <!-- The stepper's − and +: the game's button, 20 x 22 -->
+    <Style x:Key="StoresStep" TargetType="{x:Type Button}" BasedOn="{StaticResource GameButton}">
+        <Setter Property="Width" Value="20"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="FontSize" Value="13"/>
+    </Style>
+    <!-- Fill, Empty, Revert, R: the game's button at 20 high, 11 px -->
+    <Style x:Key="StoresSmall" TargetType="{x:Type Button}" BasedOn="{StaticResource GameButton}">
+        <Setter Property="Height" Value="20"/>
+        <Setter Property="Padding" Value="7,0"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <!-- The "differs from standard" mark: a drawn 7 px disc in a 9 px place, as the mod's other lights are drawn (Kit/Lights), never a dot glyph -->
+    <Style x:Key="StoresDot" TargetType="{x:Type Ellipse}">
+        <Setter Property="Width" Value="7"/>
+        <Setter Property="Height" Value="7"/>
+        <Setter Property="Margin" Value="1,0"/>
+        <Setter Property="Fill" Value="{StaticResource Brush.StoresDot}"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <!-- A named fit of the Fit row: a segment; greyed with the rank that unlocks it -->
+    <DataTemplate x:Key="StoresFitItem">
+        <Button Focusable="False" Style="{StaticResource Segment}" Command="{Binding Command}" ToolTip="{Binding Tip}" Opacity="{Binding Opacity}" Margin="0,0,1,1">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="{Binding Name}"/>
+                <TextBlock Text="{Binding Lock}" Visibility="{Binding LockVisibility}" Margin="6,0,0,0"/>
+            </StackPanel>
+        </Button>
+    </DataTemplate>
+
+    <!-- A weapon on the card's line: "RGM-84A Harpoon × 12 +6 · " -->
+    <DataTemplate x:Key="StoresRun">
+        <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{Binding Text}" Style="{StaticResource Secondary}" TextTrimming="None"/>
+            <TextBlock x:Name="Delta" Text="{Binding Delta}" Style="{StaticResource Secondary}" TextTrimming="None" Margin="4,0,0,0" Visibility="{Binding DeltaVisibility}"/>
+            <TextBlock Text=" · " Style="{StaticResource Secondary}" TextTrimming="None" Visibility="{Binding SeparatorVisibility}"/>
+        </StackPanel>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Plus}" Value="True">
+                <Setter TargetName="Delta" Property="Foreground" Value="{StaticResource Brush.Good}"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- A weapon's row -->
+    <DataTemplate x:Key="StoresRowItem">
+        <Border Height="28" Padding="10,0,8,0" BorderBrush="{StaticResource Brush.RowRule}" BorderThickness="0,0,0,1" ToolTip="{Binding Tip}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{Binding NameColumn}"/>
+                    <ColumnDefinition Width="{Binding PriceColumn}"/>
+                    <ColumnDefinition Width="118"/>
+                    <ColumnDefinition Width="118"/>
+                    <ColumnDefinition Width="{Binding RoomColumn}"/>
+                    <ColumnDefinition Width="{Binding PortColumn}"/>
+                    <ColumnDefinition Width="26"/>
+                </Grid.ColumnDefinitions>
+                <Grid Margin="0,0,8,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Ellipse Style="{StaticResource StoresDot}" Visibility="{Binding DotVisibility}"/>
+                    <Button Grid.Column="1" Focusable="False" Style="{StaticResource RowButton}" Command="{Binding InfoCommand}" Visibility="{Binding InfoVisibility}"
+                            ToolTip="The game's reference on this weapon" Margin="2,0,0,0" VerticalAlignment="Center">
+                        <ContentControl Style="{StaticResource Info}" Margin="0"/>
+                    </Button>
+                    <!-- (The year right after the name, the name trimmed first: a left-aligned grid of * and Auto) -->
+                    <Grid x:Name="StoresNameCell" Grid.Column="2" HorizontalAlignment="Left" Margin="6,0,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Name}" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Year}" Style="{StaticResource Secondary}" Margin="6,0,0,0" VerticalAlignment="Center" TextTrimming="None"/>
+                    </Grid>
+                </Grid>
+                <!-- ((Prices as the game's, P6; shows from which amount the ammunition starts to cost more, the 2x before the amount on the
+                     same line) The price; and "x2 above 22" in amber for a weapon not yet in full production (22:
+                     her standard rounds of it), whole, on the amount's line in the amount cell the row leaves empty: for a magazine's row ON MOUNT,
+                     right against the amount and before it; for a mount without a magazine IN MAGAZINE, after it. The game's sentence its tooltip -->
+                <TextBlock Grid.Column="1" Text="{Binding Price}" Style="{StaticResource Number}" Foreground="{DynamicResource Brush.Foreground.Normal}"
+                           HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                <TextBlock x:Name="StoresPremium" Grid.Column="{Binding SurchargeColumn}" Text="{Binding Premium}" FontSize="11" Foreground="{StaticResource Brush.StoresDot}"
+                           HorizontalAlignment="{Binding SurchargeAlignment}" VerticalAlignment="Center" Margin="{Binding SurchargeMargin}" TextTrimming="None"
+                           Visibility="{Binding PremiumVisibility}" ToolTip="{Binding PremiumTip}"/>
+                <StackPanel Grid.Column="{Binding StepColumn}" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Focusable="False" Style="{StaticResource StoresStep}" Content="−" Command="{Binding MinusCommand}" ToolTip="Fewer (Shift: 10 fewer)"/>
+                    <Border x:Name="StoresRounds" Width="38" Height="22" Margin="1,0" Background="#FF17181B" BorderBrush="{StaticResource Brush.RowRule}" BorderThickness="1"
+                            ToolTip="The wheel here changes it too">
+                        <TextBlock x:Name="Rounds" Text="{Binding Rounds}" FontSize="12" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <Button Focusable="False" Style="{StaticResource StoresStep}" Content="+" Command="{Binding PlusCommand}" ToolTip="More (Shift: 10 more)"/>
+                    <TextBlock Text="{Binding Most}" FontSize="12" Opacity="0.7" Margin="4,0,0,0" VerticalAlignment="Center" ToolTip="The most that fits"/>
+                </StackPanel>
+                <TextBlock Grid.Column="4" Text="{Binding Room}" Style="{StaticResource Secondary}" VerticalAlignment="Center"/>
+                <TextBlock x:Name="Port" Grid.Column="5" Text="{Binding Port}" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                <Button Grid.Column="6" Focusable="False" Style="{StaticResource StoresSmall}" Width="22" Padding="0" Content="R" Command="{Binding RevertCommand}"
+                        Visibility="{Binding RevertVisibility}" ToolTip="Put this row back as it was"/>
+                <!-- ((An added ammunition type can be removed) A row of a weapon that is neither standard
+                     in the pool nor aboard at the start: the cross in R's place takes its rounds off and the row out of the list -->
+                <Button x:Name="StoresRemove" Grid.Column="6" Focusable="False" Style="{StaticResource StoresSmall}" Width="22" Padding="0" Command="{Binding RemoveCommand}"
+                        Visibility="{Binding RemoveVisibility}" ToolTip="Remove this ammunition type">
+                    <Path Data="M 0,0 L 7,7 M 7,0 L 0,7" Stroke="{DynamicResource Brush.Foreground.Normal}" StrokeThickness="1.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Button>
+            </Grid>
+        </Border>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding Differs}" Value="True">
+                <Setter TargetName="Rounds" Property="Foreground" Value="{StaticResource Brush.StoresChanged}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Hold}" Value="Good">
+                <Setter TargetName="Port" Property="Foreground" Value="{StaticResource Brush.Good}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Hold}" Value="Short">
+                <Setter TargetName="Port" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+            </DataTrigger>
+        </DataTemplate.Triggers>
+    </DataTemplate>
+
+    <!-- A pool's group: its head, its rows, Add ammunition type -->
+    <DataTemplate x:Key="StoresGroupItem">
+        <StackPanel Margin="0,6,0,0">
+            <Border Height="28" Background="{DynamicResource Brush.Window.BackgroundDark}" BorderBrush="{StaticResource Brush.RowRule}" BorderThickness="0,0,0,1">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Focusable="False" Style="{StaticResource HoverButton}" Command="{Binding ToggleCommand}" ToolTip="Fold or open">
+                        <Grid Margin="8,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Path Style="{StaticResource StoresChevron}" Margin="2,0,8,0"/>
+                            <Ellipse Grid.Column="1" Style="{StaticResource StoresDot}" Visibility="{Binding DotVisibility}"/>
+                            <TextBlock Grid.Column="2" Text="{Binding Title}" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center" Margin="4,0,0,0"
+                                       TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Grid.Column="3" Text="{Binding Summary}" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="10,0,8,0"/>
+                        </Grid>
+                    </Button>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="0,0,8,0">
+                        <Button Focusable="False" Style="{StaticResource StoresSmall}" Content="Fill" Command="{Binding FillCommand}" ToolTip="Its standard weapons up to the room, the first one taking what is left"/>
+                        <Button Focusable="False" Style="{StaticResource StoresSmall}" Content="Empty" Command="{Binding EmptyCommand}" Margin="3,0,0,0" ToolTip="Take every round off"/>
+                        <Button Focusable="False" Style="{StaticResource StoresSmall}" Content="Revert" Command="{Binding RevertCommand}" Margin="3,0,0,0" Visibility="{Binding RevertVisibility}"
+                                ToolTip="Put it back as it was"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <ItemsControl ItemsSource="{Binding Rows}" ItemTemplate="{StaticResource StoresRowItem}" Visibility="{Binding RowsVisibility}" Focusable="False"/>
+            <Grid Margin="24,3,8,3" Visibility="{Binding AddVisibility}" HorizontalAlignment="Left">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="330"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ComboBox MaxDropDownHeight="260" ItemsSource="{Binding AddChoices}" SelectedItem="{Binding SelectedAdd, Mode=TwoWay}"
+                          ToolTip="The other weapons this launcher may carry: in service by the campaign's year, priced for her">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Price}" Margin="8,0,0,0"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+                <TextBlock Text="Add ammunition type…" Opacity="0.45" IsHitTestVisible="False" Margin="8,0,0,0" VerticalAlignment="Center" Visibility="{Binding PlaceholderVisibility}"/>
+                <Button Grid.Column="1" Focusable="False" Style="{StaticResource GameButton}" Width="28" MinHeight="26" Padding="0" FontSize="14" Content="+" Margin="4,0,0,0"
+                        Command="{Binding AddCommand}" ToolTip="Add the chosen one at 0 rounds"/>
+            </Grid>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- The editor -->
+    <DataTemplate x:Key="StoresEditor">
+        <StackPanel>
+            <Grid Margin="10,0,8,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="{Binding NameColumn}"/>
+                    <ColumnDefinition Width="{Binding PriceColumn}"/>
+                    <ColumnDefinition Width="118"/>
+                    <ColumnDefinition Width="118"/>
+                    <ColumnDefinition Width="{Binding RoomColumn}"/>
+                    <ColumnDefinition Width="{Binding PortColumn}"/>
+                    <ColumnDefinition Width="26"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="AMMUNITION" Style="{StaticResource Head}"/>
+                <TextBlock Grid.Column="1" Text="PER ROUND" Style="{StaticResource Head}" HorizontalAlignment="Right" Margin="0,0,10,0" Visibility="{Binding PriceHeadVisibility}"/>
+                <TextBlock Grid.Column="2" Text="ON MOUNT" Style="{StaticResource Head}"/>
+                <TextBlock Grid.Column="3" Text="IN MAGAZINE" Style="{StaticResource Head}"/>
+                <TextBlock Grid.Column="4" Text="ROOM" Style="{StaticResource Head}"/>
+                <TextBlock Grid.Column="5" Text="PORT HOLDS" Style="{StaticResource Head}" Visibility="{Binding PortVisibility}"/>
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Groups}" ItemTemplate="{StaticResource StoresGroupItem}" Focusable="False"/>
+            <TextBlock Text="{Binding FreeLine}" Style="{StaticResource Secondary}" TextTrimming="None" TextWrapping="Wrap" Margin="8,10,8,0"/>
+        </StackPanel>
+    </DataTemplate>
+
+    <!-- ((The Shipyard) The editor's status place: a refusal's sentence for its seconds, in the warning amber; the host puts it at
+         the editor's top, OUTSIDE its scroll (under the title row), bound to the editor; its one line's height kept while empty (Hidden) -->
+    <DataTemplate x:Key="StoresStatus">
+        <TextBlock Text="{Binding Status}" Style="{StaticResource Secondary}" FontSize="12" Foreground="{StaticResource Brush.Strained}" Height="16" Margin="0,2,0,2"
+                   Visibility="{Binding StatusVisibility}" ToolTip="{Binding Status}"/>
+    </DataTemplate>
+</ResourceDictionary>

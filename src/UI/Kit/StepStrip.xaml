@@ -1,0 +1,88 @@
+<!-- (Rework Q3.4) The step strip every step of the battle flow shares, under the top bar: where and when, then
+     Contact > Deploy > Odds > Battle > Report: the current step lit in the mod's orange, its number dark on the fill; those passed in the game's light grey
+     with a green tick; those to come dark; "clock held" on the right while it stands. Bound to BattleSteps (Kit/BattleSteps.cs); one view for the whole
+     flow, above the scene and the viewer's dimming, below the game's windows (CampaignUI.UpdateSteps). 34 high: the room the flow's windows leave for it
+     (BattleSteps.Height). Takes no click: it says where the player is. -->
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Height="34" VerticalAlignment="Top" Background="{DynamicResource Brush.Window.BackgroundDark}" Visibility="{Binding Visibility}"
+        BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,0,1"
+        TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}" TextElement.FontSize="12">
+    <Border.Resources>
+        <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+    </Border.Resources>
+    <Grid Margin="16,0,16,0">
+        <Grid.Resources>
+            <Style x:Key="Pill" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="{DynamicResource Brush.Window.Background}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding State}" Value="Passed">
+                        <Setter Property="Background" Value="{DynamicResource Brush.Button.Background}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding State}" Value="Current">
+                        <Setter Property="Background" Value="{StaticResource Brush.Chosen}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="StepName" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Foreground" Value="{StaticResource Brush.HeadInk}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding State}" Value="Passed">
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding State}" Value="Current">
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.Window.Header}"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="Dot" TargetType="{x:Type Ellipse}">
+                <Setter Property="Fill" Value="{StaticResource Brush.KpiRule}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding State}" Value="Passed">
+                        <Setter Property="Fill" Value="{StaticResource Brush.Good}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding State}" Value="Current">
+                        <Setter Property="Fill" Value="{DynamicResource Brush.Window.Header}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="DotNumber" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="10"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Foreground" Value="{DynamicResource Brush.Window.Header}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding State}" Value="Current">
+                        <Setter Property="Foreground" Value="{StaticResource Brush.Chosen}"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <DataTemplate x:Key="Step">
+                <StackPanel Orientation="Horizontal">
+                    <Border Style="{StaticResource Pill}" Height="24" Padding="10,0,14,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Grid Width="16" Height="16" VerticalAlignment="Center" Margin="0,0,8,0">
+                                <Ellipse Style="{StaticResource Dot}"/>
+                                <TextBlock Text="{Binding Number}" Style="{StaticResource DotNumber}" Visibility="{Binding NumberVisibility}"/>
+                                <Path Data="M 4.5,8 L 7,11 L 11.5,5" Stroke="{DynamicResource Brush.Window.Header}" StrokeThickness="1.6" Visibility="{Binding TickVisibility}"/>
+                            </Grid>
+                            <TextBlock Text="{Binding Name}" Style="{StaticResource StepName}"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Text="›" Margin="6,0,6,0" VerticalAlignment="Center" Foreground="{StaticResource Brush.HeadInk}" Visibility="{Binding NextVisibility}"/>
+                </StackPanel>
+            </DataTemplate>
+        </Grid.Resources>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*" MaxWidth="420"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <TextBlock Text="{Binding Line}" FontSize="11" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,12,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Line}"/>
+        <ItemsControl Grid.Column="1" ItemsSource="{Binding Steps}" ItemTemplate="{StaticResource Step}" ItemsPanel="{StaticResource RowPanel}" VerticalAlignment="Center" Focusable="False"/>
+        <TextBlock Grid.Column="2" Text="clock held" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="16,0,0,0" Visibility="{Binding HeldVisibility}"/>
+    </Grid>
+</Border>

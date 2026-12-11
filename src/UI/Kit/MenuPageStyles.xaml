@@ -1,0 +1,52 @@
+<!-- (Rework Q4.3) What the mod's pages of the game's menu share beside StripStyles (the start screen, the save list; included after it): the button
+     pane's Back, NEXT in the mod's orange as the Career setup's TAKE COMMAND, the veil over the game's loading-screen backdrop, and the start
+     screen's picture colours: the game's HeaderGrey with an alpha; the Career photograph's paper and studio grey. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="PageButton" TargetType="{x:Type Button}" BasedOn="{StaticResource GameButton}">
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Padding" Value="24,0"/>
+    </Style>
+    <Style x:Key="PrimaryButton" TargetType="{x:Type Button}" BasedOn="{StaticResource GameButton}">
+        <Setter Property="Height" Value="44"/>
+        <Setter Property="Padding" Value="34,0"/>
+        <Setter Property="Background" Value="{StaticResource Brush.Chosen}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Brush.Window.Header}"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+    </Style>
+    <!-- The page dark at its sides, the picture's foot dark under a card's name -->
+    <LinearGradientBrush x:Key="PageVeil" StartPoint="0,0" EndPoint="1,0">
+        <GradientStop Color="#EB1E1F22" Offset="0"/>
+        <GradientStop Color="#8C1E1F22" Offset="0.45"/>
+        <GradientStop Color="#D91E1F22" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="PictureFoot" StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#001E1F22" Offset="0"/>
+        <GradientStop Color="#F21E1F22" Offset="1"/>
+    </LinearGradientBrush>
+    <!-- The photograph on the Career card: its navy's first portrait; none, this dark hue and NO PHOTO -->
+    <RadialGradientBrush x:Key="Studio" Center="0.5,0.4" GradientOrigin="0.5,0.4" RadiusX="0.75" RadiusY="0.75">
+        <GradientStop Color="#FF2C3036" Offset="0"/>
+        <GradientStop Color="#FF131518" Offset="1"/>
+    </RadialGradientBrush>
+    <SolidColorBrush x:Key="PhotoPaper" Color="#FFE9E2D0"/>
+    <!-- Career's ladder: its dots grey, the line joining them grey turning orange at the foot; Theatre Commander's chart darkened
+         under its line and THEY REPORT TO YOU, whose panel is the game's HeaderGrey -->
+    <!-- (The fixer's round) The line in pieces, each rung's halves, so it ends at the real dots: grey, and from the dot above the start's to the
+         start's turning to the palette's own orange (StripStyles' Color.Chosen): one gradient over the two halves, the upper half's half of it
+         (its axis twice its height), the lower's the other half -->
+    <Color x:Key="Color.Rung">#FF6F747B</Color>
+    <SolidColorBrush x:Key="RungDot" Color="{StaticResource Color.Rung}"/>
+    <SolidColorBrush x:Key="LadderLine" Color="{StaticResource Color.Rung}"/>
+    <LinearGradientBrush x:Key="LadderTurnHead" StartPoint="0,0" EndPoint="0,2">
+        <GradientStop Color="{StaticResource Color.Rung}" Offset="0"/>
+        <GradientStop Color="{StaticResource Color.Chosen}" Offset="1"/>
+    </LinearGradientBrush>
+    <LinearGradientBrush x:Key="LadderTurnFoot" StartPoint="0,-1" EndPoint="0,1">
+        <GradientStop Color="{StaticResource Color.Rung}" Offset="0"/>
+        <GradientStop Color="{StaticResource Color.Chosen}" Offset="1"/>
+    </LinearGradientBrush>
+    <SolidColorBrush x:Key="ChartShade" Color="#661E1F22"/>
+    <SolidColorBrush x:Key="StaffPanel" Color="#E61E1F22"/>
+</ResourceDictionary>

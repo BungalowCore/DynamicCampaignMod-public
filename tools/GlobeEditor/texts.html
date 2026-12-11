@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Texts (mockup)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Design page: the editor's window for texts: the campaign's own, the medals, the commanders, the intelligence
+   reports. The page behind it is the editor (index.html), dimmed. Typing, ADD and REMOVE work on the page's copy only. */
+:root{--back:#2b2d31;--contrast:#242629;--header:#1e1f22;--lines:#3f4147;--button:#393d40;--ink:#949aa1;--white:#d7d7d7;--sand:#d5a876;--red:#c04a3c;--green:#63b970;--orange:#f0a030;--ours:#277dcd;--theirs:#d35b55;--paper:#d8d0be}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;color:var(--ink);font:13px/1.35 Roboto,"Segoe UI",Arial,sans-serif;overflow:hidden}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+#dim{position:absolute;inset:0;background:rgba(8,10,14,.62)}
+#win{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1400px,calc(100% - 80px));height:min(840px,calc(100% - 60px));background:var(--back);border:1px solid var(--header);box-shadow:0 12px 48px rgba(0,0,0,.6);display:flex;flex-direction:column}
+header{height:30px;background:var(--header);display:flex;align-items:center;padding:0 10px;color:var(--white);font-size:13px;flex:none}
+header span{flex:1} header small{color:var(--ink);margin-right:14px}
+header button{background:none;border:0;color:var(--ink);cursor:pointer;font-size:13px}
+#tabs{display:flex;gap:2px;padding:8px 10px 0;flex:none;border-bottom:1px solid var(--header)}
+#tabs button{height:30px;padding:0 16px;background:var(--contrast);border:0;border-bottom:2px solid transparent;color:var(--ink);cursor:pointer;font:inherit;font-size:12px;letter-spacing:.05em}
+#tabs button.on{color:var(--orange);border-bottom-color:var(--orange);background:var(--button)}
+#tabs button small{margin-left:6px;color:var(--ink)}
+#tabs .key{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:11.500px;padding-right:4px}
+#tabs .key i,.row i{width:7px;height:7px;border-radius:50%;background:var(--sand);display:inline-block;flex:none}
+#tabs .key i.std,.row i.std{background:none;border:1px solid var(--ink)}
+#cols{flex:1;display:grid;grid-template-columns:290px minmax(0,1fr) 400px;min-height:0}
+#left{border-right:1px solid var(--header);display:flex;flex-direction:column;min-height:0}
+#list{overflow:auto;padding:8px 0 8px;flex:1}
+::-webkit-scrollbar{width:9px} ::-webkit-scrollbar-thumb{background:var(--lines)}
+#add{flex:none;border-top:1px solid var(--header);padding:8px 10px;position:relative}
+#add .btn{width:100%}
+#menu{position:absolute;left:10px;right:10px;bottom:46px;background:var(--back);border:1px solid var(--button);box-shadow:0 6px 24px rgba(0,0,0,.5);display:none;max-height:320px;overflow:auto}
+#menu.open{display:block}
+#menu h4{margin:8px 10px 4px}
+#menu .row{padding:5px 10px}
+h4{font-size:11px;font-weight:400;letter-spacing:.06em;margin:12px 12px 4px;color:var(--ink);text-transform:uppercase}
+h4:first-child{margin-top:2px}
+.row{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer;color:var(--white);border-left:2px solid transparent}
+.row:hover{background:var(--button)} .row.sel{background:var(--button);border-left-color:var(--orange)}
+.row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row small{margin-left:auto;color:var(--ink);font-size:11px;white-space:nowrap}
+.row i.blue{background:var(--ours);border-radius:0} .row i.redc{background:var(--theirs);border-radius:0}
+#search{margin:0 12px 6px;width:calc(100% - 24px)}
+input,textarea{font:inherit;color:var(--white);background:var(--contrast);border:1px solid var(--lines);outline:0;padding:5px 7px;user-select:text}
+input:focus,textarea:focus{border-color:var(--red)}
+#mid{display:flex;flex-direction:column;min-width:0;padding:12px 16px 12px;min-height:0}
+#what{display:flex;align-items:baseline;gap:12px;margin-bottom:2px}
+#what b{font-size:19px;font-weight:400;color:var(--white)}
+#what small{font-size:12px}
+#where{font-size:12px;margin-bottom:10px}
+#fields{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.f{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:start}
+.f label{padding-top:6px;font-size:12px}
+.f.grow{flex:1;min-height:120px;grid-template-columns:1fr;grid-template-rows:auto 1fr}
+.f.grow.only{grid-template-rows:1fr}
+.f.grow.only label{display:none}
+.f.grow textarea{font-size:15px;line-height:1.62;padding:14px 18px;height:100%}
+.f input{width:100%} .f textarea{width:100%;resize:none;line-height:1.5}
+.f input[type=number]{width:110px}
+.sub{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:8px 0 0}
+.pair{display:grid;grid-template-columns:150px 1fr 26px;gap:8px;align-items:center}
+.pair label{font-size:12px} .pair button{background:none;border:0;color:var(--ink);cursor:pointer;font-size:14px} .pair button:hover{color:var(--red)}
+#bar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;min-height:30px;flex:none}
+#bar span.count{margin-right:auto}
+.btn{height:30px;padding:0 14px;background:var(--button);border:0;color:var(--ink);font:inherit;font-size:12px;letter-spacing:.05em;cursor:pointer}
+.btn:hover{background:var(--red);color:var(--white)}
+.btn[disabled]{background:var(--contrast);color:var(--lines);cursor:default}
+.chip{background:var(--contrast);border:1px dashed var(--lines);padding:2px 8px;font-size:11.500px;color:var(--white);cursor:pointer;margin-left:4px}
+.chip:hover{border-color:var(--sand)}
+#right{border-left:1px solid var(--header);display:flex;flex-direction:column;min-height:0}
+#paperWrap{flex:1;overflow:auto;padding:14px 16px;background:#1b1c1f}
+#paper{background:var(--paper);color:#111;font:13px/1.5 "Courier New",monospace;padding:20px 22px 26px;box-shadow:0 2px 10px rgba(0,0,0,.5);min-height:100%}
+#paper .head{font:700 19px "Arial Narrow","Arial",sans-serif;letter-spacing:.04em;border-bottom:2px solid #111;padding-bottom:4px;margin-bottom:10px}
+#paper .from{color:#4a463e;font-size:12px;margin-bottom:12px}
+#paper h5{font:700 13px "Arial Narrow","Arial",sans-serif;letter-spacing:.08em;margin:14px 0 4px;color:#111}
+#paper p{margin:0 0 10px}
+#paper p.here{background:rgba(158,42,34,.10);box-shadow:-6px 0 0 rgba(158,42,34,.10),6px 0 0 rgba(158,42,34,.10)}
+#paper .none{color:#4a463e;font-style:italic}
+#paper.cite{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;padding:28px 30px}
+#paper.cite .issuer{font-size:16px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+#paper.cite .medal{font-size:21px;font-weight:700;margin:10px 0}
+#paper.cite .ribbon{display:flex;justify-content:center;height:18px;margin:14px auto;width:132px;border:1px solid #111}
+#paper.cite .sign{margin-top:26px;font-style:italic}
+#paper.dark{background:none;box-shadow:none;padding:0;color:var(--white);font:13px/1.45 Roboto,"Segoe UI",Arial,sans-serif}
+.msg{background:var(--back);border:1px solid var(--header);margin-bottom:10px}
+.msg .t{background:var(--header);padding:6px 10px;font-size:13px;display:flex;gap:8px;align-items:center}
+.msg .t em{font-style:normal;background:var(--green);color:var(--header);padding:0 6px;font-weight:700;font-size:11px}
+.msg .b{padding:12px 14px;font-size:14px;line-height:1.5}
+.tipbox{background:rgba(16,20,24,.94);border:1px solid #505860;border-radius:2px;padding:8px 10px;color:#e8e8e8;font-size:12px;margin-bottom:10px}
+.tipbox b{display:block;font-size:13px;margin-bottom:3px} .tipbox small{color:#c8ced4;font-size:12px;line-height:1.45;display:block}
+#mockTag{position:absolute;left:14px;bottom:10px;font-size:10px;letter-spacing:.08em;color:var(--orange);border:1px solid var(--orange);padding:2px 7px;background:rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+<iframe src="index.html" title="The editor behind"></iframe>
+<div id="dim"></div>
+<div id="win">
+  <header><span>Texts</span><small id="total"></small><button title="Esc">X</button></header>
+  <div id="tabs"></div>
+  <div id="cols">
+    <div id="left">
+      <div id="list"></div>
+      <div id="add"><div id="menu"></div><button class="btn" id="addButton">+ ADD</button></div>
+    </div>
+    <div id="mid">
+      <div id="what"><b id="title"></b><small id="state"></small></div>
+      <div id="where"></div>
+      <div id="fields"></div>
+      <div id="bar">
+        <span class="count" id="count"></span>
+        <span id="chips"></span>
+        <button class="btn" id="remove"></button>
+        <button class="btn" id="prev" title="Alt+Up">PREVIOUS</button>
+        <button class="btn" id="next" title="Alt+Down">NEXT</button>
+      </div>
+    </div>
+    <div id="right">
+      <h4 style="margin:10px 12px 8px">As the player reads it</h4>
+      <div id="paperWrap"><div id="paper"></div></div>
+    </div>
+  </div>
+</div>
+<div id="mockTag">MOCKUP · REAL TEXTS · NOTHING IS SAVED</div>
+
+<script>
+'use strict';
+// Every text is an item: its tab and group, its fields (one long text, or a small form), whether this campaign has written its own
+// or uses the mod's, and how the player meets it.
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const words = t => (String(t).trim().match(/\S+/g) || []).length;
+const TABS = [['campaign', 'THIS CAMPAIGN'], ['medals', 'MEDALS'], ['commanders', 'COMMANDERS'], ['intel', 'INTELLIGENCE REPORTS']];
+const GUIDE = { guideWar: 'The war', guideWarTask: 'Your task', guideVictory: 'How it ends', guideEnemy: 'The enemy', guideRoad: 'The road ahead', endingWon: 'The war is won', endingLost: 'The war is lost',
+                messageVictory: 'Message on victory', messageDefeat: 'Message on defeat', procurementLift: 'Procurement: sealift' };
+const human = key => GUIDE[key] || key.replace(/^guide/, '').replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/^./, c => c.toUpperCase());
+// (The texts the game knows that a campaign may write its own of: docs/ARCHITECTURE.md, "Campaign texts".)
+const KNOWN = ['guideHour2', 'guideHour3', 'guideHour4', 'guideHour6', 'guideReplenShips', 'guideColocated', 'guideDepots', 'guideYardsList', 'guideFieldModels', 'guideAllies', 'guideDepotGarrison', 'guideCaptured', 'guideOpeningWarning', 'guideYards', 'guideVictoryDepth'];
+// (Intelligence reports: the mod's own sentences, src/Core/Intel/IntelReports.cs; {source} is "Agent report", "Signals intercept" ...)
+const INTEL = [
+  ['At sea', 'A surface group sighted', '{source}: a surface group of {count} ships {place}{course}.', 'Agent report: a surface group of 4 ships 120 nm north-west of the Faroes, course south-west.'],
+  ['At sea', 'A naval force, size unknown', '{source}: an enemy naval force {place}.', 'Signals intercept: an enemy naval force 80 nm west of Bodø.'],
+  ['At sea', 'Submarine activity', '{source}: submarine activity in the area of {place}.', 'Signals intercept: submarine activity in the area of the Iceland-Faroes Gap.'],
+  ['At sea', 'A group sent after ours', '{source}: an enemy group has been sent after {ours}.', 'Cable tap: an enemy group has been sent after Striking Fleet Atlantic.'],
+  ['At sea', 'A carrier group has sailed', 'An American carrier group has sailed from {port} for European waters.', 'An American carrier group has sailed from Norfolk for European waters.'],
+  ['Ports and airfields', 'Unusual activity', '{source}: unusual activity reported at {port}.', 'Agent report: unusual activity reported at Severomorsk.'],
+  ['Ports and airfields', 'Ships have sailed', '{source}: about {count} ships sailed from {port} in the last day.', 'Agent report: about 6 ships sailed from Severomorsk in the last day.'],
+  ['Ports and airfields', 'Ships gathering', '{source}: ships gathering at {port}, about {count} in port.', 'Satellite pass: ships gathering at Trondheim, about 12 in port.'],
+  ['Ports and airfields', 'Warships in port', '{source}: about {count} warships in port at {port}.', 'Satellite pass: about 9 warships in port at Sevastopol.'],
+  ['Ports and airfields', 'Aircraft on the field', '{source}: about {count} aircraft on the field at {port}.', 'Satellite pass: about 35 aircraft on the field at Ørland.'],
+  ['Commanders', 'A new commander', '{source}: {who} has taken command of {post}.', 'Agent report: Vice Admiral A. Mikhailov has taken command of the Northern Fleet.'],
+  ['Commanders', 'What he is like', '{source}: {who} ({post}) is said to be {trait}.', 'Agent report: Rear Admiral V. Kasatonov (Kresta I Group) is said to be aggressive.'],
+  ['Commanders', 'Who leads a group', '{report}, believed to be under {who}.', 'Agent report: a surface group of 4 ships north of Iceland, believed to be under Rear Admiral V. Kasatonov.'],
+];
+let items = [], tab = 'campaign', at = -1, C = null, navies = [];
+
+const item = (tabId, group, name, where, fields, more) => { const it = Object.assign({ tab: tabId, group, name, where, fields, own: true }, more); it.was = JSON.stringify(fields); items.push(it); return it; };
+const long = (value, label) => ({ label: label || 'Text', type: 'area', value: value || '', grow: true });
+
+async function start(data) {
+  C = data.campaign;
+  const [awards, traits, nav] = await Promise.all(['awards', 'traits', 'navies'].map(f => fetch('sample/' + f + '.json').then(r => r.json())));
+  navies = nav.navies;
+  // ---- This campaign ----
+  item('campaign', 'The campaign', 'Description', 'The campaign menu, under the campaign\'s name', [long(C.description)], { look: 'paper', fixed: true });
+  for (const side of C.sides) {
+    const o = ((C.story || {}).opening || {})[side.id] || {};
+    for (const [part, name] of [['situation', 'Situation'], ['enemy', 'The enemy'], ['intent', 'Intent']])
+      item('campaign', 'Opening briefing · ' + side.name.split(/[ /]/)[0], name, `The first paper on the desk when ${side.name} is played`, [long((o[part] || []).join('\n\n'))], { look: 'briefing', side, part, fixed: true });
+  }
+  for (const key of Object.keys(C.texts || {}))
+    item('campaign', /^message|^ending/.test(key) ? 'Messages' : 'Guide pages', human(key), /^guide/.test(key) ? 'The Guide, in this campaign\'s own words' : 'A message window during the campaign', [long(C.texts[key])], { look: /^guide/.test(key) ? 'paper' : 'message', key, chips: /^message/.test(key) ? ['{enemy}', '{winner}'] : [] });
+  for (const s of ((C.careerStarts || {}).starts || []))
+    if (s.firstOrder)
+      item('campaign', 'Career · first orders', s.name, 'The first order of this Career start', [{ label: 'Title', type: 'line', value: s.firstOrder.title || '' }, long(s.firstOrder.briefing, 'Briefing')], { look: 'order', fixed: true });
+  if (C.cableTap)
+    item('campaign', 'Special orders', 'Cable tap · ' + C.cableTap.name, 'The briefing of the cable tap order', [long(C.cableTap.story)], { look: 'paper', fixed: true });
+  // ---- Medals ----
+  const kinds = { personal: 'Personal awards', unit: 'Unit awards', service: 'Service awards', allied: 'Allied awards' };
+  for (const a of awards.awards)
+    item('medals', kinds[a.kind] || a.kind, a.name, a.kind === 'allied' ? 'Given by an ally\'s navy for helping its forces' : 'A Career award; the game gives it by its own rules, the wording is yours',
+      [{ label: 'Name', type: 'line', value: a.name }, { label: 'Promotion points', type: 'number', value: a.points }, { label: 'Given for', type: 'area', value: a.deed, rows: 3 },
+       { label: 'What each navy calls it', type: 'pairs', pairs: awards.navies.filter(n => n.names[a.id]).map(n => [navyName(n.id), n.names[a.id]]), addLabel: '+ a navy\'s own name' }],
+      { look: 'citation', award: a, own: false, removable: a.kind === 'allied' });
+  for (const n of awards.navies)
+    item('medals', 'Citation wording', navyName(n.id), 'How this navy\'s citations begin and who signs them',
+      [{ label: 'Issued by', type: 'line', value: n.issuer }, { label: 'Opening words', type: 'area', value: n.issuance, rows: 3 }, { label: 'Signed by', type: 'line', value: n.signatory }],
+      { look: 'citation', navy: n, award: awards.awards[0], own: false, removable: n.id !== 'generic' });
+  // ---- Commanders ----
+  const tk = { personality: 'Traits · personality', flaw: 'Traits · flaws', earned: 'Traits · earned by deeds', assignable: 'Traits · chosen by the player' };
+  for (const t of traits.traits)
+    item('commanders', tk[t.kind] || 'Traits', t.name, 'A commander\'s trait; what it does is the game\'s, the words are yours',
+      [{ label: 'Name', type: 'line', value: t.name }, { label: 'What the player is told', type: 'area', value: t.text || '', rows: 4 }].concat(t.enemyText ? [{ label: 'Told of an enemy admiral', type: 'area', value: t.enemyText, rows: 3 }] : []),
+      { look: 'trait', own: false });
+  for (const n of nav.navies)
+    item('commanders', 'Navies · ranks and names', n.name, 'Nations: ' + (n.nations || []).join(', '),
+      [{ label: 'Navy', type: 'line', value: n.name },
+       { label: 'Ranks', type: 'pairs', pairs: Object.keys(n.ranks || {}).filter(k => !/Short$/.test(k)).map(k => [k.replace(/_/g, ' ').replace(/^flag1$/, 'first flag rank'), n.ranks[k] + '  ·  ' + (n.ranks[k + 'Short'] || '')]), fixed: true },
+       { label: 'First names, one a line', type: 'area', value: (n.first || []).join('\n'), rows: 7 }, { label: 'Family names, one a line', type: 'area', value: (n.last || []).join('\n'), grow: true }],
+      { look: 'names', navyBook: n, own: false, removable: true });
+  // ---- Intelligence ----
+  for (const [group, name, text, sample] of INTEL)
+    item('intel', group, name, 'An intelligence report; the game decides when one comes and fills in the names', [long(text)], { look: 'intel', sample, own: false, chips: (text.match(/\{[a-z]+\}/g) || []) });
+  tabs();
+  open('campaign');
+}
+const navyName = id => (navies.find(n => n.id === id) || { name: id === 'generic' ? 'Any other navy' : id.toUpperCase() }).name;
+
+function tabs() {
+  $('tabs').innerHTML = TABS.map(([id, name]) => `<button data-tab="${id}" class="${id === tab ? 'on' : ''}">${name}<small>${items.filter(i => i.tab === id).length}</small></button>`).join('')
+    + '<span class="key"><span><i></i> this campaign\'s own</span><span><i class="std"></i> the mod\'s text</span></span>';
+  $('total').textContent = `${items.length} texts · ${items.reduce((n, it) => n + it.fields.reduce((m, f) => m + words(f.value || ''), 0), 0).toLocaleString('en')} words · English`;
+}
+function open(id) {
+  tab = id;
+  $('menu').classList.remove('open');
+  tabs();
+  list();
+  show(items.findIndex(i => i.tab === tab) + (tab === 'campaign' ? 1 : 0));
+  $('addButton').textContent = { campaign: '+ ADD A TEXT', medals: '+ ADD AN ALLIED AWARD OR A NAVY\'S WORDING', commanders: '+ ADD A NAVY', intel: 'THE GAME DECIDES WHAT IS REPORTED' }[tab];
+  $('addButton').disabled = tab === 'intel';
+}
+const changed = it => JSON.stringify(it.fields) !== it.was;
+function list(filter) {
+  const q = (filter || '').toLowerCase();
+  let html = '<input id="search" placeholder="Search" value="' + esc(filter || '') + '">', group = null;
+  items.forEach((it, i) => {
+    if (it.tab !== tab || q && !(it.name + ' ' + it.fields.map(f => f.value || '').join(' ')).toLowerCase().includes(q)) return;
+    if (it.group !== group) { group = it.group; html += `<h4>${esc(group)}</h4>`; }
+    const n = it.fields.reduce((m, f) => m + words(f.value || ''), 0);
+    const dot = it.look === 'briefing' ? (it.side.id === 'red' ? 'redc' : 'blue') : it.own || changed(it) ? '' : 'std';
+    html += `<div class="row${i === at ? ' sel' : ''}" data-i="${i}"><i class="${dot}"></i><span>${esc(it.fields[0].type === 'line' ? it.fields[0].value || it.name : it.name)}</span><small>${n ? n + ' words' : 'empty'}</small></div>`;
+  });
+  $('list').innerHTML = html;
+  const s = $('search');
+  s.oninput = () => { const v = s.value; list(v); const b = $('search'); b.focus(); b.setSelectionRange(v.length, v.length); };
+}
+
+function show(i) {
+  const mine = items.map((it, k) => it.tab === tab ? k : -1).filter(k => k >= 0);
+  if (!mine.length) return;
+  at = mine.includes(i) ? i : i < mine[0] ? mine[0] : mine[mine.length - 1];
+  const it = items[at], only = it.fields.length === 1;
+  $('title').textContent = it.fields[0].type === 'line' ? it.fields[0].value || it.name : it.name;
+  $('where').textContent = it.where;
+  $('fields').innerHTML = it.fields.map((f, k) =>
+    f.type === 'pairs' ? `<div class="sub">${esc(f.label)}</div>` + f.pairs.map((p, j) => `<div class="pair"><label>${esc(p[0])}</label><input data-f="${k}" data-p="${j}" value="${esc(p[1])}">${f.fixed ? '<span></span>' : `<button data-x="${k},${j}" title="Remove">×</button>`}</div>`).join('') + (f.fixed ? '' : `<div><span class="chip" data-more="${k}" style="margin-left:0">${esc(f.addLabel || '+ add')}</span></div>`)
+    : `<div class="f${f.grow ? ' grow' : ''}${only ? ' only' : ''}"><label>${esc(f.label)}</label>${f.type === 'area' ? `<textarea data-f="${k}" rows="${f.rows || 4}" spellcheck="true">${esc(f.value)}</textarea>` : `<input data-f="${k}" type="${f.type === 'number' ? 'number' : 'text'}" value="${esc(f.value)}">`}</div>`).join('');
+  $('chips').innerHTML = (it.chips || []).map(c => `<span class="chip" data-put="${esc(c)}" title="The game fills this in">${esc(c)}</span>`).join('');
+  const r = $('remove');
+  r.style.display = it.fixed ? 'none' : '';
+  r.textContent = it.removable ? 'REMOVE' : 'USE THE MOD\'S TEXT';
+  r.title = it.removable ? 'Take this entry out of the campaign' : 'Drop this campaign\'s wording and use the mod\'s again';
+  r.disabled = !it.removable && !it.own && !changed(it);
+  for (const row of $('list').querySelectorAll('.row')) row.classList.toggle('sel', +row.dataset.i === at);
+  const sel = $('list').querySelector('.row.sel');
+  if (sel) sel.scrollIntoView({ block: 'nearest' });
+  typed();
+}
+
+function typed(el) {
+  const it = items[at];
+  if (el && el.dataset.f != null) {
+    const f = it.fields[+el.dataset.f];
+    if (el.dataset.p != null) f.pairs[+el.dataset.p][1] = el.value; else f.value = el.value;
+  }
+  const main = it.fields.find(f => f.grow) || it.fields.find(f => f.type === 'area') || it.fields[0], text = String(main.value || '');
+  const paras = text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+  $('count').textContent = it.look === 'names' ? `${text.split('\n').filter(l => l.trim()).length} family names` : `${words(text)} words` + (it.fields.length === 1 && it.look !== 'intel' ? ` · ${paras.length} paragraph${paras.length === 1 ? '' : 's'} · a blank line starts a new paragraph` : '');
+  $('state').textContent = changed(it) ? 'changed' : it.own ? '' : 'the mod\'s text';
+  $('state').style.color = changed(it) ? 'var(--orange)' : '';
+  $('remove').disabled = !it.removable && !it.own && !changed(it);
+  let here = 0;
+  const ta = document.activeElement && document.activeElement.tagName === 'TEXTAREA' ? document.activeElement : null;
+  if (ta) here = Math.max(0, ta.value.slice(0, ta.selectionStart).split(/\n\s*\n/).filter(p => p.trim()).length - 1);
+  preview(it, paras, here);
+}
+
+function preview(it, paras, here) {
+  const ps = (list, mark) => list.length ? list.map((p, i) => `<p class="${mark && i === here ? 'here' : ''}">${esc(p).replace(/\n/g, '<br>')}</p>`).join('') : '<p class="none">Nothing written.</p>';
+  let cls = '', html = '';
+  if (it.look === 'briefing') {
+    const o = Object.fromEntries(items.filter(x => x.look === 'briefing' && x.side === it.side).map(x => [x.part, x]));
+    html = `<div class="head">SITUATION REPORT</div><div class="from">${esc(it.side.hq || '')} · ${esc(C.start.slice(0, 10))}</div>`;
+    for (const [part, name] of [['situation', 'SITUATION'], ['enemy', 'THE ENEMY'], ['intent', 'INTENT']])
+      html += `<h5>${name}</h5>` + ps(o[part].fields[0].value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean), part === it.part);
+  } else if (it.look === 'message') {
+    cls = 'dark';
+    html = `<div class="msg"><div class="t">${esc(it.name)}</div><div class="b">${ps(paras, true).replace(/\{enemy\}/g, 'the Soviet Union').replace(/\{winner\}/g, 'NATO')}</div></div>`;
+  } else if (it.look === 'order') {
+    html = `<div class="head">${esc((it.fields[0].value || it.name).toUpperCase())}</div><div class="from">ADMIRALTY ORDER · ${esc(C.start.slice(0, 10))}</div>${ps(paras, true)}`;
+  } else if (it.look === 'citation') {
+    const n = it.navy || { issuer: 'The United States of America', issuance: 'The President of the United States takes pleasure in presenting the', signatory: 'Secretary of the Navy' };
+    const v = Object.fromEntries(it.fields.map(f => [f.label, f.value])), a = it.award, stripes = a.stripes || ['#555'];
+    cls = 'cite';
+    html = `<div class="issuer">${esc(it.navy ? v['Issued by'] : n.issuer)}</div><div>${esc(it.navy ? v['Opening words'] : n.issuance)}</div><div class="medal">${esc(it.navy ? a.name : v.Name)}</div>
+      <div class="ribbon">${stripes.map(s => `<span style="flex:1;background:${esc(s)}"></span>`).join('')}</div><div>to</div><div><b>Rear Admiral Allen Lindqvist</b></div>
+      <p style="margin-top:12px">${esc(it.navy ? a.deed : v['Given for'])}.</p><div class="sign">${esc(it.navy ? v['Signed by'] : n.signatory)}</div>`;
+  } else if (it.look === 'trait') {
+    cls = 'dark';
+    const v = it.fields;
+    html = `<div class="tipbox"><b>${esc(v[0].value)}</b><small>${esc(v[1].value)}</small></div>` + (v[2] ? `<h4 style="margin:14px 0 6px">In an intelligence report</h4><div class="tipbox"><small>${esc(v[2].value)}</small></div>` : '');
+  } else if (it.look === 'names') {
+    cls = 'dark';
+    const first = it.fields[2].value.split('\n').filter(Boolean), last = it.fields[3].value.split('\n').filter(Boolean), ranks = it.fields[1].pairs.map(p => p[1].split('  ·  ')[1] || p[1]);
+    html = '<h4 style="margin:0 0 6px">Commanders it could give</h4>' + Array.from({ length: 9 }, (_, i) => `<div class="tipbox"><b>${esc(ranks[(i * 2) % ranks.length])} ${esc(it.navyBook.familyFirst ? last[(i * 7) % last.length] + ' ' + first[(i * 5 + 3) % first.length] : first[(i * 5 + 3) % first.length] + ' ' + last[(i * 7) % last.length])}</b></div>`).join('');
+  } else if (it.look === 'intel') {
+    cls = 'dark';
+    const text = it.fields[0].value, own = text !== JSON.parse(it.was)[0].value;
+    const filled = own ? text.replace(/\{source\}/g, 'Agent report').replace(/\{count\}/g, '4').replace(/\{place\}/g, '120 nm north-west of the Faroes').replace(/\{course\}/g, ', course south-west').replace(/\{port\}/g, 'Severomorsk').replace(/\{ours\}/g, 'Striking Fleet Atlantic').replace(/\{who\}/g, 'Rear Admiral V. Kasatonov').replace(/\{post\}/g, 'Kresta I Group').replace(/\{trait\}/g, 'aggressive').replace(/\{report\}/g, 'Agent report: a surface group of 4 ships north of Iceland') : it.sample;
+    html = `<div class="msg"><div class="t"><em>B2</em> Intelligence report</div><div class="b">${esc(filled)}</div></div><div class="tipbox"><small>The names in braces are filled in by the game. A report keeps them all, in any order.</small></div>`;
+  } else
+    html = `<div class="head">${esc(it.group === 'The campaign' ? C.name.replace(/^DCM /, '') : it.name.toUpperCase())}</div>${ps(paras, true)}`;
+  $('paper').outerHTML = `<div id="paper" class="${cls}">${html}</div>`;
+  const mark = document.querySelector('#paper p.here');
+  if (mark) mark.scrollIntoView({ block: 'nearest' });
+}
+
+// ---- Adding and removing ----
+function menu() {
+  const m = $('menu');
+  if (tab === 'campaign') {
+    const have = new Set(items.filter(i => i.key).map(i => i.key));
+    m.innerHTML = '<h4>Texts this campaign has not written yet</h4>' + KNOWN.filter(k => !have.has(k)).map(k => `<div class="row" data-new="text:${k}"><i class="std"></i><span>Guide · ${esc(human(k))}</span><small>the mod's text</small></div>`).join('');
+  } else if (tab === 'medals')
+    m.innerHTML = '<h4>Add</h4><div class="row" data-new="allied"><span>An allied award, for a nation</span></div><div class="row" data-new="wording"><span>A navy\'s own citation wording</span></div>';
+  else
+    m.innerHTML = '<h4>Add</h4><div class="row" data-new="navy"><span>A navy, with its ranks and names</span></div>';
+  m.classList.toggle('open');
+}
+$('addButton').onclick = menu;
+$('menu').onclick = e => {
+  const r = e.target.closest('[data-new]');
+  if (!r) return;
+  const what = r.dataset.new;
+  let it;
+  if (what.startsWith('text:'))
+    it = item('campaign', 'Guide pages', human(what.slice(5)), 'The Guide, in this campaign\'s own words', [long('')], { look: 'paper', key: what.slice(5) });
+  else if (what === 'allied')
+    it = item('medals', 'Allied awards', 'New allied award', 'Given by an ally\'s navy for helping its forces', [{ label: 'Name', type: 'line', value: 'New allied award' }, { label: 'Promotion points', type: 'number', value: 5 }, { label: 'Given for', type: 'area', value: 'A battle won alongside its forces', rows: 3 }, { label: 'Nation', type: 'line', value: '' }], { look: 'citation', award: { stripes: ['#5A6A7A', '#D8D0BE', '#5A6A7A'], deed: '', name: '' }, removable: true });
+  else if (what === 'wording')
+    it = item('medals', 'Citation wording', 'New navy', 'How this navy\'s citations begin and who signs them', [{ label: 'Issued by', type: 'line', value: '' }, { label: 'Opening words', type: 'area', value: '', rows: 3 }, { label: 'Signed by', type: 'line', value: '' }], { look: 'citation', navy: {}, award: items.find(i => i.award).award, removable: true });
+  else
+    it = item('commanders', 'Navies · ranks and names', 'New navy', 'Nations: none yet', [{ label: 'Navy', type: 'line', value: 'New navy' }, { label: 'Ranks', type: 'pairs', pairs: [['captain', 'Captain  ·  Capt.'], ['first flag rank', 'Commodore  ·  Cdre'], ['rear admiral', 'Rear Admiral  ·  RADM'], ['vice admiral', 'Vice Admiral  ·  VADM']], fixed: true }, { label: 'First names, one a line', type: 'area', value: '', rows: 7 }, { label: 'Family names, one a line', type: 'area', value: '', grow: true }], { look: 'names', navyBook: {}, removable: true });
+  it.was = '';
+  // (A new entry sits with its group.)
+  items.splice(items.indexOf(it), 1);
+  let last = -1;
+  items.forEach((x, k) => { if (x.tab === it.tab && x.group === it.group) last = k; });
+  items.splice(last + 1, 0, it);
+  $('menu').classList.remove('open');
+  tabs();
+  list();
+  show(items.indexOf(it));
+  const first = $('fields').querySelector('input,textarea');
+  if (first) { first.focus(); first.select(); }
+};
+$('remove').onclick = () => {
+  const it = items[at];
+  if (it.removable || it.key && it.was === '') {
+    items.splice(at, 1);
+    tabs();
+    list();
+    return show(at);
+  }
+  if (it.was) it.fields = JSON.parse(it.was);
+  if (it.key) { it.own = false; it.fields[0].value = ''; it.was = JSON.stringify(it.fields); }
+  list();
+  show(at);
+};
+
+$('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) open(b.dataset.tab); };
+$('list').onclick = e => { const r = e.target.closest('.row'); if (r) show(+r.dataset.i); };
+$('fields').addEventListener('input', e => { typed(e.target); const row = $('list').querySelector('.row.sel'); if (row) row.querySelector('i').className = items[at].look === 'briefing' ? row.querySelector('i').className : ''; });
+$('fields').addEventListener('keyup', e => typed());
+$('fields').addEventListener('click', e => {
+  const x = e.target.closest('[data-x]'), more = e.target.closest('[data-more]');
+  if (x) { const [k, j] = x.dataset.x.split(',').map(Number); items[at].fields[k].pairs.splice(j, 1); return show(at); }
+  if (more) { items[at].fields[+more.dataset.more].pairs.push(['Another navy', '']); return show(at); }
+  typed();
+});
+$('prev').onclick = () => show(at - 1);
+$('next').onclick = () => show(at + 1);
+$('chips').onclick = e => {
+  const c = e.target.closest('[data-put]'), ta = $('fields').querySelector('textarea');
+  if (!c || !ta) return;
+  ta.setRangeText(c.dataset.put, ta.selectionStart, ta.selectionEnd, 'end');
+  ta.focus();
+  typed(ta);
+};
+addEventListener('keydown', e => {
+  if (e.altKey && e.key === 'ArrowDown') { e.preventDefault(); show(at + 1); }
+  if (e.altKey && e.key === 'ArrowUp') { e.preventDefault(); show(at - 1); }
+  if (e.key === 'Escape') $('menu').classList.remove('open');
+});
+window.DCM_LOADED = data => start(data).catch(e => { $('where').textContent = String(e); console.error(e); });
+</script>
+<script src="data/atlantic_1972_hold_the_gap.js"></script>
+</body>
+</html>

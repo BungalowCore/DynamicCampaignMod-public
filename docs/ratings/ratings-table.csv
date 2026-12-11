@@ -1,0 +1,638 @@
+kind,unit,name,year,campaigns,loadout,loadout_year,our_aaw,our_asuw,our_asw,game_aaw,game_asuw,game_asw,d_aaw,d_asuw,d_asw,hull_aaw,hull_asuw,hull_asw,raw_aaw,raw_asuw,raw_asw,aaw_why,asuw_why,asw_why,notes
+Ship,fgs_ddg_lutjens,Lütjens-class,1972,atlantic_1972_hold_the_gap,Default,0,3,1,4,4,6,4,-1,-5,0,3,1,4,11.8,3.8,6.9,usn_rim-66b 25nm ch2(FC 2) n34 6.3; air radar 445km 3; ECM 1.3,34xusn_rim-66b (SAM) 3.6; gun MK42 0.2,16xusn_rur-5 (stand-off) 4.8; 6xusn_mk46_ship (torpedo) 2; SQS-23 Hull 1.8,usn_rim-66b: ch 2 (FC 2) (1.0.1: her 6 Harpoons withheld before 1977)
+Ship,ins_ff_blackwood,Blackwood-class,1972,atlantic_1972_hold_the_gap,Default,0,1,1,2,1,1,2,0,0,0,1,1,2,0.8,0.3,2.3,chaff 0.3 0.8; gun Bofors_L/60_MkIX 0; gun Bofors_L/60_MkIX 0,gun Bofors_L/60_MkIX 0.1; gun Bofors_L/60_MkIX 0.1; gun Bofors_L/60_MkIX 0.1,102xrn_limbo_shell (RBU/DC) 2.7; Type174 Hull 0.3,
+Ship,ins_pt_saar,Sa'ar 1-class,1972,atlantic_1972_hold_the_gap,Default,0,1,1,2,0,0,0,1,1,2,1,1,2,1.0,0.3,1.6,chaff 0.4 1; gun Bofors_L60 0; gun Bofors_L60 0,gun Bofors_L60 0.1; gun Bofors_L60 0.1; gun Bofors_L60 0.1,4xusn_mk46_ship (torpedo) 1.4,
+Ship,ir_ffg_alvand,Alvand-class,1972,atlantic_1972_hold_the_gap,Default,0,1,1,2,0,0,0,1,1,2,1,1,2,3.7,3.9,2.3,ECM 1.3; chaff 0.4 1; air radar 139km 0.9,5xit_seakiller_2 14nm 3.6; gun Mark8 0.2; gun Breda_40mm_L/70 0.1,51xrn_limbo_shell (RBU/DC) 2.7; Type174 Hull 0.3,rn_seacat: ch 2 (FC 2)
+Ship,jmsdf_dd_hatsuyuki,Hatsuyuki-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,3,4,5,2,2,7,1,2,-2,3,4,5,13.2,25.9,11.4,air radar 407km 2.7; usn_rim-7m 10nm ch2(FC 2) n16 2.7; CIWS MK15 2.4,8xusn_rgm-84c 65nm 24.8; 16xusn_rim-7m (SAM) 0.9; gun MK75 0.1,12xusn_mk46_mod5_ship (torpedo) 4.1; 1xjmsdf_hss-2 aloft 3.9; 8xusn_rur-5 (stand-off) 2.4,usn_rim-7m: ch 2 (FC 2)
+Ship,jmsdf_dd_minegumo,Minegumo-class,1972,atlantic_1972_hold_the_gap,Default,0,1,1,5,1,1,4,0,0,1,1,1,4,2.5,0.2,7.5,air radar 370km 2.5; gun MK33 0; gun MK33 0,gun MK33 0.1; gun MK33 0.1,12xusn_mk46_ship (torpedo) 4.1; 12xswe_375mm_rocket (RBU/DC) 1.9; SQS-23 Hull 1.8,
+Ship,jmsdf_dd_minegumo,Minegumo-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,5,1,1,4,0,0,1,1,1,4,2.5,0.2,7.5,air radar 370km 2.5; gun MK33 0; gun MK33 0,gun MK33 0.1; gun MK33 0.1,12xusn_mk46_ship (torpedo) 4.1; 12xswe_375mm_rocket (RBU/DC) 1.9; SQS-23 Hull 1.8,
+Ship,jmsdf_dd_takatsuki,Takatsuki-class,1972,atlantic_1972_hold_the_gap,Default,0,1,1,5,2,2,7,-1,-1,-2,1,1,5,2.5,0.4,10.9,air radar 370km 2.5; gun MK42 0; gun MK42 0,gun MK42 0.2; gun MK42 0.2,12xusn_mk46_ship (torpedo) 4.1; 8xusn_rur-5 (stand-off) 2.4; 12xswe_375mm_rocket (RBU/DC) 1.9,
+Ship,jmsdf_dd_takatsuki_84,Takatsuki-class (FRAM),1985,east_asia_1985+pacific_1985_red_tide,Default,0,3,3,6,2,2,7,1,1,-1,3,3,6,12.0,12.4,11.7,usn_rim-7m 10nm ch4(FC 4) n16 5.4; air radar 370km 2.5; CIWS MK15 2.4,4xusn_rgm-84c 65nm 11.3; 16xusn_rim-7m (SAM) 0.9; gun MK42 0.2,12xusn_mk46_mod5_ship (torpedo) 4.1; AN/SQR-18A(V)1 Towed 3.1; 8xusn_rur-5 (stand-off) 2.4,usn_rim-7m: ch 4 (FC 4)
+Ship,jmsdf_dd_yamagumo,Yamagumo-class,1972,atlantic_1972_hold_the_gap,Default,0,1,1,5,2,2,7,-1,-1,-2,1,1,5,2.5,0.2,8.6,air radar 370km 2.5; gun MK33 0; gun MK33 0,gun MK33 0.1; gun MK33 0.1,8xusn_rur-5 (stand-off) 2.4; 6xusn_mk46_ship (torpedo) 2; 12xswe_375mm_rocket (RBU/DC) 1.9,
+Ship,jmsdf_dd_yamagumo,Yamagumo-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,5,2,2,7,-1,-1,-2,1,1,5,2.5,0.2,8.6,air radar 370km 2.5; gun MK33 0; gun MK33 0,gun MK33 0.1; gun MK33 0.1,8xusn_rur-5 (stand-off) 2.4; 6xusn_mk46_ship (torpedo) 2; 12xswe_375mm_rocket (RBU/DC) 1.9,
+Ship,jmsdf_ddg_tachikaze_84,Tachikaze-class (FRAM),1985,east_asia_1985+pacific_1985_red_tide,Default,0,4,3,5,2,2,7,2,1,-2,4,3,5,17.5,15.7,9.5,usn_rim-66e 25nm ch2(FC 2) n36 6.7; air radar 445km 3; CIWS MK15 2.4,4xusn_rgm-84c 65nm 11.3; 36xusn_rim-66e (SAM) 4; gun MK42 0.2,18xusn_mk46_mod5_ship (torpedo) 5.4; 16xusn_rur-5 (stand-off) 4.8; OQS-4 Hull 2.2,usn_rim-66e: ch 2 (FC 2)
+Ship,jmsdf_ddh_haruna,Haruna-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,5,2,2,7,-1,-1,-2,1,1,4,4.2,0.4,10.6,air radar 370km 2.5; ECM 1.8; gun MK42 0,gun MK42 0.2; gun MK42 0.2,12xusn_mk46_ship (torpedo) 4.1; 1xjmsdf_hss-2 aloft 3.9; 8xusn_rur-5 (stand-off) 2.4,
+Ship,knm_ffg_oslo,Oslo-class,1972,atlantic_1972_hold_the_gap,Default,0,2,1,4,2,5,4,0,-4,0,2,1,4,5.0,0.7,6.5,usn_rim-7h 5nm ch4(FC 4) n16 2.7; air radar 200km 1.3; chaff 0.4 1,16xusn_rim-7h (SAM) 0.5; gun Bofors_L60 0.1; gun MK33_Oslo 0.1,TSM2633 Hull 2.5; 36xknm_terne_shell (RBU/DC) 2.2; 6xusn_mk46_mod5_ship (torpedo) 2,usn_rim-7h: ch 4 (FC 4)
+Ship,knm_fs_sleipner,Sleipner-class,1972,atlantic_1972_hold_the_gap,Default,0,1,1,4,2,5,4,-1,-4,0,1,1,4,1.0,0.2,6.5,chaff 0.4 1; gun Bofors_L60 0; gun MK33_Oslo 0,gun Bofors_L60 0.1; gun MK33_Oslo 0.1,TSM2633 Hull 2.5; 36xknm_terne_shell (RBU/DC) 2.2; 6xusn_mk46_ship (torpedo) 2,
+Ship,knm_ptg_snogg,Snøgg-class,1972,atlantic_1972_hold_the_gap,Default,0,0,1,0,1,5,0,-1,-4,0,0,1,0,0.0,2.9,0.0,gun Bofors_L60 0,4xknm_tp612 2.8; gun Bofors_L60 0.1,,
+Ship,plan_dd_luda1,Type 051 (Luda I),1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,3,2,1,2,2,0,1,0,1,3,2,4.3,11.1,2.2,air radar 300km 2; ECM 1.3; chaff 0.4 1,6xplan_hy-1a 43nm 10.6; gun 130mm_Type76 0.2; gun 130mm_Type76 0.2,SJD-2 Hull 1.3; 96xplan_type75dc (RBU/DC) 1,
+Ship,plan_ff_chengdu,Type 01 (Chengdu),1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,2,1,2,1,0,-1,1,1,1,2,1.0,2.7,1.6,air radar 150km 1; gun 37mm_Type61_MB 0; gun 37mm_Type61_MB 0,2xplan_sy-1a 24nm 2.3; gun 100mm_B-34 0.1; gun 100mm_B-34 0.1,40xplan_type62dc (RBU/DC) 1; Pegas-2M Hull 0.6,
+Ship,plan_ff_jianghu1,Type 053H (Jianghu I),1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,2,2,1,2,2,0,0,0,1,2,2,1.1,5.2,1.9,air radar 150km 1; gun 37mm_Type61_MB 0; gun 37mm_Type61_MB 0,4xplan_sy-1a 24nm 4.7; gun 100mm_Type79A 0.1; gun 100mm_Type79A 0.1,40xplan_type62dc (RBU/DC) 1; SJD-3 Hull 0.9,
+Ship,plan_ff_jianghu2,Type 053H1 (Jianghu II),1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,2,2,1,2,2,0,0,0,1,2,2,4.4,5.1,2.1,air radar 350km 2.3; ECM 1.3; chaff 0.3 0.8,4xplan_sy-1a 24nm 4.7; gun 100mm_Type79A 0.1; gun 100mm_Type79A 0.1,SJD-5 Hull 1.2; 40xplan_type62dc (RBU/DC) 1,
+Ship,plan_ff_jianghu2,Type 053H1 (Jianghu II),1985,east_asia_1985+pacific_1985_red_tide,Late,1988,1,2,2,1,2,2,0,0,0,1,2,2,4.4,5.1,2.1,air radar 350km 2.3; ECM 1.3; chaff 0.3 0.8,4xplan_sy-1a 24nm 4.7; gun 100mm_Type79A 0.1; gun 100mm_Type79A 0.1,SJD-5 Hull 1.2; 40xplan_type62dc (RBU/DC) 1, (not default in 1985)
+Ship,plan_ff_jianghu3,Type 053H2 (Jianghu III),1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,3,2,1,5,2,0,-2,0,1,3,2,3.6,10.8,2.1,ECM 1.5; chaff 0.4 1; air radar 150km 1,8xplan_yj-8 23nm 10.3; gun 100mm_Type79A 0.1; gun 100mm_Type79A 0.1,SJD-5 Hull 1.2; 40xplan_type62dc (RBU/DC) 1,
+Ship,plan_ffg_jiangdong,Type 053K (Jiangdong),1985,east_asia_1985+pacific_1985_red_tide,Default,0,2,1,2,1,2,2,1,-1,0,2,1,2,5.8,1.2,1.9,plan_hq-61 6nm ch6(FC 6) n24 4.1; air radar 250km 1.7; gun 37mm_Type61_MB 0,24xplan_hq-61 (SAM) 0.8; gun 100mm_Type79A 0.1; gun 100mm_Type79A 0.1,40xplan_type62dc (RBU/DC) 1; SJD-3 Hull 0.9,plan_hq-61: ch 6 (FC 6)
+Ship,plan_lst_yukan,Type 072 (Yukan),1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,0,1,2,2,0,-1,-2,1,1,0,0.1,0.3,0.0,gun 57mm_Type66 0; gun 57mm_Type66 0; gun 57mm_Type66 0,gun 57mm_Type66 0.1; gun 57mm_Type66 0.1; gun 57mm_Type66 0.1,,
+Ship,plan_pt_shanghai2,Type 062 (Shanghai II),1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,1,3,1,2,0,-1,-1,3,0,1,3,0.0,0.1,3.7,gun 37mm_Type61 0; gun 37mm_Type61 0,gun 37mm_Type61 0; gun 37mm_Type61 0,18xwp_dc_shell (RBU/DC) 2.7; 60xwp_rgb-12 (RBU/DC) 1; SJD-3 Hull 0.9,
+Ship,plan_ptg_type_021,Type 021 (Huangfeng),1985,east_asia_1985+pacific_1985_red_tide,Default,1965,0,1,0,1,3,0,-1,-2,0,0,1,0,0.0,2.1,0.0,,4xplan_sy-1 25nm 2.1,, (not default in 1985)
+Ship,plan_ptg_type_021,Type 021 (Huangfeng),1985,east_asia_1985+pacific_1985_red_tide,Late,1980,1,1,0,1,3,0,0,-2,0,1,1,0,1.2,4.7,0.0,CIWS AK230 0.6; CIWS AK230 0.6,4xplan_sy-1a 24nm 4.7,,
+Ship,plan_ptg_type_024,Type 024 (Heku),1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,1,0,1,3,0,-1,-2,0,0,1,0,0.0,2.3,0.0,,2xplan_sy-1a 24nm 2.3,,
+Ship,ran_ddg_perth,Perth-class,1972,atlantic_1972_hold_the_gap,Default,1979,3,1,5,4,6,4,-1,-5,1,3,1,5,10.5,4.6,7.8,usn_rim-66b 25nm ch2(FC 2) n40 6.3; air radar 445km 3; chaff 0.5 1.3,40xusn_rim-66b (SAM) 4.2; gun MK42 0.2; gun MK42 0.2,20xran_ikara (stand-off) 6.7; 6xusn_mk46_ship (torpedo) 2; SQS-23 Hull 1.8,usn_rim-66b: ch 2 (FC 2) (not default in 1972)
+Ship,ran_ddg_perth,Perth-class,1972,atlantic_1972_hold_the_gap,Early,1965,2,1,5,4,6,4,-2,-5,1,2,1,5,7.2,3.5,7.7,air radar 445km 3; usn_rim-24b 18nm ch2(FC 2) n40 2.9; chaff 0.5 1.3,40xusn_rim-24b (SAM) 3.1; gun MK42 0.2; gun MK42 0.2,20xran_ikara (stand-off) 6.7; SQS-23 Hull 1.8; 6xusn_mk44_ship (torpedo) 1.7,usn_rim-24b: ch 2 (FC 2)
+Ship,ran_ddg_perth,Perth-class,1972,atlantic_1972_hold_the_gap,Late,1985,3,1,5,4,6,4,-1,-5,1,3,1,5,10.9,4.2,7.8,usn_rim-66e 25nm ch2(FC 2) n34 6.7; air radar 445km 3; chaff 0.5 1.3,34xusn_rim-66e (SAM) 3.8; gun MK42 0.2,20xran_ikara (stand-off) 6.7; 6xusn_mk46_mod5_ship (torpedo) 2; SQS-23 Hull 1.8,usn_rim-66e: ch 2 (FC 2) (not default in 1972; 1.0.1: her 6 Harpoons withheld before 1977)
+Ship,ran_ddg_perth,Perth-class,1985,east_asia_1985+pacific_1985_red_tide,Default,1979,3,1,5,4,6,4,-1,-5,1,3,1,5,10.5,4.6,7.8,usn_rim-66b 25nm ch2(FC 2) n40 6.3; air radar 445km 3; chaff 0.5 1.3,40xusn_rim-66b (SAM) 4.2; gun MK42 0.2; gun MK42 0.2,20xran_ikara (stand-off) 6.7; 6xusn_mk46_ship (torpedo) 2; SQS-23 Hull 1.8,usn_rim-66b: ch 2 (FC 2) (not default in 1985)
+Ship,ran_ddg_perth,Perth-class,1985,east_asia_1985+pacific_1985_red_tide,Early,1965,2,1,5,4,6,4,-2,-5,1,2,1,5,7.2,3.5,7.7,air radar 445km 3; usn_rim-24b 18nm ch2(FC 2) n40 2.9; chaff 0.5 1.3,40xusn_rim-24b (SAM) 3.1; gun MK42 0.2; gun MK42 0.2,20xran_ikara (stand-off) 6.7; SQS-23 Hull 1.8; 6xusn_mk44_ship (torpedo) 1.7,usn_rim-24b: ch 2 (FC 2) (not default in 1985)
+Ship,ran_ddg_perth,Perth-class,1985,east_asia_1985+pacific_1985_red_tide,Late,1985,3,4,5,4,6,4,-1,-2,1,3,4,5,10.9,21.1,7.8,usn_rim-66e 25nm ch2(FC 2) n34 6.7; air radar 445km 3; chaff 0.5 1.3,6xusn_rgm-84c 65nm 16.9; 34xusn_rim-66e (SAM) 3.8; gun MK42 0.2,20xran_ikara (stand-off) 6.7; 6xusn_mk46_mod5_ship (torpedo) 2; SQS-23 Hull 1.8,usn_rim-66e: ch 2 (FC 2)
+Ship,ran_ffg_adelaide_shorthull,Adelaide-class (Short-hull),1985,east_asia_1985+pacific_1985_red_tide,Default,0,3,3,4,4,7,5,-1,-4,-1,3,3,4,13.0,15.8,6.2,usn_rim-66b 25nm ch2(FC 2) n34 6.3; air radar 463km 3; CIWS MK15 2.4,6xusn_rgm-84a 65nm 12.1; 34xusn_rim-66b (SAM) 3.6; gun MK75 0.1,16xusn_mk46_ship (torpedo) 5.4; Mulloka Hull 1.8,usn_rim-66b: ch 2 (FC 2) (not default in 1985)
+Ship,ran_ffg_adelaide_shorthull,Adelaide-class (Short-hull),1985,east_asia_1985+pacific_1985_red_tide,Late,1985,3,4,4,4,7,5,-1,-3,-1,3,4,4,13.4,22.6,6.2,usn_rim-66e 25nm ch2(FC 2) n34 6.7; air radar 463km 3; CIWS MK15 2.4,6xusn_rgm-84c 65nm 18.6; 34xusn_rim-66e (SAM) 3.8; gun MK75 0.1,16xusn_mk46_ship (torpedo) 5.4; Mulloka Hull 1.8,usn_rim-66e: ch 2 (FC 2)
+Ship,rn_dd_battle,Battle-class,1972,atlantic_1972_hold_the_gap,Default,0,1,2,2,1,2,3,0,0,-1,1,2,2,0.1,7.2,2.3,gun Bofors_L/60_dual 0; gun Bofors_L/60_dual 0; gun Bofors_L/60_dual 0,8xrn_mark9_mod2 5.5; gun QF45_Dual 0.3; gun QF45_Dual 0.3,24xrn_squid_shell (RBU/DC) 2.7,
+Ship,rn_dd_z-class,Z-class,1972,atlantic_1972_hold_the_gap,Default,0,1,1,0,1,2,2,0,-1,-2,1,1,0,0.3,3.3,0.0,air radar 37km 0.2; gun Bofors_L60 0,4xrn_mark9_mod2 2.8; gun QF45 0.1; gun QF45 0.1,SQS-23 Hull 1.8,
+Ship,usn_ae_kilauea,Kilauea-class,1972,atlantic_1972_hold_the_gap,Default,0,2,1,0,1,1,0,1,0,0,2,1,0,4.8,0.2,0.0,CIWS MK15 2.4; CIWS MK15 2.4; gun MK33 0,gun MK33 0.1; gun MK33 0.1,,
+Ship,usn_ae_kilauea,Kilauea-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,2,1,0,1,1,0,1,0,0,2,1,0,4.8,0.2,0.0,CIWS MK15 2.4; CIWS MK15 2.4; gun MK33 0,gun MK33 0.1; gun MK33 0.1,,
+Ship,usn_ao_t2,T2-class (modified),1972,atlantic_1972_hold_the_gap,Default,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,,
+Ship,usn_ao_t2,T2-class (modified),1972,atlantic_1972_hold_the_gap,Gun,0,0,1,0,0,0,0,0,1,0,0,1,0,0.0,0.1,0.0,gun Bofors_L/60_MkIX 0,gun Bofors_L/60_MkIX 0.1,, (not default in 1972)
+Ship,usn_ao_t2,T2-class (modified),1972,atlantic_1972_hold_the_gap,Oil,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,, (not default in 1972)
+Ship,usn_ao_t2,T2-class (modified),1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,,
+Ship,usn_ao_t2,T2-class (modified),1985,east_asia_1985+pacific_1985_red_tide,Gun,0,0,1,0,0,0,0,0,1,0,0,1,0,0.0,0.1,0.0,gun Bofors_L/60_MkIX 0,gun Bofors_L/60_MkIX 0.1,, (not default in 1985)
+Ship,usn_ao_t2,T2-class (modified),1985,east_asia_1985+pacific_1985_red_tide,Oil,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,, (not default in 1985)
+Ship,usn_aoe_sacramento,Sacramento-class,1972,atlantic_1972_hold_the_gap,Default,0,4,1,0,2,0,0,2,1,0,4,1,0,20.6,1.4,0.0,usn_rim-7m 10nm ch8(FC 8) n24 10.8; air radar 407km 2.7; CIWS MK15 2.4,24xusn_rim-7m (SAM) 1.4,,usn_rim-7m: ch 8 (FC 8)
+Ship,usn_aoe_sacramento,Sacramento-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,4,1,0,2,0,0,2,1,0,4,1,0,20.6,1.4,0.0,usn_rim-7m 10nm ch8(FC 8) n24 10.8; air radar 407km 2.7; CIWS MK15 2.4,24xusn_rim-7m (SAM) 1.4,,usn_rim-7m: ch 8 (FC 8)
+Ship,usn_bb_iowa,Iowa-class,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,4,9,0,1,9,0,3,0,0,4,9,0,18.5,238.0,0.0,CIWS MK15_Blk1 3; CIWS MK15_Blk1 3; CIWS MK15_Blk1 3,24xusn_rgm-109b 250nm 186.6; 16xusn_rgm-84c 65nm 45.1; gun MK7_Gun 1.7,, (not default in 1985)
+Ship,usn_bb_iowa,Iowa-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,4,7,0,1,9,0,3,-2,0,4,7,0,18.5,113.6,0.0,CIWS MK15_Blk1 3; CIWS MK15_Blk1 3; CIWS MK15_Blk1 3,8xusn_rgm-109b 250nm 62.2; 16xusn_rgm-84c 65nm 45.1; gun MK7_Gun 1.7,,
+Ship,usn_bb_iowa,Iowa-class,1985,east_asia_1985+pacific_1985_red_tide,LandAttack,0,4,6,0,1,9,0,3,-3,0,4,6,0,18.5,51.4,0.0,CIWS MK15_Blk1 3; CIWS MK15_Blk1 3; CIWS MK15_Blk1 3,16xusn_rgm-84c 65nm 45.1; gun MK7_Gun 1.7; gun MK7_Gun 1.7,, (not default in 1985)
+Ship,usn_cg_belknap,Belknap-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,8,4,6,5,7,6,3,-3,0,8,4,6,143.1,29.9,17.6,usn_rim-67b 90nm ch6(datalink 6/illum 8) n40 aegis x1.55 131.8; air radar 463km 3; CIWS MK15 2.4,8xusn_rgm-84c 65nm 24.8; 40xusn_rim-67b (SAM) 4.9; gun MK42 0.2,SQS-26 Hull 6.3; 16xusn_mk46_mod5_ship (torpedo) 5.4; 20xusn_rur-5 (stand-off) 4.8,usn_rim-67b: ch 6 (datalink 6/illum 8)
+Ship,usn_cg_belknap_72,Belknap-class,1972,atlantic_1972_hold_the_gap,Default,0,5,1,6,4,5,6,1,-4,0,5,1,6,44.0,4.7,17.3,usn_rim-2f 45nm ch9(FC 9) n40 39; air radar 500km 3; ECM 1.3,40xusn_rim-2f (SAM) 4.3; gun MK42 0.2; gun MK34 0.1,SQS-26 Hull 6.3; 16xusn_mk46_ship (torpedo) 5.4; 20xusn_rur-5 (stand-off) 4.8,usn_rim-2f: ch 9 (FC 9) (not default in 1972)
+Ship,usn_cg_belknap_72,Belknap-class,1972,atlantic_1972_hold_the_gap,Late,1972,6,2,6,4,5,6,2,-3,0,6,2,6,57.0,5.0,17.3,usn_rim-67a 45nm ch9(FC 9) n40 52; air radar 500km 3; ECM 1.3,40xusn_rim-67a (SAM) 4.6; gun MK42 0.2; gun MK34 0.1,SQS-26 Hull 6.3; 16xusn_mk46_ship (torpedo) 5.4; 20xusn_rur-5 (stand-off) 4.8,usn_rim-67a: ch 9 (FC 9)
+Ship,usn_cg_leahy,Leahy-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,8,5,5,7,6,4,1,-1,1,8,5,5,149.6,32.4,10.1,usn_rim-67b 90nm ch6(datalink 6/illum 16) n80 aegis x1.55 138.3; air radar 463km 3; CIWS MK15 2.4,8xusn_rgm-84c 65nm 22.6; 80xusn_rim-67b (SAM) 9.8,16xusn_mk46_mod5_ship (torpedo) 5.4; SQQ-23 Hull 3.3; 8xusn_rur-5 (stand-off) 2.4,usn_rim-67b: ch 6 (datalink 6/illum 16)
+Ship,usn_cg_leahy_68,Leahy-class,1972,atlantic_1972_hold_the_gap,Default,0,7,2,4,6,4,4,1,-2,0,7,2,4,83.0,8.8,7.0,usn_rim-2f 45nm ch16(FC 16) n80 78; air radar 500km 3; ECM 1.3,80xusn_rim-2f (SAM) 8.6; gun MK33 0.1; gun MK33 0.1,16xusn_mk44_ship (torpedo) 4.6; 8xusn_rur-5 (stand-off) 2.4; SQS-23 Hull 1.8,usn_rim-2f: ch 16 (FC 16) (not default in 1972)
+Ship,usn_cg_leahy_68,Leahy-class,1972,atlantic_1972_hold_the_gap,Late,1972,7,2,5,6,4,4,1,-2,1,7,2,5,109.0,9.4,7.4,usn_rim-67a 45nm ch16(FC 16) n80 104; air radar 500km 3; ECM 1.3,80xusn_rim-67a (SAM) 9.2; gun MK33 0.1; gun MK33 0.1,16xusn_mk46_ship (torpedo) 5.4; 8xusn_rur-5 (stand-off) 2.4; SQS-23 Hull 1.8,usn_rim-67a: ch 16 (FC 16)
+Ship,usn_cg_ticonderoga,Ticonderoga-class (Mk-26),1985,east_asia_1985+pacific_1985_red_tide,Default,0,9,5,7,9,7,7,0,-2,0,9,5,7,172.0,33.5,20.2,usn_rim-66c 40nm ch12(datalink 16/illum 4) n68 aegis x2.1 160.7; air radar 463km 3; CIWS MK15 2.4,8xusn_rgm-84c 65nm 24.8; 68xusn_rim-66c (SAM) 8.3; gun MK45 0.2,SQS-53 Hull 8.5; 16xusn_mk46_mod5_ship (torpedo) 5.4; 20xusn_rur-5 (stand-off) 4.8,usn_rim-66c: ch 12 (datalink 16/illum 4)
+Ship,usn_cg_ticonderoga,Ticonderoga-class (Mk-26),1985,east_asia_1985+pacific_1985_red_tide,Late,1986,9,5,6,9,7,7,0,-2,-1,9,5,6,389.3,44.6,17.9,usn_rim-66g 90nm ch12(datalink 16/illum 4) n80 aegis x2.1 378; air radar 463km 3; CIWS MK15 2.4,8xusn_rgm-84d 80nm 33.9; 80xusn_rim-66g (SAM) 10.4; gun MK45 0.2,SQS-53 Hull 8.5; 16xusn_mk46_mod5_ship (torpedo) 5.4; 8xusn_rur-5 (stand-off) 2.4,usn_rim-66g: ch 12 (datalink 16/illum 4) (not default in 1985)
+Ship,usn_cgn_alaska,Alaska-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,9,7,7,6,6,6,3,1,1,9,7,7,172.0,98.1,27.8,usn_rim-66c 40nm ch12(datalink 16/illum 4) n104 aegis x2.1 160.7; air radar 463km 3; CIWS MK15 2.4,16xusn_rgm-84c 65nm 49.6; 4xusn_rgm-109b 250nm 34.2; 104xusn_rim-66c (SAM) 12.7,SQS-53B Hull 11; AN/SQR-19 Towed 5.7; 16xusn_mk46_mod5_ship (torpedo) 5.4,usn_rim-66c: ch 12 (datalink 16/illum 4)
+Ship,usn_cgn_alaska,Alaska-class,1985,east_asia_1985+pacific_1985_red_tide,Late,1986,9,7,7,6,6,6,3,2,1,9,7,7,408.2,119.1,24.5,usn_rim-66g 90nm ch12(datalink 16/illum 4) n120 aegis x2.1 396.9; air radar 463km 3; CIWS MK15 2.4,16xusn_rgm-84d 80nm 67.7; 4xusn_rgm-109b 250nm 34.2; 120xusn_rim-66g (SAM) 15.6,SQS-53B Hull 11; AN/SQR-19 Towed 5.7; 16xusn_mk46_mod5_ship (torpedo) 5.4,usn_rim-66g: ch 12 (datalink 16/illum 4) (not default in 1985)
+Ship,usn_cgn_california,California-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,5,4,6,6,6,6,-2,-2,0,5,4,6,26.8,23.4,16.0,usn_rim-66b 25nm ch5(FC 5) n80 15.8; air radar 407km 2.7; CIWS MK15 2.4,8xusn_rgm-84a 65nm 14.6; 80xusn_rim-66b (SAM) 8.4; gun MK45 0.2,SQS-26 Hull 6.3; 16xusn_mk46_ship (torpedo) 5.4; 16xusn_rur-5 (stand-off) 4.8,usn_rim-66b: ch 5 (FC 5) (not default in 1985)
+Ship,usn_cgn_california,California-class,1985,east_asia_1985+pacific_1985_red_tide,Late,1985,5,5,6,6,6,6,-2,-1,0,5,5,6,27.8,31.8,16.0,usn_rim-66e 25nm ch5(FC 5) n80 16.7; air radar 407km 2.7; CIWS MK15 2.4,8xusn_rgm-84c 65nm 22.6; 80xusn_rim-66e (SAM) 8.9; gun MK45 0.2,SQS-26 Hull 6.3; 16xusn_mk46_ship (torpedo) 5.4; 16xusn_rur-5 (stand-off) 4.8,usn_rim-66e: ch 5 (FC 5)
+Ship,usn_cgn_long_beach_73,Long Beach-class,1972,atlantic_1972_hold_the_gap,Default,0,8,6,5,5,4,0,3,2,5,8,6,5,132.8,48.7,8.4,usn_rim-2f 45nm ch16(FC 16) n120 85.8; usn_rim-8 130nm ch4(FC 4) n44 42; air radar 740km 3,8xusn_rgm-8h 130nm 28.4; 120xusn_rim-2f (SAM) 13; 44xusn_rim-8 (SAM) 7,16xusn_mk46_ship (torpedo) 5.4; 16xusn_rur-5 (stand-off) 4.8; SQS-23 Hull 1.8,"usn_rim-2f: ch 16 (FC 16), usn_rim-8: ch 4 (FC 4) (not default in 1972)"
+Ship,usn_cgn_long_beach_73,Long Beach-class,1972,atlantic_1972_hold_the_gap,Late,1972,8,6,5,5,4,0,3,2,5,8,6,5,161.4,49.5,8.4,usn_rim-67a 45nm ch16(FC 16) n120 114.4; usn_rim-8 130nm ch4(FC 4) n44 42; air radar 740km 3,8xusn_rgm-8h 130nm 28.4; 120xusn_rim-67a (SAM) 13.8; 44xusn_rim-8 (SAM) 7,16xusn_mk46_ship (torpedo) 5.4; 16xusn_rur-5 (stand-off) 4.8; SQS-23 Hull 1.8,"usn_rim-67a: ch 16 (FC 16), usn_rim-8: ch 4 (FC 4)"
+Ship,usn_cgn_long_beach_83,Long Beach-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,8,6,5,5,4,0,3,2,5,8,6,5,149.7,68.7,11.5,usn_rim-67b 90nm ch6(datalink 6/illum 16) n120 aegis x1.55 138.3; air radar 463km 3; CIWS MK15 2.4,4xusn_rgm-109b 250nm 31.1; 8xusn_rgm-84c 65nm 22.6; 120xusn_rim-67b (SAM) 14.7,16xusn_mk46_mod5_ship (torpedo) 5.4; 16xusn_rur-5 (stand-off) 4.8; SQQ-23 Hull 3.3,usn_rim-67b: ch 6 (datalink 6/illum 16)
+Ship,usn_cgn_virginia,Virginia-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,4,6,7,6,6,6,-2,0,1,4,6,7,21.4,58.9,18.6,usn_rim-66e 25nm ch3(FC 3) n44 10; air radar 463km 3; CIWS MK15 2.4,4xusn_rgm-109b 250nm 31.1; 8xusn_rgm-84c 65nm 22.6; 44xusn_rim-66e (SAM) 4.9,SQS-53 Hull 8.5; 16xusn_mk46_mod5_ship (torpedo) 5.4; 24xusn_rur-5 (stand-off) 4.8,usn_rim-66e: ch 3 (FC 3) (not default in 1985)
+Ship,usn_cgn_virginia,Virginia-class,1985,east_asia_1985+pacific_1985_red_tide,Late,1985,7,6,6,6,6,6,0,0,0,7,6,6,70.6,61.3,16.3,usn_rim-66d 40nm ch6(datalink 6/illum 2) n60 aegis x1.55 59.3; air radar 463km 3; CIWS MK15 2.4,4xusn_rgm-109b 250nm 31.1; 8xusn_rgm-84c 65nm 22.6; 60xusn_rim-66d (SAM) 7.3,SQS-53 Hull 8.5; 16xusn_mk46_mod5_ship (torpedo) 5.4; 8xusn_rur-5 (stand-off) 2.4,usn_rim-66d: ch 6 (datalink 6/illum 2)
+Ship,usn_clg_oklahoma_city,Galveston-class,1972,atlantic_1972_hold_the_gap,Default,0,6,5,0,5,4,0,1,1,0,6,5,0,47.0,34.0,0.0,usn_rim-8 130nm ch4(FC 4) n32 42; air radar 550km 3; ECM 1.3,8xusn_rgm-8h 130nm 28.4; 32xusn_rim-8 (SAM) 5.1; gun MK16_Gun 0.3,,usn_rim-8: ch 4 (FC 4)
+Ship,usn_cv_america_79,America-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,9,6,7,6,4,1,3,2,6,7,2,0,211.1,70.0,23.0,usn_rim-67a 45nm ch16(FC 16) n80 104; 6xusn_f-14a aloft 92.6; 5xusn_a-7e aloft 8.5,3xusn_a-6e aloft 33.8; 5xusn_a-7e aloft 16.3; 3xusn_s-3a aloft 9.8,3xusn_sh-3h aloft 12.4; 3xusn_s-3a aloft 10.6,usn_rim-67a: ch 16 (FC 16)
+Ship,usn_cv_forrestal_75,Forrestal-class,1972,atlantic_1972_hold_the_gap,Default,0,6,7,7,2,2,1,4,5,6,3,1,0,58.2,85.4,19.6,6xusn_f-4j aloft 41.2; 5xusn_a-7e aloft 6.5; usn_rim-7 5nm ch8(FC 8) n40 5,6xusn_f-4j aloft 35.3; 3xusn_a-6e aloft 22; 5xusn_a-7e aloft 16.3,3xusn_sh-3h aloft 11.9; 3xusn_s-3a aloft 7.6,usn_rim-7: ch 8 (FC 8)
+Ship,usn_cv_forrestal_75,Forrestal-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,7,7,7,2,2,1,5,5,6,3,1,0,74.5,97.3,23.0,6xusn_f-4j aloft 55.5; 5xusn_a-7e aloft 8.5; usn_rim-7 5nm ch8(FC 8) n40 5,6xusn_f-4j aloft 35.3; 3xusn_a-6e aloft 33.8; 5xusn_a-7e aloft 16.3,3xusn_sh-3h aloft 12.4; 3xusn_s-3a aloft 10.6,usn_rim-7: ch 8 (FC 8)
+Ship,usn_cv_kitty_hawk,Kitty Hawk-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,8,6,7,2,2,1,6,4,6,4,1,0,128.7,63.6,23.0,6xusn_f-14a aloft 92.6; usn_rim-7m 10nm ch16(FC 16) n48 21.6; 5xusn_a-7e aloft 8.5,3xusn_a-6e aloft 33.8; 5xusn_a-7e aloft 16.3; 3xusn_s-3a aloft 9.8,3xusn_sh-3h aloft 12.4; 3xusn_s-3a aloft 10.6,usn_rim-7m: ch 16 (FC 16)
+Ship,usn_cvn_enterprise,Enterprise-class,1972,atlantic_1972_hold_the_gap,Default,0,7,6,6,2,2,1,5,4,5,3,1,0,100.0,50.1,15.6,6xusn_f-14a aloft 83.5; 5xusn_a-7e aloft 6.5; usn_rim-7 5nm ch8(FC 8) n40 5,3xusn_a-6e aloft 22; 5xusn_a-7e aloft 16.3; 3xusn_s-3a aloft 9.8,2xusn_sh-3h aloft 8; 3xusn_s-3a aloft 7.6,usn_rim-7: ch 8 (FC 8)
+Ship,usn_cvn_enterprise,Enterprise-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,7,6,7,2,2,1,5,4,6,3,1,0,111.0,62.0,18.9,6xusn_f-14a aloft 92.6; 5xusn_a-7e aloft 8.5; usn_rim-7 5nm ch8(FC 8) n40 5,3xusn_a-6e aloft 33.8; 5xusn_a-7e aloft 16.3; 3xusn_s-3a aloft 9.8,3xusn_s-3a aloft 10.6; 2xusn_sh-3h aloft 8.3,usn_rim-7: ch 8 (FC 8)
+Ship,usn_cvn_nimitz,Nimitz-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,8,6,7,2,2,1,6,4,6,6,1,0,132.9,68.3,18.9,5xusn_f-14a aloft 77.1; usn_rim-7m 10nm ch24(FC 24) n72 32.4; 6xusn_a-7e aloft 10.2,3xusn_a-6e aloft 33.8; 6xusn_a-7e aloft 19.6; 3xusn_s-3a aloft 9.8,3xusn_s-3a aloft 10.6; 2xusn_sh-3h aloft 8.3,usn_rim-7m: ch 24 (FC 24)
+Ship,usn_dd_gearing,Gearing-class FRAM I,1972,atlantic_1972_hold_the_gap,Default,0,1,1,5,1,2,4,0,-1,1,1,1,5,3.8,0.4,8.7,air radar 500km 3; chaff 0.3 0.8,gun MK28 0.2; gun MK28 0.2,16xusn_rur-5 (stand-off) 4.8; 12xusn_mk44_ship (torpedo) 3.5; SQS-23 Hull 1.8,
+Ship,usn_dd_spruance,Spruance-class (ASROC),1985,east_asia_1985+pacific_1985_red_tide,Default,0,4,4,7,2,7,7,1,-3,0,4,4,7,14.2,26.6,20.2,usn_rim-7m 10nm ch4(FC 4) n24 5.4; air radar 407km 2.7; CIWS MK15 2.4,8xusn_rgm-84c 65nm 24.8; 24xusn_rim-7m (SAM) 1.4; gun MK45 0.2,SQS-53 Hull 8.5; 16xusn_mk46_mod5_ship (torpedo) 5.4; 24xusn_rur-5 (stand-off) 4.8,usn_rim-7m: ch 4 (FC 4)
+Ship,usn_dd_spruance,Spruance-class (ASROC),1985,east_asia_1985+pacific_1985_red_tide,Early,0,3,3,7,2,7,7,1,-4,0,3,3,7,11.5,17.2,20.2,air radar 407km 2.7; usn_rim-7h 5nm ch4(FC 4) n24 2.7; CIWS MK15 2.4,8xusn_rgm-84a 65nm 16.1; 24xusn_rim-7h (SAM) 0.8; gun MK45 0.2,SQS-53 Hull 8.5; 16xusn_mk46_mod5_ship (torpedo) 5.4; 24xusn_rur-5 (stand-off) 4.8,usn_rim-7h: ch 4 (FC 4) (not default in 1985)
+Ship,usn_dd_spruance_abl,Spruance-class (ABL),1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,4,7,7,2,7,7,1,0,0,4,7,7,14.2,95.0,20.2,usn_rim-7m 10nm ch4(FC 4) n24 5.4; air radar 407km 2.7; CIWS MK15 2.4,8xusn_rgm-109b 250nm 68.4; 8xusn_rgm-84c 65nm 24.8; 24xusn_rim-7m (SAM) 1.4,SQS-53 Hull 8.5; 16xusn_mk46_mod5_ship (torpedo) 5.4; 24xusn_rur-5 (stand-off) 4.8,usn_rim-7m: ch 4 (FC 4) (not default in 1985)
+Ship,usn_dd_spruance_abl,Spruance-class (ABL),1985,east_asia_1985+pacific_1985_red_tide,Default,0,4,6,7,2,7,7,1,-1,0,4,6,7,14.2,60.8,20.2,usn_rim-7m 10nm ch4(FC 4) n24 5.4; air radar 407km 2.7; CIWS MK15 2.4,4xusn_rgm-109b 250nm 34.2; 8xusn_rgm-84c 65nm 24.8; 24xusn_rim-7m (SAM) 1.4,SQS-53 Hull 8.5; 16xusn_mk46_mod5_ship (torpedo) 5.4; 24xusn_rur-5 (stand-off) 4.8,usn_rim-7m: ch 4 (FC 4)
+Ship,usn_dd_spruance_abl,Spruance-class (ABL),1985,east_asia_1985+pacific_1985_red_tide,LandAttack,0,4,4,7,2,7,7,1,-3,0,4,4,7,14.2,26.6,20.2,usn_rim-7m 10nm ch4(FC 4) n24 5.4; air radar 407km 2.7; CIWS MK15 2.4,8xusn_rgm-84c 65nm 24.8; 24xusn_rim-7m (SAM) 1.4; gun MK45 0.2,SQS-53 Hull 8.5; 16xusn_mk46_mod5_ship (torpedo) 5.4; 24xusn_rur-5 (stand-off) 4.8,usn_rim-7m: ch 4 (FC 4) (not default in 1985)
+Ship,usn_ddg_adams_early,Adams-class (Mk-11),1985,east_asia_1985+pacific_1985_red_tide,Default,0,3,3,5,3,6,4,0,-3,1,3,3,5,10.5,11.7,9.4,usn_rim-66b 25nm ch2(FC 2) n38 6.3; air radar 445km 3; chaff 0.5 1.3,4xusn_rgm-84a 65nm 7.3; 38xusn_rim-66b (SAM) 4; gun MK42 0.2,16xusn_rur-5 (stand-off) 4.8; SQQ-23 Hull 3.3; 6xusn_mk46_ship (torpedo) 2,usn_rim-66b: ch 2 (FC 2)
+Ship,usn_ddg_adams_early_68,Adams-class (Mk-11),1972,atlantic_1972_hold_the_gap,Default,0,2,1,4,3,6,4,-1,-5,0,2,1,4,8.0,3.6,6.8,air radar 500km 3; usn_rim-24b 18nm ch2(FC 2) n42 2.9; ECM 1.3,42xusn_rim-24b (SAM) 3.2; gun MK42 0.2; gun MK42 0.2,16xusn_rur-5 (stand-off) 4.8; SQS-23 Hull 1.8; 6xusn_mk44_ship (torpedo) 1.7,usn_rim-24b: ch 2 (FC 2)
+Ship,usn_ddg_adams_late,Adams-class (Mk-13),1985,east_asia_1985+pacific_1985_red_tide,Default,0,3,3,5,4,6,4,-1,-3,1,3,3,5,10.5,15.0,9.4,usn_rim-66b 25nm ch2(FC 2) n34 6.3; air radar 445km 3; chaff 0.5 1.3,6xusn_rgm-84a 65nm 11; 34xusn_rim-66b (SAM) 3.6; gun MK42 0.2,16xusn_rur-5 (stand-off) 4.8; SQQ-23 Hull 3.3; 6xusn_mk46_mod5_ship (torpedo) 2,usn_rim-66b: ch 2 (FC 2) (not default in 1985)
+Ship,usn_ddg_adams_late,Adams-class (Mk-13),1985,east_asia_1985+pacific_1985_red_tide,Late,1980,3,4,5,4,6,4,-1,-2,1,3,4,5,14.3,21.1,9.4,usn_rim-66e 25nm ch3(FC 3) n34 10; air radar 445km 3; chaff 0.5 1.3,6xusn_rgm-84c 65nm 16.9; 34xusn_rim-66e (SAM) 3.8; gun MK42 0.2,16xusn_rur-5 (stand-off) 4.8; SQQ-23 Hull 3.3; 6xusn_mk46_mod5_ship (torpedo) 2,usn_rim-66e: ch 3 (FC 3)
+Ship,usn_ddg_adams_late_68,Adams-class (Mk-13),1972,atlantic_1972_hold_the_gap,Default,0,3,1,4,4,6,4,-1,-5,0,3,1,4,9.5,3.9,6.8,usn_rim-66a 20nm ch2(FC 2) n40 4.5; air radar 500km 3; ECM 1.3,40xusn_rim-66a (SAM) 3.5; gun MK42 0.2; gun MK42 0.2,16xusn_rur-5 (stand-off) 4.8; SQS-23 Hull 1.8; 6xusn_mk44_ship (torpedo) 1.7,usn_rim-66a: ch 2 (FC 2)
+Ship,usn_ddg_coontz,Coontz-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,6,4,5,5,6,4,1,-2,1,6,4,5,58.5,19.5,7.6,usn_rim-67a 45nm ch9(FC 9) n40 52; air radar 463km 3; ECM 2.3,8xusn_rgm-84a 65nm 14.6; 40xusn_rim-67a (SAM) 4.6; gun MK42 0.2,SQQ-23 Hull 3.3; 8xusn_rur-5 (stand-off) 2.4; 6xusn_mk46_ship (torpedo) 2,usn_rim-67a: ch 9 (FC 9) (not default in 1985)
+Ship,usn_ddg_coontz,Coontz-class,1985,east_asia_1985+pacific_1985_red_tide,Late,1983,8,4,5,5,6,4,3,-2,1,8,4,5,138.3,27.7,7.6,usn_rim-67b 90nm ch6(datalink 6/illum 8) n40 aegis x1.55 131.8; air radar 463km 3; ECM 2.3,8xusn_rgm-84c 65nm 22.6; 40xusn_rim-67b (SAM) 4.9; gun MK42 0.2,SQQ-23 Hull 3.3; 8xusn_rur-5 (stand-off) 2.4; 6xusn_mk46_ship (torpedo) 2,usn_rim-67b: ch 6 (datalink 6/illum 8)
+Ship,usn_ddg_coontz_68,Coontz-class,1972,atlantic_1972_hold_the_gap,Default,0,5,1,4,5,6,4,0,-5,0,5,1,4,43.3,4.7,5.4,usn_rim-2f 45nm ch9(FC 9) n40 39; air radar 500km 3; ECM 1.3,40xusn_rim-2f (SAM) 4.3; gun MK42 0.2; gun MK33 0.1,8xusn_rur-5 (stand-off) 2.4; SQS-23 Hull 1.8; 6xusn_mk44_ship (torpedo) 1.7,usn_rim-2f: ch 9 (FC 9)
+Ship,usn_ddg_kidd,Kidd-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,4,4,7,6,7,7,-2,-3,0,4,4,7,18.2,21.9,20.2,usn_rim-66b 25nm ch3(FC 3) n52 9.5; air radar 400km 2.7; CIWS MK15 2.4,8xusn_rgm-84a 65nm 16.1; 52xusn_rim-66b (SAM) 5.5; gun MK45 0.2,SQS-53 Hull 8.5; 16xusn_mk46_mod5_ship (torpedo) 5.4; 16xusn_rur-5 (stand-off) 4.8,usn_rim-66b: ch 3 (FC 3) (not default in 1985)
+Ship,usn_ddg_kidd,Kidd-class,1985,east_asia_1985+pacific_1985_red_tide,Late,1984,4,5,7,6,7,7,-2,-2,0,4,5,7,18.8,31.0,20.2,usn_rim-66e 25nm ch3(FC 3) n52 10; air radar 400km 2.7; CIWS MK15 2.4,8xusn_rgm-84c 65nm 24.8; 52xusn_rim-66e (SAM) 5.8; gun MK45 0.2,SQS-53 Hull 8.5; 16xusn_mk46_mod5_ship (torpedo) 5.4; 16xusn_rur-5 (stand-off) 4.8,usn_rim-66e: ch 3 (FC 3)
+Ship,usn_ff_garcia,Garcia-class,1972,atlantic_1972_hold_the_gap,Default,0,2,1,6,1,2,6,1,-1,0,2,1,6,5.0,0.3,15.3,air radar 407km 2.7; ECM 1.3; chaff 0.4 1,gun MK30 0.1; gun MK30 0.1,SQS-26 Hull 6.3; 16xusn_mk46_ship (torpedo) 5.4; 8xusn_rur-5 (stand-off) 2.4,
+Ship,usn_ff_garcia,Garcia-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,2,1,6,1,2,6,1,-1,0,2,1,6,5.0,0.3,15.6,air radar 407km 2.7; ECM 1.3; chaff 0.4 1,gun MK30 0.1; gun MK30 0.1,SQS-26 Hull 6.3; 16xusn_mk46_ship (torpedo) 5.4; 8xusn_rur-5 (stand-off) 2.4,
+Ship,usn_ff_knox_72,Knox-class,1972,atlantic_1972_hold_the_gap,Default,0,2,1,7,2,2,7,0,-1,0,2,1,6,7.5,0.5,18.7,air radar 407km 2.7; usn_rim-7 5nm ch4(FC 4) n8 2.5; ECM 1.3,8xusn_rim-7 (SAM) 0.2; gun MK42 0.2,SQS-26 Hull 6.3; 22xusn_mk46_ship (torpedo) 5.4; 18xusn_rur-5 (stand-off) 4.8,usn_rim-7: ch 4 (FC 4)
+Ship,usn_ff_knox_84,Knox-class (Late),1985,east_asia_1985+pacific_1985_red_tide,Default,0,2,3,7,2,2,7,0,1,0,2,3,6,6.4,12.6,18.7,air radar 407km 2.7; CIWS MK15 2.4; chaff 0.5 1.3,4xusn_rgm-84c 65nm 12.4; gun MK42 0.2,SQS-26 Hull 6.3; 22xusn_mk46_mod5_ship (torpedo) 5.4; 12xusn_rur-5 (stand-off) 3.6,
+Ship,usn_ffg_brooke,Brooke-class,1972,atlantic_1972_hold_the_gap,Default,0,3,1,6,1,2,6,2,-1,0,3,1,6,10.5,1.8,15.3,usn_rim-66b 25nm ch2(FC 2) n16 6.3; air radar 445km 3; chaff 0.5 1.3,16xusn_rim-66b (SAM) 1.7; gun MK30 0.1,SQS-26 Hull 6.3; 16xusn_mk46_ship (torpedo) 5.4; 8xusn_rur-5 (stand-off) 2.4,usn_rim-66b: ch 2 (FC 2)
+Ship,usn_ffg_brooke,Brooke-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,3,1,6,1,2,6,2,-1,0,3,1,6,10.5,1.8,15.6,usn_rim-66b 25nm ch2(FC 2) n16 6.3; air radar 445km 3; chaff 0.5 1.3,16xusn_rim-66b (SAM) 1.7; gun MK30 0.1,SQS-26 Hull 6.3; 16xusn_mk46_ship (torpedo) 5.4; 8xusn_rur-5 (stand-off) 2.4,usn_rim-66b: ch 2 (FC 2)
+Ship,usn_ffg_oliver_hazard_perry,Oliver Hazard Perry-class (Short Hull),1985,east_asia_1985+pacific_1985_red_tide,Default,0,3,3,5,4,7,5,-1,-4,0,3,3,4,13.0,15.8,8.4,usn_rim-66b 25nm ch2(FC 2) n34 6.3; air radar 463km 3; CIWS MK15 2.4,6xusn_rgm-84a 65nm 12.1; 34xusn_rim-66b (SAM) 3.6; gun MK75 0.1,16xusn_mk46_mod5_ship (torpedo) 5.4; SQS-56 Hull 2.2; 1xusn_sh-2f aloft 1.6,usn_rim-66b: ch 2 (FC 2) (not default in 1985)
+Ship,usn_ffg_oliver_hazard_perry,Oliver Hazard Perry-class (Short Hull),1985,east_asia_1985+pacific_1985_red_tide,Late,1983,3,4,5,4,7,5,-1,-3,0,3,4,4,13.4,22.6,8.4,usn_rim-66e 25nm ch2(FC 2) n34 6.7; air radar 463km 3; CIWS MK15 2.4,6xusn_rgm-84c 65nm 18.6; 34xusn_rim-66e (SAM) 3.8; gun MK75 0.1,16xusn_mk46_mod5_ship (torpedo) 5.4; SQS-56 Hull 2.2; 1xusn_sh-2f aloft 1.6,usn_rim-66e: ch 2 (FC 2)
+Ship,usn_ffg_oliver_hazard_perry_longhull,Oliver Hazard Perry-class (Long-Hull),1985,east_asia_1985+pacific_1985_red_tide,Default,1984,3,4,6,4,7,5,-1,-3,1,3,4,6,13.4,22.6,16.9,usn_rim-66e 25nm ch2(FC 2) n34 6.7; air radar 463km 3; CIWS MK15 2.4,6xusn_rgm-84c 65nm 18.6; 34xusn_rim-66e (SAM) 3.8; gun MK75 0.1,AN/SQR-19 Towed 9.6; 16xusn_mk46_mod5_ship (torpedo) 5.4; 1xusn_sh-2f aloft 1.6,usn_rim-66e: ch 2 (FC 2)
+Ship,usn_ffg_oliver_hazard_perry_longhull,Oliver Hazard Perry-class (Long-Hull),1985,east_asia_1985+pacific_1985_red_tide,Early,1979,3,3,6,4,7,5,-1,-4,1,3,3,6,13.0,15.8,16.9,usn_rim-66b 25nm ch2(FC 2) n34 6.3; air radar 463km 3; CIWS MK15 2.4,6xusn_rgm-84a 65nm 12.1; 34xusn_rim-66b (SAM) 3.6; gun MK75 0.1,AN/SQR-19 Towed 9.6; 16xusn_mk46_mod5_ship (torpedo) 5.4; 1xusn_sh-2f aloft 1.6,usn_rim-66b: ch 2 (FC 2) (not default in 1985)
+Ship,usn_ffg_oliver_hazard_perry_longhull,Oliver Hazard Perry-class (Long-Hull),1985,east_asia_1985+pacific_1985_red_tide,Late,1988,3,4,6,4,7,5,-1,-3,1,3,4,6,14.0,29.3,16.9,usn_rim-66e 25nm ch2(FC 2) n34 6.7; CIWS MK15_Blk1 3; air radar 463km 3,6xusn_rgm-84d 80nm 25.4; 34xusn_rim-66e (SAM) 3.8; gun MK75 0.1,AN/SQR-19 Towed 9.6; 16xusn_mk46_mod5_ship (torpedo) 5.4; 1xusn_sh-2f aloft 1.6,usn_rim-66e: ch 2 (FC 2) (not default in 1985)
+Ship,usn_lha_tarawa,Tarawa-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,3,2,5,2,2,1,1,0,4,3,1,0,16.6,8.2,8.3,usn_rim-7 5nm ch8(FC 8) n40 5; 2xusmc_av-8a aloft 3.4; air radar 445km 3,2xusmc_av-8a aloft 3.3; 1xusmc_ah-1t aloft 3.2; 40xusn_rim-7 (SAM) 1.2,2xusn_sh-3h aloft 8.3,usn_rim-7: ch 8 (FC 8)
+Ship,usn_lka_charleston,Charleston-class,1972,atlantic_1972_hold_the_gap,Default,0,0,1,0,1,1,0,-1,0,0,0,1,0,0.0,0.3,0.0,gun MK33 0; gun MK33 0; gun MK33 0,gun MK33 0.1; gun MK33 0.1; gun MK33 0.1,,
+Ship,usn_lka_charleston,Charleston-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,1,0,1,1,0,-1,0,0,0,1,0,0.0,0.3,0.0,gun MK33 0; gun MK33 0; gun MK33 0,gun MK33 0.1; gun MK33 0.1; gun MK33 0.1,,
+Ship,usn_lpd_austin,Austin-class,1972,atlantic_1972_hold_the_gap,Default,0,1,1,0,1,1,0,0,0,0,1,1,0,2.7,0.2,0.0,air radar 407km 2.7; gun MK33 0; gun MK33 0,gun MK33 0.1; gun MK33 0.1,,
+Ship,usn_lpd_austin,Austin-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,0,1,1,0,0,0,0,1,1,0,2.7,0.2,0.0,air radar 407km 2.7; gun MK33 0; gun MK33 0,gun MK33 0.1; gun MK33 0.1,,
+Ship,usn_lst_newport,Newport-class,1972,atlantic_1972_hold_the_gap,Default,0,1,1,0,1,1,0,0,0,0,1,1,0,2.4,0.2,0.0,CIWS MK15 2.4; gun MK33 0; gun MK33 0,gun MK33 0.1; gun MK33 0.1,,
+Ship,usn_lst_newport,Newport-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,0,1,1,0,0,0,0,1,1,0,2.4,0.2,0.0,CIWS MK15 2.4; gun MK33 0; gun MK33 0,gun MK33 0.1; gun MK33 0.1,,
+Ship,usn_phm_pegasus,Pegasus-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,3,0,1,2,0,0,1,0,1,3,0,1.3,14.8,0.0,chaff 0.4 1; air radar 37km 0.2; gun MK75 0,8xusn_rgm-84a 65nm 14.6; gun MK75 0.1,,
+Ship,wp_agi_okean,Okean-class,1972,atlantic_1972_hold_the_gap,Default,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,,
+Ship,wp_agi_okean,Okean-class,1972,atlantic_1972_hold_the_gap,Late,0,1,0,0,0,0,0,1,0,0,1,0,0,1.0,0.0,0.0,wp_sa-n-5 2nm ch4(self-guided x2) n12 1,,,wp_sa-n-5: ch 4 (self-guided x2) (not default in 1972)
+Ship,wp_agi_okean,Okean-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,,
+Ship,wp_agi_okean,Okean-class,1985,east_asia_1985+pacific_1985_red_tide,Late,0,1,0,0,0,0,0,1,0,0,1,0,0,1.0,0.0,0.0,wp_sa-n-5 2nm ch4(self-guided x2) n12 1,,,wp_sa-n-5: ch 4 (self-guided x2) (not default in 1985)
+Ship,wp_agi_okean_mod,Okean M-class,1972,atlantic_1972_hold_the_gap,Default,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,,
+Ship,wp_agi_okean_mod,Okean M-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,,
+Ship,wp_bdk_alligator,Prj.1171 «Tapir»,1972,atlantic_1972_hold_the_gap,Default,0,1,1,0,1,1,0,0,0,0,1,1,0,0.8,0.1,0.0,chaff 0.3 0.8; gun ZIF-31 0,gun ZIF-31 0.1,,
+Ship,wp_bdk_alligator,Prj.1171 «Tapir»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,0,1,1,0,0,0,0,1,1,0,0.8,0.1,0.0,chaff 0.3 0.8; gun ZIF-31 0,gun ZIF-31 0.1,,
+Ship,wp_bdk_ivan_rogov,Prj.1174 «Nosorog»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,4,1,0,2,1,0,1,0,0,4,1,0,14.0,3.7,0.0,wp_sa-n-10 3nm ch4(self-guided x2) n20 2.3; ECM 2; air radar 300km 2,1xwp_ka-29 aloft 3; 20xwp_sa-n-4 (SAM) 0.5; gun AK726 0.1,,"wp_sa-n-4: ch 2 (FC 2), wp_sa-n-10: ch 4 (self-guided x2)"
+Ship,wp_bdk_ropucha,Prj.775,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,0,2,1,0,-1,0,0,1,1,0,2.9,0.2,0.0,air radar 277km 1.8; chaff 0.4 1; gun AK725 0,gun AK725 0.1; gun AK725 0.1,,
+Ship,wp_bpk_kanin,Prj.57-A «Gnevnyy»,1972,atlantic_1972_hold_the_gap,Default,0,3,1,4,3,4,3,-1,-3,1,3,1,4,8.3,2.1,7.1,wp_sa-n-1 14nm ch2(FC 2) n32 2.4; air radar 300km 2; ECM 0.8,32xwp_sa-n-1 (SAM) 1.9; gun ZIF-75 0.1; gun ZIF-75 0.1,10xwp_set-65 (torpedo) 7.8; MG-332 Hull 1.4; 216xwp_rgb-60 (RBU/DC) 1,wp_sa-n-1: ch 2 (FC 2)
+Ship,wp_bpk_kanin,Prj.57-A «Gnevnyy»,1972,atlantic_1972_hold_the_gap,Late,1978,3,1,4,3,4,3,-1,-3,1,3,1,4,8.9,2.6,7.1,wp_sa-n-1c 14nm ch2(FC 2) n32 3; air radar 300km 2; ECM 0.8,32xwp_sa-n-1c (SAM) 2.4; gun ZIF-75 0.1; gun ZIF-75 0.1,10xwp_set-65 (torpedo) 7.8; MG-332 Hull 1.4; 216xwp_rgb-60 (RBU/DC) 1,wp_sa-n-1c: ch 2 (FC 2) (not default in 1972)
+Ship,wp_bpk_kara,Prj.1134-B «Berkut-B»,1972,atlantic_1972_hold_the_gap,Default,0,5,4,6,6,4,7,-1,0,-1,5,4,6,28.5,23.3,14.2,wp_sa-n-3 30nm ch4(FC 4) n80 14.8; wp_sa-n-4 5nm ch4(FC 4) n40 3.1; air radar 500km 3,80xwp_sa-n-3 (SAM) 11.8; 8xwp_ss-n-14b 27nm 8.4; 1xwp_ka-25 aloft 1.8,8xwp_ss-n-14b (stand-off) 7.8; 10xwp_set-65 (torpedo) 7.8; 1xwp_ka-25 aloft 1.5,"wp_sa-n-3: ch 4 (FC 4), wp_sa-n-4: ch 4 (FC 4)"
+Ship,wp_bpk_kara,Prj.1134-B «Berkut-B»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,5,4,6,6,4,7,-1,0,-1,5,4,6,28.5,23.3,14.2,wp_sa-n-3 30nm ch4(FC 4) n80 14.8; wp_sa-n-4 5nm ch4(FC 4) n40 3.1; air radar 500km 3,80xwp_sa-n-3 (SAM) 11.8; 8xwp_ss-n-14b 27nm 8.4; 1xwp_ka-25 aloft 1.8,8xwp_ss-n-14b (stand-off) 7.8; 10xwp_set-65 (torpedo) 7.8; 1xwp_ka-25 aloft 1.5,"wp_sa-n-3: ch 4 (FC 4), wp_sa-n-4: ch 4 (FC 4)"
+Ship,wp_bpk_kashin,Prj.61 «Komsomolets Ukrainy»,1972,atlantic_1972_hold_the_gap,Default,1976,3,1,4,4,4,2,-1,-3,2,3,1,4,10.1,2.7,4.5,wp_sa-n-1c 14nm ch4(FC 4) n32 5.9; air radar 370km 2.5; chaff 0.4 1,32xwp_sa-n-1c (SAM) 2.4; gun AK726 0.1; gun AK726 0.1,5xwp_set-65 (torpedo) 3.9; 60xwp_rgb-10 (RBU/DC) 1.4; 96xwp_rgb-60 (RBU/DC) 1,wp_sa-n-1c: ch 4 (FC 4) (not default in 1972)
+Ship,wp_bpk_kashin,Prj.61 «Komsomolets Ukrainy»,1972,atlantic_1972_hold_the_gap,Early,0,2,1,4,4,4,2,-2,-3,2,2,1,4,9.0,2.2,4.5,wp_sa-n-1 14nm ch4(FC 4) n32 4.7; air radar 370km 2.5; chaff 0.4 1,32xwp_sa-n-1 (SAM) 1.9; gun AK726 0.1; gun AK726 0.1,5xwp_set-65 (torpedo) 3.9; 60xwp_rgb-10 (RBU/DC) 1.4; 96xwp_rgb-60 (RBU/DC) 1,wp_sa-n-1: ch 4 (FC 4)
+Ship,wp_bpk_kashin,Prj.61 «Komsomolets Ukrainy»,1985,east_asia_1985+pacific_1985_red_tide,Default,1976,3,1,4,4,4,2,-1,-3,2,3,1,4,10.1,2.7,4.5,wp_sa-n-1c 14nm ch4(FC 4) n32 5.9; air radar 370km 2.5; chaff 0.4 1,32xwp_sa-n-1c (SAM) 2.4; gun AK726 0.1; gun AK726 0.1,5xwp_set-65 (torpedo) 3.9; 60xwp_rgb-10 (RBU/DC) 1.4; 96xwp_rgb-60 (RBU/DC) 1,wp_sa-n-1c: ch 4 (FC 4)
+Ship,wp_bpk_kashin,Prj.61 «Komsomolets Ukrainy»,1985,east_asia_1985+pacific_1985_red_tide,Early,0,2,1,4,4,4,2,-2,-3,2,2,1,4,9.0,2.2,4.5,wp_sa-n-1 14nm ch4(FC 4) n32 4.7; air radar 370km 2.5; chaff 0.4 1,32xwp_sa-n-1 (SAM) 1.9; gun AK726 0.1; gun AK726 0.1,5xwp_set-65 (torpedo) 3.9; 60xwp_rgb-10 (RBU/DC) 1.4; 96xwp_rgb-60 (RBU/DC) 1,wp_sa-n-1: ch 4 (FC 4) (not default in 1985)
+Ship,wp_bpk_kashin_mod,Prj.61M/MP «Sderzhanny»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,4,3,5,4,4,2,-1,-1,3,4,3,5,16.2,14.6,7.7,wp_sa-n-1c 14nm ch4(FC 4) n32 5.9; air radar 370km 2.5; ECM 2,4xwp_ss-n-2c 50nm 11.9; 32xwp_sa-n-1c (SAM) 2.4; gun AK726 0.1,5xwp_set-65 (torpedo) 3.9; MGK-335_Hull Hull 1.9; MGK-335_VDS VDS 1.1,wp_sa-n-1c: ch 4 (FC 4)
+Ship,wp_bpk_kresta2,Prj.1134-A «Berkut-A»,1972,atlantic_1972_hold_the_gap,Default,0,5,2,5,5,4,6,-1,-2,-1,5,2,5,25.4,9.0,10.8,wp_sa-n-3 30nm ch4(FC 4) n48 14.8; air radar 500km 3; ECM 1.5,48xwp_sa-n-3 (SAM) 7.1; 1xwp_ka-25 aloft 1.8; gun AK725 0.1,10xwp_set-65 (torpedo) 7.8; 8xwp_ss-n-14a (stand-off) 4.8; 1xwp_ka-25 aloft 1.5,wp_sa-n-3: ch 4 (FC 4)
+Ship,wp_bpk_kresta2,Prj.1134-A «Berkut-A»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,5,2,5,5,4,6,-1,-2,-1,5,2,5,25.4,9.0,10.8,wp_sa-n-3 30nm ch4(FC 4) n48 14.8; air radar 500km 3; ECM 1.5,48xwp_sa-n-3 (SAM) 7.1; 1xwp_ka-25 aloft 1.8; gun AK725 0.1,10xwp_set-65 (torpedo) 7.8; 8xwp_ss-n-14a (stand-off) 4.8; 1xwp_ka-25 aloft 1.5,wp_sa-n-3: ch 4 (FC 4)
+Ship,wp_bpk_udaloy,Prj.1155 «Fregat»,1985,east_asia_1985+pacific_1985_red_tide,Default,1985,4,3,7,4,3,8,0,0,-1,4,3,7,19.1,14.0,25.8,wp_sa-n-9 8nm ch8(FC 8) n64 9.1; ECM 2; air radar 300km 2,8xwp_ss-n-14b 27nm 8.4; 1xwp_ka-27 aloft 3.1; 64xwp_sa-n-9 (SAM) 2.1,8xwp_ss-n-14b (stand-off) 7.8; MGK-355_VDS VDS 7.3; 8xwp_set-65 (torpedo) 6.2,wp_sa-n-9: ch 8 (FC 8)
+Ship,wp_bpk_udaloy,Prj.1155 «Fregat»,1985,east_asia_1985+pacific_1985_red_tide,Early,1980,4,3,7,4,3,8,-1,0,-1,4,2,7,12.4,11.9,25.8,wp_sa-n-10 3nm ch4(self-guided x2) n24 2.3; ECM 2; air radar 300km 2,8xwp_ss-n-14b 27nm 8.4; 1xwp_ka-27 aloft 3.1; gun 100mm_AK-100 0.2,8xwp_ss-n-14b (stand-off) 7.8; MGK-355_VDS VDS 7.3; 8xwp_set-65 (torpedo) 6.2,wp_sa-n-10: ch 4 (self-guided x2) (not default in 1985)
+Ship,wp_bpk_udaloy,Prj.1155 «Fregat»,1985,east_asia_1985+pacific_1985_red_tide,Late,1988,5,3,7,4,3,8,0,0,-1,5,3,7,28.2,14.0,25.8,wp_sa-n-9 8nm ch16(FC 16) n64 18.1; ECM 2; air radar 300km 2,8xwp_ss-n-14b 27nm 8.4; 1xwp_ka-27 aloft 3.1; 64xwp_sa-n-9 (SAM) 2.1,8xwp_ss-n-14b (stand-off) 7.8; MGK-355_VDS VDS 7.3; 8xwp_set-65 (torpedo) 6.2,wp_sa-n-9: ch 16 (FC 16) (not default in 1985)
+Ship,wp_cv_orel,Prj.1160 «Orel»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,7,9,6,7,8,5,0,1,1,6,9,4,90.1,242.7,13.1,6xwp_mig-23a aloft 35.4; wp_sa-n-7 19nm ch22(FC 22) n40 31.1; 3xwp_taifun aloft 3.9,16xwp_ss-n-19 270nm 195.7; 3xwp_taifun aloft 21; 6xwp_mig-23a aloft 13.7,MG-342 Hull 6.5; 2xwp_p-42 aloft 5.7; 2xwp_ka-27 aloft 2.4,"wp_sa-n-7: ch 22 (FC 22), wp_sa-n-4: ch 4 (FC 4)"
+Ship,wp_em_sovremenny,Prj.956 «Sarych»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,5,6,4,7,8,3,-2,-2,1,5,5,4,37.1,65.0,7.1,wp_sa-n-7 19nm ch12(FC 12) n48 27; ECM 2; air radar 300km 2,8xwp_ss-n-22 50nm 56.8; 48xwp_sa-n-7 (SAM) 4.6; 1xwp_ka-27 aloft 3.1,4xwp_set-65 (torpedo) 3.1; MGK-335_Hull Hull 1.9; 60xwp_rgb-10 (RBU/DC) 1.4,wp_sa-n-7: ch 12 (FC 12)
+Ship,wp_em_sovremenny,Prj.956 «Sarych»,1985,east_asia_1985+pacific_1985_red_tide,Late,1988,6,7,4,7,8,3,-1,-1,1,6,7,4,57.0,91.9,6.2,wp_sa-n-12 27nm ch12(FC 12) n48 47; ECM 2; air radar 300km 2,8xwp_ss-n-22b 135nm 82.1; 48xwp_sa-n-12 (SAM) 6.1; 1xwp_ka-27 aloft 3.1,MGK-335_Hull Hull 1.9; 4xwp_ss-n-16 (stand-off) 1.9; 60xwp_rgb-10 (RBU/DC) 1.4,wp_sa-n-12: ch 12 (FC 12) (not default in 1985)
+Ship,wp_kr_sverdlov,Prj.68bis «Sverdlov»,1972,atlantic_1972_hold_the_gap,Default,0,3,1,0,1,3,0,1,-2,0,3,1,0,7.6,3.1,0.0,air radar 310km 2.1; chaff 0.3 0.8; CIWS AK230 0.6,gun 152mm_B-38 0.4; gun 152mm_B-38 0.4; gun 152mm_B-38 0.4,,
+Ship,wp_mpk_grisha3,Prj.1124 «Albatros»,1972,atlantic_1972_hold_the_gap,Default,0,2,1,5,2,1,4,0,0,1,2,1,5,5.6,0.6,7.6,air radar 277km 1.8; wp_sa-n-4 5nm ch2(FC 2) n20 1.6; CIWS AK630 1.2,20xwp_sa-n-4 (SAM) 0.5; gun AK725 0.1,MG-339 Dipping 2.9; 4xwp_test-71m (torpedo) 2.9; 96xwp_rgb-60 (RBU/DC) 1,wp_sa-n-4: ch 2 (FC 2)
+Ship,wp_mpk_grisha3,Prj.1124 «Albatros»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,2,1,5,2,1,4,0,0,1,2,1,5,5.6,0.6,7.6,air radar 277km 1.8; wp_sa-n-4 5nm ch2(FC 2) n20 1.6; CIWS AK630 1.2,20xwp_sa-n-4 (SAM) 0.5; gun AK725 0.1,MG-339 Dipping 2.9; 4xwp_test-71m (torpedo) 2.9; 96xwp_rgb-60 (RBU/DC) 1,wp_sa-n-4: ch 2 (FC 2)
+Ship,wp_mrk_nanuchka,Prj.1234 «Ovod»,1972,atlantic_1972_hold_the_gap,Default,0,1,4,0,2,7,0,-1,-3,0,1,4,0,2.9,22.9,0.0,wp_sa-n-4 5nm ch2(FC 2) n20 1.6; chaff 0.4 1; air radar 46km 0.3,6xwp_ss-n-9 80nm 22.3; 20xwp_sa-n-4 (SAM) 0.5; gun AK725 0.1,,wp_sa-n-4: ch 2 (FC 2)
+Ship,wp_mrk_nanuchka,Prj.1234 «Ovod»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,4,0,2,7,0,-1,-3,0,1,4,0,2.9,22.9,0.0,wp_sa-n-4 5nm ch2(FC 2) n20 1.6; chaff 0.4 1; air radar 46km 0.3,6xwp_ss-n-9 80nm 22.3; 20xwp_sa-n-4 (SAM) 0.5; gun AK725 0.1,,wp_sa-n-4: ch 2 (FC 2)
+Ship,wp_msc_kondor_II,Kondor II-class,1972,atlantic_1972_hold_the_gap,Default,0,0,0,2,1,2,0,-1,-2,2,0,0,2,0.0,0.0,2.3,,,18xwp_dc_shell (RBU/DC) 2.7,
+Ship,wp_pb_zhuk_ME,Prj.1400M «Grif»,1972,atlantic_1972_hold_the_gap,Default,0,0,0,0,1,2,0,-1,-2,0,0,0,0,0.0,0.0,0.0,,,,
+Ship,wp_pkr_moskva,Prj.1123 «Kondor»,1972,atlantic_1972_hold_the_gap,Default,0,4,4,5,5,4,6,-1,0,-1,4,3,4,20.6,19.7,9.8,wp_sa-n-3 30nm ch4(FC 4) n96 14.8; air radar 500km 3; ECM 1.5,96xwp_sa-n-3 (SAM) 14.2; 3xwp_ka-25 aloft 5.3; gun AK725 0.1,MG-342 Hull 6.5; 3xwp_ka-25 aloft 4.6; 144xwp_rgb-60 (RBU/DC) 1,wp_sa-n-3: ch 4 (FC 4)
+Ship,wp_pkr_moskva,Prj.1123 «Kondor»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,4,4,5,5,4,6,-1,0,-1,4,3,4,20.6,19.7,9.8,wp_sa-n-3 30nm ch4(FC 4) n96 14.8; air radar 500km 3; ECM 1.5,96xwp_sa-n-3 (SAM) 14.2; 3xwp_ka-25 aloft 5.3; gun AK725 0.1,MG-342 Hull 6.5; 3xwp_ka-25 aloft 4.6; 144xwp_rgb-60 (RBU/DC) 1,wp_sa-n-3: ch 4 (FC 4)
+Ship,wp_pt_shershen,Prj.206 «Shtorm»,1972,atlantic_1972_hold_the_gap,Default,0,1,1,0,1,2,0,0,-1,0,1,1,0,1.5,2.8,0.0,CIWS AK230 0.6; CIWS AK230 0.6; air radar 46km 0.3,4xwp_53-56v 2.8,,
+Ship,wp_pt_shershen,Prj.206 «Shtorm»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,0,1,2,0,0,-1,0,1,1,0,1.5,2.8,0.0,CIWS AK230 0.6; CIWS AK230 0.6; air radar 46km 0.3,4xwp_53-56v 2.8,,
+Ship,wp_pt_stenka,Prj.205P «Tarantul»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,0,3,1,1,4,0,-1,-1,1,0,3,1.5,0.0,3.7,CIWS AK230 0.6; CIWS AK230 0.6; air radar 46km 0.3,,4xwp_set-40 (torpedo) 1.8; MGK-345_Hull Hull 1.3; MG-329 Dipping 0.6,
+Ship,wp_pt_turya,Prj.206-M «Shtorm»,1972,atlantic_1972_hold_the_gap,Default,0,1,1,3,1,2,0,0,-1,3,1,1,3,0.3,0.1,3.7,air radar 46km 0.3; gun AK725 0,gun AK725 0.1,4xwp_uset-80 (torpedo) 3.5; MG-329 Dipping 1,
+Ship,wp_pt_turya,Prj.206-M «Shtorm»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,3,1,2,0,0,-1,3,1,1,3,0.3,0.1,3.7,air radar 46km 0.3; gun AK725 0,gun AK725 0.1,4xwp_uset-80 (torpedo) 3.5; MG-329 Dipping 1,
+Ship,wp_pt_wisla,Prj.664,1972,atlantic_1972_hold_the_gap,Default,0,1,1,0,1,2,0,0,-1,0,1,1,0,0.9,2.8,0.0,CIWS AK230 0.6; air radar 46km 0.3,4xwp_53-38 2.8,,
+Ship,wp_ptg_osa1,Prj.205 «Moskit»,1972,atlantic_1972_hold_the_gap,Default,0,1,1,0,1,3,0,0,-2,0,1,1,0,1.2,2.1,0.0,CIWS AK230 0.6; CIWS AK230 0.6,4xwp_ss-n-2 25nm 2.1,,
+Ship,wp_ptg_osa1,Prj.205 «Moskit»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,0,1,3,0,0,-2,0,1,1,0,1.2,2.1,0.0,CIWS AK230 0.6; CIWS AK230 0.6,4xwp_ss-n-2 25nm 2.1,,
+Ship,wp_ptg_osa2,Prj.205U «Moskit»,1972,atlantic_1972_hold_the_gap,Default,0,1,1,0,1,3,0,0,-2,0,1,1,0,1.2,2.1,0.0,CIWS AK230 0.6; CIWS AK230 0.6,4xwp_ss-n-2 25nm 2.1,, (not default in 1972)
+Ship,wp_ptg_osa2,Prj.205U «Moskit»,1972,atlantic_1972_hold_the_gap,Late,1972,1,3,0,1,3,0,0,0,0,1,3,0,1.2,11.9,0.0,CIWS AK230 0.6; CIWS AK230 0.6,4xwp_ss-n-2c 50nm 11.9,,
+Ship,wp_ptg_osa2,Prj.205U «Moskit»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,0,1,3,0,0,-2,0,1,1,0,1.2,2.1,0.0,CIWS AK230 0.6; CIWS AK230 0.6,4xwp_ss-n-2 25nm 2.1,, (not default in 1985)
+Ship,wp_ptg_osa2,Prj.205U «Moskit»,1985,east_asia_1985+pacific_1985_red_tide,Late,1972,1,3,0,1,3,0,0,0,0,1,3,0,1.2,11.9,0.0,CIWS AK230 0.6; CIWS AK230 0.6,4xwp_ss-n-2c 50nm 11.9,,
+Ship,wp_ptg_tarantul,Prj.12411-T «Molniya»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,2,3,0,1,6,0,1,-3,0,2,3,0,4.9,12.1,0.0,CIWS AK630 1.2; CIWS AK630 1.2; wp_sa-n-10 3nm ch2(self-guided x1) n16 1.2,4xwp_ss-n-2c 50nm 11.9; gun AK176 0.1,,wp_sa-n-10: ch 2 (self-guided x1)
+Ship,wp_ptg_tarantul_re,Prj.1241-RE «Molniya»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,2,3,0,1,6,0,0,-3,0,2,3,0,4.2,12.1,0.0,CIWS AK630 1.2; CIWS AK630 1.2; chaff 0.4 1,4xwp_ss-n-2c 50nm 11.9; gun AK176 0.1,,wp_sa-n-5: ch 2 (self-guided x1)
+Ship,wp_rkr_kirov,Prj.1144 «Orlan»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,8,9,7,9,9,8,-1,0,-1,8,9,7,119.3,264.8,26.7,wp_sa-n-6 50nm ch12(FC 12) n96 100.8; wp_sa-n-4 5nm ch4(FC 4) n40 3.1; air radar 600km 3,20xwp_ss-n-19 270nm 244.6; 96xwp_sa-n-6 (SAM) 15.7; 1xwp_ka-27 aloft 3.1,10xwp_set-65 (torpedo) 7.8; MGK-355_VDS VDS 7.3; 10xwp_ss-n-14a (stand-off) 5.9,"wp_sa-n-6: ch 12 (FC 12), wp_sa-n-4: ch 4 (FC 4)"
+Ship,wp_rkr_kresta1,Prj.1134 «Berkut»,1972,atlantic_1972_hold_the_gap,Default,1976,3,5,4,5,6,2,-2,-1,2,3,5,4,11.2,38.7,5.7,wp_sa-n-1c 14nm ch4(FC 4) n64 5.9; air radar 370km 2.5; ECM 1.5,4xwp_ss-n-3b 248nm 33.7; 64xwp_sa-n-1c (SAM) 4.8; gun AK725 0.1,10xwp_set-65 (torpedo) 7.8; 60xwp_rgb-10 (RBU/DC) 1.4; 144xwp_rgb-60 (RBU/DC) 1,wp_sa-n-1c: ch 4 (FC 4) (not default in 1972)
+Ship,wp_rkr_kresta1,Prj.1134 «Berkut»,1972,atlantic_1972_hold_the_gap,Early,0,3,4,4,5,6,2,-2,-2,2,3,4,4,10.0,19.3,5.7,wp_sa-n-1 14nm ch4(FC 4) n64 4.7; air radar 370km 2.5; ECM 1.5,4xwp_ss-n-3 243nm 15.3; 64xwp_sa-n-1 (SAM) 3.9; gun AK725 0.1,10xwp_set-65 (torpedo) 7.8; 60xwp_rgb-10 (RBU/DC) 1.4; 144xwp_rgb-60 (RBU/DC) 1,wp_sa-n-1: ch 4 (FC 4)
+Ship,wp_rkr_kresta1,Prj.1134 «Berkut»,1985,east_asia_1985+pacific_1985_red_tide,Default,1976,3,5,4,5,6,2,-2,-1,2,3,5,4,11.2,38.7,5.7,wp_sa-n-1c 14nm ch4(FC 4) n64 5.9; air radar 370km 2.5; ECM 1.5,4xwp_ss-n-3b 248nm 33.7; 64xwp_sa-n-1c (SAM) 4.8; gun AK725 0.1,10xwp_set-65 (torpedo) 7.8; 60xwp_rgb-10 (RBU/DC) 1.4; 144xwp_rgb-60 (RBU/DC) 1,wp_sa-n-1c: ch 4 (FC 4)
+Ship,wp_rkr_kresta1,Prj.1134 «Berkut»,1985,east_asia_1985+pacific_1985_red_tide,Early,0,3,4,4,5,6,2,-2,-2,2,3,4,4,10.0,19.3,5.7,wp_sa-n-1 14nm ch4(FC 4) n64 4.7; air radar 370km 2.5; ECM 1.5,4xwp_ss-n-3 243nm 15.3; 64xwp_sa-n-1 (SAM) 3.9; gun AK725 0.1,10xwp_set-65 (torpedo) 7.8; 60xwp_rgb-10 (RBU/DC) 1.4; 144xwp_rgb-60 (RBU/DC) 1,wp_sa-n-1: ch 4 (FC 4) (not default in 1985)
+Ship,wp_rkr_kynda,Prj.58 «Groznyy»,1972,atlantic_1972_hold_the_gap,Default,0,3,6,3,3,6,2,0,0,1,3,6,3,11.3,62.8,3.5,wp_sa-n-1c 14nm ch2(FC 2) n16 3; air radar 300km 2; CIWS AK630 1.2,8xwp_ss-n-3b 248nm 61.3; 16xwp_sa-n-1c (SAM) 1.2; gun AK726 0.1,6xwp_set-65 (torpedo) 4.7; 96xwp_rgb-60 (RBU/DC) 1; GS-572 Hull 0.6,wp_sa-n-1c: ch 2 (FC 2)
+Ship,wp_rkr_kynda,Prj.58 «Groznyy»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,3,6,3,3,6,2,0,0,1,3,6,3,11.3,62.8,3.5,wp_sa-n-1c 14nm ch2(FC 2) n16 3; air radar 300km 2; CIWS AK630 1.2,8xwp_ss-n-3b 248nm 61.3; 16xwp_sa-n-1c (SAM) 1.2; gun AK726 0.1,6xwp_set-65 (torpedo) 4.7; 96xwp_rgb-60 (RBU/DC) 1; GS-572 Hull 0.6,wp_sa-n-1c: ch 2 (FC 2)
+Ship,wp_rkr_slava,Prj.1164 «Atlant»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,7,9,5,8,9,8,-2,0,-3,7,9,5,66.5,269.9,10.3,wp_sa-n-6 50nm ch6(FC 6) n64 50.4; wp_sa-n-4 5nm ch4(FC 4) n40 3.1; air radar 600km 3,16xwp_ss-n-12 300nm 258.1; 64xwp_sa-n-6 (SAM) 10.4; 40xwp_sa-n-4 (SAM) 1.1,10xwp_set-65 (torpedo) 7.8; MGK-335_Hull Hull 1.9; MGK-335_VDS VDS 1.1,"wp_sa-n-6: ch 6 (FC 6), wp_sa-n-4: ch 4 (FC 4)"
+Ship,wp_skr_krivak1,Prj.1135 «Burevestnik»,1972,atlantic_1972_hold_the_gap,Default,0,2,1,5,3,1,5,-1,0,0,2,1,5,8.1,1.4,9.2,wp_sa-n-4 5nm ch4(FC 4) n40 3.1; ECM 2; air radar 300km 2,40xwp_sa-n-4 (SAM) 1.1; gun AK726 0.1; gun AK726 0.1,8xwp_set-65 (torpedo) 6.2; 4xwp_ss-n-14a (stand-off) 2.4; MG-332 Hull 1.4,wp_sa-n-4: ch 4 (FC 4)
+Ship,wp_skr_krivak1,Prj.1135 «Burevestnik»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,2,1,5,3,1,5,-1,0,0,2,1,5,8.1,1.4,9.2,wp_sa-n-4 5nm ch4(FC 4) n40 3.1; ECM 2; air radar 300km 2,40xwp_sa-n-4 (SAM) 1.1; gun AK726 0.1; gun AK726 0.1,8xwp_set-65 (torpedo) 6.2; 4xwp_ss-n-14a (stand-off) 2.4; MG-332 Hull 1.4,wp_sa-n-4: ch 4 (FC 4)
+Ship,wp_skr_krivak2,Prj.1135M «Burevestnik»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,2,2,5,3,1,5,-1,1,0,2,2,5,8.2,5.7,9.9,wp_sa-n-4 5nm ch4(FC 4) n40 3.1; ECM 2; air radar 300km 2,4xwp_ss-n-14b 27nm 4.2; 40xwp_sa-n-4 (SAM) 1.1; gun 100mm_AK-100 0.2,8xwp_set-65 (torpedo) 6.2; 4xwp_ss-n-14b (stand-off) 3.9; MG-332 Hull 1.4,wp_sa-n-4: ch 4 (FC 4)
+Ship,wp_skr_petya2,Prj.159-A,1972,atlantic_1972_hold_the_gap,Default,0,1,1,3,1,1,5,0,0,-2,1,1,3,1.9,0.3,4.2,air radar 277km 1.8; gun AK726 0; gun AK726 0,gun AK726 0.1; gun AK726 0.1,10xwp_set-40 (torpedo) 4.5; 96xwp_rgb-60 (RBU/DC) 1; MG-312 Hull 0.8,
+Ship,wp_skr_petya2,Prj.159-A,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,3,1,1,5,0,0,-2,1,1,3,1.9,0.3,4.2,air radar 277km 1.8; gun AK726 0; gun AK726 0,gun AK726 0.1; gun AK726 0.1,10xwp_set-40 (torpedo) 4.5; 96xwp_rgb-60 (RBU/DC) 1; MG-312 Hull 0.8,
+Ship,wp_skr_petya3,Prj.159-AE,1972,atlantic_1972_hold_the_gap,Default,0,1,1,3,1,1,5,0,0,-2,1,1,3,1.9,0.3,3.2,air radar 277km 1.8; gun AK726 0; gun AK726 0,gun AK726 0.1; gun AK726 0.1,3xwp_set-65 (torpedo) 2.3; 96xwp_rgb-25 (RBU/DC) 1; MG-312 Hull 0.8,
+Ship,wp_skr_petya3,Prj.159-AE,1985,east_asia_1985+pacific_1985_red_tide,Default,0,1,1,3,1,1,5,0,0,-2,1,1,3,1.9,0.3,3.2,air radar 277km 1.8; gun AK726 0; gun AK726 0,gun AK726 0.1; gun AK726 0.1,3xwp_set-65 (torpedo) 2.3; 96xwp_rgb-25 (RBU/DC) 1; MG-312 Hull 0.8,
+Ship,wp_takr_kiev,Prj.1143 «Krechet»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,6,8,7,6,9,6,-1,-1,1,5,8,6,43.6,163.8,21.0,wp_sa-n-3 30nm ch4(FC 4) n80 14.8; 4xwp_yak-38 aloft 10.3; wp_sa-n-4 5nm ch4(FC 4) n40 3.1,8xwp_ss-n-12 300nm 129; 4xwp_ka-27 aloft 12.4; 80xwp_sa-n-3 (SAM) 11.8,10xwp_set-65 (torpedo) 7.8; MG-342 Hull 6.5; 4xwp_ka-27 aloft 4.8,"wp_sa-n-3: ch 4 (FC 4), wp_sa-n-4: ch 4 (FC 4)"
+Ship,wp_vt_boris_chilikin,Prj.1559-V,1972,atlantic_1972_hold_the_gap,Default,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,,
+Ship,wp_vt_boris_chilikin,Prj.1559-V,1985,pacific_1985_red_tide,Default,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,,
+Ship,wp_vt_kazbek,Prj.563 «Kazbek»,1972,atlantic_1972_hold_the_gap,Default,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,,
+Ship,wp_vt_kazbek,Prj.563 «Kazbek»,1985,pacific_1985_red_tide,Default,0,0,0,0,0,0,0,0,0,0,0,0,0,0.0,0.0,0.0,,,,
+Sub,fgs_ss_type_205,Type 205-class,1972,atlantic_1972_hold_the_gap,Default,0,0,2,3,0,6,6,0,-4,-3,0,2,3,0.0,7.3,3.2,,4xger_dm2 7.3,quiet 134dB x1.68 1.7; 4xger_dm1 (torpedo) 1.5; BQS-4 Hull 1,BaseNoise 134
+Sub,fr_ss_daphne,Daphné-class,1972,atlantic_1972_hold_the_gap,Default,0,0,0,3,0,4,2,0,-4,1,0,0,3,0.0,0.0,4.1,,,4xfr_l3 (torpedo) 2.9; quiet 136dB x1.41 1.4; DUUA-2A Hull 1,BaseNoise 136
+Sub,fr_ss_daphne,Daphné-class,1972,atlantic_1972_hold_the_gap,Late,1976,0,3,4,0,4,2,0,-1,2,0,3,4,0.0,13.4,6.4,,8xfr_f17_mod1 13.4,8xfr_f17_mod1 (torpedo) 4.7; 4xfr_l5_mod3 (torpedo) 2.1; quiet 136dB x1.41 1.4,BaseNoise 136 (not default in 1972)
+Sub,jmsdf_ss_uzushio,Uzushio-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,5,4,0,6,6,0,-1,-2,0,5,4,0.0,30.5,7.2,,14xjmsdf_type54 20; 6xjmsdf_type80 10.5,14xjmsdf_type54 (torpedo) 7; 6xjmsdf_type80 (torpedo) 3.7; quiet 136dB x1.41 1.4,BaseNoise 136
+Sub,jmsdf_ss_yushio,Yushio-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,5,6,0,6,6,0,-1,0,0,5,6,0.0,45.4,14.5,,16xjmsdf_type80 36.3; 4xusn_ugm-84a 65nm 9.1,16xjmsdf_type80 (torpedo) 9.8; quiet 130dB x2.38 2.4; ZQQ-4 Hull 1.7,BaseNoise 130
+Sub,jmsdf_ss_yushio,Yushio-class,1985,east_asia_1985+pacific_1985_red_tide,Late,1988,0,6,6,0,6,6,0,0,0,0,6,6,0.0,50.3,14.5,,16xjmsdf_type80 36.3; 4xusn_ugm-84c 65nm 14,16xjmsdf_type80 (torpedo) 9.8; quiet 130dB x2.38 2.4; ZQQ-4 Hull 1.7,BaseNoise 130 (not default in 1985)
+Sub,knm_ss_kobben,Kobben-class,1972,atlantic_1972_hold_the_gap,Default,0,0,4,3,0,6,6,0,-2,-3,0,4,3,0.0,25.8,3.8,,6xknm_tp612 20.9; 2xusn_mk37c 4.9,quiet 128dB x2.83 2.8; 2xusn_mk37c (torpedo) 1.2; BQS-4 Hull 1,BaseNoise 128
+Sub,knm_ss_kobben,Kobben-class,1972,atlantic_1972_hold_the_gap,Late,1983,0,4,3,0,6,6,0,-2,-3,0,4,3,0.0,25.8,3.8,,6xknm_tp613 20.9; 2xusn_mk37e 4.9,quiet 128dB x2.83 2.8; 2xusn_mk37e (torpedo) 1.2; BQS-4 Hull 1,BaseNoise 128 (not default in 1972)
+Sub,plan_ss_romeo,Type 033 (Romeo),1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,5,0,0,4,2,0,1,-2,0,5,0,0.0,33.6,0.0,,14xplan_yu-1 33.6,quiet 140dB x1.0 1; MG-200 Hull 0.5,BaseNoise 140 (not default in 1985)
+Sub,plan_ss_romeo,Type 033 (Romeo),1985,east_asia_1985+pacific_1985_red_tide,Late,1980,0,5,0,0,4,2,0,1,-2,0,5,0,0.0,33.6,0.0,,8xplan_yu-1g 19.2; 6xplan_yu-1 14.4,quiet 140dB x1.0 1; MG-200 Hull 0.5,BaseNoise 140
+Sub,plan_ssg_wuhan,Type 033G1 (Wuhan),1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,6,0,0,4,2,0,2,-2,0,6,0,0.0,56.7,0.0,,8xplan_yu-1g 27.2; 6xplan_yu-1 20.4; 6xplan_yj-8 23nm 9.2,quiet 132dB x2.0 2; MG-200 Hull 0.5; ActiveIntercept_Early ActiveIntercept 0.1,BaseNoise 132
+Sub,plan_ssn_han,Type 091 (Han),1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,4,5,0,4,5,0,0,0,0,4,5,0.0,26.2,9.4,,10xplan_yu-4 26.2,10xplan_yu-3 (torpedo) 7.5; SQZ-3 Hull 2.4; quiet 138dB x1.19 1.2,BaseNoise 138
+Sub,ran_ss_oberon,Oberon-class (RAN),1972,atlantic_1972_hold_the_gap,Default,1977,0,5,7,0,4,2,0,1,5,0,5,7,0.0,47.9,27.0,,10xrn_mark8_mod4 31.9; 10xrn_mark23 16,Kariwara_TA Towed 8; 10xrn_mark23 (torpedo) 3.6; quiet 126dB x3.36 3.4,BaseNoise 126 (not default in 1972)
+Sub,ran_ss_oberon,Oberon-class (RAN),1972,atlantic_1972_hold_the_gap,Early,1960,0,5,7,0,4,2,0,1,5,0,5,7,0.0,47.9,27.0,,10xrn_mark8_mod4 31.9; 10xrn_mark23 16,Kariwara_TA Towed 8; 10xrn_mark23 (torpedo) 3.6; quiet 126dB x3.36 3.4,BaseNoise 126
+Sub,ran_ss_oberon,Oberon-class (RAN),1972,atlantic_1972_hold_the_gap,Late,1984,0,5,8,0,4,2,0,1,6,0,5,8,0.0,38.3,28.9,,16xrn_mark23 25.5; 4xrn_mark8_mod4 12.8,Kariwara_TA Towed 8; 16xrn_mark23 (torpedo) 5.8; quiet 126dB x3.36 3.4,BaseNoise 126 (not default in 1972)
+Sub,ran_ss_oberon,Oberon-class (RAN),1985,east_asia_1985+pacific_1985_red_tide,Default,1977,0,5,7,0,4,2,0,1,5,0,5,7,0.0,47.9,27.0,,10xrn_mark8_mod4 31.9; 10xrn_mark23 16,Kariwara_TA Towed 8; 10xrn_mark23 (torpedo) 3.6; quiet 126dB x3.36 3.4,BaseNoise 126 (not default in 1985)
+Sub,ran_ss_oberon,Oberon-class (RAN),1985,east_asia_1985+pacific_1985_red_tide,Early,1960,0,5,7,0,4,2,0,1,5,0,5,7,0.0,47.9,27.0,,10xrn_mark8_mod4 31.9; 10xrn_mark23 16,Kariwara_TA Towed 8; 10xrn_mark23 (torpedo) 3.6; quiet 126dB x3.36 3.4,BaseNoise 126 (not default in 1985)
+Sub,ran_ss_oberon,Oberon-class (RAN),1985,east_asia_1985+pacific_1985_red_tide,Late,1984,0,6,9,0,4,2,0,2,7,0,6,9,0.0,75.1,44.2,,16xusn_mk48_mod4 59.9; 4xusn_ugm-84c 65nm 15.3,16xusn_mk48_mod4 (torpedo) 13.6; Kariwara_TA Towed 8; quiet 126dB x3.36 3.4,BaseNoise 126
+Sub,rcn_ss_oberon,Oberon-class (RCN),1972,atlantic_1972_hold_the_gap,Default,1980,0,6,7,0,4,2,0,2,5,0,6,7,0.0,69.7,22.4,,10xrn_mark8_mod4 31.9; 10xusn_mk37_mod2 27; 4xusn_mk37_mod3 10.8,10xusn_mk37_mod2 (torpedo) 6.1; Type2007 Hull 4.3; quiet 126dB x3.36 3.4,BaseNoise 126 (not default in 1972)
+Sub,rcn_ss_oberon,Oberon-class (RCN),1972,atlantic_1972_hold_the_gap,Early,1965,0,6,7,0,4,2,0,2,5,0,6,7,0.0,69.7,22.4,,10xrn_mark8_mod4 31.9; 10xusn_mk37_mod2 27; 4xusn_mk37_mod3 10.8,10xusn_mk37_mod2 (torpedo) 6.1; Type2007 Hull 4.3; quiet 126dB x3.36 3.4,BaseNoise 126
+Sub,rcn_ss_oberon,Oberon-class (RCN),1972,atlantic_1972_hold_the_gap,Late,1987,0,6,7,0,4,2,0,2,5,0,6,7,0.0,58.9,18.9,,10xrn_mark8_mod4 31.9; 10xusn_mk37_mod2 27,10xusn_mk37_mod2 (torpedo) 6.1; Type2007 Hull 4.3; quiet 126dB x3.36 3.4,BaseNoise 126 (not default in 1972)
+Sub,usn_ssn_los_angeles,Los Angeles-class Flight 1,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,7,9,0,7,7,0,0,2,0,7,9,0.0,103.3,49.6,,12xusn_mk48_mod4 49; 4xusn_ugm-109b 250nm 44; 4xusn_ugm-84a 65nm 10.4,12xusn_mk48_mod4 (torpedo) 10.2; TB-16B Towed 9.5; BQQ-5C Hull 5.2,BaseNoise 124 (not default in 1985)
+Sub,usn_ssn_los_angeles,Los Angeles-class Flight 1,1985,east_asia_1985+pacific_1985_red_tide,Late,1985,0,7,9,0,7,7,0,0,2,0,7,9,0.0,95.1,53.5,,14xusn_mk48_mod4_adcap 57.1; 2xusn_ugm-109b 250nm 22; 4xusn_ugm-84c 65nm 16,14xusn_mk48_mod4_adcap (torpedo) 11.9; TB-16B Towed 9.5; BQQ-5C Hull 5.2,BaseNoise 124
+Sub,usn_ssn_permit,Permit-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,6,8,0,6,6,0,0,2,0,6,8,0.0,59.2,30.6,,16xusn_mk48_mod4 46.2; 6xusn_ugm-84a 65nm 13.1,16xusn_mk48_mod4 (torpedo) 13.6; BQQ-5 Hull 5.6; TB-16 Towed 2.8,BaseNoise 132
+Sub,usn_ssn_permit_68,Permit-class (Early),1972,atlantic_1972_hold_the_gap,Default,0,0,7,7,0,6,6,0,1,1,0,7,7,0.0,96.9,22.9,,16xusn_mk16 65; 16xusn_mk37_mod2 31.9,16xusn_mk37_mod2 (torpedo) 9.8; BQQ-5 Hull 5.6; quiet 133dB x1.83 1.8,BaseNoise 133 (not default in 1972)
+Sub,usn_ssn_permit_68,Permit-class (Early),1972,atlantic_1972_hold_the_gap,Late,1972,0,6,7,0,6,6,0,0,1,0,6,7,0.0,63.5,27.2,,23xusn_mk48 63.5,23xusn_mk48 (torpedo) 13.6; BQQ-5 Hull 5.6; quiet 133dB x1.83 1.8,BaseNoise 133
+Sub,usn_ssn_skipjack,Skipjack-class,1972,atlantic_1972_hold_the_gap,Default,0,0,5,6,0,6,6,0,-1,0,0,5,6,0.0,44.9,13.7,,22xusn_mk48 44.9,22xusn_mk48 (torpedo) 13.6; BQR-25 Towed 2.8; quiet 140dB x1.0 1,BaseNoise 140
+Sub,usn_ssn_sturgeon,Sturgeon-class,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,7,8,0,6,6,0,1,2,0,7,8,0.0,102.6,35.7,,14xusn_mk48_mod4 48; 4xusn_ugm-109b 250nm 40.3; 6xusn_ugm-84a 65nm 14.2,14xusn_mk48_mod4 (torpedo) 11.9; BQQ-5A Hull 6.4; quiet 128dB x2.83 2.8,BaseNoise 128
+Sub,usn_ssn_sturgeon_72,Sturgeon-class (Early),1972,atlantic_1972_hold_the_gap,Default,0,0,7,7,0,6,6,0,1,1,0,7,7,0.0,110.3,26.1,,16xusn_mk16 74; 16xusn_mk37_mod2 36.3,16xusn_mk37_mod2 (torpedo) 9.8; BQQ-5 Hull 5.6; quiet 130dB x2.38 2.4,BaseNoise 130 (not default in 1972)
+Sub,usn_ssn_sturgeon_72,Sturgeon-class (Early),1972,atlantic_1972_hold_the_gap,Late,1972,0,6,8,0,6,6,0,0,2,0,6,8,0.0,75.5,31.0,,24xusn_mk48 75.5,24xusn_mk48 (torpedo) 13.6; BQQ-5 Hull 5.6; quiet 130dB x2.38 2.4,BaseNoise 130
+Sub,wp_ss_foxtrot,Prj.641,1972,atlantic_1972_hold_the_gap,Default,0,0,4,4,0,4,2,0,0,2,0,4,4,0.0,24.5,6.3,,9xwp_53-65K 24.5,13xwp_set-65 (torpedo) 10.1; quiet 134dB x1.68 1.7; MG-200 Hull 0.5,BaseNoise 134
+Sub,wp_ss_foxtrot,Prj.641,1972,atlantic_1972_hold_the_gap,Late,1981,0,4,4,0,4,2,0,0,2,0,4,4,0.0,19.1,6.7,,7xwp_53-65K 19.1,11xwp_set-65 (torpedo) 8.5; 4xwp_test-71m (torpedo) 2.9; quiet 134dB x1.68 1.7,BaseNoise 134 (not default in 1972)
+Sub,wp_ss_foxtrot,Prj.641,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,4,4,0,4,2,0,0,2,0,4,4,0.0,24.5,6.3,,9xwp_53-65K 24.5,13xwp_set-65 (torpedo) 10.1; quiet 134dB x1.68 1.7; MG-200 Hull 0.5,BaseNoise 134 (not default in 1985)
+Sub,wp_ss_foxtrot,Prj.641,1985,east_asia_1985+pacific_1985_red_tide,Late,1981,0,4,4,0,4,2,0,0,2,0,4,4,0.0,19.1,6.7,,7xwp_53-65K 19.1,11xwp_set-65 (torpedo) 8.5; 4xwp_test-71m (torpedo) 2.9; quiet 134dB x1.68 1.7,BaseNoise 134
+Sub,wp_ss_kilo,Prj.877 «Paltus»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,5,6,0,6,6,0,-1,0,0,5,6,0.0,40.0,16.6,,8xwp_53-65K 40,8xwp_test-71m (torpedo) 5.7; quiet 120dB x5.66 5.7; MGK-400 Hull 2,BaseNoise 120
+Sub,wp_ss_romeo,Prj.633,1972,atlantic_1972_hold_the_gap,Default,0,0,4,3,0,4,2,0,0,1,0,4,3,0.0,20.0,3.9,,8xwp_53-65K 20,6xwp_set-65 (torpedo) 4.7; quiet 136dB x1.41 1.4; MG-200 Hull 0.5,BaseNoise 136
+Sub,wp_ss_tango,Prj.641B «Som»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,5,6,0,5,6,0,0,0,0,5,6,0.0,30.8,16.0,,8xwp_53-65K 30.8,8xwp_test-71m (torpedo) 5.7; quiet 126dB x3.36 3.4; 4xwp_set-65 (torpedo) 3.1,BaseNoise 126
+Sub,wp_ssbn_delta3,Prj.667BDR «Kalmar»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,4,6,0,5,3,0,-1,3,0,4,6,0.0,23.8,14.3,,8xwp_53-65K 23.8,8xwp_set-65 (torpedo) 6.2; Aurora-1 Towed 2.7; quiet 132dB x2.0 2,BaseNoise 132
+Sub,wp_ssbn_delta3,Prj.667BDR «Kalmar»,1985,east_asia_1985+pacific_1985_red_tide,Late,0,0,4,6,0,5,3,0,-1,3,0,4,6,0.0,29.5,16.3,,6xwp_53-65K 17.8; 4xwp_uset-80 11.7,6xwp_set-65 (torpedo) 4.7; 4xwp_uset-80 (torpedo) 3.5; Aurora-1 Towed 2.7,BaseNoise 132 (not default in 1985)
+Sub,wp_ssgn_charlie1,Prj.670 «Skat»,1972,atlantic_1972_hold_the_gap,Default,0,0,5,4,0,5,3,0,0,1,0,5,4,0.0,33.2,6.7,,8xwp_53-65K 20; 8xwp_ss-n-7 39nm 13.2,8xwp_set-65 (torpedo) 6.2; quiet 136dB x1.41 1.4; Kerch-670 Hull 1.2,BaseNoise 136
+Sub,wp_ssgn_charlie1,Prj.670 «Skat»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,5,4,0,5,3,0,0,1,0,5,4,0.0,33.2,6.7,,8xwp_53-65K 20; 8xwp_ss-n-7 39nm 13.2,8xwp_set-65 (torpedo) 6.2; quiet 136dB x1.41 1.4; Kerch-670 Hull 1.2,BaseNoise 136
+Sub,wp_ssgn_charlie2,Prj.670M «Chayka»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,6,7,0,6,3,0,0,4,0,6,7,0.0,53.1,20.0,,8xwp_ss-n-9 80nm 35.3; 6xwp_53-65K 17.8,MGK-500 Hull 7.3; 6xwp_set-65 (torpedo) 4.7; quiet 132dB x2.0 2,BaseNoise 132
+Sub,wp_ssgn_charlie2,Prj.670M «Chayka»,1985,east_asia_1985+pacific_1985_red_tide,Late,0,0,6,7,0,6,3,0,0,4,0,6,7,0.0,53.1,20.0,,8xwp_ss-n-9 80nm 35.3; 6xwp_53-65K 17.8,MGK-500 Hull 7.3; 6xwp_set-65 (torpedo) 4.7; quiet 132dB x2.0 2,BaseNoise 132 (not default in 1985)
+Sub,wp_ssgn_echo2,Prj.675,1972,atlantic_1972_hold_the_gap,Default,0,0,5,4,0,5,1,0,0,3,0,5,4,0.0,34.4,7.2,,8xwp_ss-n-3 243nm 26.7; 4xwp_53-65K 7.7,6xwp_set-65 (torpedo) 4.7; 6xwp_set-40 (torpedo) 2.7; MGK-400 Hull 2,BaseNoise 142
+Sub,wp_ssgn_echo2,Prj.675,1972,atlantic_1972_hold_the_gap,Late,1976,0,8,4,0,5,1,0,3,3,0,8,4,0.0,120.0,5.9,,8xwp_ss-n-12 300nm 112.3; 4xwp_53-65K 7.7,6xwp_set-65 (torpedo) 4.7; MGK-400 Hull 2; quiet 142dB x0.84 0.8,BaseNoise 142 (not default in 1972)
+Sub,wp_ssgn_echo2,Prj.675,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,5,4,0,5,1,0,0,3,0,5,4,0.0,34.4,7.2,,8xwp_ss-n-3 243nm 26.7; 4xwp_53-65K 7.7,6xwp_set-65 (torpedo) 4.7; 6xwp_set-40 (torpedo) 2.7; MGK-400 Hull 2,BaseNoise 142 (not default in 1985)
+Sub,wp_ssgn_echo2,Prj.675,1985,east_asia_1985+pacific_1985_red_tide,Late,1976,0,8,4,0,5,1,0,3,3,0,8,4,0.0,120.0,5.9,,8xwp_ss-n-12 300nm 112.3; 4xwp_53-65K 7.7,6xwp_set-65 (torpedo) 4.7; MGK-400 Hull 2; quiet 142dB x0.84 0.8,BaseNoise 142
+Sub,wp_ssgn_oscar1,Prj.949 «Granit»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,9,7,0,8,6,0,1,1,0,9,7,0.0,378.9,24.3,,24xwp_ss-n-19 270nm 331.4; 8xwp_65-76 34.8; 4xwp_uset-80 12.8,MGK-500 Hull 7.3; 4xwp_uset-80 (torpedo) 3.5; 4xwp_test-71m (torpedo) 2.9,BaseNoise 130
+Sub,wp_ssn_alfa,Prj.705 «Lira»,1972,atlantic_1972_hold_the_gap,Default,0,0,4,5,0,4,5,0,0,0,0,4,5,0.0,20.9,10.5,,8xwp_53-65K 20.9,8xwp_set-65 (torpedo) 6.2; MGK-1000 Hull 2.7; quiet 135dB x1.54 1.5,BaseNoise 135
+Sub,wp_ssn_alfa,Prj.705 «Lira»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,4,5,0,4,5,0,0,0,0,4,5,0.0,20.9,10.5,,8xwp_53-65K 20.9,8xwp_set-65 (torpedo) 6.2; MGK-1000 Hull 2.7; quiet 135dB x1.54 1.5,BaseNoise 135
+Sub,wp_ssn_november,Prj.627A «Kit»,1972,atlantic_1972_hold_the_gap,Default,0,0,4,3,0,3,2,0,1,1,0,4,3,0.0,19.3,3.9,,10xwp_53-65K 19.3,10xwp_set-65 (torpedo) 7.8; quiet 142dB x0.84 0.8; MG-200 Hull 0.5,BaseNoise 142
+Sub,wp_ssn_victor1,Prj.671 «Yorsh»,1972,atlantic_1972_hold_the_gap,Default,0,0,4,5,0,4,3,0,0,2,0,4,5,0.0,21.5,9.3,,9xwp_53-65K 21.5,9xwp_set-65 (torpedo) 7; MGK-300 Hull 2.3; quiet 137dB x1.3 1.3,BaseNoise 137
+Sub,wp_ssn_victor1,Prj.671 «Yorsh»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,4,5,0,4,3,0,0,2,0,4,5,0.0,21.5,9.3,,9xwp_53-65K 21.5,9xwp_set-65 (torpedo) 7; MGK-300 Hull 2.3; quiet 137dB x1.3 1.3,BaseNoise 137
+Sub,wp_ssn_victor2,Prj.671RT «Syomga»,1972,atlantic_1972_hold_the_gap,Default,0,0,5,5,0,4,5,0,1,0,0,5,5,0.0,38.3,11.2,,6xwp_65-76 21.9; 6xwp_53-65K 16.3,6xwp_set-65 (torpedo) 4.7; 4xwp_test-71 (torpedo) 2.9; MGK-300 Hull 2.3,BaseNoise 134
+Sub,wp_ssn_victor2,Prj.671RT «Syomga»,1972,atlantic_1972_hold_the_gap,Late,1981,0,5,5,0,4,5,0,1,0,0,5,5,0.0,32.8,11.4,,6xwp_65-76 21.9; 4xwp_53-65K 10.9,4xwp_set-65 (torpedo) 3.1; 4xwp_test-71m (torpedo) 2.9; MGK-300 Hull 2.3,BaseNoise 134 (not default in 1972)
+Sub,wp_ssn_victor2,Prj.671RT «Syomga»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,5,5,0,4,5,0,1,0,0,5,5,0.0,38.3,11.2,,6xwp_65-76 21.9; 6xwp_53-65K 16.3,6xwp_set-65 (torpedo) 4.7; 4xwp_test-71 (torpedo) 2.9; MGK-300 Hull 2.3,BaseNoise 134 (not default in 1985)
+Sub,wp_ssn_victor2,Prj.671RT «Syomga»,1985,east_asia_1985+pacific_1985_red_tide,Late,1981,0,5,5,0,4,5,0,1,0,0,5,5,0.0,32.8,11.4,,6xwp_65-76 21.9; 4xwp_53-65K 10.9,4xwp_set-65 (torpedo) 3.1; 4xwp_test-71m (torpedo) 2.9; MGK-300 Hull 2.3,BaseNoise 134
+Sub,wp_ssn_victor3,Prj.671RTM «Shchuka»,1985,east_asia_1985+pacific_1985_red_tide,Default,0,0,5,8,0,5,7,0,0,1,0,5,8,0.0,45.2,30.2,,6xwp_65-76 26.1; 6xwp_uset-80 19.2,MGK-500 Hull 7.3; 6xwp_uset-80 (torpedo) 5.2; 6xwp_test-71m (torpedo) 4.3,BaseNoise 130
+Air,jasdf_f-1,F-1,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,4,0,0,6,0,0,-2,0,0,,,,3.4,0.0,0.0,4xusn_aim-9l 3.4,,,
+Air,jasdf_f-1,F-1,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,4,0,0,6,0,0,-2,0,0,,,,3.4,0.0,0.0,4xusn_aim-9l 3.4,,,
+Air,jasdf_f-1,F-1,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,3,2,0,0,7,0,3,-5,0,,,,1.7,2.7,0.0,2xusn_aim-9l 1.7,2xjasdf_asm-1 2.7,,
+Air,jasdf_f-1,F-1,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,3,2,0,0,4,0,3,-2,0,,,,1.7,2.2,0.0,2xusn_aim-9l 1.7,38xusn_hydra 1.6; 3xusaf_cbu-24 0.6,,
+Air,jasdf_f-1,F-1,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,3,2,0,0,4,0,3,-2,0,,,,1.7,2.2,0.0,2xusn_aim-9l 1.7,5xusaf_m117 2.2,,
+Air,jasdf_f-1,F-1,1985,east_asia_1985+pacific_1985_red_tide,StrikeHeavy,0,3,3,0,0,4,0,3,-1,0,,,,1.7,3.9,0.0,2xusn_aim-9l 1.7,12xusn_mk-82 3.9,,
+Air,jasdf_f-1,F-1,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,3,1,0,0,4,0,3,-3,0,,,,1.7,1.3,0.0,2xusn_aim-9l 1.7,3xusaf_m117 1.3,,
+Air,jasdf_f-4ej,F-4EJ,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,7,0,0,6,0,0,1,0,0,,,,9.2,0.0,0.0,4xusn_aim-7f 5.8; 4xusn_aim-9l 3.4,,,
+Air,jasdf_f-4ej,F-4EJ,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,7,0,0,6,0,0,1,0,0,,,,9.2,0.0,0.0,4xusn_aim-7f 5.8; 4xusn_aim-9l 3.4,,,
+Air,jmsdf_ps-1,PS-1,1985,east_asia_1985+pacific_1985_red_tide,ASW,0,0,1,7,0,0,6,0,1,1,,,,0.0,0.5,2.3,,6xusn_zuni 0.5,4xusn_mk46_air 1.4; MAD 0.5; 16xusn_ssq-53 0.3,
+Air,pla_h-6a,H-6A,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,5,0,0,4,0,0,1,0,,,,0.0,8.3,0.0,,24xpla_type-3-250 8.3,,
+Air,pla_h-6a,H-6A,1985,east_asia_1985+pacific_1985_red_tide,StrikeHeavy,0,0,5,0,0,4,0,0,1,0,,,,0.0,8.1,0.0,,18xpla_type-3-500 8.1,,
+Air,pla_h-6a,H-6A,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.7,0.0,,6xpla_type-3-500 2.7,,
+Air,pla_h-6d,H-6D,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,0,3,0,0,8,0,0,-5,0,,,,0.0,3.2,0.0,,2xpla_yj-6 3.2,,
+Air,pla_h-6d,H-6D,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,5,0,0,4,0,0,1,0,,,,0.0,8.3,0.0,,24xpla_type-3-250 8.3,,
+Air,pla_h-6d,H-6D,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.7,0.0,,6xpla_type-3-500 2.7,,
+Air,pla_j-5,J-5 Fresco,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,2,0,0,6,0,0,-4,0,0,,,,0.9,0.0,0.0,2xpla_pl-2b 0.9,,,
+Air,pla_j-5,J-5 Fresco,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.1,0.0,,14xwp_s-5 0.6; 2xpla_type-2 0.5,,
+Air,pla_j-5,J-5 Fresco,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.2,0.0,,2xpla_type-3-250 0.7; 2xpla_type-2 0.5,,
+Air,pla_j-5,J-5 Fresco,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.5,0.0,,2xpla_type-2 0.5,,
+Air,pla_j-7c,J-7III Fishcan,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,2,0,0,6,0,0,-4,0,0,,,,1.3,0.0,0.0,2xpla_pl-5b 1.3,,,
+Air,pla_j-7c,J-7III Fishcan,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,2,0,0,6,0,0,-4,0,0,,,,1.3,0.0,0.0,2xpla_pl-5b 1.3,,,
+Air,pla_j-7c,J-7III Fishcan,1985,east_asia_1985+pacific_1985_red_tide,AntiArmor,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.2,0.0,,28xwp_s-5 1.2,,
+Air,pla_j-7c,J-7III Fishcan,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,2,1,0,0,4,0,2,-3,0,,,,1.3,0.6,0.0,2xpla_pl-5b 1.3,14xwp_s-5 0.6,,
+Air,pla_j-7c,J-7III Fishcan,1985,east_asia_1985+pacific_1985_red_tide,Recon,0,2,0,0,5,5,0,-3,-5,0,,,,1.3,0.0,0.0,2xpla_pl-5b 1.3,,,
+Air,pla_j-7c,J-7III Fishcan,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.4,0.0,,4xpla_type-3-250 1.4,,
+Air,pla_j-7c,J-7III Fishcan,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.5,0.0,,2xpla_type-2 0.5,,
+Air,pla_q-5,Q-5 Fantan,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.1,0.0,,6xpla_type-2 1.5; 14xwp_s-5 0.6,,
+Air,pla_q-5,Q-5 Fantan,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.5,0.0,,6xpla_type-2 1.5,,
+Air,pla_q-5,Q-5 Fantan,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.7,0.0,,2xpla_type-3-250 0.7,,
+Air,pla_q-5a,Q-5A Fantan,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,2,2,0,0,4,0,2,-2,0,,,,1.3,2.6,0.0,2xpla_pl-5b 1.3,46xwp_s-5 1.9; 2xpla_type-3-250 0.7,,
+Air,pla_q-5a,Q-5A Fantan,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,2,1,0,0,4,0,2,-3,0,,,,1.3,1.4,0.0,2xpla_pl-5b 1.3,4xpla_type-3-250 1.4,,
+Air,pla_q-5a,Q-5A Fantan,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.0,0.0,,4xpla_type-2 1,,
+Air,plan_sh-5,SH-5,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,0,4,0,0,7,0,0,-3,0,,,,0.0,6.9,0.0,,2xpla_yj-1 6.9,MAD 0.5,
+Air,plan_sh-5,SH-5,1985,east_asia_1985+pacific_1985_red_tide,ASW,0,0,0,7,0,0,6,0,0,1,,,,0.0,0.0,2.6,,,6xit_a-244s_air 2; MAD 0.5; 40xplan_skf-1 0.2,
+Air,plan_sh-5,SH-5,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,3,0,0,4,0,0,-1,0,,,,0.0,4.1,0.0,,12xpla_type-3-250 4.1,MAD 0.5; 40xplan_skf-1 0.2; 20xplan_skf-2 0.2,
+Air,raaf_f-111c,F-111C,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,3,4,0,0,7,0,3,-3,0,,,,1.7,5.6,0.0,2xusn_aim-9l 1.7,2xusn_agm-84c 5.6,,
+Air,raaf_f-111c,F-111C,1985,east_asia_1985+pacific_1985_red_tide,AntiShipHeavy,0,0,6,0,0,7,0,0,-1,0,,,,0.0,11.3,0.0,,4xusn_agm-84c 11.3,,
+Air,raaf_f-111c,F-111C,1985,east_asia_1985+pacific_1985_red_tide,AntiShipLongRange,0,2,3,0,0,7,0,2,-4,0,,,,0.9,3.7,0.0,1xusn_aim-9l 0.9,1xusn_agm-84c 2.8; 1xusn_gbu-10 0.6; 1xusn_gbu-12 0.3,,
+Air,raaf_f-111c,F-111C,1985,east_asia_1985+pacific_1985_red_tide,AntiShipPrecision,0,3,1,0,0,7,0,3,-6,0,,,,1.7,1.2,0.0,2xusn_aim-9l 1.7,2xusaf_gbu-15 1.2,,
+Air,raaf_f-111c,F-111C,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,3,3,0,0,4,0,3,-1,0,,,,1.7,3.9,0.0,2xusn_aim-9l 1.7,12xusn_mk-82 3.9,,
+Air,raaf_f-111c,F-111C,1985,east_asia_1985+pacific_1985_red_tide,StrikeHeavy,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.4,0.0,,4xusn_mk-84 2.4,,
+Air,raaf_f-111c,F-111C,1985,east_asia_1985+pacific_1985_red_tide,StrikePrecision,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.4,0.0,,4xusn_gbu-10 2.4,,
+Air,usaf_b-52g,B-52G,1985,east_asia_1985+pacific_1985_red_tide,AntiShipHeavy,0,0,9,0,0,8,0,0,1,0,,,,0.0,33.8,0.0,,12xusn_agm-84c 33.8,,
+Air,usaf_b-52g,B-52G,1985,east_asia_1985+pacific_1985_red_tide,LandAttack,0,0,0,0,0,4,0,0,-4,0,,,,0.0,0.0,0.0,,,,
+Air,usaf_b-52g,B-52G,1985,east_asia_1985+pacific_1985_red_tide,StrikeHeavy,0,0,7,0,0,4,0,0,3,0,,,,0.0,19.6,0.0,,45xusaf_m117 19.6,,
+Air,usaf_f-15a,F-15A,1972,atlantic_1972_hold_the_gap,AirToAir,0,6,0,0,6,0,0,0,0,0,,,,6.7,0.0,0.0,4xusn_aim-7e4 4.6; 4xusaf_aim-9j 2.1,,,
+Air,usaf_f-15a,F-15A,1972,atlantic_1972_hold_the_gap,AirToAirLongRange,0,6,0,0,6,0,0,0,0,0,,,,6.7,0.0,0.0,4xusn_aim-7e4 4.6; 4xusaf_aim-9j 2.1,,,
+Air,usaf_f-15c,F-15C,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,8,0,0,6,0,0,2,0,0,,,,10.6,0.0,0.0,4xusn_aim-7m 7; 4xusn_aim-9m 3.6,,,
+Air,usaf_f-15c,F-15C,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,8,0,0,6,0,0,2,0,0,,,,10.6,0.0,0.0,4xusn_aim-7m 7; 4xusn_aim-9m 3.6,,,
+Air,usaf_f-4d,F-4D,1972,atlantic_1972_hold_the_gap,AirToAir,0,6,0,0,6,0,0,0,0,0,,,,6.4,0.0,0.0,4xusn_aim-7e2 4.3; 4xusaf_aim-9j 2.1,,,
+Air,usaf_f-4d,F-4D,1972,atlantic_1972_hold_the_gap,AirToAirLongRange,0,6,0,0,6,0,0,0,0,0,,,,6.4,0.0,0.0,4xusn_aim-7e2 4.3; 4xusaf_aim-9j 2.1,,,
+Air,usaf_f-4d,F-4D,1972,atlantic_1972_hold_the_gap,CAS,0,5,1,0,0,4,0,5,-3,0,,,,4.3,1.3,0.0,4xusn_aim-7e2 4.3,6xusaf_cbu-24 1.3,,
+Air,usaf_f-4d,F-4D,1972,atlantic_1972_hold_the_gap,SEAD,0,3,1,0,0,4,0,3,-3,0,,,,2.1,0.8,0.0,2xusn_aim-7e2 2.1,2xusn_agm-78 0.8,,
+Air,usaf_f-4d,F-4D,1972,atlantic_1972_hold_the_gap,Strike,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.5,0.0,,8xusaf_m117 3.5,,
+Air,usaf_f-4d,F-4D,1972,atlantic_1972_hold_the_gap,StrikePrecision,0,3,1,0,0,4,0,3,-3,0,,,,2.1,1.2,0.0,2xusn_aim-7e2 2.1,2xusaf_gbu-2 1.2,,
+Air,usaf_f-4d,F-4D,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,7,0,0,6,0,0,1,0,0,,,,9.2,0.0,0.0,4xusn_aim-7f 5.8; 4xusn_aim-9l 3.4,,,
+Air,usaf_f-4d,F-4D,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,7,0,0,6,0,0,1,0,0,,,,9.2,0.0,0.0,4xusn_aim-7f 5.8; 4xusn_aim-9l 3.4,,,
+Air,usaf_f-4d,F-4D,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,6,1,0,0,4,0,6,-3,0,,,,5.8,1.3,0.0,4xusn_aim-7f 5.8,6xusaf_cbu-24 1.3,,
+Air,usaf_f-4d,F-4D,1985,east_asia_1985+pacific_1985_red_tide,SEAD,0,4,1,0,0,4,0,4,-3,0,,,,2.9,0.8,0.0,2xusn_aim-7f 2.9,2xusn_agm-78 0.8,,
+Air,usaf_f-4d,F-4D,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.5,0.0,,8xusaf_m117 3.5,,
+Air,usaf_f-4d,F-4D,1985,east_asia_1985+pacific_1985_red_tide,StrikePrecision,0,4,1,0,0,4,0,4,-3,0,,,,2.9,1.2,0.0,2xusn_aim-7f 2.9,2xusaf_gbu-2 1.2,,
+Air,usaf_f-4e,F-4E,1972,atlantic_1972_hold_the_gap,AirToAir,0,6,0,0,6,0,0,0,0,0,,,,6.4,0.0,0.0,4xusn_aim-7e2 4.3; 4xusaf_aim-9j 2.1,,,
+Air,usaf_f-4e,F-4E,1972,atlantic_1972_hold_the_gap,AirToAirLongRange,0,6,0,0,6,0,0,0,0,0,,,,6.4,0.0,0.0,4xusn_aim-7e2 4.3; 4xusaf_aim-9j 2.1,,,
+Air,usaf_f-4e,F-4E,1972,atlantic_1972_hold_the_gap,AntiArmor,0,4,2,0,0,4,0,4,-2,0,,,,3.2,2.5,0.0,3xusn_aim-7e2 3.2,4xusn_agm-65b 2.5,,
+Air,usaf_f-4e,F-4E,1972,atlantic_1972_hold_the_gap,CAS,0,5,1,0,0,4,0,5,-3,0,,,,4.3,0.9,0.0,4xusn_aim-7e2 4.3,4xraf_bl755 0.9,,
+Air,usaf_f-4e,F-4E,1972,atlantic_1972_hold_the_gap,SEAD,0,3,1,0,0,4,0,3,-3,0,,,,2.1,0.8,0.0,2xusn_aim-7e2 2.1,2xusn_agm-45 0.8,,
+Air,usaf_f-4e,F-4E,1972,atlantic_1972_hold_the_gap,Strike,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.9,0.0,,12xusn_mk-82 3.9,,
+Air,usaf_f-4e,F-4E,1972,atlantic_1972_hold_the_gap,StrikeDemo,0,6,1,0,0,4,0,6,-3,0,,,,5.3,0.8,0.0,3xusn_aim-7e2 3.2; 4xusaf_aim-9j 2.1,1xusaf_m118 0.8,,
+Air,usaf_f-4e,F-4E,1972,atlantic_1972_hold_the_gap,StrikeLowAlt,0,4,2,0,0,4,0,4,-2,0,,,,3.2,2.2,0.0,3xusn_aim-7e2 3.2,6xusn_mk-82_snakeye 2.2,,
+Air,usaf_f-4e,F-4E,1972,atlantic_1972_hold_the_gap,StrikePrecision,0,3,1,0,0,4,0,3,-3,0,,,,2.1,1.2,0.0,2xusn_aim-7e2 2.1,2xusn_gbu-10 1.2,,
+Air,usaf_f-4e,F-4E,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,7,0,0,6,0,0,1,0,0,,,,8.5,0.0,0.0,4xusn_aim-7f 5.8; 4xusaf_aim-9p 2.7,,,
+Air,usaf_f-4e,F-4E,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,7,0,0,6,0,0,1,0,0,,,,8.5,0.0,0.0,4xusn_aim-7f 5.8; 4xusaf_aim-9p 2.7,,,
+Air,usaf_f-4e,F-4E,1985,east_asia_1985+pacific_1985_red_tide,AntiArmor,0,5,2,0,0,4,0,5,-2,0,,,,4.4,2.5,0.0,3xusn_aim-7f 4.4,4xusn_agm-65b 2.5,,
+Air,usaf_f-4e,F-4E,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,6,1,0,0,4,0,6,-3,0,,,,5.8,0.9,0.0,4xusn_aim-7f 5.8,4xraf_bl755 0.9,,
+Air,usaf_f-4e,F-4E,1985,east_asia_1985+pacific_1985_red_tide,SEAD,0,4,1,0,0,4,0,4,-3,0,,,,2.9,0.8,0.0,2xusn_aim-7f 2.9,2xusn_agm-45 0.8,,
+Air,usaf_f-4e,F-4E,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.9,0.0,,12xusn_mk-82 3.9,,
+Air,usaf_f-4e,F-4E,1985,east_asia_1985+pacific_1985_red_tide,StrikeDemo,0,6,1,0,0,4,0,6,-3,0,,,,7.1,0.8,0.0,3xusn_aim-7f 4.4; 4xusaf_aim-9p 2.7,1xusaf_m118 0.8,,
+Air,usaf_f-4e,F-4E,1985,east_asia_1985+pacific_1985_red_tide,StrikeLowAlt,0,5,2,0,0,4,0,5,-2,0,,,,4.4,2.2,0.0,3xusn_aim-7f 4.4,6xusn_mk-82_snakeye 2.2,,
+Air,usaf_f-4e,F-4E,1985,east_asia_1985+pacific_1985_red_tide,StrikePrecision,0,4,1,0,0,4,0,4,-3,0,,,,2.9,1.2,0.0,2xusn_aim-7f 2.9,2xusn_gbu-10 1.2,,
+Air,usaf_f-5a,F-5A,1972,atlantic_1972_hold_the_gap,AirToAir,0,2,0,0,6,0,0,-4,0,0,,,,0.8,0.0,0.0,2xusaf_aim-9e 0.8,,,
+Air,usaf_f-5a,F-5A,1972,atlantic_1972_hold_the_gap,AirToAirLongRange,0,2,0,0,6,0,0,-4,0,0,,,,0.8,0.0,0.0,2xusaf_aim-9e 0.8,,,
+Air,usaf_f-5a,F-5A,1972,atlantic_1972_hold_the_gap,CAS,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.2,0.0,,38xusn_hydra 1.6; 2xusn_mk-82 0.7,,
+Air,usaf_f-5a,F-5A,1972,atlantic_1972_hold_the_gap,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.3,0.0,,4xusn_mk-82 1.3,,
+Air,usaf_f-5a,F-5A,1972,atlantic_1972_hold_the_gap,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.7,0.0,,2xusn_mk-82 0.7,,
+Air,usaf_f-5a,F-5A,1972,atlantic_1972_hold_the_gap,StrikePrecision,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.4,0.0,,2xusn_agm-12b 1.4,,
+Air,usaf_f-5e,F-5E,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,2,0,0,6,0,0,-4,0,0,,,,1.3,0.0,0.0,2xusaf_aim-9p 1.3,,,
+Air,usaf_f-5e,F-5E,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,2,0,0,6,0,0,-4,0,0,,,,1.3,0.0,0.0,2xusaf_aim-9p 1.3,,,
+Air,usaf_f-5e,F-5E,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,2,1,0,0,4,0,2,-3,0,,,,1.3,1.3,0.0,2xusaf_aim-9p 1.3,2xusn_agm-65b 1.3,,
+Air,usaf_f-5e,F-5E,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,2,2,0,0,4,0,2,-2,0,,,,1.3,1.7,0.0,2xusaf_aim-9p 1.3,4xusaf_m117 1.7,,
+Air,usaf_f-5e,F-5E,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,2,2,0,0,4,0,2,-2,0,,,,1.3,1.6,0.0,2xusaf_aim-9p 1.3,5xusn_mk-82 1.6,,
+Air,usmc_av-8a,AV-8C,1972,atlantic_1972_hold_the_gap,AirToAir,0,2,0,0,6,0,0,-4,0,0,,,,1.3,0.0,0.0,2xusn_aim-9g 1.3,,,
+Air,usmc_av-8a,AV-8C,1972,atlantic_1972_hold_the_gap,AntiShip,0,0,2,0,0,7,0,0,-5,0,,,,0.0,1.6,0.0,,2xusn_mk-83 0.9; 8xusn_zuni 0.7,,
+Air,usmc_av-8a,AV-8C,1972,atlantic_1972_hold_the_gap,CAS,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.0,0.0,,8xusn_zuni 0.7; 1xusn_rockeye 0.3,,
+Air,usmc_av-8a,AV-8C,1972,atlantic_1972_hold_the_gap,SEAD,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.5,0.0,,2xusn_rockeye 0.5,,
+Air,usmc_av-8a,AV-8C,1972,atlantic_1972_hold_the_gap,SEADAdvanced,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.6,0.0,,2xusn_agm-122a 0.8; 3xusn_rockeye 0.8,,
+Air,usmc_av-8a,AV-8C,1972,atlantic_1972_hold_the_gap,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.0,0.0,,3xusn_mk-82 1,,
+Air,usmc_av-8a,AV-8C,1972,atlantic_1972_hold_the_gap,StrikeHeavy,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.6,0.0,,5xusn_mk-82 1.6,,
+Air,usmc_av-8a,AV-8C,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,3,0,0,6,0,0,-3,0,0,,,,1.7,0.0,0.0,2xusn_aim-9l 1.7,,,
+Air,usmc_av-8a,AV-8C,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,0,2,0,0,7,0,0,-5,0,,,,0.0,1.6,0.0,,2xusn_mk-83 0.9; 8xusn_zuni 0.7,,
+Air,usmc_av-8a,AV-8C,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.0,0.0,,8xusn_zuni 0.7; 1xusn_rockeye 0.3,,
+Air,usmc_av-8a,AV-8C,1985,east_asia_1985+pacific_1985_red_tide,SEAD,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.5,0.0,,2xusn_rockeye 0.5,,
+Air,usmc_av-8a,AV-8C,1985,east_asia_1985+pacific_1985_red_tide,SEADAdvanced,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.6,0.0,,2xusn_agm-122a 0.8; 3xusn_rockeye 0.8,,
+Air,usmc_av-8a,AV-8C,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.0,0.0,,3xusn_mk-82 1,,
+Air,usmc_av-8a,AV-8C,1985,east_asia_1985+pacific_1985_red_tide,StrikeHeavy,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.6,0.0,,5xusn_mk-82 1.6,,
+Air,usn_a-6e,A-6E,1972,atlantic_1972_hold_the_gap,AntiShip,1981,0,3,0,0,7,0,0,-4,0,,,,0.0,4.7,0.0,,2xusn_agm-84a 3.7; 4xusn_rockeye 1,,
+Air,usn_a-6e,A-6E,1972,atlantic_1972_hold_the_gap,AntiShipHeavy,1981,0,5,0,0,7,0,0,-2,0,,,,0.0,7.3,0.0,,4xusn_agm-84a 7.3,,
+Air,usn_a-6e,A-6E,1972,atlantic_1972_hold_the_gap,AntiShipLongRange,1981,0,2,0,0,7,0,0,-5,0,,,,0.0,2.9,0.0,,1xusn_agm-84a 1.8; 3xusn_rockeye 0.8; 1xusn_gbu-12 0.3,,
+Air,usn_a-6e,A-6E,1972,atlantic_1972_hold_the_gap,AntiShipPrecision,0,0,3,0,0,7,0,0,-4,0,,,,0.0,4.0,0.0,,2xusn_agm-123 3; 4xusn_rockeye 1,,
+Air,usn_a-6e,A-6E,1972,atlantic_1972_hold_the_gap,SEAD,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.8,0.0,,4xusn_rockeye 1; 2xusn_agm-45 0.8,,
+Air,usn_a-6e,A-6E,1972,atlantic_1972_hold_the_gap,SEADAdvanced,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.8,0.0,,2xusn_agm-78 0.8,,
+Air,usn_a-6e,A-6E,1972,atlantic_1972_hold_the_gap,SEADLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.8,0.0,,2xusn_agm-45 0.8,,
+Air,usn_a-6e,A-6E,1972,atlantic_1972_hold_the_gap,Strike,0,0,3,0,0,4,0,0,-1,0,,,,0.0,4.5,0.0,,10xusn_mk-83 4.5,,
+Air,usn_a-6e,A-6E,1972,atlantic_1972_hold_the_gap,StrikeLongRange,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.9,0.0,,12xusn_mk-82 3.9,,
+Air,usn_a-6e,A-6E,1972,atlantic_1972_hold_the_gap,StrikePrecision,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.4,0.0,,4xusaf_gbu-2 2.4,,
+Air,usn_a-6e,A-6E,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,0,4,0,0,7,0,0,-3,0,,,,0.0,6.7,0.0,,2xusn_agm-84c 5.6; 4xusn_rockeye 1,,
+Air,usn_a-6e,A-6E,1985,east_asia_1985+pacific_1985_red_tide,AntiShipHeavy,0,0,6,0,0,7,0,0,-1,0,,,,0.0,11.3,0.0,,4xusn_agm-84c 11.3,,
+Air,usn_a-6e,A-6E,1985,east_asia_1985+pacific_1985_red_tide,AntiShipLongRange,0,0,3,0,0,7,0,0,-4,0,,,,0.0,3.9,0.0,,1xusn_agm-84c 2.8; 3xusn_rockeye 0.8; 1xusn_gbu-12 0.3,,
+Air,usn_a-6e,A-6E,1985,east_asia_1985+pacific_1985_red_tide,AntiShipPrecision,0,0,3,0,0,7,0,0,-4,0,,,,0.0,4.0,0.0,,2xusn_agm-123 3; 4xusn_rockeye 1,,
+Air,usn_a-6e,A-6E,1985,east_asia_1985+pacific_1985_red_tide,SEAD,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.8,0.0,,4xusn_rockeye 1; 2xusn_agm-45 0.8,,
+Air,usn_a-6e,A-6E,1985,east_asia_1985+pacific_1985_red_tide,SEADAdvanced,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.8,0.0,,2xusn_agm-78 0.8,,
+Air,usn_a-6e,A-6E,1985,east_asia_1985+pacific_1985_red_tide,SEADLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.8,0.0,,2xusn_agm-45 0.8,,
+Air,usn_a-6e,A-6E,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,3,0,0,4,0,0,-1,0,,,,0.0,4.5,0.0,,10xusn_mk-83 4.5,,
+Air,usn_a-6e,A-6E,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.9,0.0,,12xusn_mk-82 3.9,,
+Air,usn_a-6e,A-6E,1985,east_asia_1985+pacific_1985_red_tide,StrikePrecision,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.4,0.0,,4xusn_gbu-24 2.4,,
+Air,usn_a-7e,A-7E,1972,atlantic_1972_hold_the_gap,CAS,0,2,2,0,0,4,0,2,-2,0,,,,1.3,2.5,0.0,2xusn_aim-9g 1.3,16xusn_zuni 1.5; 4xusn_rockeye 1,,
+Air,usn_a-7e,A-7E,1972,atlantic_1972_hold_the_gap,SEAD,0,2,2,0,0,4,0,2,-2,0,,,,1.3,2.3,0.0,2xusn_aim-9g 1.3,6xusn_rockeye 1.5; 2xusn_agm-45 0.8,,
+Air,usn_a-7e,A-7E,1972,atlantic_1972_hold_the_gap,SEADAdvanced,0,2,1,0,0,4,0,2,-3,0,,,,1.3,1.3,0.0,2xusn_aim-9g 1.3,2xusn_agm-88a 0.8; 2xusn_rockeye 0.5,,
+Air,usn_a-7e,A-7E,1972,atlantic_1972_hold_the_gap,SEADLongRange,0,2,1,0,0,4,0,2,-3,0,,,,1.3,1.3,0.0,2xusn_aim-9g 1.3,2xusn_agm-45 0.8; 2xusn_rockeye 0.5,,
+Air,usn_a-7e,A-7E,1972,atlantic_1972_hold_the_gap,Strike,0,2,3,0,0,4,0,2,-1,0,,,,1.3,3.3,0.0,2xusn_aim-9g 1.3,10xusn_mk-82 3.3,,
+Air,usn_a-7e,A-7E,1972,atlantic_1972_hold_the_gap,StrikeLongRange,0,2,2,0,0,4,0,2,-2,0,,,,1.3,2.6,0.0,2xusn_aim-9g 1.3,8xusn_mk-82 2.6,,
+Air,usn_a-7e,A-7E,1972,atlantic_1972_hold_the_gap,StrikePrecision,0,2,2,0,0,4,0,2,-2,0,,,,1.3,1.6,0.0,2xusn_aim-9g 1.3,2xusn_walleye2 1.6,,
+Air,usn_a-7e,A-7E,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,3,2,0,0,4,0,3,-2,0,,,,1.7,2.5,0.0,2xusn_aim-9l 1.7,16xusn_zuni 1.5; 4xusn_rockeye 1,,
+Air,usn_a-7e,A-7E,1985,east_asia_1985+pacific_1985_red_tide,SEAD,0,3,2,0,0,4,0,3,-2,0,,,,1.7,2.3,0.0,2xusn_aim-9l 1.7,6xusn_rockeye 1.5; 2xusn_agm-45 0.8,,
+Air,usn_a-7e,A-7E,1985,east_asia_1985+pacific_1985_red_tide,SEADAdvanced,0,3,1,0,0,4,0,3,-3,0,,,,1.7,1.3,0.0,2xusn_aim-9l 1.7,2xusn_agm-88a 0.8; 2xusn_rockeye 0.5,,
+Air,usn_a-7e,A-7E,1985,east_asia_1985+pacific_1985_red_tide,SEADLongRange,0,3,1,0,0,4,0,3,-3,0,,,,1.7,1.3,0.0,2xusn_aim-9l 1.7,2xusn_agm-45 0.8; 2xusn_rockeye 0.5,,
+Air,usn_a-7e,A-7E,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,3,3,0,0,4,0,3,-1,0,,,,1.7,3.3,0.0,2xusn_aim-9l 1.7,10xusn_mk-82 3.3,,
+Air,usn_a-7e,A-7E,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,3,2,0,0,4,0,3,-2,0,,,,1.7,2.6,0.0,2xusn_aim-9l 1.7,8xusn_mk-82 2.6,,
+Air,usn_a-7e,A-7E,1985,east_asia_1985+pacific_1985_red_tide,StrikePrecision,0,3,2,0,0,4,0,3,-2,0,,,,1.7,1.6,0.0,2xusn_aim-9l 1.7,2xusn_walleye2 1.6,,
+Air,usn_ea-6b,EA-6B,1972,atlantic_1972_hold_the_gap,SEADAdvanced,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.8,0.0,,2xusn_agm-88a 0.8,,
+Air,usn_ea-6b,EA-6B,1985,east_asia_1985+pacific_1985_red_tide,SEADAdvanced,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.8,0.0,,2xusn_agm-88a 0.8,,
+Air,usn_f-14a,F-14A,1972,atlantic_1972_hold_the_gap,AirToAir,0,7,0,0,6,0,0,1,0,0,,,,7.6,0.0,0.0,4xusn_aim-7e4 4.6; 4xusn_aim-9h 3,,,
+Air,usn_f-14a,F-14A,1972,atlantic_1972_hold_the_gap,AirToAirIntercept,0,9,0,0,6,0,0,3,0,0,,,,13.9,0.0,0.0,4xusn_aim-54a 10.1; 2xusn_aim-7e4 2.3; 2xusn_aim-9h 1.5,,,
+Air,usn_f-14a,F-14A,1972,atlantic_1972_hold_the_gap,AirToAirLongRange,0,6,0,0,6,0,0,0,0,0,,,,6.3,0.0,0.0,1xusn_aim-54a 2.5; 2xusn_aim-7e4 2.3; 2xusn_aim-9h 1.5,,,
+Air,usn_f-14a,F-14A,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,8,0,0,6,0,0,2,0,0,,,,10.6,0.0,0.0,4xusn_aim-7m 7; 4xusn_aim-9m 3.6,,,
+Air,usn_f-14a,F-14A,1985,east_asia_1985+pacific_1985_red_tide,AirToAirIntercept,0,9,0,0,6,0,0,3,0,0,,,,15.4,0.0,0.0,4xusn_aim-54a 10.1; 2xusn_aim-7m 3.5; 2xusn_aim-9m 1.8,,,
+Air,usn_f-14a,F-14A,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,7,0,0,6,0,0,1,0,0,,,,7.8,0.0,0.0,2xusn_aim-7m 3.5; 1xusn_aim-54a 2.5; 2xusn_aim-9m 1.8,,,
+Air,usn_f-4j,F-4J,1972,atlantic_1972_hold_the_gap,AirToAir,0,6,0,0,6,0,0,0,0,0,,,,6.9,0.0,0.0,4xusn_aim-7e2 4.3; 4xusn_aim-9g 2.6,,,
+Air,usn_f-4j,F-4J,1972,atlantic_1972_hold_the_gap,AirToAirIntercept,0,6,0,0,6,0,0,0,0,0,,,,6.4,0.0,0.0,6xusn_aim-7e2 6.4,,,
+Air,usn_f-4j,F-4J,1972,atlantic_1972_hold_the_gap,AirToAirLongRange,0,6,0,0,6,0,0,0,0,0,,,,6.9,0.0,0.0,4xusn_aim-7e2 4.3; 4xusn_aim-9g 2.6,,,
+Air,usn_f-4j,F-4J,1972,atlantic_1972_hold_the_gap,CAS,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.9,0.0,,12xusn_mk-82 3.9,,
+Air,usn_f-4j,F-4J,1972,atlantic_1972_hold_the_gap,SEAD,0,6,3,0,0,4,0,3,-3,0,,,,2.1,0.8,0.0,2xusn_aim-7e2 2.1,2xusn_agm-45 0.8,,
+Air,usn_f-4j,F-4J,1972,atlantic_1972_hold_the_gap,Strike,0,0,4,0,0,4,0,0,0,0,,,,0.0,5.9,0.0,,18xusn_mk-82 5.9,,
+Air,usn_f-4j,F-4J,1972,atlantic_1972_hold_the_gap,StrikeLongRange,0,3,1,0,0,4,0,3,-3,0,,,,2.1,0.9,0.0,2xusn_aim-7e2 2.1,2xusn_mk-83 0.9,,
+Air,usn_f-4j,F-4J,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,7,0,0,6,0,0,1,0,0,,,,9.2,0.0,0.0,4xusn_aim-7f 5.8; 4xusn_aim-9l 3.4,,,
+Air,usn_f-4j,F-4J,1985,east_asia_1985+pacific_1985_red_tide,AirToAirIntercept,0,7,0,0,6,0,0,1,0,0,,,,8.8,0.0,0.0,6xusn_aim-7f 8.8,,,
+Air,usn_f-4j,F-4J,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,7,0,0,6,0,0,1,0,0,,,,9.2,0.0,0.0,4xusn_aim-7f 5.8; 4xusn_aim-9l 3.4,,,
+Air,usn_f-4j,F-4J,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.9,0.0,,12xusn_mk-82 3.9,,
+Air,usn_f-4j,F-4J,1985,east_asia_1985+pacific_1985_red_tide,SEAD,0,7,3,0,0,4,0,4,-3,0,,,,2.9,0.8,0.0,2xusn_aim-7f 2.9,2xusn_agm-45 0.8,,
+Air,usn_f-4j,F-4J,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,4,0,0,4,0,0,0,0,,,,0.0,5.9,0.0,,18xusn_mk-82 5.9,,
+Air,usn_f-4j,F-4J,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,4,1,0,0,4,0,4,-3,0,,,,2.9,0.9,0.0,2xusn_aim-7f 2.9,2xusn_mk-83 0.9,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,7,0,0,6,0,0,1,0,0,,,,8.9,0.0,0.0,6xusn_aim-9m 5.4; 2xusn_aim-7m 3.5,,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,7,0,0,6,0,0,1,0,0,,,,8.8,0.0,0.0,4xusn_aim-7m 7; 2xusn_aim-9m 1.8,,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,6,4,0,0,7,0,6,-3,0,,,,5.3,5.6,0.0,2xusn_aim-7m 3.5; 2xusn_aim-9m 1.8,2xusn_agm-84c 5.6,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,AntiShipHeavy,0,6,6,0,0,7,0,6,-1,0,,,,5.3,11.3,0.0,2xusn_aim-7m 3.5; 2xusn_aim-9m 1.8,4xusn_agm-84c 11.3,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,3,2,0,0,4,0,3,-2,0,,,,1.8,2.0,0.0,2xusn_aim-9m 1.8,16xusn_zuni 1.5; 2xusn_rockeye 0.5,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,SEAD,0,6,1,0,0,4,0,6,-3,0,,,,5.3,0.8,0.0,2xusn_aim-7m 3.5; 2xusn_aim-9m 1.8,2xusn_agm-88a 0.8,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,SEADLongRange,0,3,1,0,0,4,0,3,-3,0,,,,1.8,1.5,0.0,2xusn_aim-9m 1.8,6xusn_rockeye 1.5,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,3,3,0,0,4,0,3,-1,0,,,,1.8,3.6,0.0,2xusn_aim-9m 1.8,8xusn_mk-83 3.6,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,StrikeHeavy,0,3,2,0,0,4,0,3,-2,0,,,,1.8,2.4,0.0,2xusn_aim-9m 1.8,4xusn_mk-84 2.4,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,3,2,0,0,4,0,3,-2,0,,,,1.8,1.8,0.0,2xusn_aim-9m 1.8,4xusn_mk-83 1.8,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,StrikeLowAlt,0,3,2,0,0,4,0,3,-2,0,,,,1.8,2.2,0.0,2xusn_aim-9m 1.8,6xusn_mk-82_snakeye 2.2,,
+Air,usn_fa-18a,F/A-18A,1985,east_asia_1985+pacific_1985_red_tide,StrikePrecision,0,6,2,0,0,4,0,6,-2,0,,,,5.3,1.6,0.0,2xusn_aim-7m 3.5; 2xusn_aim-9m 1.8,2xusn_walleye2 1.6,,
+Air,usn_p-2h,P-2H,1972,atlantic_1972_hold_the_gap,ASW,0,0,0,6,0,0,6,0,0,0,,,,0.0,0.0,1.5,,,4xusn_mk44_air 1.2; 30xusn_ssq-41 0.2; 10xusn_ssq-47 0.2,
+Air,usn_p-2h,P-2H,1972,atlantic_1972_hold_the_gap,Recon,0,0,0,0,0,0,5,0,0,-5,,,,0.0,0.0,0.0,,,30xusn_ssq-41 0.2; 10xusn_ssq-47 0.2,
+Air,usn_p-2h,P-2H,1972,atlantic_1972_hold_the_gap,Strike,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.6,0.0,,8xusn_mk-82 2.6,30xusn_ssq-41 0.2; 10xusn_ssq-47 0.2,
+Air,usn_p-2h,P-2H,1972,atlantic_1972_hold_the_gap,StrikeHeavy,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.4,0.0,,4xusn_mk-84 2.4,30xusn_ssq-41 0.2; 10xusn_ssq-47 0.2,
+Air,usn_p-3c,P-3C,1972,atlantic_1972_hold_the_gap,AntiShip,1979,0,5,0,0,7,0,0,-2,0,,,,0.0,7.3,0.0,,4xusn_agm-84a 7.3,MAD 0.5,
+Air,usn_p-3c,P-3C,1972,atlantic_1972_hold_the_gap,AntiShipHeavy,1979,0,6,0,0,7,0,0,-1,0,,,,0.0,10.9,0.0,,4xusn_agm-84a 7.3; 8xusn_mk-82 2.6; 4xusn_rockeye 1,MAD 0.5,
+Air,usn_p-3c,P-3C,1972,atlantic_1972_hold_the_gap,ASW,0,0,0,9,0,0,6,0,0,3,,,,0.0,0.0,4.1,,,8xusn_mk44_air 2.3; MAD 0.5; 10xusn_ssq-62 0.4,
+Air,usn_p-3c,P-3C,1972,atlantic_1972_hold_the_gap,Recon,1979,0,3,7,0,5,5,0,-2,2,,,,0.0,3.7,2.7,,2xusn_agm-84a 3.7,4xusn_mk44_air 1.2; MAD 0.5; 10xusn_ssq-62 0.4,
+Air,usn_p-3c,P-3C,1972,atlantic_1972_hold_the_gap,Strike,0,0,4,0,0,4,0,0,0,0,,,,0.0,5.0,0.0,,8xusn_mk-82 2.6; 6xusn_rockeye 1.5; 2xusn_mk-83 0.9,MAD 0.5,
+Air,usn_p-3c,P-3C,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,0,6,0,0,7,0,0,-1,0,,,,0.0,11.3,0.0,,4xusn_agm-84c 11.3,MAD 0.5,
+Air,usn_p-3c,P-3C,1985,east_asia_1985+pacific_1985_red_tide,AntiShipHeavy,0,0,7,0,0,7,0,0,0,0,,,,0.0,14.9,0.0,,4xusn_agm-84c 11.3; 8xusn_mk-82 2.6; 4xusn_rockeye 1,MAD 0.5,
+Air,usn_p-3c,P-3C,1985,east_asia_1985+pacific_1985_red_tide,ASW,0,0,0,9,0,0,6,0,0,3,,,,0.0,0.0,4.4,,,8xusn_mk46_air 2.7; MAD 0.5; 10xusn_ssq-62 0.4,
+Air,usn_p-3c,P-3C,1985,east_asia_1985+pacific_1985_red_tide,Recon,0,0,4,8,0,5,5,0,-1,3,,,,0.0,5.6,2.9,,2xusn_agm-84c 5.6,4xusn_mk46_air 1.4; MAD 0.5; 10xusn_ssq-62 0.4,
+Air,usn_p-3c,P-3C,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,4,0,0,4,0,0,0,0,,,,0.0,5.0,0.0,,8xusn_mk-82 2.6; 6xusn_rockeye 1.5; 2xusn_mk-83 0.9,MAD 0.5,
+Air,usn_ra-5c,RA-5C,1972,atlantic_1972_hold_the_gap,Recon,0,0,0,0,0,0,0,0,0,0,,,,0.0,0.0,0.0,,,,
+Air,usn_ra-5c,RA-5C,1985,east_asia_1985+pacific_1985_red_tide,Recon,0,0,0,0,0,0,0,0,0,0,,,,0.0,0.0,0.0,,,,
+Air,usn_s-3a,S-3A,1972,atlantic_1972_hold_the_gap,AntiShip,0,0,2,0,0,7,0,0,-5,0,,,,0.0,2.8,0.0,,16xusn_zuni 1.5; 4xusn_mk-82 1.3,MAD 0.5,
+Air,usn_s-3a,S-3A,1972,atlantic_1972_hold_the_gap,ASW,0,0,0,7,0,0,6,0,0,1,,,,0.0,0.0,2.5,,,4xusn_mk46_air 1.4; MAD 0.5; 42xusn_ssq-41 0.3,
+Air,usn_s-3a,S-3A,1972,atlantic_1972_hold_the_gap,ASWBomb,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.3,,,MAD 0.5; 20xusn_ssq-47 0.4; 4xusn_mk54_dc 0.4,
+Air,usn_s-3a,S-3A,1972,atlantic_1972_hold_the_gap,CAS,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.8,0.0,,4xusn_mk-82 1.3; 3xusn_rockeye 0.8; 8xusn_zuni 0.7,MAD 0.5,
+Air,usn_s-3a,S-3A,1972,atlantic_1972_hold_the_gap,Strike,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.3,0.0,,10xusn_mk-82 3.3,MAD 0.5,
+Air,usn_s-3a,S-3A,1972,atlantic_1972_hold_the_gap,StrikeHeavy,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.2,0.0,,2xusn_mk-84 1.2,MAD 0.5,
+Air,usn_s-3a,S-3A,1972,atlantic_1972_hold_the_gap,StrikeLongRange,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.3,0.0,,7xusn_mk-82 2.3,MAD 0.5,
+Air,usn_s-3a,S-3A,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,0,2,0,0,7,0,0,-5,0,,,,0.0,2.8,0.0,,16xusn_zuni 1.5; 4xusn_mk-82 1.3,MAD 0.5,
+Air,usn_s-3a,S-3A,1985,east_asia_1985+pacific_1985_red_tide,ASW,0,0,0,8,0,0,6,0,0,2,,,,0.0,0.0,3.5,,,4xusn_mk46_mod5_air 1.4; 42xusn_ssq-53 0.9; MAD 0.5,
+Air,usn_s-3a,S-3A,1985,east_asia_1985+pacific_1985_red_tide,ASWBomb,0,0,0,6,0,0,6,0,0,0,,,,0.0,0.0,1.8,,,42xusn_ssq-53 0.9; 20xusn_ssq-62 0.8; MAD 0.5,
+Air,usn_s-3a,S-3A,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.8,0.0,,4xusn_mk-82 1.3; 3xusn_rockeye 0.8; 8xusn_zuni 0.7,MAD 0.5,
+Air,usn_s-3a,S-3A,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.3,0.0,,10xusn_mk-82 3.3,MAD 0.5,
+Air,usn_s-3a,S-3A,1985,east_asia_1985+pacific_1985_red_tide,StrikeHeavy,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.2,0.0,,2xusn_mk-84 1.2,MAD 0.5,
+Air,usn_s-3a,S-3A,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.3,0.0,,7xusn_mk-82 2.3,MAD 0.5,
+Air,usn_v-19a,V-19A,1985,air group of usn_cgn_alaska,ASW,0,0,0,6,0,0,6,0,0,0,,,,0.0,0.0,1.6,,,2xusn_mk46_mod5_air 0.7; MAD 0.5; 12xusn_ssq-53 0.3,
+Air,usn_v-19a,V-19A,1985,air group of usn_cgn_alaska,ASWBomb,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.2,,,MAD 0.5; 4xusn_mk54_dc 0.4; 6xusn_ssq-62 0.2,
+Air,usn_v-19a,V-19A,1985,air group of usn_cgn_alaska,ASWHunter,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,12xusn_ssq-77 0.7; 24xusn_ssq-53 0.5; MAD 0.5,
+Air,usn_v-19a,V-19A,1985,air group of usn_cgn_alaska,ASWKiller,0,0,0,6,0,0,6,0,0,0,,,,0.0,0.0,1.6,,,2xusn_mk46_mod5_air 0.7; MAD 0.5; 6xusn_ssq-62 0.2,
+Air,usn_v-19a,V-19A,1985,air group of usn_cgn_alaska,ASWLongRange,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.4,,,MAD 0.5; 6xusn_ssq-77 0.4; 1xusn_mk46_mod5_air 0.3,
+Air,usn_v-19a,V-19A,1985,air group of usn_cgn_alaska,CAS,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.7,0.0,,8xusn_zuni 0.7,MAD 0.5,
+Air,usn_v-19a,V-19A,1985,air group of usn_cgn_alaska,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.3,0.0,,4xusn_mk-82 1.3,MAD 0.5,
+Air,wp_il-38,Il-38,1972,atlantic_1972_hold_the_gap,ASW,0,0,0,8,0,0,6,0,0,2,,,,0.0,0.0,3.2,,,4xwp_at-2 2.5; MAD 0.5; 6xwp_rgb-3 0.3,
+Air,wp_il-38,Il-38,1972,atlantic_1972_hold_the_gap,ASWBomb,0,0,0,7,0,0,6,0,0,1,,,,0.0,0.0,2.4,,,25xwp_plab-100 1.4; MAD 0.5; 6xwp_rgb-3 0.3,
+Air,wp_il-38,Il-38,1985,east_asia_1985+pacific_1985_red_tide,ASW,0,0,0,8,0,0,6,0,0,2,,,,0.0,0.0,3.2,,,4xwp_at-2 2.5; MAD 0.5; 6xwp_rgb-3 0.3,
+Air,wp_il-38,Il-38,1985,east_asia_1985+pacific_1985_red_tide,ASWBomb,0,0,0,7,0,0,6,0,0,1,,,,0.0,0.0,2.4,,,25xwp_plab-100 1.4; MAD 0.5; 6xwp_rgb-3 0.3,
+Air,wp_lim-6,Lim-6,1972,atlantic_1972_hold_the_gap,CAS,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.3,0.0,,32xwp_s-5 1.3,,
+Air,wp_lim-6,Lim-6,1972,atlantic_1972_hold_the_gap,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.7,0.0,,2xwp_fab-250 0.7,,
+Air,wp_lim-6,Lim-6,1972,atlantic_1972_hold_the_gap,StrikeHeavy,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.9,0.0,,2xwp_fab-500 0.9,,
+Air,wp_lim-6,Lim-6,1972,atlantic_1972_hold_the_gap,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.5,0.0,,2xwp_fab-100 0.5,,
+Air,wp_mig-21,MiG-21bis,1972,atlantic_1972_hold_the_gap,AirToAir,0,3,0,0,6,0,0,-3,0,0,,,,1.7,0.0,0.0,2xwp_aa-2c 0.9; 2xwp_aa-2a 0.8,,,
+Air,wp_mig-21,MiG-21bis,1972,atlantic_1972_hold_the_gap,AirToAirLongRange,0,2,0,0,6,0,0,-4,0,0,,,,0.8,0.0,0.0,1xwp_aa-2c 0.4; 1xwp_aa-2a 0.4,,,
+Air,wp_mig-21,MiG-21bis,1972,atlantic_1972_hold_the_gap,AntiArmor,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.7,0.0,,4xwp_s-24 0.7,,
+Air,wp_mig-21,MiG-21bis,1972,atlantic_1972_hold_the_gap,CAS,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.7,0.0,,64xwp_s-5 2.7,,
+Air,wp_mig-21,MiG-21bis,1972,atlantic_1972_hold_the_gap,Recon,0,2,0,0,5,5,0,-3,-5,0,,,,0.9,0.0,0.0,2xwp_aa-2c 0.9,,,
+Air,wp_mig-21,MiG-21bis,1972,atlantic_1972_hold_the_gap,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.9,0.0,,2xwp_fab-500 0.9,,
+Air,wp_mig-21,MiG-21bis,1972,atlantic_1972_hold_the_gap,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.5,0.0,,2xwp_fab-100 0.5,,
+Air,wp_mig-23a,MiG-23A,1985,air group of wp_cv_orel,AirToAir,0,6,0,0,6,0,0,0,0,0,,,,5.4,0.0,0.0,2xwp_aa-11 2.2; 1xwp_aa-10a 1.7; 1xwp_aa-10b 1.6,,,
+Air,wp_mig-23a,MiG-23A,1985,air group of wp_cv_orel,AirToAirIntercept,0,6,0,0,6,0,0,0,0,0,,,,5.9,0.0,0.0,2xwp_aa-10a 3.3; 4xwp_aa-8 2.6,,,
+Air,wp_mig-23a,MiG-23A,1985,air group of wp_cv_orel,AirToAirLongRange,0,5,0,0,6,0,0,-1,0,0,,,,4.3,0.0,0.0,4xwp_aa-11 4.3,,,
+Air,wp_mig-23a,MiG-23A,1985,air group of wp_cv_orel,AntiArmor,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.7,0.0,,4xwp_s-24 0.7,,
+Air,wp_mig-23a,MiG-23A,1985,air group of wp_cv_orel,CAS,0,2,2,0,0,4,0,2,-2,0,,,,1.3,1.9,0.0,2xwp_aa-8 1.3,40xwp_s-8 1.9,,
+Air,wp_mig-23a,MiG-23A,1985,air group of wp_cv_orel,Recon,0,4,0,0,5,5,0,-1,-5,0,,,,2.6,0.0,0.0,4xwp_aa-8 2.6,,,
+Air,wp_mig-23a,MiG-23A,1985,air group of wp_cv_orel,Strike,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.8,0.0,,4xwp_fab-500 1.8,,
+Air,wp_mig-23a,MiG-23A,1985,air group of wp_cv_orel,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.9,0.0,,2xwp_fab-500 0.9,,
+Air,wp_mig-23a,MiG-23A,1985,air group of wp_cv_orel,StrikePrecision,0,2,2,0,0,4,0,2,-2,0,,,,1.3,2.3,0.0,2xwp_aa-8 1.3,2xwp_as-7 2.3,,
+Air,wp_mig-23mld,MiG-23MLD,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,5,0,0,6,0,0,-1,0,0,,,,5.0,0.0,0.0,4xwp_aa-8 2.6; 1xwp_aa-7c 1.2; 1xwp_aa-7d 1.2,,,
+Air,wp_mig-23mld,MiG-23MLD,1985,east_asia_1985+pacific_1985_red_tide,AirToAirIntercept,0,5,0,0,6,0,0,-1,0,0,,,,5.0,0.0,0.0,4xwp_aa-8 2.6; 2xwp_aa-7c 2.5,,,
+Air,wp_mig-23mld,MiG-23MLD,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,4,0,0,6,0,0,-2,0,0,,,,2.6,0.0,0.0,4xwp_aa-2-2 2.6,,,
+Air,wp_mig-23mld,MiG-23MLD,1985,east_asia_1985+pacific_1985_red_tide,AntiArmor,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.7,0.0,,4xwp_s-24 0.7,,
+Air,wp_mig-23mld,MiG-23MLD,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,2,2,0,0,4,0,2,-2,0,,,,1.3,1.9,0.0,2xwp_aa-8 1.3,40xwp_s-8 1.9,,
+Air,wp_mig-23mld,MiG-23MLD,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.8,0.0,,4xwp_fab-500 1.8,,
+Air,wp_mig-23mld,MiG-23MLD,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.9,0.0,,2xwp_fab-500 0.9,,
+Air,wp_mig-23mld,MiG-23MLD,1985,east_asia_1985+pacific_1985_red_tide,StrikePrecision,0,2,2,0,0,4,0,2,-2,0,,,,1.3,2.3,0.0,2xwp_aa-8 1.3,2xwp_as-7 2.3,,
+Air,wp_mig-23ms,MiG-23MS,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,3,0,0,6,0,0,-3,0,0,,,,1.6,0.0,0.0,4xwp_aa-2a 1.6,,,
+Air,wp_mig-23ms,MiG-23MS,1985,east_asia_1985+pacific_1985_red_tide,AntiArmor,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.7,0.0,,4xwp_s-24 0.7,,
+Air,wp_mig-23ms,MiG-23MS,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,2,2,0,0,4,0,2,-2,0,,,,0.8,1.9,0.0,2xwp_aa-2a 0.8,40xwp_s-8 1.9,,
+Air,wp_mig-23ms,MiG-23MS,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.8,0.0,,4xwp_fab-500 1.8,,
+Air,wp_mig-23ms,MiG-23MS,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.9,0.0,,2xwp_fab-500 0.9,,
+Air,wp_mig-25p,MiG-25P,1972,atlantic_1972_hold_the_gap,AirToAirIntercept,0,4,0,0,6,0,0,-2,0,0,,,,3.5,0.0,0.0,2xwp_aa-6a 1.8; 2xwp_aa-6b 1.7,,,
+Air,wp_mig-25pd,MiG-25PD,1985,east_asia_1985+pacific_1985_red_tide,AirToAirIntercept,0,6,0,0,6,0,0,0,0,0,,,,5.7,0.0,0.0,2xwp_aa-6c 2.9; 2xwp_aa-6d 2.8,,,
+Air,wp_mig-25pd,MiG-25PD,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,6,0,0,6,0,0,0,0,0,,,,5.4,0.0,0.0,4xwp_aa-8 2.6; 1xwp_aa-6c 1.4; 1xwp_aa-6d 1.4,,,
+Air,wp_mig-27,MiG-27,1972,atlantic_1972_hold_the_gap,AntiArmor,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.8,0.0,,4xwp_s-25 0.8,,
+Air,wp_mig-27,MiG-27,1972,atlantic_1972_hold_the_gap,AntiShip,0,2,3,0,0,7,0,2,-4,0,,,,1.3,3.5,0.0,2xwp_aa-8 1.3,2xwp_as-14b 3.5,,
+Air,wp_mig-27,MiG-27,1972,atlantic_1972_hold_the_gap,CAS,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.6,0.0,,40xwp_s-8 1.9; 3xwp_rbk-250 0.6,,
+Air,wp_mig-27,MiG-27,1972,atlantic_1972_hold_the_gap,SEAD,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.4,0.0,,2xwp_as-12 0.8; 3xwp_rbk-250 0.6,,
+Air,wp_mig-27,MiG-27,1972,atlantic_1972_hold_the_gap,SEADLongRange,0,2,1,0,0,4,0,2,-3,0,,,,1.3,0.8,0.0,2xwp_aa-8 1.3,2xwp_as-12 0.8,,
+Air,wp_mig-27,MiG-27,1972,atlantic_1972_hold_the_gap,Strike,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.3,0.0,,5xwp_fab-500 2.3,,
+Air,wp_mig-27,MiG-27,1972,atlantic_1972_hold_the_gap,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.4,0.0,,3xwp_fab-500 1.4,,
+Air,wp_mig-27,MiG-27,1972,atlantic_1972_hold_the_gap,StrikePrecision,0,2,2,0,0,4,0,2,-2,0,,,,1.3,2.3,0.0,2xwp_aa-8 1.3,2xwp_as-7 2.3,,
+Air,wp_mig-27,MiG-27,1985,east_asia_1985+pacific_1985_red_tide,AntiArmor,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.8,0.0,,4xwp_s-25 0.8,,
+Air,wp_mig-27,MiG-27,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,2,3,0,0,7,0,2,-4,0,,,,1.3,3.5,0.0,2xwp_aa-8 1.3,2xwp_as-14b 3.5,,
+Air,wp_mig-27,MiG-27,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.6,0.0,,40xwp_s-8 1.9; 3xwp_rbk-250 0.6,,
+Air,wp_mig-27,MiG-27,1985,east_asia_1985+pacific_1985_red_tide,SEAD,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.4,0.0,,2xwp_as-12 0.8; 3xwp_rbk-250 0.6,,
+Air,wp_mig-27,MiG-27,1985,east_asia_1985+pacific_1985_red_tide,SEADLongRange,0,2,1,0,0,4,0,2,-3,0,,,,1.3,0.8,0.0,2xwp_aa-8 1.3,2xwp_as-12 0.8,,
+Air,wp_mig-27,MiG-27,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.3,0.0,,5xwp_fab-500 2.3,,
+Air,wp_mig-27,MiG-27,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.4,0.0,,3xwp_fab-500 1.4,,
+Air,wp_mig-27,MiG-27,1985,east_asia_1985+pacific_1985_red_tide,StrikePrecision,0,2,2,0,0,4,0,2,-2,0,,,,1.3,2.3,0.0,2xwp_aa-8 1.3,2xwp_as-7 2.3,,
+Air,wp_p-42,P-42,1985,air group of wp_cv_orel,ASW,0,0,0,8,0,0,6,0,0,2,,,,0.0,0.0,2.9,,,4xwp_umgt-1 1.6; 12xwp_rgb-3 0.6; MAD 0.5,
+Air,wp_su-15,Su-15,1972,atlantic_1972_hold_the_gap,AirToAir,0,4,0,0,6,0,0,-4,0,0,,,,1.3,0.0,0.0,2xwp_aa-8 1.3,,,
+Air,wp_su-15,Su-15,1972,atlantic_1972_hold_the_gap,AirToAirIntercept,0,3,0,0,6,0,0,-3,0,0,,,,1.6,0.0,0.0,1xwp_aa-3e 0.9; 1xwp_aa-3f 0.8,,,
+Air,wp_su-15,Su-15,1972,atlantic_1972_hold_the_gap,AirToAirLongRange,0,2,0,0,6,0,0,-4,0,0,,,,1.3,0.0,0.0,2xwp_aa-8 1.3,,,
+Air,wp_su-15,Su-15,1972,atlantic_1972_hold_the_gap,Gun,0,0,0,0,6,0,0,-6,0,0,,,,0.0,0.0,0.0,,,,
+Air,wp_su-15,Su-15,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,4,0,0,6,0,0,-4,0,0,,,,1.3,0.0,0.0,2xwp_aa-8 1.3,,,
+Air,wp_su-15,Su-15,1985,east_asia_1985+pacific_1985_red_tide,AirToAirIntercept,0,3,0,0,6,0,0,-3,0,0,,,,1.6,0.0,0.0,1xwp_aa-3e 0.9; 1xwp_aa-3f 0.8,,,
+Air,wp_su-15,Su-15,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,2,0,0,6,0,0,-4,0,0,,,,1.3,0.0,0.0,2xwp_aa-8 1.3,,,
+Air,wp_su-15,Su-15,1985,east_asia_1985+pacific_1985_red_tide,Gun,0,0,0,0,6,0,0,-6,0,0,,,,0.0,0.0,0.0,,,,
+Air,wp_su-24a,Su-24A,1972,atlantic_1972_hold_the_gap,AntiArmor,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.8,0.0,,4xwp_s-25 0.8,,
+Air,wp_su-24a,Su-24A,1972,atlantic_1972_hold_the_gap,AntiShip,0,0,4,0,0,7,0,0,-3,0,,,,0.0,5.3,0.0,,2xwp_as-14b 3.5; 4xwp_fab-500 1.8,,
+Air,wp_su-24a,Su-24A,1972,atlantic_1972_hold_the_gap,AntiShipLongRange,0,0,2,0,0,7,0,0,-5,0,,,,0.0,1.8,0.0,,4xwp_fab-500 1.8,,
+Air,wp_su-24a,Su-24A,1972,atlantic_1972_hold_the_gap,CAS,0,0,3,0,0,4,0,0,-1,0,,,,0.0,4.7,0.0,,80xwp_s-8 3.8; 4xwp_rbk-250 0.9,,
+Air,wp_su-24a,Su-24A,1972,atlantic_1972_hold_the_gap,Recon,0,0,0,0,0,5,0,0,-5,0,,,,0.0,0.0,0.0,,,,
+Air,wp_su-24a,Su-24A,1972,atlantic_1972_hold_the_gap,SEAD,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.8,0.0,,2xwp_as-11 0.8,,
+Air,wp_su-24a,Su-24A,1972,atlantic_1972_hold_the_gap,Strike,0,0,3,0,0,4,0,0,-1,0,,,,0.0,4.1,0.0,,12xwp_fab-250 4.1,,
+Air,wp_su-24a,Su-24A,1972,atlantic_1972_hold_the_gap,StrikeHeavy,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.6,0.0,,8xwp_fab-500 3.6,,
+Air,wp_su-24a,Su-24A,1972,atlantic_1972_hold_the_gap,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.4,0.0,,4xwp_fab-250 1.4,,
+Air,wp_su-24a,Su-24A,1972,atlantic_1972_hold_the_gap,StrikePrecision,0,0,4,0,0,4,0,0,0,0,,,,0.0,5.3,0.0,,3xwp_as-14b 5.3,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,AntiArmor,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.2,0.0,,6xwp_s-25 1.2,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,2,4,0,0,7,0,2,-3,0,,,,1.3,4.9,0.0,2xwp_aa-8 1.3,2xwp_as-14b 3.5; 3xwp_kab-500l 1.4,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,AntiShipLongRange,0,2,1,0,0,7,0,2,-6,0,,,,1.3,1.4,0.0,2xwp_aa-8 1.3,3xwp_kab-500l 1.4,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,AntiShipPrecision,0,2,2,0,0,7,0,2,-5,0,,,,1.3,2.3,0.0,2xwp_aa-8 1.3,2xwp_as-13 2.3,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,4,4,0,0,4,0,4,0,0,,,,2.6,4.9,0.0,4xwp_aa-8 2.6,80xwp_s-8 3.8; 4xwp_rbk-500 1,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,Recon,0,2,0,0,0,5,0,2,-5,0,,,,1.3,0.0,0.0,2xwp_aa-8 1.3,,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,SEAD,0,2,2,0,0,4,0,2,-2,0,,,,1.3,1.7,0.0,2xwp_aa-8 1.3,2xwp_kab-500l 0.9; 2xwp_as-11 0.8,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,SEADLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.2,0.0,,2xwp_as-12 0.8; 2xwp_rbk-250 0.4,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,2,3,0,0,4,0,2,-1,0,,,,1.3,4.1,0.0,2xwp_aa-8 1.3,12xwp_fab-250 4.1,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,StrikeDemo,0,2,2,0,0,4,0,2,-2,0,,,,1.3,2.1,0.0,2xwp_aa-8 1.3,3xwp_fab-1500_m54 2.1,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,StrikeHeavy,0,0,3,0,0,4,0,0,-1,0,,,,0.0,4.5,0.0,,10xwp_fab-500 4.5,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,2,1,0,0,4,0,2,-3,0,,,,1.3,1.4,0.0,2xwp_aa-8 1.3,4xwp_fab-250 1.4,,
+Air,wp_su-24m,Su-24M,1985,east_asia_1985+pacific_1985_red_tide,StrikePrecision,0,0,5,0,0,4,0,0,1,0,,,,0.0,7.9,0.0,,2xwp_as-14a 3.5; 2xwp_as-10 2.7; 1xwp_as-14b 1.8,,
+Air,wp_taifun,Ko-45,1985,air group of wp_cv_orel,AntiShipPrecision,0,2,2,0,0,7,0,2,-5,0,,,,1.3,2.3,0.0,2xwp_aa-8 1.3,2xwp_as-13 2.3,,
+Air,wp_taifun,Ko-45,1985,air group of wp_cv_orel,CAS,0,2,4,0,0,4,0,2,0,0,,,,1.3,5.1,0.0,2xwp_aa-8 1.3,80xwp_s-8 3.8; 6xwp_rbk-250 1.3,,
+Air,wp_taifun,Ko-45,1985,air group of wp_cv_orel,Recon,0,2,0,0,0,5,0,2,-5,0,,,,1.3,0.0,0.0,2xwp_aa-8 1.3,,,
+Air,wp_taifun,Ko-45,1985,air group of wp_cv_orel,SEAD,0,2,1,0,0,4,0,2,-3,0,,,,1.3,0.8,0.0,2xwp_aa-8 1.3,2xwp_as-11 0.8,,
+Air,wp_taifun,Ko-45,1985,air group of wp_cv_orel,SEADLongRange,0,2,2,0,0,4,0,2,-2,0,,,,1.3,2.1,0.0,2xwp_aa-8 1.3,6xwp_rbk-250 1.3; 2xwp_as-12 0.8,,
+Air,wp_taifun,Ko-45,1985,air group of wp_cv_orel,Strike,0,2,3,0,0,4,0,2,-1,0,,,,1.3,4.1,0.0,2xwp_aa-8 1.3,9xwp_fab-500 4.1,,
+Air,wp_taifun,Ko-45,1985,air group of wp_cv_orel,StrikeLongRange,0,2,1,0,0,4,0,2,-3,0,,,,1.3,1.4,0.0,2xwp_aa-8 1.3,3xwp_fab-500 1.4,,
+Air,wp_taifun,Ko-45,1985,air group of wp_cv_orel,StrikePrecision,0,2,4,0,0,4,0,2,0,0,,,,1.3,7.0,0.0,2xwp_aa-8 1.3,4xwp_as-14b 7,,
+Air,wp_taifun_ew,Ko-45E EW,1985,air group of wp_cv_orel,EW,0,2,0,0,0,0,0,2,0,0,,,,1.3,0.0,0.0,2xwp_aa-8 1.3,,,
+Air,wp_taifun_ew,Ko-45E EW,1985,air group of wp_cv_orel,SEAD,0,2,1,0,0,4,0,2,-3,0,,,,1.3,1.2,0.0,2xwp_aa-8 1.3,2xwp_as-11 0.8; 2xwp_rbk-250 0.4,,
+Air,wp_taifun_ew,Ko-45E EW,1985,air group of wp_cv_orel,SEADLongRange,0,2,1,0,0,4,0,2,-3,0,,,,1.3,0.8,0.0,2xwp_aa-8 1.3,2xwp_as-11 0.8,,
+Air,wp_tu-142m,Tu-142M,1985,east_asia_1985+pacific_1985_red_tide,ASW,0,0,0,9,0,0,6,0,0,3,,,,0.0,0.0,4.1,,,6xwp_at-2 3.7; MAD 0.5; 8xwp_rgb-3 0.4,
+Air,wp_tu-16,Tu-16,1972,atlantic_1972_hold_the_gap,Strike,0,0,5,0,0,4,0,0,1,0,,,,0.0,8.3,0.0,,24xwp_fab-250 8.3,,
+Air,wp_tu-16,Tu-16,1972,atlantic_1972_hold_the_gap,StrikeDemolition,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.4,0.0,,1xwp_fab-9000_m54 1.4,,
+Air,wp_tu-16,Tu-16,1972,atlantic_1972_hold_the_gap,StrikeHeavy,0,0,5,0,0,4,0,0,1,0,,,,0.0,8.1,0.0,,18xwp_fab-500_m54 8.1,,
+Air,wp_tu-16,Tu-16,1972,atlantic_1972_hold_the_gap,StrikeLongRange,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.7,0.0,,6xwp_fab-500_m54 2.7,,
+Air,wp_tu-16k,TU-16K,1972,atlantic_1972_hold_the_gap,SEAD,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.0,0.0,,1xwp_as-2b 2,,
+Air,wp_tu-16k,TU-16K,1972,atlantic_1972_hold_the_gap,Strike,0,0,6,0,0,4,0,0,2,0,,,,0.0,11.7,0.0,,2xwp_as-6 11.7,,
+Air,wp_tu-16k,TU-16K,1972,atlantic_1972_hold_the_gap,StrikeHeavy,0,0,6,0,0,4,0,0,2,0,,,,0.0,13.7,0.0,,2xwp_as-6 11.7; 1xwp_as-2 2,,
+Air,wp_tu-16k,TU-16K,1972,atlantic_1972_hold_the_gap,StrikeLongRange,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.0,0.0,,1xwp_as-2 2,,
+Air,wp_tu-16k,TU-16K,1985,east_asia_1985+pacific_1985_red_tide,SEAD,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.0,0.0,,1xwp_as-2b 2,,
+Air,wp_tu-16k,TU-16K,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,6,0,0,4,0,0,2,0,,,,0.0,11.7,0.0,,2xwp_as-6 11.7,,
+Air,wp_tu-16k,TU-16K,1985,east_asia_1985+pacific_1985_red_tide,StrikeHeavy,0,0,6,0,0,4,0,0,2,0,,,,0.0,13.7,0.0,,2xwp_as-6 11.7; 1xwp_as-2 2,,
+Air,wp_tu-16k,TU-16K,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.0,0.0,,1xwp_as-2 2,,
+Air,wp_tu-22m2,TU-22M2,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,0,7,0,0,8,0,0,-1,0,,,,0.0,15.9,0.0,,2xwp_as-4 15.9,,
+Air,wp_tu-22m2,TU-22M2,1985,east_asia_1985+pacific_1985_red_tide,AntiShipHeavy,0,0,8,0,0,8,0,0,0,0,,,,0.0,23.8,0.0,,3xwp_as-4 23.8,,
+Air,wp_tu-22m2,TU-22M2,1985,east_asia_1985+pacific_1985_red_tide,AntiShipLongRange,0,0,5,0,0,8,0,0,-3,0,,,,0.0,7.9,0.0,,1xwp_as-4 7.9,,
+Air,wp_tu-22m2,TU-22M2,1985,east_asia_1985+pacific_1985_red_tide,StrikeHeavy,0,0,0,0,0,4,0,0,-4,0,,,,0.0,0.0,0.0,,,,
+Air,wp_tu-22m2,TU-22M2,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,0,0,0,4,0,0,-4,0,,,,0.0,0.0,0.0,,,,
+Air,wp_tu-95rt,Tu-95RT,1972,atlantic_1972_hold_the_gap,Recon,0,0,0,0,0,0,0,0,0,0,,,,0.0,0.0,0.0,,,,
+Air,wp_tu-95rt,Tu-95RT,1985,east_asia_1985+pacific_1985_red_tide,Recon,0,0,0,0,0,0,0,0,0,0,,,,0.0,0.0,0.0,,,,
+Air,wp_yak-38,Yak-38,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,2,0,0,6,0,0,-4,0,0,,,,1.3,0.0,0.0,2xwp_aa-8 1.3,,,
+Air,wp_yak-38,Yak-38,1985,east_asia_1985+pacific_1985_red_tide,AirToAirIntercept,0,4,0,0,6,0,0,-2,0,0,,,,2.6,0.0,0.0,4xwp_aa-8 2.6,,,
+Air,wp_yak-38,Yak-38,1985,east_asia_1985+pacific_1985_red_tide,AirToAirLongRange,0,2,0,0,6,0,0,-4,0,0,,,,1.3,0.0,0.0,2xwp_aa-8 1.3,,,
+Air,wp_yak-38,Yak-38,1985,east_asia_1985+pacific_1985_red_tide,AntiArmor,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.7,0.0,,4xwp_s-24 0.7,,
+Air,wp_yak-38,Yak-38,1985,east_asia_1985+pacific_1985_red_tide,AntiShip,0,0,1,0,0,7,0,0,-6,0,,,,0.0,0.9,0.0,,2xwp_fab-500 0.9,,
+Air,wp_yak-38,Yak-38,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.3,0.0,,32xwp_s-5 1.3,,
+Air,wp_yak-38,Yak-38,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.7,0.0,,2xwp_fab-250 0.7,,
+Air,wp_yak-38,Yak-38,1985,east_asia_1985+pacific_1985_red_tide,StrikeHeavy,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.4,0.0,,4xwp_fab-250 1.4,,
+Air,wp_yak-38,Yak-38,1985,east_asia_1985+pacific_1985_red_tide,StrikeLongRange,0,0,1,0,0,4,0,0,-3,0,,,,0.0,0.5,0.0,,2xwp_fab-100 0.5,,
+Air,wp_yak-38,Yak-38,1985,east_asia_1985+pacific_1985_red_tide,StrikePrecision,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.3,0.0,,2xwp_as-7 2.3,,
+Helo,fr_sa-321,SA.321,1972,atlantic_1972_hold_the_gap,AntiShip,0,0,2,0,0,7,0,0,-5,0,,,,0.0,2.8,0.0,,2xfr_e15 2.8,,
+Helo,fr_sa-321,SA.321,1972,atlantic_1972_hold_the_gap,AntiShipPrecision,0,0,2,0,0,7,0,0,-5,0,,,,0.0,2.8,0.0,,2xfr_am-39 2.8,,
+Helo,fr_sa-321,SA.321,1972,atlantic_1972_hold_the_gap,ASWKiller,0,0,0,6,0,0,6,0,0,0,,,,0.0,0.0,1.7,,,2xfr_l3 1.4,
+Helo,jmsdf_hss-2,HSS-2,1985,east_asia_1985+pacific_1985_red_tide,ASW,0,0,0,8,0,0,6,0,0,2,,,,0.0,0.0,2.9,,,AQS-13E sonar 2.5; 2xusn_mk46_air 0.7; MAD 0.5,
+Helo,jmsdf_hss-2,HSS-2,1985,east_asia_1985+pacific_1985_red_tide,ASWHunter,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,AQS-13E sonar 2.5; MAD 0.5; 12xusn_ssq-41 0.1,
+Helo,jmsdf_hss-2,HSS-2,1985,east_asia_1985+pacific_1985_red_tide,ASWHunterLight,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,AQS-13E sonar 2.5; MAD 0.5; 4xusn_ssq-41 0,
+Helo,jmsdf_hss-2,HSS-2,1985,east_asia_1985+pacific_1985_red_tide,ASWKiller,0,0,0,9,0,0,6,0,0,3,,,,0.0,0.0,3.9,,,AQS-13E sonar 2.5; 2xusn_mk46_air 0.7; 2xusn_mk44_air 0.6,
+Helo,usmc_ah-1t,AH-1T,1985,east_asia_1985+pacific_1985_red_tide,AirToAir,0,3,1,0,6,0,0,-3,1,0,,,,1.7,0.6,0.0,2xusn_aim-9l 1.7,14xusn_hydra 0.6,,
+Helo,usmc_ah-1t,AH-1T,1985,east_asia_1985+pacific_1985_red_tide,AntiArmor,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.4,0.0,,8xusa_bgm-71d 1.7; 8xusn_zuni 0.7,,
+Helo,usmc_ah-1t,AH-1T,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.2,0.0,,76xusn_hydra 3.2,,
+Helo,usmc_ah-1t,AH-1T,1985,east_asia_1985+pacific_1985_red_tide,SEADAdvanced,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.4,0.0,,38xusn_hydra 1.6; 2xusn_agm-122a 0.8,,
+Helo,usn_qh-50d,QH-50D,1972,air group of jmsdf_dd_minegumo,ASW,0,0,0,4,0,0,6,0,0,-2,,,,0.0,0.0,0.8,,,1xusn_mk46_air 0.3,
+Helo,usn_qh-50d,QH-50D,1972,air group of jmsdf_dd_minegumo,ASWKiller,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.1,,,2xusn_mk44_air 0.6,
+Helo,usn_qh-50d,QH-50D,1985,east_asia_1985+pacific_1985_red_tide,ASW,0,0,0,4,0,0,6,0,0,-2,,,,0.0,0.0,0.8,,,1xusn_mk46_air 0.3,
+Helo,usn_qh-50d,QH-50D,1985,east_asia_1985+pacific_1985_red_tide,ASWKiller,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.1,,,2xusn_mk44_air 0.6,
+Helo,usn_sh-2f,SH-2F,1972,air group of usn_cg_belknap_72,ASW,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.3,,,2xusn_mk46_air 0.7; MAD 0.5; 4xusn_ssq-47 0.1,
+Helo,usn_sh-2f,SH-2F,1972,air group of usn_cg_belknap_72,ASWBomb,0,0,0,3,0,0,6,0,0,-3,,,,0.0,0.0,0.6,,,MAD 0.5; 2xusn_mk54_dc 0.2,
+Helo,usn_sh-2f,SH-2F,1972,air group of usn_cg_belknap_72,ASWHunter,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,MAD 0.5; 4xusn_ssq-53 0.1; 11xusn_ssq-41 0.1,
+Helo,usn_sh-2f,SH-2F,1972,air group of usn_cg_belknap_72,ASWHunterLight,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,MAD 0.5; 4xusn_ssq-41 0,
+Helo,usn_sh-2f,SH-2F,1972,air group of usn_cg_belknap_72,ASWKiller,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.2,,,2xusn_mk46_air 0.7; MAD 0.5,
+Helo,usn_sh-2f,SH-2F,1972,air group of usn_cg_belknap_72,ASWLongRange,0,0,0,4,0,0,6,0,0,-2,,,,0.0,0.0,0.9,,,MAD 0.5; 1xusn_mk46_air 0.3; 4xusn_ssq-47 0.1,
+Helo,usn_sh-2f,SH-2F,1985,east_asia_1985+pacific_1985_red_tide,ASW,0,0,0,6,0,0,6,0,0,0,,,,0.0,0.0,1.6,,,2xusn_mk46_mod5_air 0.7; MAD 0.5; 11xusn_ssq-53 0.2,
+Helo,usn_sh-2f,SH-2F,1985,east_asia_1985+pacific_1985_red_tide,ASWBomb,0,0,0,3,0,0,6,0,0,-3,,,,0.0,0.0,0.6,,,MAD 0.5; 2xusn_mk54_dc 0.2,
+Helo,usn_sh-2f,SH-2F,1985,east_asia_1985+pacific_1985_red_tide,ASWHunter,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,MAD 0.5; 4xusn_ssq-77 0.2; 11xusn_ssq-53 0.2,
+Helo,usn_sh-2f,SH-2F,1985,east_asia_1985+pacific_1985_red_tide,ASWHunterLight,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,MAD 0.5; 4xusn_ssq-53 0.1,
+Helo,usn_sh-2f,SH-2F,1985,east_asia_1985+pacific_1985_red_tide,ASWKiller,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.2,,,2xusn_mk46_mod5_air 0.7; MAD 0.5,
+Helo,usn_sh-2f,SH-2F,1985,east_asia_1985+pacific_1985_red_tide,ASWLongRange,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.1,,,MAD 0.5; 1xusn_mk46_mod5_air 0.3; 11xusn_ssq-53 0.2,
+Helo,usn_sh-3h,SH-3H,1972,atlantic_1972_hold_the_gap,ASW,0,0,0,8,0,0,6,0,0,2,,,,0.0,0.0,3.4,,,AQS-13E sonar 2.5; 2xusn_mk46_air 0.7; MAD 0.5,
+Helo,usn_sh-3h,SH-3H,1972,atlantic_1972_hold_the_gap,ASWBomb,0,0,0,7,0,0,6,0,0,1,,,,0.0,0.0,2.2,,,AQS-13E sonar 2.5; MAD 0.5; 4xusn_mk54_dc 0.4,
+Helo,usn_sh-3h,SH-3H,1972,atlantic_1972_hold_the_gap,ASWHunter,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,AQS-13E sonar 2.5; MAD 0.5; 8xusn_ssq-47 0.2,
+Helo,usn_sh-3h,SH-3H,1972,atlantic_1972_hold_the_gap,ASWHunterLight,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,AQS-13E sonar 2.5; MAD 0.5; 12xusn_ssq-41 0.1,
+Helo,usn_sh-3h,SH-3H,1972,atlantic_1972_hold_the_gap,ASWKiller,0,0,0,9,0,0,6,0,0,3,,,,0.0,0.0,4.0,,,AQS-13E sonar 2.5; 2xusn_mk46_air 0.7; 2xusn_mk44_air 0.6,
+Helo,usn_sh-3h,SH-3H,1985,east_asia_1985+pacific_1985_red_tide,ASW,0,0,0,8,0,0,6,0,0,2,,,,0.0,0.0,3.6,,,AQS-13E sonar 2.5; 2xusn_mk46_mod5_air 0.7; MAD 0.5,
+Helo,usn_sh-3h,SH-3H,1985,east_asia_1985+pacific_1985_red_tide,ASWBomb,0,0,0,7,0,0,6,0,0,1,,,,0.0,0.0,2.3,,,AQS-13E sonar 2.5; MAD 0.5; 4xusn_mk54_dc 0.4,
+Helo,usn_sh-3h,SH-3H,1985,east_asia_1985+pacific_1985_red_tide,ASWHunter,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,AQS-13E sonar 2.5; MAD 0.5; 8xusn_ssq-62 0.3,
+Helo,usn_sh-3h,SH-3H,1985,east_asia_1985+pacific_1985_red_tide,ASWHunterLight,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,AQS-13E sonar 2.5; MAD 0.5; 12xusn_ssq-53 0.3,
+Helo,usn_sh-3h,SH-3H,1985,east_asia_1985+pacific_1985_red_tide,ASWKiller,0,0,0,9,0,0,6,0,0,3,,,,0.0,0.0,4.1,,,AQS-13E sonar 2.5; 2xusn_mk46_mod5_air 0.7; 2xusn_mk44_air 0.6,
+Helo,wp_ka-25,Ka-25PL,1972,air group of wp_bpk_kara,ASWBomb,0,0,0,4,0,0,6,0,0,-2,,,,0.0,0.0,1.0,,,VGS-2 sonar 0.7; 4xwp_plab-100 0.4,
+Helo,wp_ka-25,Ka-25PL,1972,air group of wp_bpk_kara,ASWHunter,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,VGS-2 sonar 0.7; 36xwp_rgb-nm1 0.4,
+Helo,wp_ka-25,Ka-25PL,1972,air group of wp_bpk_kara,ASWHunterLight,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,VGS-2 sonar 0.7; 4xwp_rgb-nm1 0,
+Helo,wp_ka-25,Ka-25PL,1972,air group of wp_bpk_kara,ASWKiller,0,0,0,6,0,0,6,0,0,0,,,,0.0,0.0,1.5,,,2xwp_at-1 0.8; VGS-2 sonar 0.7,
+Helo,wp_ka-25,Ka-25PL,1972,air group of wp_bpk_kara,CAS,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.8,0.0,,32xwp_s-5 1.3; 2xwp_rbk-250 0.4,VGS-2 sonar 0.7,
+Helo,wp_ka-25,Ka-25PL,1972,air group of wp_bpk_kara,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.4,0.0,,4xwp_fab-250 1.4,VGS-2 sonar 0.7,
+Helo,wp_ka-25,Ka-25PL,1985,east_asia_1985+pacific_1985_red_tide,ASWBomb,0,0,0,4,0,0,6,0,0,-2,,,,0.0,0.0,1.0,,,VGS-2 sonar 0.7; 4xwp_plab-100 0.4,
+Helo,wp_ka-25,Ka-25PL,1985,east_asia_1985+pacific_1985_red_tide,ASWHunter,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,VGS-2 sonar 0.7; 36xwp_rgb-nm1 0.4,
+Helo,wp_ka-25,Ka-25PL,1985,east_asia_1985+pacific_1985_red_tide,ASWHunterLight,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,VGS-2 sonar 0.7; 4xwp_rgb-nm1 0,
+Helo,wp_ka-25,Ka-25PL,1985,east_asia_1985+pacific_1985_red_tide,ASWKiller,0,0,0,6,0,0,6,0,0,0,,,,0.0,0.0,1.5,,,2xwp_at-1 0.8; VGS-2 sonar 0.7,
+Helo,wp_ka-25,Ka-25PL,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.8,0.0,,32xwp_s-5 1.3; 2xwp_rbk-250 0.4,VGS-2 sonar 0.7,
+Helo,wp_ka-25,Ka-25PL,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.4,0.0,,4xwp_fab-250 1.4,VGS-2 sonar 0.7,
+Helo,wp_ka-27,Ka-27PL,1985,east_asia_1985+pacific_1985_red_tide,AntiArmor,0,0,1,0,0,4,0,0,-3,0,,,,0.0,1.3,0.0,,32xwp_s-5 1.3,VGS-3 sonar 0.7,
+Helo,wp_ka-27,Ka-27PL,1985,east_asia_1985+pacific_1985_red_tide,ASW,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.2,,,VGS-3 sonar 0.7; 1xwp_umgt-1 0.4; 20xwp_rgb-nm1 0.2,
+Helo,wp_ka-27,Ka-27PL,1985,east_asia_1985+pacific_1985_red_tide,ASWBomb,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.0,,,VGS-3 sonar 0.7; 4xwp_plab-100 0.4; 4xwp_rgb-nm1 0,
+Helo,wp_ka-27,Ka-27PL,1985,east_asia_1985+pacific_1985_red_tide,ASWHunterLight,0,0,0,0,0,0,6,0,0,-6,,,,0.0,0.0,0.0,,,VGS-3 sonar 0.7; 4xwp_rgb-nm1 0,
+Helo,wp_ka-27,Ka-27PL,1985,east_asia_1985+pacific_1985_red_tide,ASWKiller,0,0,0,5,0,0,6,0,0,-1,,,,0.0,0.0,1.0,,,VGS-3 sonar 0.7; 1xwp_umgt-1 0.4,
+Helo,wp_ka-27,Ka-27PL,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.1,0.0,,64xwp_s-5 2.7; 2xwp_rbk-250 0.4,VGS-3 sonar 0.7,
+Helo,wp_ka-27,Ka-27PL,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.1,0.0,,6xwp_fab-250 2.1,VGS-3 sonar 0.7,
+Helo,wp_ka-29,Ka-29,1985,east_asia_1985+pacific_1985_red_tide,AntiArmor,0,0,3,0,0,4,0,0,-1,0,,,,0.0,3.0,0.0,,8xwp_at-6 1.7; 32xwp_s-5 1.3,,
+Helo,wp_ka-29,Ka-29,1985,east_asia_1985+pacific_1985_red_tide,CAS,0,0,2,0,0,4,0,0,-2,0,,,,0.0,1.8,0.0,,32xwp_s-5 1.3; 2xwp_rbk-250 0.4,,
+Helo,wp_ka-29,Ka-29,1985,east_asia_1985+pacific_1985_red_tide,Strike,0,0,2,0,0,4,0,0,-2,0,,,,0.0,2.1,0.0,,6xwp_fab-250 2.1,,

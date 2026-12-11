@@ -1,0 +1,496 @@
+/* The campaign editor's look: the design pages' (tools/GlobeEditor), the game's own palette (Kit/GameTheme.cs). */
+:root{
+  --back:#2b2d31; --contrast:#242629; --header:#1e1f22; --lines:#3f4147; --button:#393d40;
+  --ink:#949aa1; --white:#d7d7d7; --sand:#d5a876; --red:#c04a3c; --green:#63b970; --blue:#277dcd; --orange:#f0a030;
+  --ours:#277dcd; --theirs:#d35b55;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#000;color:var(--ink);font:13px/1.35 Roboto,"Segoe UI",Arial,sans-serif;overflow:hidden;user-select:none}
+button,input,select,textarea{font:inherit;color:inherit}
+#map,#over{position:absolute;left:54px;top:56px;width:calc(100% - 54px);height:calc(100% - 106px);display:block}
+#over{pointer-events:none}
+
+/* Top bar: the campaign screen's strip. */
+#top{position:absolute;left:0;top:0;right:0;height:56px;background:var(--back);border-bottom:1px solid var(--header);display:flex;align-items:stretch}
+#who{width:330px;padding:8px 14px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--header);cursor:pointer;position:relative}
+#who:hover{background:var(--button)}
+#who small{font-size:10px;letter-spacing:.08em;color:var(--ink)}
+#who b{font-size:15px;font-weight:500;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#who i{position:absolute;right:12px;top:22px;font-style:normal;color:var(--ink)}
+.stat{padding:7px 16px 0 12px;min-width:104px;border-right:1px solid var(--header);display:flex;flex-direction:column;flex:none}
+.stat small{font-size:10px;letter-spacing:.06em}
+.stat b{font-size:17px;font-weight:400;color:var(--white);line-height:20px;white-space:nowrap}
+.stat span{font-size:10.5px;white-space:nowrap}
+@media (max-width:1500px){#ownBadge{display:none}}
+/* ((P2c part 2) To 1340 px, not 1250: at 1280 with "4 changes not saved" and "Not checked yet" the SAVE button was cut. */
+@media (max-width:1340px){.stat{min-width:0;padding-right:10px} #who{width:230px}}
+/* (P2c)Below 1180 px the top strip still fits: the name's box and the figures' padding narrower, no sideways scroll. */
+@media (max-width:1180px){#who{width:190px;flex:none} .stat{padding:7px 8px 0 9px;flex:0 1 auto;overflow:hidden} #topRight{flex:none}
+  /* (P2c)"N changes not saved" on two short lines, and a figure that must still give way ends in an ellipsis, never cut mid-word. */
+  #topRight #changes{max-width:66px;white-space:normal;line-height:1.15;text-align:right;font-size:11px}
+  .stat b,.stat span{overflow:hidden;text-overflow:ellipsis}
+  #top:has(#changes:not(:empty)) .stat span{display:none}
+  #top:has(#changes:not(:empty)) .stat{justify-content:center;padding-top:0}}
+#dialogShown{white-space:pre-wrap}   /* (P2c)the cable tap's live title keeps the gap of an empty name, as Setup shows it */
+.stat.gate{cursor:pointer;min-width:150px}
+.stat.gate:hover{background:var(--button)}
+.stat.gate b.ok{color:var(--green)} .stat.gate b.bad{color:var(--sand)} .stat.gate b.stop{color:var(--red)}
+#topRight{margin-left:auto;display:flex;align-items:center;gap:6px;padding:0 12px}
+.btn{height:30px;padding:0 14px;background:var(--button);border:0;color:var(--ink);font-size:12px;letter-spacing:.05em;cursor:pointer}
+.btn:hover{background:var(--red);color:var(--white)}
+.btn.main{background:var(--sand);color:var(--header);font-weight:600;padding:0 22px}
+.btn.main:hover{background:#e6bb8a}
+.btn[disabled],.btn.main[disabled]{background:var(--contrast);color:var(--lines);cursor:default}
+#ownBadge{font-size:10px;letter-spacing:.08em;color:var(--orange);border:1px solid var(--orange);padding:2px 7px;margin-right:10px;white-space:nowrap}
+#ownBadge:empty{display:none}
+#changes{font-size:11px;color:var(--ink);margin-right:6px;white-space:nowrap}
+
+/* Left rail: the campaign screen's tool column. */
+#rail{position:absolute;left:0;top:56px;bottom:0;width:54px;background:var(--back);border-right:1px solid var(--header);display:flex;flex-direction:column;align-items:center;padding-top:6px}
+#rail small{font-size:8.5px;letter-spacing:.06em;margin:7px 0 2px}
+#rail hr{width:30px;border:0;border-top:1px solid var(--lines);margin:6px 0 0}
+#rail button{width:54px;height:37px;background:none;border:0;cursor:pointer;position:relative;color:var(--ink);padding:0}
+#rail button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+#rail button:hover{color:var(--white)}
+#rail button.on{color:var(--orange)}
+#rail button.on::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:2px;background:var(--orange)}
+#rail .gap{flex:1}
+#rail button.off,.bbtn.off,.stat.off{opacity:.35;cursor:default}
+#rail button.off:hover,.bbtn.off:hover{color:var(--ink)}
+#tip,#ghost{position:absolute;z-index:9;background:rgba(16,20,24,.88);border:1px solid #505860;border-radius:2px;padding:4px 8px;color:#e8e8e8;font-size:12px;pointer-events:none;display:none;white-space:nowrap}
+#tip small{display:block;color:#c8ced4;font-size:11px}
+#ghost{border-color:var(--orange)}
+
+/* Bottom bar. */
+#bottom{position:absolute;left:54px;right:0;bottom:0;height:50px;background:var(--back);border-top:1px solid var(--header);display:flex;align-items:center}
+#where{padding:0 16px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#where b{color:var(--white);font-weight:400}
+#where.said b{color:var(--sand)}
+#where.said.stop b{color:#e07a6e}
+.bbtn{width:74px;height:50px;background:none;border:0;border-left:1px solid var(--header);color:var(--ink);font-size:9.5px;letter-spacing:.05em;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bbtn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+.bbtn:hover{color:var(--white)} .bbtn.on{color:var(--orange);box-shadow:inset 0 -2px 0 var(--orange)}
+
+/* Windows: the game's (the Weather window's shape). */
+.win{position:absolute;background:var(--back);border:1px solid var(--header);display:none;flex-direction:column;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.win.open{display:flex}
+.win header{height:26px;background:var(--header);display:flex;align-items:center;padding:0 8px;color:var(--white);font-size:13px;flex:none}
+.win header span{flex:1}
+.win header button{background:none;border:0;color:var(--ink);cursor:pointer;font-size:13px;padding:0 4px}
+.win header button:hover{color:var(--white)}
+.win .body{padding:8px 10px 10px;overflow:auto;flex:1}
+.win .body::-webkit-scrollbar{width:8px} .win .body::-webkit-scrollbar-thumb{background:var(--lines)}
+#panel{right:10px;top:66px;bottom:60px;width:340px}
+#layers{right:10px;bottom:60px;width:330px}
+#panel.open ~ #layers{right:360px}   /* beside an open tool window, never over it */
+#campaigns{left:0;top:56px;width:330px;max-height:calc(100% - 120px)}
+/* A new campaign's window, where the Campaigns window opens; while its theatre is drawn on the globe it steps aside to a short strip. */
+#newWin{left:0;top:56px;width:380px;max-height:calc(100% - 120px);z-index:17}
+#newWin.aside{width:300px}
+#newWin .refused{min-height:16px;font-size:11.5px;color:#e07a6e;margin:8px 0 0}
+.chip.add.on{color:var(--orange);border-color:var(--orange)}
+#noteWin{width:280px;z-index:8}
+#noteWin .from{font-size:11px;color:var(--ink);margin:0 0 4px}
+#noteWin .text{color:var(--white);white-space:pre-wrap;word-break:break-word;margin:0 0 8px;user-select:text}
+#veil{position:absolute;inset:0;background:rgba(0,0,0,.35);z-index:19;display:none}
+#veil.open{display:block}
+#dialog{left:50%;top:22%;transform:translateX(-50%);width:400px;max-width:calc(100% - 32px);max-height:66%;z-index:20}
+.list{max-height:220px;overflow:auto;background:var(--contrast);border:1px solid var(--lines);padding:4px 7px;margin:0 0 8px;font-size:11.5px;color:var(--white);user-select:text}
+#dialog .refused{min-height:16px;font-size:11.5px;color:#e07a6e;margin:2px 0 0 112px}
+.answers{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+.slot{font-size:11px;color:var(--ink);margin:3px 0 0}
+h4{font-size:11px;font-weight:400;letter-spacing:.06em;margin:10px 0 5px;color:var(--ink);text-transform:uppercase}
+h4:first-child{margin-top:2px}
+.note{font-size:11.5px;color:var(--ink);margin:4px 0 8px}
+.row{display:flex;align-items:center;gap:8px;padding:4px 6px;cursor:pointer;color:var(--white);border-left:2px solid transparent}
+.row:hover{background:var(--button)}
+.row.sel{background:var(--button);border-left-color:var(--orange)}
+.row.off{color:var(--lines);cursor:default}
+.row small{color:var(--ink);margin-left:auto;font-size:11px;white-space:nowrap}
+.row .dot{width:9px;height:9px;flex:none}
+.row span.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.blue{background:var(--ours)} .redc{background:var(--theirs)} .grey{background:var(--ink)}
+.dot.track{background:var(--sand);border-radius:50%} .dot.city{background:#e8e4da;border-radius:50%}
+.field{display:grid;grid-template-columns:104px 1fr;gap:4px 8px;align-items:center;margin:3px 0}
+.field label{font-size:12px}
+.field span.value{color:var(--white);font-size:12.5px}
+input[type=text],input[type=number],input[type=datetime-local],select,textarea{background:var(--contrast);border:1px solid var(--lines);color:var(--white);padding:4px 6px;width:100%;outline:0;user-select:text}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+input[disabled],select[disabled],textarea[disabled]{color:var(--ink);cursor:default}
+textarea{resize:vertical;min-height:64px;line-height:1.4}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.tile{background:var(--button);border:1px solid transparent;padding:7px 8px;cursor:pointer;color:var(--white);font-size:12.5px}
+.tile.on{border-color:var(--orange);color:var(--orange)}
+.tile:hover{background:#44484c}
+.tile.off,.tile.off:hover{background:var(--contrast);color:var(--lines);cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{background:var(--contrast);border:1px solid var(--lines);padding:1px 7px;font-size:11.5px;color:var(--white)}
+.chip.add{color:var(--ink);cursor:pointer;border-style:dashed}
+.chip.add.off{color:var(--lines);cursor:default}
+.chip i.x{font-style:normal;color:var(--ink);cursor:pointer;margin-left:3px} .chip i.x:hover{color:var(--red)}
+.card{background:var(--contrast);border:1px solid var(--lines);padding:7px 9px;margin:0 0 6px;color:var(--white)}
+.card b{font-weight:500} .card small{color:var(--ink);display:block;margin-top:2px}
+.card.blueb{border-left:3px solid var(--ours)} .card.redb{border-left:3px solid var(--theirs)}
+.card.sel{border-color:var(--orange)}
+.tabs{display:flex;gap:2px;margin:0 0 8px}
+.tabs button{flex:1;height:26px;background:var(--contrast);border:0;border-bottom:2px solid transparent;color:var(--ink);cursor:pointer;font-size:12px}
+.tabs button.on{color:var(--orange);border-bottom-color:var(--orange)}
+/* ((P2c part 3) Territories: a tab per side, named as the campaign names it, on one line; a name too long shows whole as its tooltip.) */
+/* ((P2c part 3) A field whose choice reads long (a start area's side): its label above, the choice the whole width.) */
+.field.whole{grid-template-columns:minmax(0,1fr)}
+.tabs.whole button{flex:1 1 0;min-width:0;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.check{display:flex;align-items:center;gap:8px;padding:3px 0;cursor:pointer;color:var(--white)}
+.check i{width:15px;height:15px;background:var(--contrast);border:1px solid var(--lines);flex:none;position:relative}
+.check.on i{background:var(--red);border-color:var(--red)}
+.check.on i::after{content:"";position:absolute;left:4px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.check.off{color:var(--ink);cursor:default}
+.check.off.on i{background:var(--lines);border-color:var(--lines)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.problem{display:flex;gap:8px;padding:6px 6px;border-bottom:1px solid var(--lines);color:var(--white);cursor:pointer}
+.problem:hover{background:var(--button)}
+.problem i{width:8px;height:8px;margin-top:5px;flex:none;background:var(--sand)} .problem.stop i{background:var(--red)}
+.problem small{display:block;color:var(--ink)}
+.search{margin:0 0 6px}
+input[type=range]{width:100%;accent-color:var(--orange)}
+#loading{position:absolute;left:54px;top:56px;right:0;bottom:50px;display:flex;align-items:center;justify-content:center;color:var(--ink);font-size:14px;pointer-events:none;text-align:center;padding:0 40px}
+
+/* A force's ships and aircraft, and the picker from the game's list. */
+.unit{border-bottom:1px solid var(--lines);padding:4px 0}
+.unit .head{display:flex;align-items:center;gap:6px}
+.unit .head input{width:52px;flex:none}
+.unit .head span{flex:1;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.unit .head button{background:none;border:0;color:var(--ink);cursor:pointer;font-size:14px;padding:0 4px}
+.unit .head button:hover{color:var(--white)}
+.unit .warn{font-size:11px;color:var(--sand);margin:2px 0 0 58px}
+.unit input.names{margin-top:3px}
+.picker .two{margin:4px 0}
+.picker .row small{margin-left:auto}
+
+/* The Texts window (the design page tools/GlobeEditor/texts.html): wide, over the dimmed page; the top strip stays lit for UNDO, REDO
+   and SAVE. */
+#textsDim{position:absolute;left:0;right:0;top:56px;bottom:0;background:rgba(8,10,14,.62);z-index:14;display:none}
+#textsDim.open{display:block}
+#campaigns{z-index:16}
+#texts{left:50%;transform:translateX(-50%);top:max(66px,calc(28px + (100% - 840px) / 2));width:min(1400px,calc(100% - 80px));height:min(840px,calc(100% - 86px));z-index:15;box-shadow:0 12px 48px rgba(0,0,0,.6)}
+#texts header{height:30px;padding:0 10px}
+#texts header small{color:var(--ink);margin-right:14px;font-size:12px}
+#txTabs{display:flex;gap:2px;padding:8px 10px 0;flex:none;border-bottom:1px solid var(--header)}
+#txTabs button{height:30px;padding:0 16px;background:var(--contrast);border:0;border-bottom:2px solid transparent;color:var(--ink);cursor:pointer;font-size:12px;letter-spacing:.05em}
+#txTabs button.on{color:var(--orange);border-bottom-color:var(--orange);background:var(--button)}
+#txTabs button small{margin-left:6px;color:var(--ink)}
+#txTabs .key{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:11.5px;padding-right:4px}
+#txTabs .key i,#texts .row i{width:7px;height:7px;border-radius:50%;background:var(--sand);display:inline-block;flex:none}
+#txTabs .key i.std,#texts .row i.std{background:none;border:1px solid var(--ink)}
+#texts .row i.blue{background:var(--ours);border-radius:0} #texts .row i.redc{background:var(--theirs);border-radius:0}
+#txCols{flex:1;display:grid;grid-template-columns:290px minmax(0,1fr) 400px;min-height:0}
+@media (max-width:1250px){#txCols{grid-template-columns:240px minmax(0,1fr) 320px}}
+#txLeft{border-right:1px solid var(--header);display:flex;flex-direction:column;min-height:0}
+#txSearch{margin:8px 12px 6px;width:calc(100% - 24px);flex:none}
+#txList{overflow:auto;padding:0 0 8px;flex:1}
+#txList::-webkit-scrollbar,#txFields::-webkit-scrollbar,#txPaperWrap::-webkit-scrollbar,#txMenu::-webkit-scrollbar{width:9px}
+#txList::-webkit-scrollbar-thumb,#txFields::-webkit-scrollbar-thumb,#txPaperWrap::-webkit-scrollbar-thumb,#txMenu::-webkit-scrollbar-thumb{background:var(--lines)}
+#txList .note{margin:8px 12px}
+#txAdd{flex:none;border-top:1px solid var(--header);padding:8px 10px;position:relative}
+#txAdd .btn{width:100%}
+#txMenu{position:absolute;left:10px;right:10px;bottom:46px;background:var(--back);border:1px solid var(--button);box-shadow:0 6px 24px rgba(0,0,0,.5);display:none;max-height:320px;overflow:auto}
+#txMenu.open{display:block}
+#txMenu h4{margin:8px 10px 4px}
+#txMenu .row{padding:5px 10px}
+#txMenu .note{margin:6px 10px}
+#texts h4{margin:12px 12px 4px}
+#texts h4:first-child{margin-top:2px}
+#texts .row{padding:5px 12px;gap:8px}
+#texts .row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#texts .row.bad span{color:#e07a6e}
+#txMid{display:flex;flex-direction:column;min-width:0;padding:12px 16px;min-height:0}
+#txWhat{display:flex;align-items:baseline;gap:12px;margin-bottom:2px;min-width:0}
+#txWhat b{font-size:19px;font-weight:400;color:var(--white);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#txWhat small{font-size:12px;white-space:nowrap}
+#txWhat small.own{color:var(--sand)}
+#txWhere{font-size:12px;margin-bottom:10px}
+#txFields{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+#txFields .f{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:start}
+#txFields .f label{padding-top:6px;font-size:12px}
+#txFields .f.grow{flex:1;min-height:120px;grid-template-columns:1fr;grid-template-rows:auto 1fr}
+#txFields .f.grow.only{grid-template-rows:1fr}
+#txFields .f.grow.only label{display:none}
+#txFields .f.grow textarea{font-size:15px;line-height:1.62;padding:14px 18px;height:100%}
+#txFields input,#txFields textarea,#txFields select{padding:5px 7px}
+#txFields .f textarea{width:100%;resize:none;line-height:1.5;min-height:0}
+#txFields .f input[type=number]{width:110px}
+#txFields .sub{font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:8px 0 0}
+#txFields .pair{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center}
+#txFields .pair.rank{grid-template-columns:150px 1fr 110px}
+#txFields .pair label{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#txFields em.need{font-style:normal;color:#e07a6e;font-size:11px;margin-left:4px}
+#txProblem{flex:none;font-size:12px;color:#e07a6e}
+#txProblem div{margin-top:6px}
+#txBar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;min-height:30px;flex:none}
+#txBar .count{margin-right:auto}
+#txMid.none #txBar,#txMid.none #txFields{visibility:hidden}
+#texts .chip{background:var(--contrast);border:1px dashed var(--lines);padding:2px 8px;font-size:11.5px;color:var(--white);cursor:pointer;margin-left:4px}
+#texts .chip:hover{border-color:var(--sand)}
+#txRight{border-left:1px solid var(--header);display:flex;flex-direction:column;min-height:0}
+#txRight > h4{margin:10px 12px 8px}
+#txPaperWrap{flex:1;overflow:auto;padding:14px 16px;background:#1b1c1f}
+#txPaper{background:#d8d0be;color:#111;font:13px/1.5 "Courier New",monospace;padding:20px 22px 26px;box-shadow:0 2px 10px rgba(0,0,0,.5);min-height:100%;user-select:text}
+#txPaper .head{font:700 19px "Arial Narrow","Arial",sans-serif;letter-spacing:.04em;border-bottom:2px solid #111;padding-bottom:4px;margin-bottom:10px}
+#txPaper .from{color:#4a463e;font-size:12px;margin-bottom:12px}
+#txPaper h5{font:700 13px "Arial Narrow","Arial",sans-serif;letter-spacing:.08em;margin:14px 0 4px;color:#111}
+#txPaper p{margin:0 0 10px}
+#txPaper p.here{background:rgba(158,42,34,.10);box-shadow:-6px 0 0 rgba(158,42,34,.10),6px 0 0 rgba(158,42,34,.10)}
+#txPaper .none{color:#4a463e;font-style:italic}
+#txPaper .name{color:#9e2a22}
+#txPaper.cite{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.6;padding:28px 30px}
+#txPaper.cite .issuer{font-size:16px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+#txPaper.cite .medal{font-size:21px;font-weight:700;margin:10px 0}
+#txPaper.cite .ribbon{display:flex;justify-content:center;height:18px;margin:14px auto;width:132px;border:1px solid #111}
+#txPaper.cite .sign{margin-top:26px;font-style:italic}
+#txPaper.dark{background:none;box-shadow:none;padding:0;color:var(--white);font:13px/1.45 Roboto,"Segoe UI",Arial,sans-serif}
+#txPaper.dark .name{color:var(--sand)}
+#txPaper h4.inline{margin:0 0 6px}
+#txPaper .msg{background:var(--back);border:1px solid var(--header);margin-bottom:10px}
+#txPaper .msg .t{background:var(--header);padding:6px 10px;font-size:13px;display:flex;gap:8px;align-items:center}
+#txPaper .msg .t em{font-style:normal;background:var(--green);color:var(--header);padding:0 6px;font-weight:700;font-size:11px}
+#txPaper .msg .b{padding:12px 14px;font-size:14px;line-height:1.5}
+#txPaper .msg .b p{margin:0 0 8px}
+#txPaper .tipbox{background:rgba(16,20,24,.94);border:1px solid #505860;border-radius:2px;padding:8px 10px;color:#e8e8e8;font-size:12px;margin-bottom:10px}
+#txPaper .tipbox b{display:block;font-size:13px;margin-bottom:3px}
+#txPaper .tipbox small{color:#c8ced4;font-size:12px;line-height:1.45;display:block}
+/* Setup's description: a line, written in the Texts window. */
+.descLine{display:flex;gap:6px;align-items:center;min-width:0}
+.descLine span.value{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.descLine .btn{flex:none;padding:0 10px;height:26px}
+
+/* ((Campaign editor 1.1, P2b) The Tables window (the design page tools/GlobeEditor/tables.html): wide, over the dimmed page as Texts is;
+   the list of tables on the left in parts with sticky headings, the table on the right. Grey rows are the mod's, a dot marks the campaign's. */
+#tablesDim{position:absolute;left:0;right:0;top:56px;bottom:0;background:rgba(8,10,14,.62);z-index:14;display:none}
+#tablesDim.open{display:block}
+#tables{left:50%;transform:translateX(-50%);top:max(66px,calc(28px + (100% - 898px) / 2));width:min(1400px,calc(100% - 80px));height:min(840px,calc(100% - 124px));z-index:15;box-shadow:0 12px 48px rgba(0,0,0,.6)}
+/* (P2d part 2) The status line, where the window's refusals are said, stays in sight while it is open: the window ends above the
+   bottom bar and the line stands over the dim. */
+body:has(#tables.open) #where{position:relative;z-index:16}
+#tables header{height:30px;padding:0 10px}
+#tables header small{color:var(--ink);margin-right:14px;font-size:12px}
+#tbCols{flex:1;display:grid;grid-template-columns:290px minmax(0,1fr);min-height:0}
+@media (max-width:1250px){#tbCols{grid-template-columns:240px minmax(0,1fr)}}
+#tbList{border-right:1px solid var(--header);overflow:auto;padding:0 0 12px}
+#tbList::-webkit-scrollbar,#tbGrid::-webkit-scrollbar{width:9px;height:9px}
+#tbList::-webkit-scrollbar-thumb,#tbGrid::-webkit-scrollbar-thumb{background:var(--lines)}
+#tbList .part{position:sticky;top:0;background:var(--header);padding:8px 12px 7px;z-index:1;border-top:1px solid var(--back)}
+#tbList .part b{display:block;font-weight:400;font-size:12px;letter-spacing:.07em;color:var(--white)}
+#tbList .part small{display:block;font-size:11px;line-height:1.3;margin-top:2px}
+#tbList .part.link{position:static;cursor:pointer;margin-top:10px}
+#tbList .part.link:hover b{color:var(--orange)}
+#tbList h4{font-size:11px;font-weight:400;letter-spacing:.06em;margin:10px 12px 4px;color:var(--ink);text-transform:uppercase}
+#tbList .row{display:flex;align-items:center;gap:8px;padding:5px 12px;cursor:pointer;color:var(--white);border-left:2px solid transparent}
+#tbList .row:hover{background:var(--button)} #tbList .row.sel{background:var(--button);border-left-color:var(--orange)}
+#tbList .row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tbList .row small{margin-left:auto;color:var(--ink);font-size:11px;white-space:nowrap}
+#tbList .row small.own{color:var(--orange)}
+#tbMid{display:flex;flex-direction:column;min-width:0;min-height:0;padding:12px 16px}
+#tbWhat{display:flex;align-items:baseline;gap:12px;margin-bottom:2px}
+#tbWhat b{font-size:19px;font-weight:400;color:var(--white)}
+#tbWhat i{font-style:normal;font-size:11px;letter-spacing:.06em;padding:1px 7px;border:1px solid var(--lines)}
+#tbWhere{font-size:12px;margin-bottom:10px;max-width:1020px;line-height:1.45}
+#tbBlock{display:flex;flex-wrap:wrap;gap:8px 16px;margin-bottom:10px;flex:none}
+#tbBlock .bf{display:flex;flex-direction:column;gap:3px;font-size:11px;min-width:130px}
+#tbBlock .bf input,#tbBlock .bf select{width:150px}
+#tbBlock small{font-size:11px} #tbBlock small.bad{color:#e07a6e}
+#tbTools{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex:none}
+#tbTools input{width:260px}
+#tbTabs{display:flex;gap:2px;margin-right:auto}
+#tbTabs button,#tbOnly{height:28px;padding:0 14px;background:var(--contrast);border:0;border-bottom:2px solid transparent;color:var(--ink);cursor:pointer;font-size:12px}
+#tbTabs button.on,#tbOnly.on{color:var(--orange);border-bottom-color:var(--orange);background:var(--button)}
+#tbOnly{letter-spacing:.05em}
+#tbGrid{flex:1;overflow:auto;border:1px solid var(--header);background:var(--contrast);min-height:0}
+#tbGrid table{border-collapse:collapse;width:100%}
+#tbGrid th{position:sticky;top:0;background:var(--header);color:var(--ink);font-weight:400;font-size:11px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:7px 8px;cursor:pointer;white-space:nowrap;z-index:1}
+#tbGrid th.sorted{color:var(--orange)}
+#tbGrid td{padding:2px 4px;border-bottom:1px solid var(--back);vertical-align:middle;color:var(--white)}
+#tbGrid td input,#tbGrid td select{border-color:transparent;background:none;padding:5px 6px}
+#tbGrid td input:hover,#tbGrid td select:hover{border-color:var(--lines)}
+#tbGrid td input:focus,#tbGrid td select:focus{border-color:var(--red)}
+#tbGrid td select option{background:var(--contrast)}
+#tbGrid td.num{width:130px} #tbGrid td.num input{text-align:right}
+/* ((P2b fix) An overflowing table does not honour "width": a number keeps room for its value and its placeholder ("the game's").) */
+#tbGrid td.num{min-width:110px}
+#tbGrid td small{display:block;color:var(--ink);font-size:11px;padding:0 6px 3px}
+#tbGrid td.num.narrow{width:70px;min-width:70px} #tbGrid td.txt.narrow{min-width:120px}   /* ((P2c) the war plan's and the map labels' short cells */
+#tbGrid td.num small{text-align:right}
+#tbGrid td small.bad{color:#e07a6e}
+#tbGrid td.unit{min-width:230px}
+/* ((P2b fix) A choice and a text keep room to be read: a wide table scrolls sideways, its × kept in sight.) */
+#tbGrid td.pick{min-width:120px} #tbGrid td.txt{min-width:160px} #tbGrid td.long{min-width:380px}
+/* ((P2b fix) A choice as wide as its longest name (a long rank), never cut; and the heading of the × column kept in sight with its
+   cells when the table scrolls sideways.) */
+#tbGrid td.pick select{width:auto;min-width:100%}
+#tbGrid th:last-child{right:0;z-index:2}
+#tbGrid td.long textarea{border-color:transparent;background:none;padding:5px 6px;min-height:0;resize:vertical}
+#tbGrid td.long textarea:hover{border-color:var(--lines)} #tbGrid td.long textarea:focus{border-color:var(--red)}
+#tbGrid td.off{color:var(--ink);text-align:center}
+#tbGrid td.x{position:sticky;right:0;background:var(--contrast)}
+/* ((P2b fix) A class in the first column stays in sight when a wide table scrolls sideways, so every row still says what it is;
+   the pinned × and class cells cast a thin shadow so what passes under them reads as covered, not as cut text.) */
+#tbGrid td.unit:first-child,#tbGrid th.unit:first-child{position:sticky;left:0;box-shadow:1px 0 0 var(--lines)}
+#tbGrid td.unit:first-child{background:var(--contrast);z-index:1}
+#tbGrid th.unit:first-child{z-index:3}
+#tbGrid tr:hover td.unit:first-child{background:#2a2c30} #tbGrid tr.draft td.unit:first-child{background:#303236}
+#tbGrid td.x,#tbGrid th:last-child{box-shadow:-1px 0 0 var(--lines)}
+#tbGrid td.x{width:34px;text-align:center}#tbGrid td.x button{background:none;border:0;color:var(--ink);cursor:pointer;font-size:14px} #tbGrid td.x button:hover{color:var(--red)}
+#tbGrid td.dot,#tbGrid th.dot{width:18px;padding:0 0 0 8px;color:var(--orange);font-size:10px}
+#tbGrid tr:hover td{background:#2a2c30}
+#tbGrid tr.mod td,#tbGrid tr.mod td input,#tbGrid tr.mod td select{color:var(--ink)}
+#tbGrid tr.draft td{background:#303236}
+#tbGrid td.lab{padding:6px 10px}
+#tbGrid .chips{display:flex;flex-wrap:wrap;gap:4px;padding:3px 4px;align-items:center}
+#tbGrid .chip{background:var(--back);border:1px solid var(--lines);padding:1px 4px 1px 7px;font-size:11.5px;color:var(--white);white-space:nowrap}
+#tbGrid .chip.badchip{border-color:#e07a6e}
+#tbGrid .chip i{font-style:normal;color:var(--ink);cursor:pointer;margin-left:5px} #tbGrid .chip i:hover{color:var(--red)}
+#tbGrid .chipadd{width:auto;min-width:46px;max-width:150px;border:1px dashed var(--lines);font-size:11.5px;padding:1px 4px}
+/* (P2d part 2) Defenders: the small "+" chip on the chips' line, as the design page draws it; wide enough to type in once clicked. */
+#tbGrid .chipadd.plus{width:26px;min-width:26px;text-align:center;padding:1px 2px}
+#tbGrid .chipadd.plus:focus{width:150px;text-align:left}
+/* (P2b) A carrier's squadrons: a chip each with its aircraft typed in it (tools/GlobeEditor/wings.html, option 1). */
+#tbGrid td.wing{min-width:400px}
+#tbGrid .sq{display:flex;align-items:center;background:var(--back);border:1px solid var(--lines);height:26px}
+#tbGrid .sq span{padding:0 4px 0 8px;color:var(--ink);font-size:11.5px;white-space:nowrap}
+#tbGrid .sq input{width:46px;text-align:right;padding:2px 4px;height:24px}
+#tbGrid .sq i{font-style:normal;color:var(--ink);padding:0 7px;cursor:pointer} #tbGrid .sq i:hover{color:var(--red)}
+#tbGrid button.sq.add{border-style:dashed;color:var(--ink);padding:0 9px;font:inherit;font-size:11.5px;cursor:pointer} #tbGrid button.sq.add:hover{color:var(--white);border-color:var(--sand)}
+#tbGrid .sqoff{color:var(--ink);font-style:italic;padding:4px 2px}
+#tbGrid .wingtext{padding:5px 6px;color:var(--white);word-break:break-all}
+#tbGrid .none{padding:16px;font-size:12px}
+#tbBar{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;min-height:30px;flex:none}
+#tbBar .count{margin-right:auto}
+#tbBar .key{display:flex;align-items:center;gap:6px;margin-right:14px}
+#tbBar .key i{font-style:normal;color:var(--orange);font-size:10px}
+/* ((Campaign editor 1.1, P2c) Setup's and the Bases window's new fields: a number with its unit after it, a row of buttons, the store chips
+   with their counts, a value's grey tail. */
+.withUnit{display:flex;align-items:center;gap:6px;min-width:0}
+.withUnit input{width:74px;flex:none;text-align:right}
+.withUnit small{color:var(--ink);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btnRow{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.btnRow .btn{padding:0 10px}
+.note.sub{margin-top:0}
+.value .dim,.value.dim,small.dim{color:var(--ink);font-size:11px}
+.chip.badchip{border-color:#e07a6e}
+#panelBody .field .chips .chip{white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#panelBody .field:has(> .chips){align-items:start}
+#panelBody .field:has(> .chips) > label{padding-top:3px}
+small.link{cursor:pointer} small.link:hover{color:var(--sand)}
+.chips .st{display:inline-flex;align-items:center;background:var(--contrast);border:1px solid var(--lines);height:24px;font-size:11.5px}
+.chips .st span{padding:0 5px 0 7px;color:var(--ink);white-space:nowrap}
+.chips .st input{width:54px;height:22px;padding:1px 4px;text-align:right;border-width:0 0 0 1px}
+.chips .st i.x{font-style:normal;color:var(--ink);padding:0 6px;cursor:pointer} .chips .st i.x:hover{color:var(--red)}
+/* (The start line's points and its three buttons on one row. */
+#panelBody .frontCard .btnRow.oneRow{flex-wrap:nowrap;gap:4px} #panelBody .frontCard .btnRow.oneRow .btn{padding:0 7px;white-space:nowrap} #panelBody .frontCard .btnRow.oneRow .value{white-space:nowrap}
+/* ((P2d part 3) The Fronts card's labels are short words: a narrower label column, so a side's whole name fits its pick. */
+#panelBody .frontCard > .field{grid-template-columns:64px minmax(0,1fr)}
+/* ((P2d part 3) A front's city: its name typed in the chip, its weight beside it, its tier where the file has one. */
+.chips .st.city input.nm{width:auto;min-width:40px;text-align:left;border-width:0;color:var(--white)}
+.chips .st.city input[type=number]{width:44px}
+.chips .st.city select{width:auto;height:22px;padding:0 2px;font-size:11px;border-width:0 0 0 1px}
+.chips select.chipadd{width:auto;height:24px;padding:0 4px;font-size:11.5px;color:var(--ink);border-style:dashed}
+/* (P2c)The extra stores two to a row under their label, each chip as wide as the other, as the design page lays them out. */
+.chips.stores{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 2px}
+.chips.stores .st{min-width:0}
+.chips.stores .st span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:0 3px 0 6px}
+.chips.stores .st input{width:40px;padding:1px 3px}
+.chips.stores .st i.x{padding:0 4px}
+.chips.stores select.chipadd{width:100%;height:24px}
+.note.warn{color:var(--sand)}
+/* ((P2c part 2) Career starts: the Tables window stands aside on the left, the page not dimmed, so the starts and the open order are seen
+   and dragged on the globe to its right (the design page's part D: the table beside the globe). */
+#tables.docked{left:64px;transform:none;top:66px;width:min(1160px,calc(100% - 360px));height:calc(100% - 126px)}
+/* ((P2c part 2) At 1280 px the start's name gets the design page's 190 px: the list of tables, the nations' chips (chip and + side by side),
+   the picks and the place (on two lines) give way. */
+/* (Below 1500 px the list of tables folds away, so no name of it is cut: TABLES ▾ lays it over the table at its full width, and a
+   choice in it, a press on the table or the button again folds it. From 1500 px it stands beside the table as everywhere else. ((P2c part 3)
+   One of the editor's own buttons (.btn), no glyph; lit as a pressed one while the list is open.) */
+#tbFold{display:none;height:26px;padding:0 10px;align-self:center;flex:none}
+#tables.listed #tbFold{background:var(--red);color:var(--white)}
+#tables.docked #tbFold{display:inline-block}
+#tables.docked #tbCols{grid-template-columns:minmax(0,1fr);position:relative}
+#tables.docked #tbList{display:none}
+/* ((P2c part 3) Dropped below its button, which stays in sight to close it again.) */
+#tables.docked.listed #tbList{display:block;position:absolute;left:12px;top:42px;bottom:0;width:250px;z-index:6;background:var(--back);box-shadow:8px 0 24px rgba(0,0,0,.5);border-top:1px solid var(--lines)}
+@media (min-width:1500px){#tables.docked #tbCols{grid-template-columns:200px minmax(0,1fr)} #tables.docked #tbList,#tables.docked.listed #tbList{display:block;position:static;width:auto;box-shadow:none} #tables.docked #tbFold{display:none}}
+#tables.docked #tbWhere{max-width:none}
+#tables.docked #tbMid{padding:10px 12px}
+#tbGrid td.wrapname textarea{border-color:transparent;background:none;padding:4px 6px;min-height:0;height:auto;resize:none;line-height:1.3;overflow:hidden}
+#tbGrid td.wrapname textarea:hover{border-color:var(--lines)} #tbGrid td.wrapname textarea:focus{border-color:var(--red)}
+#tables.docked #tbGrid td.txt{min-width:190px;width:190px} #tables.docked #tbGrid td.pick{min-width:88px} #tables.docked #tbGrid td.lab{padding:6px 6px;min-width:80px;max-width:96px;white-space:normal}
+#tables.docked #tbGrid td.pick select{padding-right:2px;max-width:108px;min-width:0}
+#tables.docked #tbGrid .chips{padding:3px 2px;max-width:112px} #tables.docked #tbGrid .chipadd{min-width:38px;max-width:42px}
+#tables.docked #tbGrid td.ord{min-width:110px;max-width:124px;white-space:normal} #tables.docked #tbGrid .ordbtn{white-space:normal;line-height:1.3}
+#tbGrid tr.open td{background:#2f3136}
+#tbGrid td.ord{min-width:140px;white-space:nowrap}
+#tbGrid .ordbtn{background:none;border:1px solid transparent;color:var(--white);font:inherit;font-size:12.5px;padding:5px 6px;cursor:pointer;text-align:left;width:100%}
+#tbGrid .ordbtn:hover{border-color:var(--lines)} #tbGrid .ordbtn.on{color:var(--orange)} #tbGrid .ordbtn.none{color:var(--ink)}
+#tbGrid tr.orderrow td{padding:0 4px 6px;background:#2f3136}
+#tbGrid tr.orderrow:hover td{background:#2f3136}
+#tbGrid .order{display:grid;grid-template-columns:repeat(6,auto);justify-content:start;gap:6px 10px;align-items:center;padding:8px 10px 10px;border-left:2px solid var(--orange)}
+#tbGrid .order label{font-size:11px;color:var(--ink)}
+#tbGrid .order select,#tbGrid .order input{background:var(--contrast);border:1px solid var(--lines);height:26px;padding:2px 6px}
+#tbGrid .order select{min-width:130px;max-width:200px} #tbGrid .order input{width:70px;text-align:right}
+#tbGrid .order .v{display:flex;align-items:center;gap:5px;white-space:nowrap;color:var(--white);font-size:12px}
+#tbGrid .order .v small,#tbGrid .order small{display:inline;padding:0;color:var(--ink);font-size:11px}
+#tbGrid .order .full{grid-column:1/-1;font-size:11.5px;color:var(--ink);line-height:1.45;white-space:normal;width:0;min-width:100%}
+#tbGrid .order .full.warn{color:var(--sand)}
+#tbGrid .lnk{background:none;border:0;color:var(--sand);cursor:pointer;font:inherit;font-size:11px;letter-spacing:.05em;padding:0 2px}
+#tbGrid .lnk:hover{color:var(--orange)}
+/* ((P2d part 3) "⌖" in orange after a cell's words; a ⌖ column's header may wrap, so the table never scrolls sideways at 1280 px. */
+#tbGrid .lnk.globe{color:var(--orange)} #tbGrid th.wrap{white-space:normal}
+/* (Countries' Supply from on one line, as the design page; its two picks slim to make room (a long name cut, whole in its list). */
+#tbGrid td.lab.oneline,#tables.docked #tbGrid td.lab.oneline{white-space:nowrap;max-width:none;padding:6px 4px}
+#tbGrid td.pick.slim,#tables.docked #tbGrid td.pick.slim{min-width:0} #tbGrid td.pick.slim select{width:84px;min-width:0;text-overflow:ellipsis} #tbGrid .lnk.globe:hover{color:var(--white)}
+#tbGrid .lnk.on{color:#1c2530;background:var(--orange);padding:2px 6px}   /* ((P2c part 2) PICK ON THE GLOBE armed: the next click gives the place */
+/* ((P2d part 1; the design page landwar.html, part A) The enemy's groups: a row opened under itself, its fields two to a line, its slots below each a
+   role, how many and the classes as chips with their weights typed in them (the squadron chips' look). */
+#tbGrid td.opener{width:24px;padding:0 0 0 6px} #tbGrid td.opener .lnk{font-size:12px;color:var(--ink)} #tbGrid tr.open td.opener .lnk{color:var(--orange)}
+#tbGrid tr.opens{cursor:pointer}
+#tbBar .addnote{color:var(--ink);font-size:11px}
+#tbGrid tr.grprow td{padding:0 4px 8px;background:#2f3136} #tbGrid tr.grprow:hover td{background:#2f3136}
+#tbGrid .grp{display:grid;grid-template-columns:96px minmax(0,1fr) 96px minmax(0,1fr);gap:6px 18px;align-items:center;padding:10px 12px 12px;border-left:2px solid var(--orange);max-width:1180px}
+#tbGrid .grp > label{font-size:12px;color:var(--ink)}
+#tbGrid .grp .v{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;min-width:0;color:var(--white)}
+#tbGrid .grp .v small{display:inline;padding:0;color:var(--ink);font-size:11px}
+#tbGrid .grp small.bad{display:block;flex-basis:100%;padding:0 2px;color:#e07a6e;font-size:11px}
+#tbGrid .grp .pair{grid-column:span 2}
+#tbGrid .grp input,#tbGrid .grp select{background:var(--contrast);border:1px solid var(--lines);height:26px;padding:2px 6px}
+#tbGrid .grp > .v > input[type="text"]{width:100%;max-width:320px}
+#tbGrid .grp > .v > input[type="number"]{width:70px;text-align:right}
+#tbGrid .grp .full{grid-column:1/-1}
+#tbGrid .grp h5{margin:6px 0 4px;font-size:10.5px;font-weight:400;letter-spacing:.08em;color:var(--ink)}
+#tbGrid .grp .slot{display:grid;grid-template-columns:110px 120px minmax(0,1fr) 22px;gap:8px;align-items:start;padding:5px 0;border-top:1px solid var(--back)}
+#tbGrid .grp .slot input[type="text"]{width:100%}
+#tbGrid .grp .slot .cnt{display:flex;align-items:center;gap:4px;color:var(--ink);font-size:12px}
+#tbGrid .grp .slot .cnt input{width:46px;text-align:right;padding:2px 4px}
+#tbGrid .grp .slot .chips{padding:0}
+#tbGrid .grp .slot .sq input{border:0;border-left:1px solid var(--lines);height:24px}
+#tbGrid .grp .slot .lnk{font-size:14px;color:var(--ink);padding-top:4px} #tbGrid .grp .slot .lnk:hover{color:var(--red)}
+#tbGrid .grp .slotadd{margin-top:6px}
+#tbGrid .grp .hint{font-size:11px;color:var(--ink);line-height:1.45;margin-top:8px;white-space:normal}
+#tbGrid .grp .hint b{color:var(--sand);font-weight:400}
+/* ((P2c part 2) Traffic: its list scrolls on its own, so the chosen line's card stays in sight below it. */
+.tlist{max-height:250px;overflow:auto;margin:0 0 8px}
+.tlist::-webkit-scrollbar{width:8px} .tlist::-webkit-scrollbar-thumb{background:var(--lines)}
+/* (P2c)Two fields side by side (Setup's theatre edges): the label takes its own width, the field the rest. */
+.two > .field{grid-template-columns:auto minmax(0,1fr)}
+/* ((P2d part 2; the design page landwar.html, parts B and C) The Defences shop's nation beside its title, with its count; a grey label ("none", "its
+   capital") and a grey blank pick (a country's units' nation as the game takes it); Countries' name with its arrow, and its territorial names
+   opened under its row; the window away while + ADD A CITY waits for its click on the globe. */
+#tbWhat select{width:auto;min-width:110px;height:24px;align-self:center;padding:0 6px}
+#tbWhat small{font-size:11px;color:var(--ink);white-space:nowrap}
+#tbGrid td.lab.dim{color:var(--ink)}
+#tbGrid td.pick.blank select{color:var(--ink)}
+#tbGrid td.opener .lnk b{font-weight:400}
+#tbGrid td.opener.named{width:auto;padding:0 6px;white-space:nowrap} #tbGrid td.opener.named .lnk{color:var(--white);font-size:12.5px;padding:6px 4px}
+#tbGrid td.opener.named .lnk b{color:var(--ink);margin-left:2px} #tbGrid tr.open td.opener.named .lnk b{color:var(--orange)}
+#tbGrid tr.terrrow td{padding:0 4px 8px;background:#2f3136} #tbGrid tr.terrrow:hover td{background:#2f3136}
+#tbGrid .terr{padding:6px 10px 8px 22px;border-left:2px solid var(--orange)}
+#tbGrid .terr > small{display:block;color:var(--ink);font-size:11px;padding:0 0 4px}
+#tbGrid .terr .chips{padding:0} #tbGrid .terr .chipadd{min-width:110px}
+#tbGrid .terr small.bad{color:#e07a6e;padding:3px 0 0}
+#tables.picking{display:none}

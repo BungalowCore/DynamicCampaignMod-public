@@ -1,0 +1,217 @@
+<!-- (Rework Q4.1) The bottom bar, an overlay 52 high over the foot of the map on its plate (CampaignUI.AttachBars: row 0 spanning 2, the game's
+     row stays 30, the map neither moves nor resizes). For the selected base, task force, flight or missiles: the leader's profile, the flag, the name (14 bold) with the (i) (every field
+     whole, FieldsTip) and one line (ships, mission, place); at most five fields, a 1 px rule between them, a cap label over each value (what doesn't fit a narrow screen goes whole to the
+     next line, never shown: the (i) has it; while an area is placed, what the click will do takes their place); then the buttons, one row of the game's kind, each an icon with a small
+     label under it (10 px, the one allowed exception): MISSION, DETAILS, PORT, AIR OPS (the game's button_airops) and the unit's actions (RTB); after a rule, always, WEATHER and
+     FORMATIONS (the game's button_formationmanager). The game has no icon for MISSION, DETAILS, PORT, RTB nor WEATHER: line glyphs in the strip's style. Lit: the mod's orange, on the label
+     and a 2 px rule under the button. Cut: the 10-12 fields on one line, the text toggles beside icon toggles, the four copies of the toggle style. Bound to BottomBarViewModel. Replaces
+     the game's selection strip. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}"
+      Height="52" VerticalAlignment="Bottom" Background="Transparent">
+    <Grid.Resources>
+        <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+    </Grid.Resources>
+    <Grid>
+        <Grid.Resources>
+            <!-- One frame for every button of the bar: its icon, its label under it, the rule under them when lit. -->
+            <ControlTemplate x:Key="BarButtonFrame" TargetType="{x:Type ButtonBase}">
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="0,0,0,2" Padding="6,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <ContentPresenter Height="18" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" FontSize="10" HorizontalAlignment="Center"
+                                   Foreground="{TemplateBinding Foreground}"/>
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+            <Style x:Key="BarButton" TargetType="{x:Type Button}">
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Normal}"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="Height" Value="44"/>
+                <Setter Property="MinWidth" Value="64"/>
+                <Setter Property="Margin" Value="1,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Template" Value="{StaticResource BarButtonFrame}"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource Brush.Button.BackgroundOver}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.Button.ForegroundOver}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="BarToggle" TargetType="{x:Type ToggleButton}">
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Normal}"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderBrush" Value="Transparent"/>
+                <Setter Property="Height" Value="44"/>
+                <Setter Property="MinWidth" Value="64"/>
+                <Setter Property="Margin" Value="1,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Template" Value="{StaticResource BarButtonFrame}"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="{DynamicResource Brush.Button.BackgroundOver}"/>
+                        <Setter Property="Foreground" Value="{DynamicResource Brush.Button.ForegroundOver}"/>
+                    </Trigger>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter Property="Background" Value="{StaticResource Brush.ChosenTint}"/>
+                        <Setter Property="Foreground" Value="{StaticResource Brush.Chosen}"/>
+                        <Setter Property="BorderBrush" Value="{StaticResource Brush.Chosen}"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+            <!-- A line glyph in the strip's style, in its button's ink -->
+            <Style x:Key="BarGlyph" TargetType="{x:Type Path}">
+                <Setter Property="Width" Value="18"/>
+                <Setter Property="Height" Value="18"/>
+                <Setter Property="Stretch" Value="Uniform"/>
+                <Setter Property="StrokeThickness" Value="1.4"/>
+                <Setter Property="StrokeLineJoin" Value="Round"/>
+                <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ButtonBase}}}"/>
+            </Style>
+        </Grid.Resources>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Visibility="{Binding Visibility}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Image Grid.Column="0" Width="110" Height="36" Margin="12,0,0,0" Stretch="Uniform" Source="{Binding Profile}" Visibility="{Binding ProfileVisibility}"/>
+            <Image Grid.Column="1" Height="17" MaxWidth="26" Margin="12,0,0,0" Stretch="Uniform" Source="{Binding Flag}"/>
+            <StackPanel Grid.Column="2" Margin="10,0,6,0" VerticalAlignment="Center">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource CardTitle}" FontWeight="Bold" MaxWidth="220" TextTrimming="CharacterEllipsis" Text="{Binding Name}" ToolTip="{Binding Name}"/>
+                    <ContentControl Style="{StaticResource Info}" ToolTip="{Binding FieldsTip}"/>
+                </StackPanel>
+                <TextBlock Style="{StaticResource Secondary}" MaxWidth="240" HorizontalAlignment="Left" Text="{Binding Line}" ToolTip="{Binding Line}" Visibility="{Binding LineVisibility}"/>
+            </StackPanel>
+
+            <!-- (0.25, audit F41) What the selection is about first; a long value cut short with "…" (MaxWidth); every field whole, one a line, in
+                 the tooltip of the (i) and of any field. A narrow bar's last fields wrap out of sight, whole. -->
+            <ItemsControl Grid.Column="3" Height="52" VerticalAlignment="Top" ClipToBounds="True" ItemsSource="{Binding Fields}" ToolTip="{Binding FieldsTip}" Background="Transparent"
+                          Visibility="{Binding FieldsVisibility}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <!-- Each field: the cap label over the value, a rule before all but the first -->
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Height="52">
+                            <Border Width="1" Height="30" HorizontalAlignment="Left" Background="{StaticResource Brush.KpiRule}" Visibility="{Binding RuleVisibility}"/>
+                            <StackPanel Margin="14,0" VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource Head}" Margin="0" Text="{Binding Caps}"/>
+                                <TextBlock FontSize="12" MaxWidth="{Binding ValueMaxWidth}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" Text="{Binding Value}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="{x:Type TextBlock}">
+                                            <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Tinted}" Value="True">
+                                                    <Setter Property="Foreground" Value="{Binding ValueBrush}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                                <!-- (1.0.3, C4) A supply harbour's unloading: a 4 px sand bar under the Mission field -->
+                                <Grid Height="4" Width="200" HorizontalAlignment="Left" Margin="0,3,0,0" Visibility="{Binding ProgressVisibility}">
+                                    <Border Background="{StaticResource Brush.BarTrack}"/>
+                                    <!-- (The game's sand, as every sand of the mod's: Brush.Foreground.Emphasis, ToolsViewModelTests.TheToolsUseTheSharedBrushes) -->
+                                    <Border Background="{DynamicResource Brush.Foreground.Emphasis}" HorizontalAlignment="Left" Width="{Binding ProgressWidth}"/>
+                                </Grid>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Grid.Column="3" Margin="14,0" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Emphasis}" TextTrimming="CharacterEllipsis"
+                       Text="{Binding Hint}" ToolTip="{Binding Hint}" Visibility="{Binding HintVisibility}"/>
+
+            <!-- (0.25: its own draggable panel, like AIR OPS) MISSION: lit while the MISSION panel is open (it shows the selection);
+                 DETAILS: a task force of ours, its panel (ships, fuel, weapons, formation), or a flight of ours, its panel; PORT: the base screen; AIR OPS: an air base, the airfield
+                 next to a port, a carrier group; then the unit's actions (RTB). -->
+            <StackPanel Grid.Column="4" Orientation="Horizontal">
+                <ToggleButton Focusable="False" Style="{StaticResource BarToggle}" Tag="MISSION" ToolTip="{Binding MissionTip}"
+                              Visibility="{Binding MissionVisibility}" IsChecked="{Binding MissionOpen, Mode=TwoWay}">
+                    <Path Style="{StaticResource BarGlyph}" Data="M 5,2 L 5,20 M 5,3 L 17,3 L 14,7.5 L 17,12 L 5,12"/>
+                </ToggleButton>
+                <ToggleButton Focusable="False" Style="{StaticResource BarToggle}" Tag="DETAILS" ToolTip="Its panel, a task force's or a flight's (or double-click it)"
+                              Visibility="{Binding DetailsVisibility}" IsChecked="{Binding DetailsOpen, Mode=TwoWay}">
+                    <Path Style="{StaticResource BarGlyph}" Data="M 3,5 L 19,5 M 3,11 L 19,11 M 3,17 L 13,17"/>
+                </ToggleButton>
+                <ToggleButton Focusable="False" Style="{StaticResource BarToggle}" Tag="PORT" ToolTip="Base screen (or double-click the base)"
+                              Visibility="{Binding PortVisibility}" IsChecked="{Binding PanelOpen, Mode=TwoWay}">
+                    <Path Style="{StaticResource BarGlyph}" Data="M 13,4 A 2,2 0 1 1 9,4 A 2,2 0 1 1 13,4 M 11,6 L 11,20 M 7,9 L 15,9 M 3,12 C 3,17 7,20 11,20 C 15,20 19,17 19,12"/>
+                </ToggleButton>
+                <ToggleButton Focusable="False" Style="{StaticResource BarToggle}" Tag="AIR OPS" ToolTip="{Binding AirOpsTip}"
+                              Visibility="{Binding AirOpsVisibility}" IsChecked="{Binding AirOpsOpen, Mode=TwoWay}">
+                    <Image Stretch="Uniform" Width="18" Height="18">
+                        <Image.Style>
+                            <Style TargetType="{x:Type Image}">
+                                <Setter Property="Source" Value="{DynamicResource button_airops}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding AirOpsOpen}" Value="True">
+                                        <Setter Property="Source" Value="{DynamicResource button_airops_lit}"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Image.Style>
+                    </Image>
+                </ToggleButton>
+                <ItemsControl VerticalAlignment="Stretch" ItemsSource="{Binding Actions}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Focusable="False" Style="{StaticResource BarButton}" Tag="{Binding Label}" Command="{Binding Command}" ToolTip="{Binding ToolTip}" ToolTipService.ShowOnDisabled="True" IsEnabled="{Binding Enabled}">
+                                <Path Style="{StaticResource BarGlyph}" Data="M 19,11 L 3,11 M 9,5 L 3,11 L 9,17"/>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Grid>
+
+        <!-- Always there, left of the game's event log toggle. (Rework C2: the weather panel opened and closed from the bottom bar, as the
+             Formation Manager) Lit while its panel is open; the overlay is on the map while it is. -->
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+            <Border Width="1" Margin="8,8" Background="{StaticResource Brush.KpiRule}"/>
+            <ToggleButton Focusable="False" Style="{StaticResource BarToggle}" Tag="WEATHER" IsChecked="{Binding WeatherOpen, Mode=TwoWay}"
+                          ToolTip="Weather: the weather panel and its map overlay (wind, sea state, rain, clouds, fog, storms; a forecast to +72 h)">
+                <Path Style="{StaticResource BarGlyph}" Data="M 6,14 C 3,14 2,12 2,10 C 2,8 4,6.5 6,7 C 7,4 10,3 12.5,4 C 15,5 16,7 16,8 C 18.5,8 20,9.5 20,11 C 20,13 18.5,14 17,14 Z M 7,17 L 6,20 M 11,17 L 10,20 M 15,17 L 14,20"/>
+            </ToggleButton>
+            <!-- As the in-battle formation manager toggle -->
+            <ToggleButton Focusable="False" Style="{StaticResource BarToggle}" Tag="FORMATIONS" IsChecked="{Binding ForcesOpen, Mode=TwoWay}"
+                          ToolTip="Formation Manager: every group of yours at sea and flight in the air; click one to select it">
+                <Image Stretch="Uniform" Width="18" Height="18">
+                    <Image.Style>
+                        <Style TargetType="{x:Type Image}">
+                            <Setter Property="Source" Value="{DynamicResource button_formationmanager}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ForcesOpen}" Value="True">
+                                    <Setter Property="Source" Value="{DynamicResource button_formationmanager_lit}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </ToggleButton>
+        </StackPanel>
+    </Grid>
+</Grid>

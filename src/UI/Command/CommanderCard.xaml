@@ -1,0 +1,95 @@
+<!-- (Rework F4b) The commander's card (CommanderCardViewModel, the same in the MISSION panel, the base screen and
+     the Admiralty's Command and Commanders tabs): the portrait when mod/portraits has one, else an empty dark frame, NO PHOTO; the title,
+     rank, navy and grade; the experience bar; the traits as chips (what each does in its tip); the record; Relieve. A vacant post: its three
+     candidates, Pick, the countdown. A Veteran under you: the trait to assign. The rank's short form under the picture
+     (M1f: no initials on the pictures). -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            DataContext="{Binding Card}" Visibility="{Binding Visibility}" Margin="0,2,0,6">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <!-- (Rework M1f-2: larger portraits) 84 x 108 (was 44 x 56): the MISSION panel, the base screen,
+             DETAILS and the Admiralty's Command and Commanders tabs alike -->
+        <!-- ((Rework M1f-3) The portrait drawn at the Options' portrait size: Normal 84 x 108, Large a third larger) -->
+        <StackPanel Grid.Column="0" Width="{Binding PortraitColumn}" Margin="0,0,10,0" VerticalAlignment="Top">
+            <Viewbox Width="{Binding PortraitWidth}" Height="{Binding PortraitHeight}" Stretch="Uniform" HorizontalAlignment="Center">
+                <Grid Width="84" Height="108" HorizontalAlignment="Center" ClipToBounds="True">
+                    <Grid Visibility="{Binding NoPhotoVisibility}">
+                        <Grid.Background>
+                            <RadialGradientBrush Center="0.5,0.4" GradientOrigin="0.5,0.4" RadiusX="0.75" RadiusY="0.75">
+                                <GradientStop Color="#FF2C3036" Offset="0"/>
+                                <GradientStop Color="#FF131518" Offset="1"/>
+                            </RadialGradientBrush>
+                        </Grid.Background>
+                        <TextBlock Text="NO PHOTO" FontSize="11" Foreground="#FF6F747B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Grid>
+                    <Image Source="{Binding Portrait}" Visibility="{Binding PortraitVisibility}" Stretch="UniformToFill"/>
+                </Grid>
+            </Viewbox>
+            <TextBlock Text="{Binding RankShort}" FontSize="11" Foreground="#FFF0C050" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
+        </StackPanel>
+        <StackPanel Grid.Column="1" VerticalAlignment="Top">
+            <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{Binding RankLine}" FontSize="11" Foreground="#FFB8BEC4" TextTrimming="CharacterEllipsis"/>
+            <StackPanel Visibility="{Binding PersonVisibility}" Orientation="Horizontal" Margin="0,3,0,0">
+                <Grid Width="{Binding XpBarTotal}" Height="6" VerticalAlignment="Center" ToolTip="{Binding XpText}">
+                    <Border Background="#FF30363C"/>
+                    <Border Background="#FFF0A030" Width="{Binding XpWidth}" HorizontalAlignment="Left"/>
+                </Grid>
+                <TextBlock Text="{Binding XpText}" FontSize="10" Foreground="#FF9AA0A6" Margin="6,0,0,0" VerticalAlignment="Center"/>
+            </StackPanel>
+            <!-- (Rework F6c) The traits and the record beside the figure, so the card stays a compact header. -->
+            <ItemsControl ItemsSource="{Binding Traits}" Visibility="{Binding PersonVisibility}" Margin="0,4,0,0">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate><WrapPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderBrush="{Binding Brush}" BorderThickness="1" CornerRadius="2" Padding="5,1" Margin="0,0,4,3" Background="Transparent" ToolTip="{Binding Tip}">
+                            <TextBlock Text="{Binding Name}" FontSize="11" Foreground="{Binding Brush}"/>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock Text="{Binding Record}" Visibility="{Binding PersonVisibility}" FontSize="11" Foreground="#FF9AA0A6" Margin="0,1,0,0" TextWrapping="Wrap" ToolTip="{Binding Since}"/>
+        </StackPanel>
+        <Button Grid.Column="2" Content="{Binding RelieveText}" Command="{Binding RelieveCommand}" Visibility="{Binding RelieveVisibility}" ToolTip="{Binding RelieveTip}"
+                Focusable="False" MinHeight="24" Padding="8,2" VerticalAlignment="Top"/>
+    </Grid>
+    <!-- (Rework M1f-2) Indented past the larger portrait's column (88 + 10) -->
+    <StackPanel Visibility="{Binding VacantVisibility}" Margin="98,4,0,0">
+        <TextBlock Text="{Binding VacantText}" FontSize="11" TextWrapping="Wrap"/>
+        <TextBlock Text="{Binding Countdown}" FontSize="11" Foreground="#FFF0A030" TextWrapping="Wrap" Margin="0,1,0,3"/>
+        <ItemsControl ItemsSource="{Binding Candidates}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Command="{Binding Command}" ToolTip="{Binding Tip}" Focusable="False" HorizontalContentAlignment="Left" Padding="6,2" Margin="0,0,0,3">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Title}" FontSize="12" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Detail}" FontSize="10" Foreground="#FFB8BEC4" TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+    <StackPanel Visibility="{Binding AssignVisibility}" Margin="98,4,0,0">
+        <TextBlock Text="{Binding AssignText}" FontSize="11" Foreground="#FF78CD78" TextWrapping="Wrap" Margin="0,0,0,3"/>
+        <ItemsControl ItemsSource="{Binding Assignable}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><WrapPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Command="{Binding Command}" ToolTip="{Binding Tip}" Focusable="False" MinHeight="22" Padding="6,1" Margin="0,0,4,3">
+                        <TextBlock Text="{Binding Name}" FontSize="11" Foreground="{Binding Brush}"/>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+    <TextBlock Text="{Binding Message}" FontSize="11" Foreground="#FFF0A030" TextWrapping="Wrap" Margin="56,2,0,0"/>
+</StackPanel>

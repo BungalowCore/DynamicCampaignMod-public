@@ -1,0 +1,464 @@
+<!-- Grand strategy bar down the left of the campaign map, below the top bar (Paradox style): a strip of buttons,
+     each opening its panel beside it (one at a time): Messages (its badge counts the unread), Economy, Fleet,
+     Logistics, Shipyard, Admiralty, Intelligence, Victory; below the drawing tools Options and the Guide (0.21). Each panel is a window in the game's window colours (as its Task
+     Force Manager): Fleet a column down the left (lists to pick from and show on the map, which keeps the rest
+     of the screen), the others a large window, their content laid out side by side (tables and cards rather than one
+     long column). It grows with its content and scrolls past the screen's height.
+     ((Rework M1g-3) The strip regrouped in the game's toolbar style: COMMAND (Messages,
+     Admiralty, Intelligence), WAR (Victory, Fronts), FORCES (Fleet, Logistics, Shipyard, Economy), MAP (the drawing tools in one button and
+     its flyout), Options and the Guide at the foot; 56 wide (Core/Sim/TopBarView.StripWidth), under the 58 high top bar.)
+     ((Rework Q1.0) Only the Fleet (Panels/FleetPanel.xaml) and the Guide still open beside the strip; Messages, Admiralty,
+     Victory, Fronts, Logistics, Shipyard and Economy are full game windows like INTEL, each its own file (Panels/*Window.xaml) in the shared
+     frame (Kit/StripStyles.xaml, Kit/StripHeader.xaml).)
+     Bound to StrategyViewModel. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}"
+      Margin="0,58,0,0" HorizontalAlignment="Left" VerticalAlignment="Stretch">
+    <Grid.Resources>
+        <!-- ((Rework M1g-3) The strip's buttons as the game's icon toggles, 48 x 44: hover the
+             game's red with a white glyph; open the mod's orange, a 3 px orange left edge and an orange glyph on the button grey.) -->
+        <Style x:Key="StrategyButton" TargetType="{x:Type ToggleButton}">
+            <Setter Property="Width" Value="48"/>
+            <Setter Property="Height" Value="38"/>
+            <!-- (Edge to edge: the 12 slots and their labels fit 1080 at 150 %. (Rework Q4.1, the 52 px bar over the strip's foot) 40 high, was 44: 570 in all, the room 594 at the game's UI scale 150 %, 611 at the slider's.) -->
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Normal}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                        <Grid Background="Transparent">
+                            <Border x:Name="Lit" Background="{DynamicResource Brush.Button.Background}" Visibility="Collapsed"/>
+                            <Border x:Name="Edge" Width="3" HorizontalAlignment="Left" Background="#FFF0A030" Visibility="Collapsed"/>
+                            <Border x:Name="Hover" Background="{DynamicResource Brush.Button.BackgroundOver}" Visibility="Collapsed"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Lit" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Edge" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="#FFF0A030"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Hover" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- (The Drawing tools button: lit also while a tool is in use, its flyout shut) -->
+        <Style x:Key="DrawButton" TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource StrategyButton}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ToggleButton}">
+                        <Grid Background="Transparent">
+                            <Border x:Name="Lit" Background="{DynamicResource Brush.Button.Background}" Visibility="Collapsed"/>
+                            <Border x:Name="Edge" Width="3" HorizontalAlignment="Left" Background="#FFF0A030" Visibility="Collapsed"/>
+                            <Border x:Name="Hover" Background="{DynamicResource Brush.Button.BackgroundOver}" Visibility="Collapsed"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Drawing.InUseNow}" Value="True">
+                                <Setter TargetName="Lit" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Edge" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="#FFF0A030"/>
+                            </DataTrigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Lit" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Edge" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="#FFF0A030"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Hover" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Glyph" TargetType="{x:Type Path}">
+            <Setter Property="Width" Value="24"/>
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="StrokeThickness" Value="1.6"/>
+            <Setter Property="StrokeLineJoin" Value="Round"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type ToggleButton}}}"/>
+        </Style>
+        <!-- A group's small spaced label, the rule between groups -->
+        <Style x:Key="GroupLabel" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="9"/>
+            <Setter Property="Foreground" Value="#FF6F747B"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,1,0,1"/>
+        </Style>
+        <Style x:Key="GroupRule" TargetType="{x:Type Border}">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="1"/>
+            <!-- ((M1g-3a) Trimmed so the foot always fits: XamlTests.TheLeftStripIsRegrouped adds the strip up at 1080 x 150 %) -->
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="Background" Value="{DynamicResource Brush.Border.Normal}"/>
+        </Style>
+        <!-- A badge on a strip button: square, as the game's counters (red alerts, sand offers) -->
+        <Style x:Key="Badge" TargetType="{x:Type Border}">
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="VerticalAlignment" Value="Top"/>
+            <Setter Property="Margin" Value="0,4,4,0"/>
+            <Setter Property="MinWidth" Value="15"/>
+            <Setter Property="Height" Value="15"/>
+            <Setter Property="Padding" Value="3,0"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+        </Style>
+        <Style x:Key="BadgeText" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#FF1E1F22"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <!-- The strip's tooltip in the game's ToolTip look (its BackgroundDark, 8,6 padding, 12 px): the name, then one line -->
+        <Style x:Key="TipName" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+        </Style>
+        <Style x:Key="TipLine" TargetType="{x:Type TextBlock}">
+            <Setter Property="MaxWidth" Value="360"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <!-- The drawing tools' flyout: the game's drawing toolbar (30 x 30 tool buttons); the tool in use the mod's orange with a dark glyph -->
+        <Style x:Key="ToolButton" TargetType="{x:Type Button}">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid Background="{TemplateBinding Background}">
+                            <Border x:Name="Hover" Background="{DynamicResource Brush.Button.BackgroundOver}" Visibility="Collapsed"/>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Hover" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- ((Rework O6) The flyout's labels (DRAW beside its row, LAYERS and INTEL over their lists), the strip's group label size; a switch: the game's button grey, 30 high,
+             the game's red under the mouse (its glyph and name then white) -->
+        <Style x:Key="FlyoutRowLabel" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="9"/>
+            <Setter Property="Foreground" Value="#FF6F747B"/>
+            <Setter Property="Width" Value="40"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="IntelToggle" TargetType="{x:Type Button}">
+            <Setter Property="MinHeight" Value="30"/>
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="Back" Background="{DynamicResource Brush.Button.Background}"/>
+                            <ContentPresenter VerticalAlignment="Stretch"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Button.BackgroundOver}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="ToolGlyph" TargetType="{x:Type Path}">
+            <Setter Property="Width" Value="18"/>
+            <Setter Property="Height" Value="18"/>
+            <Setter Property="Stretch" Value="Uniform"/>
+            <Setter Property="StrokeThickness" Value="1.4"/>
+            <Setter Property="StrokeLineJoin" Value="Round"/>
+            <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType={x:Type Button}}}"/>
+        </Style>
+        <!-- A switch of the flyout's LAYERS and INTEL lists (Map/IntelToggle): its glyph and name, on: orange with the line under it -->
+        <DataTemplate x:Key="FlyoutToggle">
+            <Button Focusable="False" Style="{StaticResource IntelToggle}" Command="{Binding Command}" Margin="0,0,0,2" Visibility="{Binding Visibility}">
+                <Button.ToolTip>
+                    <StackPanel><TextBlock Text="{Binding Name}" Style="{StaticResource TipName}"/><TextBlock Text="{Binding Tip}" Style="{StaticResource TipLine}"/></StackPanel>
+                </Button.ToolTip>
+                <Grid>
+                    <StackPanel Orientation="Horizontal" Margin="6,0,9,0" VerticalAlignment="Center">
+                        <Path Data="{Binding Glyph}" Width="18" Height="18" Stretch="Uniform" StrokeThickness="1.4" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                            <Path.Style>
+                                <Style TargetType="{x:Type Path}">
+                                    <Setter Property="Stroke" Value="{Binding GlyphBrush}"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType={x:Type Button}}}" Value="True">
+                                            <Setter Property="Stroke" Value="White"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Path.Style>
+                        </Path>
+                        <TextBlock Text="{Binding Name}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center" Margin="6,0,0,0"/>
+                    </StackPanel>
+                    <Border Height="2" VerticalAlignment="Bottom" Background="{Binding LineBrush}"/>
+                </Grid>
+            </Button>
+        </DataTemplate>
+    </Grid.Resources>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="56"/>
+        <ColumnDefinition Width="Auto"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- ((Rework M1g-3: the left bar reworked, its order changed) The strip in the game's
+         toolbar style, grouped by what the player is doing: COMMAND (Messages, Admiralty, Intelligence), WAR (Victory, Fronts), FORCES (Fleet,
+         Logistics, Shipyard, Economy), MAP (one Drawing tools button showing the tool in use, its flyout the seven tools), then Options and the
+         Guide at the foot: 12 slots instead of 18, nothing scrolling at 1080p. Each button's tooltip the game's: its name, then one line. -->
+    <Border Grid.Column="0" Background="{DynamicResource Brush.Window.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0">
+        <Grid Margin="0,6,0,8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <StackPanel>
+                <!-- ===================== COMMAND ===================== -->
+                <TextBlock Text="COMMAND" Style="{StaticResource GroupLabel}"/>
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding MessagesOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Messages" Style="{StaticResource TipName}"/><TextBlock Text="everything that happened, by category" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <Grid Width="48" Height="38">
+                        <!-- Bell -->
+                        <Path Style="{StaticResource Glyph}" Data="M 11,2 C 7,2 5,5 5,9 L 5,14 L 3,17 L 19,17 L 17,14 L 17,9 C 17,5 15,2 11,2 Z M 9,19 C 9,20.5 10,21 11,21 C 12,21 13,20.5 13,19"/>
+                        <!-- Unread: how many came since the panel was last open (red with an alert among them) -->
+                        <Border Style="{StaticResource Badge}" Background="{Binding Messages.UnreadBrush}" Visibility="{Binding Messages.UnreadVisibility}">
+                            <TextBlock Text="{Binding Messages.Unread}" Style="{StaticResource BadgeText}"/>
+                        </Border>
+                    </Grid>
+                </ToggleButton>
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding AdmiraltyOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Admiralty" Style="{StaticResource TipName}"/><TextBlock Text="its orders and operations, and the offers waiting for your answer" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <Grid Width="48" Height="38">
+                        <!-- Sealed orders -->
+                        <Path Style="{StaticResource Glyph}" Data="M 2,5 L 20,5 L 20,17 L 2,17 Z M 2,5 L 11,12 L 20,5 M 11,14 A 2,2 0 1 1 11,18 A 2,2 0 1 1 11,14"/>
+                        <!-- (0.22) Offers waiting for an answer: the game's sand -->
+                        <Border Style="{StaticResource Badge}" Background="{DynamicResource Brush.Foreground.Emphasis}" Visibility="{Binding OffersVisibility}">
+                            <TextBlock Text="{Binding Offers}" Style="{StaticResource BadgeText}"/>
+                        </Border>
+                    </Grid>
+                </ToggleButton>
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding IntelOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Intelligence" Style="{StaticResource TipName}"/><TextBlock Text="contacts, reports, satellites, the enemy's order of battle and dossiers" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <Grid Width="48" Height="38">
+                        <!-- Eye -->
+                        <Path Style="{StaticResource Glyph}" Data="M 1,11 C 5,4 17,4 21,11 C 17,18 5,18 1,11 Z M 11,8 A 3,3 0 1 1 11,14 A 3,3 0 1 1 11,8"/>
+                        <!-- ((Rework O6) The reports not yet read: the game's red, as the bell's -->
+                        <Border Style="{StaticResource Badge}" Background="{DynamicResource Brush.Glyph.SeaPowerRed}" Visibility="{Binding IntelUnreadVisibility}">
+                            <TextBlock Text="{Binding IntelUnread}" Style="{StaticResource BadgeText}"/>
+                        </Border>
+                    </Grid>
+                </ToggleButton>
+
+                <!-- ===================== WAR ===================== -->
+                <Border Style="{StaticResource GroupRule}"/>
+                <TextBlock Text="WAR" Style="{StaticResource GroupLabel}"/>
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding VictoryOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Victory" Style="{StaticResource TipName}"/><TextBlock Text="{Binding VictoryTipLine}" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <!-- Laurel cup -->
+                    <Path Style="{StaticResource Glyph}" Data="M 6,3 L 16,3 L 16,8 C 16,12 13,14 11,14 C 9,14 6,12 6,8 Z M 6,5 L 3,5 C 3,9 5,10 6,10 M 16,5 L 19,5 C 19,9 17,10 16,10 M 11,14 L 11,18 M 7,20 L 15,20 L 14,18 L 8,18 Z"/>
+                </ToggleButton>
+                <!-- (Rework H4: a FRONTS button in the strategy bar) The land fronts' panel -->
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding FrontsOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Fronts" Style="{StaticResource TipName}"/><TextBlock Text="the land war, the most pressing front first: who holds how much, supply and what feeds it, the divisions, the last 24 h, our bases threatened" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <!-- A front line with teeth -->
+                    <Path Style="{StaticResource Glyph}" Data="M 1,15 C 5,8 9,16 13,9 C 15,6 18,8 21,5 M 4,12 L 6,9 M 9,13 L 10,10 M 14,9 L 13,6 M 18,7 L 17,4"/>
+                </ToggleButton>
+
+                <!-- ===================== FORCES ===================== -->
+                <Border Style="{StaticResource GroupRule}"/>
+                <TextBlock Text="FORCES" Style="{StaticResource GroupLabel}"/>
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding FleetOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Fleet" Style="{StaticResource TipName}"/><TextBlock Text="every ship and aircraft, with fuel and ammunition" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <!-- Ship -->
+                    <Path Style="{StaticResource Glyph}" Data="M 1,14 L 21,14 L 18,19 L 4,19 Z M 5,14 L 5,11 L 14,11 L 14,14 M 8,11 L 8,7 L 11,7 L 11,11 M 9.5,7 L 9.5,3"/>
+                </ToggleButton>
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding ConvoysOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Logistics" Style="{StaticResource TipName}"/><TextBlock Text="the sea lanes and their escorts, every base's stocks and supply, the depots and the merchant fleet, airlifts, the fleet's needs" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <!-- Crate -->
+                    <Path Style="{StaticResource Glyph}" Data="M 3,7 L 11,3 L 19,7 L 19,16 L 11,20 L 3,16 Z M 3,7 L 11,11 L 19,7 M 11,11 L 11,20"/>
+                </ToggleButton>
+                <!-- (Rework M1a; M1g-3) The Shipyard: in Career below Vice Admiral greyed, the rank that opens it under it (a click says why) -->
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding ShipyardOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Shipyard" Style="{StaticResource TipName}"/><TextBlock Text="{Binding ShipyardTipLine}" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <Grid Width="48" Height="38">
+                        <!-- Factory -->
+                        <Path Style="{StaticResource Glyph}" Opacity="{Binding ShipyardOpacity}"
+                              Data="M 2,20 L 2,11 L 7,14 L 7,11 L 12,14 L 12,11 L 16,14 L 16,3 L 19,3 L 19,20 Z M 5,17 L 7,17 M 10,17 L 12,17"/>
+                        <TextBlock Text="{Binding ShipyardOpensAt}" Visibility="{Binding ShipyardLockedVisibility}" FontSize="8" Foreground="#FF6F747B"
+                                   HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,1"/>
+                        <!-- (0.22) Points enough for a ship, and nothing on order: a small orange square -->
+                        <Border HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,6,0" Width="7" Height="7"
+                                Background="#FFF0A030" Visibility="{Binding ShopHintVisibility}" IsHitTestVisible="False"/>
+                    </Grid>
+                </ToggleButton>
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding EconomyOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Economy" Style="{StaticResource TipName}"/><TextBlock Text="points, income, payments and bases lost" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <!-- Bar chart -->
+                    <Path Style="{StaticResource Glyph}" Data="M 2,20 L 20,20 M 4,19 L 4,12 L 7,12 L 7,19 M 10,19 L 10,6 L 13,6 L 13,19 M 16,19 L 16,9 L 19,9 L 19,19"/>
+                </ToggleButton>
+
+                <!-- ===================== MAP ===================== -->
+                <Border Style="{StaticResource GroupRule}"/>
+                <TextBlock Text="MAP" Style="{StaticResource GroupLabel}"/>
+                <!-- The map's drawing tools (the game's, as on the tactical map) in one button showing the tool in use; its flyout the seven tools.
+                     Right-click or Esc, or the tool's button again, ends a tool (the game's own states: Shift goes on, right-click cancels). -->
+                <Grid>
+                    <ToggleButton x:Name="DrawToolsButton" Focusable="False" Style="{StaticResource DrawButton}" IsChecked="{Binding Drawing.FlyoutOpen, Mode=TwoWay}">
+                        <ToggleButton.ToolTip>
+                            <StackPanel><TextBlock Text="Map tools" Style="{StaticResource TipName}"/><TextBlock Text="{Binding Drawing.ButtonTipLine}" Style="{StaticResource TipLine}"/></StackPanel>
+                        </ToggleButton.ToolTip>
+                        <Grid Width="48" Height="38">
+                            <Path Style="{StaticResource Glyph}" Width="20" Height="20" Data="{Binding Drawing.ActiveGlyph}"/>
+                            <!-- (The flyout's mark: a small corner) -->
+                            <Path Data="M 5,0 L 5,5 L 0,5 Z" Fill="{DynamicResource Brush.Foreground.Normal}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,3,3"/>
+                        </Grid>
+                    </ToggleButton>
+                    <!-- (Two lists make it some 421 high where the rows made 124: it was opened upward from its
+                         button, so that it stays on a 1080 screen at 150 %. ((The layer panel draws down from the tool
+                         button, not up) Its top level with the button's whenever it fits above the bottom bar, moved up only by what
+                         would run past it: VerticalOffset worked out as it opens (CampaignUI.PlaceFlyout, Core/Sim/TopBarView.FlyoutOffset),
+                         never per frame. XamlTests adds it up at 100 and 150 %.) -->
+                    <Popup x:Name="DrawToolsFlyout" PlacementTarget="{Binding ElementName=DrawToolsButton}" Placement="Right" HorizontalOffset="6" VerticalOffset="{Binding Drawing.FlyoutOffset}" StaysOpen="True"
+                           IsOpen="{Binding Drawing.FlyoutOpen}">
+                        <Border BorderBrush="#FF000000" BorderThickness="1"><Border Background="{DynamicResource Brush.Window.Background}" BorderBrush="{DynamicResource Brush.Border.Popup}" BorderThickness="1" Padding="4">
+                            <!-- ((Rework O6; two lists) DRAW, the game's seven tools as before; under the
+                                 game's rule the LAYERS and INTEL lists (IntelLayers), each switch the game's button grey with its glyph and
+                                 name, on: the glyph orange with an orange line under it (the game's checked look), red under the mouse. -->
+                            <StackPanel TextElement.Foreground="{DynamicResource Brush.Foreground.Normal}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="DRAW" Style="{StaticResource FlyoutRowLabel}"/>
+                                <Button Focusable="False" Style="{StaticResource ToolButton}" Command="{Binding Drawing.RulerCommand}" Background="{Binding Drawing.RulerBack}" Foreground="{Binding Drawing.RulerBrush}" ToolTip="Ruler: click its start, then its end (hold Shift to go on from there); right-click cancels">
+                                    <Path Style="{StaticResource ToolGlyph}" Data="M 0 0 L -6.364 -6.364 M -6.364 -6.364 L 16.2635 -28.9914 M 16.2635 -28.9914 L 22.6274 -22.6274 M 22.6274 -22.6274 L 0 0 M -3.5355 -9.1924 L 0 -5.6569 M -0.7071 -12.0208 L 1.4142 -9.8995 M 2.1213 -14.8492 L 5.6569 -11.3137 M 4.9497 -17.6777 L 7.0711 -15.5563 M 7.7782 -20.5061 L 11.3137 -16.9706 M 10.6066 -23.3345 L 12.7279 -21.2132 M 13.435 -26.163 L 16.9706 -22.6274"/>
+                                </Button>
+                                <Button Focusable="False" Style="{StaticResource ToolButton}" Margin="2,0,0,0" Command="{Binding Drawing.RingCommand}" Background="{Binding Drawing.RingBack}" Foreground="{Binding Drawing.RingBrush}" ToolTip="Range ring: click its centre, then its edge; right-click cancels">
+                                    <Path Style="{StaticResource ToolGlyph}" Data="M 0 7 L 9 2 M 3 3 L 8 8 M 9 2 L 11 0 M 9 2 L 4 11 M 10 1 A 1 1 0 0 0 8 3 A 1 1 0 0 0 10 1"/>
+                                </Button>
+                                <Button Focusable="False" Style="{StaticResource ToolButton}" Margin="2,0,0,0" Command="{Binding Drawing.MarkerCommand}" Background="{Binding Drawing.MarkerBack}" Foreground="{Binding Drawing.MarkerBrush}" ToolTip="Marker: click to place it (hold Shift to place more)">
+                                    <Path Style="{StaticResource ToolGlyph}" Data="M 0 15 L 4 19 M 0 19 L 4 15 M 5 14 L 6 10 M 5 14 L 9 13 M 9 13 L 6 10 L 16 0 L 19 3 Z"/>
+                                </Button>
+                                <Button Focusable="False" Style="{StaticResource ToolButton}" Margin="2,0,0,0" Command="{Binding Drawing.AreaCommand}" Background="{Binding Drawing.AreaBack}" Foreground="{Binding Drawing.AreaBrush}" ToolTip="Area: click its corners; click the first or last corner again to finish (right-click takes the last one back)">
+                                    <Path Style="{StaticResource ToolGlyph}" Data="M 0 -5 A 1 1 0 0 0 0 -7 A 1 1 0 0 0 0 -5 M 7 0 A 1 1 0 0 0 9 0 A 1 1 0 0 0 7 0 M 4 9 A 1 1 0 0 0 6 9 A 1 1 0 0 0 4 9 M -4 9 A 1 1 0 0 0 -6 9 A 1 1 0 0 0 -4 9 M -9 0 A 1 1 0 0 0 -7 0 M -7 0 A 1 1 0 0 0 -9 0 M -8 0 L 0 -6 L 8 0 L 5 9 L -5 9 M -8 0 L -5 9"/>
+                                </Button>
+                                <Button Focusable="False" Style="{StaticResource ToolButton}" Margin="2,0,0,0" Command="{Binding Drawing.TextCommand}" Background="{Binding Drawing.TextBack}" Foreground="{Binding Drawing.TextBrush}" ToolTip="Text: click to place it, type, Enter (Esc cancels)">
+                                    <Path Style="{StaticResource ToolGlyph}" Data="M 2,3 L 18,3 M 10,3 L 10,19 M 7,19 L 13,19"/>
+                                </Button>
+                                <Button Focusable="False" Style="{StaticResource ToolButton}" Margin="2,0,0,0" Command="{Binding Drawing.EraseCommand}" Background="{Binding Drawing.EraseBack}" Foreground="{Binding Drawing.EraseBrush}" ToolTip="Eraser: click a drawing to remove it (hold Shift to remove more)">
+                                    <Path Style="{StaticResource ToolGlyph}" Data="M 0 10 L 2 12 M 2 12 L 6 12 M 6 12 L 8 10 M 0 10 L 4 6 M 4 6 L 8 10 L 14 4 L 10 0 Z"/>
+                                </Button>
+                                <Border Width="1" Margin="6,2" Background="{DynamicResource Brush.Border.Normal}"/>
+                                <Button Focusable="False" Style="{StaticResource ToolButton}" Command="{Binding Drawing.ClearCommand}" Background="Transparent" Foreground="{DynamicResource Brush.Foreground.Normal}" ToolTip="Clear all drawings">
+                                    <Path Style="{StaticResource ToolGlyph}" Data="M 3,5 L 19,5 M 8,5 L 8,2 L 14,2 L 14,5 M 5,5 L 6,20 L 16,20 L 17,5 M 9,9 L 9,16 M 13,9 L 13,16"/>
+                                </Button>
+                                <TextBlock Text="{Binding Drawing.ActiveHint}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center" Margin="6,0,8,0"/>
+                            </StackPanel>
+                            <Border Height="1" Margin="0,4" Background="{DynamicResource Brush.Border.Normal}"/>
+                            <!-- The map layers, moved from the Options, and Weather (Map/IntelLayers.MakeLayers) -->
+                            <!-- ((The map layers ran far into the screen, many of them on one line) Two lists side by side under DRAW, LAYERS and
+                                 INTEL, a switch a line, each list as wide as its longest name. -->
+                            <Grid HorizontalAlignment="Left">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock Text="LAYERS" Style="{StaticResource FlyoutRowLabel}" TextAlignment="Left" HorizontalAlignment="Left" Margin="6,1,0,5"/>
+                                    <ItemsControl ItemsSource="{Binding Drawing.LayerToggles}" ItemTemplate="{StaticResource FlyoutToggle}" MinWidth="150"/>
+                                </StackPanel>
+                                <Border Grid.Column="1" Width="1" Margin="6,0" Background="{DynamicResource Brush.Border.Normal}"/>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="INTEL" Style="{StaticResource FlyoutRowLabel}" TextAlignment="Left" HorizontalAlignment="Left" Margin="6,1,0,5"/>
+                                    <ItemsControl ItemsSource="{Binding Drawing.IntelToggles}" ItemTemplate="{StaticResource FlyoutToggle}" MinWidth="150"/>
+                                </StackPanel>
+                            </Grid>
+                            </StackPanel>
+                        </Border></Border>
+                    </Popup>
+                </Grid>
+            </StackPanel>
+
+            <!-- ===================== The foot: Options and the Guide (0.21: "an options one and a guide") ===================== -->
+            <StackPanel Grid.Row="2">
+                <Border Style="{StaticResource GroupRule}"/>
+                <!-- ((Rework M1g-3) Options again, its old name) -->
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding OptionsOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Options" Style="{StaticResource TipName}"/><TextBlock Text="the clock and alerts, the display, battles, saves and the log" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <!-- Sliders -->
+                    <Path Style="{StaticResource Glyph}" Data="M 3,6 L 19,6 M 3,11 L 19,11 M 3,16 L 19,16 M 7,4 L 7,8 M 14,9 L 14,13 M 9,14 L 9,18"/>
+                </ToggleButton>
+                <!-- The game's Encyclopedia: a window of its own, so the button is never lit -->
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding EncyclopediaOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Encyclopedia" Style="{StaticResource TipName}"/><TextBlock Text="the game's reference: every ship, aircraft and weapon" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <!-- A ship's silhouette in a ring -->
+                    <Path Style="{StaticResource Glyph}" Data="M 11,2 A 9,9 0 1 1 10.9,2 M 5,12 L 17,12 L 15,15 L 7,15 Z M 8,12 L 8,9 L 13,9 L 13,12 M 10.5,9 L 10.5,6"/>
+                </ToggleButton>
+                <ToggleButton Focusable="False" Style="{StaticResource StrategyButton}" IsChecked="{Binding GuideOpen, Mode=TwoWay}">
+                    <ToggleButton.ToolTip>
+                        <StackPanel><TextBlock Text="Guide" Style="{StaticResource TipName}"/><TextBlock Text="how the campaign works (the clock is paused while it is open)" Style="{StaticResource TipLine}"/></StackPanel>
+                    </ToggleButton.ToolTip>
+                    <Grid Width="48" Height="38">
+                        <!-- Open book -->
+                        <Path Style="{StaticResource Glyph}" Data="M 11,6 C 8,4 5,4 2,5 L 2,18 C 5,17 8,17 11,19 C 14,17 17,17 20,18 L 20,5 C 17,4 14,4 11,6 Z M 11,6 L 11,19"/>
+                        <!-- (0.22) A new campaign: lit until the Guide is first opened -->
+                        <Border Style="{StaticResource Badge}" Background="#FFF0A030" Visibility="{Binding GuideHintVisibility}">
+                            <TextBlock Text="?" Style="{StaticResource BadgeText}" FontSize="11"/>
+                        </Border>
+                    </Grid>
+                </ToggleButton>
+            </StackPanel>
+        </Grid>
+    </Border>
+
+    <!-- The panel docked beside the strip: ((Rework Q1.0) the Fleet, 600 wide at full height, the top bar to the bottom bar, in the Q
+         rules' frame (Panels/FleetPanel.xaml)); the Guide, the whole screen but the bars, as it was (PanelWidth, PanelHeight). The other panels are
+         full game windows like INTEL (Panels/*Window.xaml, CampaignUI.SyncStripWindow). -->
+    <Border Grid.Column="1" Width="{Binding PanelWidth}" Height="{Binding PanelHeight}" Margin="{Binding PanelMargin}" VerticalAlignment="{Binding PanelAlignment}"
+            Visibility="{Binding PanelVisibility}"
+            Background="{DynamicResource Brush.Window.BackgroundDark}" BorderBrush="{DynamicResource Brush.Window.Header}" BorderThickness="1">
+        <Grid>
+            <!-- include: GuidePanel.xaml (the new Guide) -->
+            <!-- include: FleetPanel.xaml (Rework Q1.0: the Fleet, docked) -->
+        </Grid>
+    </Border>
+</Grid>

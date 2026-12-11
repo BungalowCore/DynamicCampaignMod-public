@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- (0.26, auto-resolve step 1) Writes tests/Core.Tests/fixtures/game_units_<year>.json: the game's unit data as the mod's
+       UnitCatalog reads it. src/Game/Units is compiled here unchanged, over GameShim/ (the game's ini reader and unit metadata,
+       after the game's code), so the snapshot can't drift from what the mod computes in game. Usage in the README. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <SeaPowerDir Condition="'$(SeaPowerDir)' == ''">F:\SteamLibrary\steamapps\common\Sea Power</SeaPowerDir>
+    <ManagedDir>$(SeaPowerDir)\Sea Power_Data\Managed</ManagedDir>
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+    <DefineConstants>$(DefineConstants);UNIT_SNAPSHOT_TOOL</DefineConstants>
+    <NoWarn>$(NoWarn);SYSLIB0050;CS0649</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- The mod's own readers of the game's unit files, as they run in game. -->
+    <Compile Include="..\..\src\Game\Units\UnitCatalog.cs" Link="Game\UnitCatalog.cs" />
+    <Compile Include="..\..\src\Game\Units\ShipStores.cs" Link="Game\ShipStores.cs" />
+    <!-- (0.26, own ratings) The facts the ratings are computed from. -->
+    <Compile Include="..\..\src\Game\Units\RatingFactsReader.cs" Link="Game\RatingFactsReader.cs" />
+    <Compile Include="..\..\src\Game\Battle\MissionWriter.cs" Link="Game\MissionWriter.cs" />
+    <Compile Include="..\..\src\Game\Battle\MissionWriter.Insertion.cs" Link="Game\MissionWriter.Insertion.cs" />
+    <!-- The snapshot's file format, shared with the tests that read it. -->
+    <Compile Include="..\..\tests\Core.Tests\SnapshotCatalog.cs" Link="Tests\SnapshotCatalog.cs" />
+    <Reference Include="$(ManagedDir)\Newtonsoft.Json.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>SeaPowerDir</_Parameter1>
+      <_Parameter2>$(SeaPowerDir)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RepoDir</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)..\..</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

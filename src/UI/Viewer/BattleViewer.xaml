@@ -1,0 +1,485 @@
+<!-- (0.26, battle viewer: 8b; redesign: plan 10c) The auto-resolved
+     battle watched, centred over the dimmed campaign, bound to BattleViewerViewModel.
+     (Rework Q3.5) The frame and the controls in the Q rules' shared look, round the replay kept as it was:
+     - The header: both sides' flags and names, one line (the banner; while it holds big over the plot only where the battle is), the KPIs OURS LEFT, THEIRS
+       LEFT, SALVOS; the tabs (Battle, and Action report once over) over the 2 px orange rule. Under the Action report tab only the tabs: the report has its own.
+     - Left, under the "Battle over" bar (the result and why, See the report in sand, Replay: no jump to the report) the playback as a segmented switch, Skip to
+       the end, the banner's why, the replay's half hours; the tactical plot ("Plot", drawn in code by UI/Viewer/ViewerPlot: the band's ring, a symbol a group,
+       the unseen launchers' sectors, salvo tracks, the scale bar at its bottom left, so its key stays bottom right; AUTO; the banner held big over it at each
+       new half hour); under it the timeline, a row a group: its name and damage bar, a cell each band 200 / 100 / 40 / 25 / 12 / 3 nm from the window's width,
+       those not fought dark with why, its orders as 22 high buttons. The timeline takes what the plot's 240 leaves, 300 at most ("Room", read by its MaxHeight),
+       and scrolls by itself: no sideways scroll, no scroll in a scroll.
+     - Right, 270 to 370 wide: the selected unit's card (its profile and flag once identified, its state as a tag) and the feed ("LogScroll"): a row an event
+       with its coloured edge, or the salvos in full (Events / Salvos).
+     - The footer while the battle is fought: Break off all, Fight to the end, its (i).
+     The Action report tab holds the battle report ("ReportHost", BattleReport.xaml) with its CONTINUE.
+     Plot.Ours and the others are the plot's own colours (ViewerPlot's constants, kept; the key says what the plot draws): no other colour is the view's own. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}" TextElement.FontSize="12"
+      Background="{DynamicResource Brush.Window.Background}">
+    <Grid.Resources>
+        <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+    </Grid.Resources>
+    <Grid>
+        <Grid.Resources>
+            <!-- include: PaperStyles.xaml (the tones) -->
+        </Grid.Resources>
+    <Grid>
+        <Grid.Resources>
+            <SolidColorBrush x:Key="Plot.Ours" Color="#FF6FA8F0"/>
+            <SolidColorBrush x:Key="Plot.Theirs" Color="#FFF09050"/>
+            <SolidColorBrush x:Key="Plot.Hit" Color="#FFFFE060"/>
+            <SolidColorBrush x:Key="Plot.Sector" Color="#40F09050"/>
+            <SolidColorBrush x:Key="Plot.SectorEdge" Color="#A0F09050"/>
+            <!-- The viewer's tab (StripStyles' Tab): the choices appear as the battle ends -->
+            <DataTemplate x:Key="ViewerTab">
+                <Button Focusable="False" Style="{StaticResource Tab}" Command="{Binding Command}" ToolTip="{Binding ToolTip}">
+                    <TextBlock Text="{Binding Name}"/>
+                </Button>
+            </DataTemplate>
+            <!-- A button that says its state lit: AUTO, a group's radars, its hold at range -->
+            <Style x:Key="AutoButton" TargetType="{x:Type Button}" BasedOn="{StaticResource GameButton}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding AutoOn}" Value="True"><Setter Property="Foreground" Value="{StaticResource Brush.Chosen}"/></DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="OrderButton" TargetType="{x:Type Button}" BasedOn="{StaticResource TableButton}">
+                <Setter Property="Padding" Value="2,0"/>
+                <Setter Property="FontSize" Value="11"/>
+            </Style>
+            <Style x:Key="RadarsButton" TargetType="{x:Type Button}" BasedOn="{StaticResource OrderButton}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding RadarsOn}" Value="True"><Setter Property="Foreground" Value="{StaticResource Brush.Chosen}"/></DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="HoldButton" TargetType="{x:Type Button}" BasedOn="{StaticResource OrderButton}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding HoldOn}" Value="True"><Setter Property="Foreground" Value="{StaticResource Brush.Chosen}"/></DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <!-- (The Q rules) The unit reference button: "Ref", 22 high -->
+            <Style x:Key="RefButton" TargetType="{x:Type Button}" BasedOn="{StaticResource TableButton}">
+                <Setter Property="Padding" Value="5,0"/>
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="Margin" Value="6,0,0,0"/>
+                <Setter Property="Content" Value="Ref"/>
+                <Setter Property="ToolTip" Value="The game's unit reference: description, dimensions, weapons, sensors, loadouts"/>
+            </Style>
+            <!-- A feed row's edge in its tone: our loss red, damage amber, our action blue -->
+            <Style x:Key="Edge" TargetType="{x:Type Border}">
+                <Setter Property="Width" Value="3"/>
+                <Setter Property="Background" Value="{StaticResource Brush.RowRule}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Tone}" Value="Bad"><Setter Property="Background" Value="{StaticResource Brush.Theirs}"/></DataTrigger>
+                    <DataTrigger Binding="{Binding Tone}" Value="Warn"><Setter Property="Background" Value="{StaticResource Brush.Strained}"/></DataTrigger>
+                    <DataTrigger Binding="{Binding Tone}" Value="Ours"><Setter Property="Background" Value="{StaticResource Brush.Ours}"/></DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="FeedTitleText" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Tone}" Value="Bad"><Setter Property="Foreground" Value="{StaticResource Brush.Theirs}"/></DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="LogText" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Kind}" Value="Heading">
+                        <Setter Property="Foreground" Value="{StaticResource Brush.HeadInk}"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding Kind}" Value="Ours"><Setter Property="Foreground" Value="{StaticResource Brush.Ours}"/></DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <!-- The tag of the selected unit's state, in the game's Damage colours -->
+            <Style x:Key="CardTagBack" TargetType="{x:Type Border}">
+                <Setter Property="Background" Value="{DynamicResource Brush.Damage.Moderate}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding CardTone}" Value="Hard"><Setter Property="Background" Value="{DynamicResource Brush.Damage.Heavy}"/></DataTrigger>
+                    <DataTrigger Binding="{Binding CardTone}" Value="Lost"><Setter Property="Background" Value="{DynamicResource Brush.Damage.Heavy}"/></DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <!-- A group's name in its side's colour -->
+            <Style x:Key="RowName" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="12"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                <Setter Property="Foreground" Value="{StaticResource Brush.Theirs}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Ours}" Value="True"><Setter Property="Foreground" Value="{StaticResource Brush.Ours}"/></DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <Style x:Key="ColumnHead" TargetType="{x:Type TextBlock}">
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                <Setter Property="Foreground" Value="{StaticResource Brush.HeadInk}"/>
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Fought}" Value="True"><Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Highlight}"/></DataTrigger>
+                </Style.Triggers>
+            </Style>
+            <ItemsPanelTemplate x:Key="BandPanel"><UniformGrid Rows="1"/></ItemsPanelTemplate>
+            <!-- A unit's segment of a row's damage bar: ours filled by its share; the game's Damage colours -->
+            <DataTemplate x:Key="DamageSegment">
+                <Grid Width="{Binding Width}" Height="6" Margin="{Binding Gap}" Background="{StaticResource Brush.BarTrack}" ToolTip="{Binding Tip}">
+                    <Border x:Name="Fill" Width="{Binding FillWidth}" HorizontalAlignment="Left" Background="{StaticResource Brush.GoodBar}"/>
+                </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding State}" Value="Damaged"><Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Damage.Moderate}"/></DataTrigger>
+                    <DataTrigger Binding="{Binding State}" Value="Hard"><Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Damage.Heavy}"/></DataTrigger>
+                    <DataTrigger Binding="{Binding State}" Value="Lost"><Setter TargetName="Fill" Property="Background" Value="{DynamicResource Brush.Window.Header}"/></DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+            <!-- A band's cell of a row, clicked to select the group: fought grey, damage in the game's colours, lost black edged red, not fought dark -->
+            <DataTemplate x:Key="BandCell">
+                <Button Focusable="False" Style="{StaticResource RowButton}" Command="{Binding SelectCommand}" ToolTip="{Binding Tip}" Margin="0,0,3,0">
+                    <Border x:Name="Back" Height="30" Background="{StaticResource Brush.BarTrack}" BorderBrush="{DynamicResource Brush.Damage.Border.Heavy}" BorderThickness="0">
+                        <TextBlock x:Name="Text" Text="{Binding Text}" FontSize="11" TextWrapping="Wrap" TextTrimming="CharacterEllipsis" TextAlignment="Center" VerticalAlignment="Center" Margin="3,0"/>
+                    </Border>
+                </Button>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding State}" Value="NotYet"><Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Window.BackgroundDark}"/></DataTrigger>
+                    <DataTrigger Binding="{Binding State}" Value="Skipped">
+                        <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Window.BackgroundDark}"/>
+                        <Setter TargetName="Text" Property="Foreground" Value="{StaticResource Brush.HeadInk}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding State}" Value="Damaged">
+                        <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Damage.Moderate}"/>
+                        <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource Brush.Damage.Foreground}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding State}" Value="Hard">
+                        <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Damage.Heavy}"/>
+                        <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource Brush.Damage.Foreground}"/>
+                    </DataTrigger>
+                    <DataTrigger Binding="{Binding State}" Value="Lost">
+                        <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Window.Header}"/>
+                        <Setter TargetName="Back" Property="BorderThickness" Value="1"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+            <!-- A group's (or a unit's) line of the timeline: its name and segmented damage bar, a cell a band, its orders; 1 px rule under, selected orange tint and edge -->
+            <DataTemplate x:Key="GroupRow">
+                <Grid Height="40">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" MinWidth="150" MaxWidth="240"/>
+                        <ColumnDefinition Width="6*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Border x:Name="Tint" Grid.ColumnSpan="3" Background="Transparent" BorderBrush="{StaticResource Brush.RowRule}" BorderThickness="0,0,0,1"/>
+                    <Border x:Name="Picked" Width="3" HorizontalAlignment="Left" Background="{StaticResource Brush.Chosen}" Visibility="Collapsed"/>
+                    <Grid Margin="4,0,4,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="22"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Style="{StaticResource TableButton}" Focusable="False" Content="{Binding ExpandText}" Width="22" Padding="0" Command="{Binding ToggleCommand}"
+                                Visibility="{Binding ExpandVisibility}" ToolTip="Show or hide its units one by one, here and on the plot"/>
+                        <Button Grid.Column="1" Style="{StaticResource HoverButton}" Focusable="False" Command="{Binding SelectCommand}" ToolTip="{Binding Leader}">
+                            <StackPanel Margin="{Binding NameMargin}" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Leader}" Style="{StaticResource RowName}"/>
+                                <ItemsControl ItemsSource="{Binding Segments}" ItemTemplate="{StaticResource DamageSegment}" ItemsPanel="{StaticResource RowPanel}" Margin="0,3,0,0" Focusable="False"
+                                              HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                    <ItemsControl Grid.Column="1" ItemsSource="{Binding Cells}" ItemTemplate="{StaticResource BandCell}" ItemsPanel="{StaticResource BandPanel}" VerticalAlignment="Center" Focusable="False"/>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Width="248" Margin="5,0,0,0" VerticalAlignment="Center" Visibility="{Binding OrdersVisibility}">
+                        <Button Style="{StaticResource RadarsButton}" Focusable="False" Content="{Binding RadarsText}" Width="78" Command="{Binding RadarsCommand}" Visibility="{Binding RadarsVisibility}"
+                                ToolTip="Radars on or off for this group from the next half hour. Off holds until you switch them on: the group can still be seen, but gives no ESM fix and sees only by ESM and by eye."/>
+                        <Button Style="{StaticResource OrderButton}" Focusable="False" Content="{Binding BreakOffText}" Width="86" Margin="4,0,0,0" Command="{Binding BreakOffCommand}"
+                                IsEnabled="{Binding BreakOffEnabled}" Visibility="{Binding BreakOffVisibility}" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding BreakOffTip}"/>
+                        <Button Style="{StaticResource HoldButton}" Focusable="False" Content="{Binding HoldText}" Width="76" Margin="4,0,0,0" Command="{Binding HoldCommand}"
+                                Visibility="{Binding HoldVisibility}" ToolTip="{Binding HoldTip}"/>
+                    </StackPanel>
+                </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Selected}" Value="True">
+                        <Setter TargetName="Tint" Property="Background" Value="{StaticResource Brush.ChosenTint}"/>
+                        <Setter TargetName="Picked" Property="Visibility" Value="Visible"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ============================== The header ============================== -->
+        <Grid Margin="16,10,16,0" Visibility="{Binding BattleVisibility}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+                <DockPanel LastChildFill="True">
+                    <Image DockPanel.Dock="Left" Source="{Binding OurFlag}" Visibility="{Binding OurFlagVisibility}" Width="30" Height="20" Stretch="Uniform" Margin="0,0,8,0"/>
+                    <TextBlock DockPanel.Dock="Left" Text="{Binding OurName}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource Brush.Ours}" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis" MaxWidth="260"/>
+                    <TextBlock DockPanel.Dock="Left" Text="vs" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="10,0"/>
+                    <Image DockPanel.Dock="Left" Source="{Binding EnemyFlag}" Visibility="{Binding EnemyFlagVisibility}" Width="30" Height="20" Stretch="Uniform" Margin="0,0,8,0"/>
+                    <TextBlock Text="{Binding EnemyName}" FontSize="14" FontWeight="Bold" Foreground="{StaticResource Brush.Theirs}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+                <TextBlock Text="{Binding Context}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Normal}" Margin="0,4,0,0" TextTrimming="CharacterEllipsis" ToolTip="{Binding Context}"/>
+            </StackPanel>
+            <ItemsControl Grid.Column="1" DataContext="{Binding Header}" Margin="14,0,0,0" VerticalAlignment="Center" ItemsSource="{Binding Kpis}" ItemTemplate="{StaticResource KpiBox}"
+                          ItemsPanel="{StaticResource RowPanel}" Focusable="False"/>
+        </Grid>
+        <!-- The tabs over the 2 px orange rule -->
+        <StackPanel Grid.Row="1" Margin="16,8,16,0">
+            <ItemsControl ItemsSource="{Binding Tabs}" ItemTemplate="{StaticResource ViewerTab}" ItemsPanel="{StaticResource RowPanel}" Focusable="False"/>
+            <Border Height="2" Background="{StaticResource Brush.Chosen}"/>
+        </StackPanel>
+
+        <!-- ============================== The battle (and its replay) ============================== -->
+        <Grid Grid.Row="2" Visibility="{Binding BattleVisibility}" Margin="16,8,16,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="2*" MinWidth="270" MaxWidth="370"/>
+            </Grid.ColumnDefinitions>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*" MinHeight="242"/>
+                    <RowDefinition Height="*" MaxHeight="338"/>
+                </Grid.RowDefinitions>
+
+                <!-- (10c, 6) The battle over: the result and why; the report only when asked; the replay. -->
+                <Border Style="{StaticResource Panel}" Visibility="{Binding OverVisibility}" Margin="0,0,0,8" Padding="12,6">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding OverResult}" Style="{StaticResource ToneHeading}" FontSize="17" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <TextBlock Grid.Column="1" Text="{Binding OverReason}" Style="{StaticResource Secondary}" FontSize="12" VerticalAlignment="Center" ToolTip="{Binding OverReason}"/>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0">
+                            <Button Style="{StaticResource GameButton}" Focusable="False" Content="Replay" Margin="0,0,6,0" Command="{Binding ReplayCommand}"
+                                    ToolTip="Watch the battle again from the first half hour (back and forward by half hour)"/>
+                            <Button Style="{StaticResource MainButton}" Focusable="False" Content="See the report" Command="{Binding SeeReportCommand}"
+                                    ToolTip="The action report: losses, key moments, the timeline, what it earned"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- The playback, the banner's why, the replay's half hours -->
+                <Grid Grid.Row="1" Margin="0,0,0,8" Visibility="{Binding BarVisibility}" MinHeight="24">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding PlaybackVisibility}">
+                        <ItemsControl ItemsSource="{Binding Playback}" ItemTemplate="{StaticResource SegmentItem}" ItemsPanel="{StaticResource RowPanel}" Focusable="False" VerticalAlignment="Center"/>
+                        <Button Style="{StaticResource GameButton}" Focusable="False" Content="Skip to the end" Margin="7,0,0,0" Command="{Binding SkipCommand}" Visibility="{Binding SkipVisibility}"
+                                ToolTip="Fight the rest at once, with your orders as they stand"/>
+                    </StackPanel>
+                    <TextBlock Grid.Column="1" Text="{Binding BannerWhy}" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="12,0,0,0" TextAlignment="Right"
+                               Visibility="{Binding WhyVisibility}" ToolTip="{Binding BannerWhy}"/>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="12,0,0,0" Visibility="{Binding ReplayVisibility}">
+                        <Button Style="{StaticResource GameButton}" Focusable="False" Content="‹" Width="24" Padding="0" Command="{Binding ReplayBackCommand}" ToolTip="The half hour before"/>
+                        <TextBlock Text="{Binding ReplayText}" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="8,0" MinWidth="96" TextAlignment="Center"/>
+                        <Button Style="{StaticResource GameButton}" Focusable="False" Content="›" Width="24" Padding="0" Command="{Binding ReplayNextCommand}" ToolTip="The half hour after"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- The room the timeline may take ("Room": what the plot's 240 leaves, 300 and its gap at most) -->
+                <Border x:Name="Room" Grid.Row="3" Margin="0,8,0,0" Visibility="Hidden"/>
+
+                <DockPanel Grid.Row="2" Grid.RowSpan="2" LastChildFill="True">
+                    <!-- The timeline: a column each band; (the Q rules) one scroll, its rows; never sideways. -->
+                    <Grid DockPanel.Dock="Bottom" Margin="0,8,0,0" MaxHeight="{Binding ActualHeight, ElementName=Room}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <!-- As wide as the rows, whether their scroll bar shows or not. -->
+                        <Grid HorizontalAlignment="Left" Width="{Binding ActualWidth, ElementName=RowsList}" Height="30">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*" MinWidth="150" MaxWidth="240"/>
+                                <ColumnDefinition Width="6*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,0,0">
+                                <TextBlock Text="GROUPS" Style="{StaticResource Head}" Margin="0"/>
+                                <ContentControl Style="{StaticResource Info}" ToolTip="{Binding Legend}"/>
+                            </StackPanel>
+                            <ItemsControl Grid.Column="1" ItemsSource="{Binding Columns}" ItemsPanel="{StaticResource BandPanel}" Focusable="False" VerticalAlignment="Center">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Background="Transparent" ToolTip="{Binding Tip}" Margin="0,0,3,0">
+                                            <TextBlock Text="{Binding Title}" Style="{StaticResource ColumnHead}" FontWeight="Bold"/>
+                                            <TextBlock Text="{Binding Note}" Style="{StaticResource ColumnHead}"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <StackPanel Grid.Column="2" Width="248" Margin="5,0,0,0" Orientation="Horizontal" VerticalAlignment="Center" Visibility="{Binding OrdersVisibility}">
+                                <TextBlock Text="ORDERS" Style="{StaticResource Head}" Margin="0"/>
+                                <ContentControl Style="{StaticResource Info}" ToolTip="Orders take effect from the next half hour"/>
+                            </StackPanel>
+                        </Grid>
+                        <ScrollViewer Grid.Row="1" Style="{StaticResource ColumnScroll}" Padding="0">
+                            <ItemsControl x:Name="RowsList" ItemsSource="{Binding Rows}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel>
+                                            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource GroupRow}" Focusable="False" HorizontalContentAlignment="Stretch"/>
+                                            <ItemsControl ItemsSource="{Binding Members}" ItemTemplate="{StaticResource GroupRow}" Focusable="False"/>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </ScrollViewer>
+                    </Grid>
+                    <Border BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1" Background="{DynamicResource Brush.Window.BackgroundDark}" ClipToBounds="True">
+                        <Grid>
+                            <Canvas x:Name="Plot" ClipToBounds="True" Background="#01000000"/>
+                            <!-- ((A1: the auto button was covered) The shared button: 24 high, its label centred.) -->
+                            <Button Style="{StaticResource AutoButton}" Focusable="False" Content="AUTO" Padding="10,0" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="6"
+                                    Command="{Binding AutoZoomCommand}" ToolTip="Frame the whole engagement again (dragging or zooming the plot turns it off)"/>
+                            <!-- (10c, 4) Each new half hour: the banner big over the plot for a moment, nothing moving. -->
+                            <Border Visibility="{Binding HoldVisibility}" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,36,0,0" Padding="22,10"
+                                    Background="{DynamicResource Brush.Window.Header}" BorderBrush="{StaticResource Brush.Chosen}" BorderThickness="0,2,0,2" IsHitTestVisible="False">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding BannerTitle}" Style="{StaticResource FigureLarge}" HorizontalAlignment="Center" TextTrimming="None" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="560"/>
+                                    <TextBlock Text="{Binding BannerWhy}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Normal}" HorizontalAlignment="Center" TextWrapping="Wrap" MaxWidth="560"
+                                               TextAlignment="Center" Margin="0,4,0,0"/>
+                                </StackPanel>
+                            </Border>
+                            <!-- The plot's key, bottom right (its scale bar is bottom left). -->
+                            <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="6" Padding="8,4" Background="{DynamicResource Brush.Window.Header}" IsHitTestVisible="False">
+                                <StackPanel Orientation="Horizontal">
+                                    <Border Width="14" Height="2" Background="{StaticResource Plot.Ours}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                    <TextBlock Text="our salvo" Style="{StaticResource Secondary}" Margin="0,0,10,0"/>
+                                    <Border Width="14" Height="2" Background="{StaticResource Plot.Theirs}" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                    <TextBlock Text="enemy salvo" Style="{StaticResource Secondary}" Margin="0,0,10,0"/>
+                                    <TextBlock Text="×" FontSize="11" FontWeight="Bold" Foreground="White" Margin="0,0,4,0"/>
+                                    <TextBlock Text="stopped" Style="{StaticResource Secondary}" Margin="0,0,10,0"/>
+                                    <Ellipse Width="9" Height="9" Stroke="{StaticResource Plot.Hit}" StrokeThickness="2" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                    <TextBlock Text="hit" Style="{StaticResource Secondary}" Margin="0,0,10,0"/>
+                                    <Border Width="14" Height="9" Background="{StaticResource Plot.Sector}" BorderBrush="{StaticResource Plot.SectorEdge}" BorderThickness="1" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                    <TextBlock Text="unseen launch area" Style="{StaticResource Secondary}"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DockPanel>
+            </Grid>
+
+            <!-- ============================== The selected unit, the feed ============================== -->
+            <Grid Grid.Column="1" Margin="14,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Border Width="1" HorizontalAlignment="Left" Margin="-14,0,0,0" Grid.RowSpan="3" Background="{StaticResource Brush.RowRule}"/>
+                <StackPanel Visibility="{Binding CardVisibility}" Margin="0,0,0,10">
+                    <Grid>
+                        <TextBlock Text="SELECTED" Style="{StaticResource Head}"/>
+                        <Button Style="{StaticResource TableButton}" Focusable="False" Width="22" Padding="0" HorizontalAlignment="Right" Command="{Binding ClearCommand}" ToolTip="Clear the selection">
+                            <Path Data="M 1,1 L 9,9 M 9,1 L 1,9" Stroke="{DynamicResource Brush.Button.Foreground}" StrokeThickness="1.5" Width="10" Height="10"/>
+                        </Button>
+                    </Grid>
+                    <Grid Height="96" Width="240" HorizontalAlignment="Left" Margin="0,2,0,6">
+                        <Image Source="{Binding CardProfile}" Visibility="{Binding CardProfileVisibility}" Stretch="Uniform"/>
+                        <Grid Visibility="{Binding CardUnknownVisibility}">
+                            <Rectangle Stroke="{StaticResource Brush.KpiRule}" StrokeDashArray="4,3"/>
+                            <TextBlock Text="?" FontSize="24" Foreground="{StaticResource Brush.HeadInk}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Grid>
+                    <DockPanel LastChildFill="True">
+                        <Image DockPanel.Dock="Left" Source="{Binding CardFlag}" Visibility="{Binding CardFlagVisibility}" Width="24" Height="16" Stretch="Uniform" Margin="0,0,6,0"/>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource RefButton}" Focusable="False" Command="{Binding ReferenceCommand}" Visibility="{Binding ReferenceVisibility}"/>
+                        <Border DockPanel.Dock="Right" Style="{StaticResource CardTagBack}" Padding="5,1" Margin="6,0,0,0" VerticalAlignment="Center" Visibility="{Binding CardTagVisibility}">
+                            <TextBlock Text="{Binding CardTag}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource Brush.Damage.Foreground}"/>
+                        </Border>
+                        <TextBlock Text="{Binding CardTitle}" Style="{StaticResource CardTitle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding CardTitle}"/>
+                    </DockPanel>
+                    <TextBlock Text="{Binding CardKind}" Style="{StaticResource Secondary}" Margin="0,2,0,0" ToolTip="{Binding CardKind}"/>
+                    <TextBlock Text="{Binding CardState}" Style="{StaticResource Secondary}" Margin="0,2,0,0" ToolTip="{Binding CardState}"/>
+                    <TextBlock Text="{Binding CardLeft}" Style="{StaticResource Secondary}" Margin="0,2,0,0" Visibility="{Binding CardLeftVisibility}" ToolTip="{Binding CardLeft}"/>
+                    <TextBlock Text="{Binding CardFired}" Style="{StaticResource Secondary}" Margin="0,2,0,0" ToolTip="{Binding CardFired}"/>
+                    <TextBlock Text="{Binding CardHitBy}" Style="{StaticResource Secondary}" Margin="0,2,0,0" ToolTip="{Binding CardHitBy}"/>
+                </StackPanel>
+                <Grid Grid.Row="1" Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding FeedTitle}" Style="{StaticResource Section}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    <ItemsControl Grid.Column="1" ItemsSource="{Binding FeedSwitch}" ItemTemplate="{StaticResource SegmentItem}" ItemsPanel="{StaticResource RowPanel}" Focusable="False" VerticalAlignment="Center"/>
+                </Grid>
+                <ScrollViewer x:Name="LogScroll" Grid.Row="2" Style="{StaticResource ColumnScroll}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding FeedEmpty}" Visibility="{Binding FeedEmptyVisibility}" Style="{StaticResource Secondary}" Margin="0,4"/>
+                        <!-- (10c, 5) A row an event: its edge red our loss, amber damage, blue our action; lit while its salvos fly; a heading at each half hour. -->
+                        <ItemsControl ItemsSource="{Binding FeedItems}" Visibility="{Binding FeedVisibility}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Heading}" Visibility="{Binding HeadingVisibility}" Style="{StaticResource Head}" Margin="0,8,0,4"/>
+                                        <Border x:Name="Row" Visibility="{Binding CardVisibility}" Style="{StaticResource RowLine}" Padding="0,5" Background="Transparent">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Style="{StaticResource Edge}" Margin="0,0,8,0"/>
+                                                <StackPanel Grid.Column="1">
+                                                    <TextBlock Text="{Binding Title}" Style="{StaticResource FeedTitleText}"/>
+                                                    <ItemsControl ItemsSource="{Binding Details}" Focusable="False">
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <TextBlock Text="{Binding}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Normal}" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </StackPanel>
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
+                                    <DataTemplate.Triggers>
+                                        <DataTrigger Binding="{Binding Flying}" Value="True"><Setter TargetName="Row" Property="Background" Value="{StaticResource Brush.ChosenTint}"/></DataTrigger>
+                                    </DataTemplate.Triggers>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <ItemsControl ItemsSource="{Binding LogLines}" Visibility="{Binding LogVisibility}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Text}" Style="{StaticResource LogText}" Margin="{Binding Margin}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+
+        <!-- ============================== The footer: the side's orders, while it is fought ============================== -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="16,0,16,8" Visibility="{Binding OrdersVisibility}">
+            <Button Style="{StaticResource GameButton}" Focusable="False" Content="{Binding BreakOffAllText}" Command="{Binding BreakOffAllCommand}" IsEnabled="{Binding BreakOffAllEnabled}"
+                    ToolTipService.ShowOnDisabled="True" ToolTip="All our forces break off: from the next half hour they only defend themselves, then withdraw (an enemy faster than them may still fire as they go)"/>
+            <CheckBox Style="{StaticResource Tick}" Focusable="False" Margin="16,0,0,0" IsChecked="{Binding FightToEnd, Mode=TwoWay}"
+                      ToolTip="Our ships, submarines and fighters do not break off by themselves, whatever their losses (your own Break off still goes). Convoys still scatter and aircraft still go home when out of weapons or fuel.">
+                <TextBlock Text="Fight to the end" FontSize="12"/>
+            </CheckBox>
+            <ContentControl Style="{StaticResource Info}" ToolTip="Fight to the end: our forces hold on until you order them off"/>
+        </StackPanel>
+
+        <!-- The action report, asked for once over: the battle report, its CONTINUE. ((Rework Q3.2) Filling the tab, no scroll round it: each of
+             the report's tabs scrolls by itself.) -->
+        <ContentControl Grid.Row="2" Grid.RowSpan="2" x:Name="ReportHost" Visibility="{Binding ReportVisibility}" Focusable="False"
+                        HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+    </Grid>
+    </Grid>
+</Grid>

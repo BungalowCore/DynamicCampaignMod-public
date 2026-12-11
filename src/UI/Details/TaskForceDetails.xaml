@@ -1,0 +1,341 @@
+<!-- Task force panel, docked bottom-right like the flight deck: where it is and what it does, fuel, ammunition and
+     supply, MISSION, Escort stations (the formation editor, renamed in 0.22) and Show; then each ship with its picture, name, class and type, place in the formation,
+     fuel and ammunition bars, and its weapons against the full load (Weapons). Bound to TaskForceDetailsViewModel.
+     (Rework F6b: the DETAILS panel reworked in the MISSION panel's style) On top
+     the commander's header (CommanderHeader.xaml, the same as the MISSION panel's and the base screen's); then the unit header (picture,
+     name renamable and ship count, its one line, its control light; MISSION, AIR OPS, Escort stations, Show, Follow); then the sections on
+     the left (the one shown outlined in the game's orange) and the one chosen on the right: Overview, Ships (compact cards, an arrow opens
+     one for its weapons), Air wing (carriers), Supply and damage, Commander (their career). The content scrolls inside the window (PanelBody),
+     the ship cards in an area of their own (ShipsScroll, the wheel handed on at its ends: UI/Kit/WheelHandOff). Buttons not focusable, no
+     fixed heights (the game's template clipped text), arrows drawn. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}"
+      Margin="10" Width="600">
+    <Grid.Resources>
+        <!-- (Rework F6b) A label and its value; a heading line (a carrier's name, the post held now) bold. -->
+        <DataTemplate x:Key="DetailLineTemplate">
+            <Grid Margin="0,0,0,3" ToolTip="{Binding Tip}" Background="Transparent">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="104"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" Text="{Binding Label}" FontSize="12" Foreground="#FF9AA0A6" TextTrimming="CharacterEllipsis">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Strong}" Value="True">
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Foreground" Value="#FFF0F0F0"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <TextBlock Grid.Column="1" FontSize="12" Foreground="#FFE8E8E8" TextWrapping="Wrap"><Run Text="{Binding Lead}" Foreground="#FFF0A030"/><Run Text="{Binding Value}"/></TextBlock>
+            </Grid>
+        </DataTemplate>
+    </Grid.Resources>
+    <ScrollViewer x:Name="PanelBody" MaxHeight="{Binding ContentMaxHeight}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+    <StackPanel Margin="0,0,6,0">
+        <!-- include: CommanderHeader.xaml (Rework F6b: the commander as the panel's header, the same as the MISSION panel's) -->
+
+        <TextBlock Text="This group is gone: sunk, or merged into another." Visibility="{Binding GoneVisibility}" FontSize="12" FontStyle="Italic" Foreground="#FF9AA0A6" Margin="0,4"/>
+
+        <!-- The unit header: picture, name (renamable) and size, its one line, its control light; its buttons -->
+        <StackPanel Visibility="{Binding BodyVisibility}" Margin="0,0,0,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Width="84" Height="40" Background="{DynamicResource Brush.Window.BackgroundDark}" Margin="0,0,10,0" VerticalAlignment="Top">
+                    <Image Source="{Binding Icon}" Stretch="Uniform" Margin="2"/>
+                </Border>
+                <StackPanel Grid.Column="1">
+                    <StackPanel Orientation="Horizontal">
+                        <!-- (0.24.1) Ours are renamed here, as on the base screen. -->
+                        <TextBox Height="28" Padding="6,0" FontSize="15" FontWeight="Bold" Width="240" VerticalContentAlignment="Center" Foreground="White"
+                                 ToolTip="Task force name: type to rename it" Visibility="{Binding NameBoxVisibility}"
+                                 Background="{DynamicResource Brush.Window.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1"
+                                 Text="{Binding Name, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="Bold" Foreground="White" Visibility="{Binding NameTextVisibility}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding ShipCount}" FontSize="13" Foreground="#FF9AA0A6" VerticalAlignment="Center" Margin="4,0,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding HeaderLine}" FontSize="12" Foreground="#FFB8BEC4" TextWrapping="Wrap" Margin="0,3,0,0" ToolTip="{Binding Supplies}"/>
+                    <!-- Its control light drawn: an 8 px disc, filled blue when its commander runs it, a grey ring under direct control. -->
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding AutomationVisibility}" Margin="0,2,0,0">
+                        <Ellipse Width="8" Height="8" Fill="{Binding AutomationFill}" Stroke="{Binding AutomationStroke}" StrokeThickness="1.2" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                        <TextBlock Text="{Binding AutomationText}" FontSize="11" Foreground="#FF78CD78"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+            <WrapPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <Button Focusable="False" Content="MISSION" MinHeight="26" Padding="10,2" Margin="0,0,4,4" Command="{Binding MissionCommand}" Visibility="{Binding MissionVisibility}"
+                        ToolTip="MISSION: missions, splitting the group, rules of engagement and its commander's steering, in a panel of their own (press again to close it)"/>
+                <!-- (0.24) A carrier's AIR OPS: (0.25) her fixed-wing aircraft on the map, her helicopters aboard. -->
+                <Button Focusable="False" Content="AIR OPS" MinHeight="26" Padding="10,2" Margin="0,0,4,4" Command="{Binding AirOpsCommand}" Visibility="{Binding AirOpsVisibility}"
+                        ToolTip="AIR OPS: arm and launch her fixed-wing aircraft from the carrier (her helicopters stay aboard)"/>
+                <Button Focusable="False" Content="Escort stations" MinHeight="26" Padding="10,2" Margin="0,0,4,4" Command="{Binding FormationCommand}" Visibility="{Binding FormationVisibility}"
+                        ToolTip="Escort stations: where each escort keeps station on the leader in battle"/>
+                <Button Focusable="False" Content="{Binding ShowText}" MinHeight="26" Padding="10,2" Margin="0,0,4,4" Command="{Binding ShowCommand}" ToolTip="{Binding ShowTip}"/>
+                <Button Focusable="False" Content="{Binding FollowText}" MinHeight="26" Padding="10,2" Margin="0,0,4,4" Command="{Binding FollowCommand}" Visibility="{Binding FollowVisibility}"
+                        ToolTip="Keep the map centred on it (until another group is selected or a panel opens)"/>
+                <!-- ((Rework G6) Ask for air cover, from Captain up; running, the state in its place, lit, not to be pressed again -->
+                <Button Focusable="False" Content="{Binding AirCover.Text}" MinHeight="26" Padding="10,2" Margin="0,0,4,4" Command="{Binding AirCover.AskCommand}" Visibility="{Binding AirCover.ButtonVisibility}"
+                        ToolTip="{Binding AirCover.Tip}"/>
+                <Border MinHeight="26" Padding="10,2" Margin="0,0,4,4" Background="{DynamicResource Brush.Button.Background}" Visibility="{Binding AirCover.RunningVisibility}" ToolTip="{Binding AirCover.Tip}">
+                    <TextBlock Text="{Binding AirCover.Text}" FontSize="12" FontWeight="Bold" Foreground="#FFF0A030" VerticalAlignment="Center"/>
+                </Border>
+                <!-- ((Rework G9-6) Ask for a group; running, the state in its place, lit, not to be pressed again; nothing to send or the wait, greyed -->
+                <Button Focusable="False" Content="Ask for a group" MinHeight="26" Padding="10,2" Margin="0,0,4,4" Command="{Binding GroupHelp.AskCommand}" Visibility="{Binding GroupHelp.ButtonVisibility}">
+                    <Button.ToolTip>
+                        <StackPanel MaxWidth="372">
+                            <TextBlock Text="Ask for a group" FontSize="13" FontWeight="Bold" Foreground="White"/>
+                            <TextBlock Text="{Binding GroupHelp.Tip}" FontSize="11.5" Foreground="#FF949AA1" TextWrapping="Wrap" Margin="0,1,0,0"/>
+                        </StackPanel>
+                    </Button.ToolTip>
+                </Button>
+                <Border MinHeight="26" Padding="10,2" Margin="0,0,4,4" Background="{DynamicResource Brush.Button.Background}" Visibility="{Binding GroupHelp.RunningVisibility}" ToolTip="{Binding GroupHelp.Tip}">
+                    <TextBlock Text="{Binding GroupHelp.Text}" FontSize="12" FontWeight="Bold" Foreground="#FFF0A030" VerticalAlignment="Center"/>
+                </Border>
+                <Border MinHeight="26" Padding="10,2" Margin="0,0,4,4" Background="#FF242629" Visibility="{Binding GroupHelp.GreyedVisibility}" ToolTip="{Binding GroupHelp.Tip}">
+                    <TextBlock Text="{Binding GroupHelp.Text}" FontSize="12" Foreground="#FF55585E" VerticalAlignment="Center"/>
+                </Border>
+            </WrapPanel>
+            <!-- (His refusal, one line under the buttons, in his voice) -->
+            <TextBlock FontSize="12" TextWrapping="Wrap" Margin="0,0,0,6" Visibility="{Binding AirCover.SaidVisibility}"><Run Text="{Binding AirCover.SaidWho}" Foreground="#FFD8A03A"/><Run Text="{Binding AirCover.SaidLine}" Foreground="#FFD7D7D7"/></TextBlock>
+            <!-- ((Rework G9-6) The superior's no: his portrait and his line, for an hour; greyed, the reason in one line under the buttons) -->
+            <Border Background="#12D8A03A" BorderBrush="#FFD8A03A" BorderThickness="3,0,0,0" Padding="6,5,8,5" Margin="0,2,0,8" Visibility="{Binding GroupHelp.SaidVisibility}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="34" Height="45" Margin="0,0,10,0" BorderBrush="#FF3F4147" BorderThickness="1" Visibility="{Binding GroupHelp.SaidPortraitVisibility}">
+                        <Image Source="{Binding GroupHelp.SaidPortrait}" Stretch="UniformToFill"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center"><Run Text="{Binding GroupHelp.SaidWho}" Foreground="#FFD8A03A"/><Run Text="{Binding GroupHelp.SaidLine}" Foreground="#FFD7D7D7"/></TextBlock>
+                </Grid>
+            </Border>
+            <TextBlock Text="{Binding GroupHelp.Reason}" FontSize="12" Foreground="#FF949AA1" TextWrapping="Wrap" Margin="0,0,0,6" Visibility="{Binding GroupHelp.ReasonVisibility}"/>
+        </StackPanel>
+
+        <!-- The body: the sections on the left, the one chosen on the right -->
+        <Grid Visibility="{Binding BodyVisibility}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <ItemsControl Grid.Column="0" ItemsSource="{Binding Sections}" Margin="0,0,10,0" VerticalAlignment="Top">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderThickness="3,0,0,0" Margin="0,0,0,3">
+                            <Border.Style>
+                                <Style TargetType="{x:Type Border}">
+                                    <Setter Property="BorderBrush" Value="Transparent"/>
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Selected}" Value="True">
+                                            <Setter Property="BorderBrush" Value="#FFF0A030"/>
+                                            <Setter Property="Background" Value="#33F0A030"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
+                            <Button Command="{Binding Command}" Focusable="False" MinHeight="28" Padding="6,2" HorizontalContentAlignment="Left">
+                                <TextBlock Text="{Binding Title}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="{x:Type TextBlock}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Selected}" Value="True">
+                                                    <Setter Property="Foreground" Value="#FFF0A030"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Button>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <Grid Grid.Column="1">
+                <!-- Overview: where, sector and fleet, mission, speed, weather, supplied from, air wing, known threats; fuel and weapons
+                     (the rules of engagement only in the MISSION panel: M1f) -->
+                <StackPanel Visibility="{Binding OverviewVisibility}">
+                    <ItemsControl ItemsSource="{Binding OverviewLines}" ItemTemplate="{StaticResource DetailLineTemplate}"/>
+                    <!-- (1.0.1 rq-speed) Under the Speed line, in its value's column: the telegraph switch (the shared
+                         SegmentItem) and whose ship sets the pace; the lines after Speed below it -->
+                    <StackPanel Visibility="{Binding SpeedStepsVisibility}" Margin="104,-1,0,7" HorizontalAlignment="Left">
+                        <StackPanel.Resources>
+                            <!-- include: StripStyles.xaml (the shared segmented switch, SegmentItem) -->
+                        </StackPanel.Resources>
+                        <ItemsControl ItemsSource="{Binding SpeedSteps}" ItemTemplate="{StaticResource SegmentItem}" ItemsPanel="{StaticResource RowPanel}"
+                                      Focusable="False" HorizontalAlignment="Left"/>
+                        <TextBlock Text="{Binding SpeedStepsNote}" FontSize="11" Foreground="#FF9AA0A6" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                    </StackPanel>
+                    <ItemsControl ItemsSource="{Binding OverviewLinesBelow}" ItemTemplate="{StaticResource DetailLineTemplate}"/>
+                    <TextBlock Text="{Binding FuelText}" FontSize="11" Margin="0,8,0,1"/>
+                    <Grid Width="{Binding SummaryBarTotal}" Height="5" HorizontalAlignment="Left">
+                        <Border Background="#40FFFFFF"/>
+                        <Border Background="#FFD9A441" HorizontalAlignment="Left" Width="{Binding FuelBar}"/>
+                    </Grid>
+                    <TextBlock Text="{Binding WeaponsText}" FontSize="11" Margin="0,4,0,1"/>
+                    <Grid Width="{Binding SummaryBarTotal}" Height="5" HorizontalAlignment="Left">
+                        <Border Background="#40FFFFFF"/>
+                        <Border Background="#FF8FD18F" HorizontalAlignment="Left" Width="{Binding WeaponsBar}"/>
+                    </Grid>
+                    <!-- (Rework M1e) Its unit awards, newest first -->
+                    <StackPanel Visibility="{Binding UnitAwardsVisibility}" Margin="0,8,0,0">
+                        <TextBlock Text="Unit awards" FontSize="11" FontWeight="Bold" Foreground="#FFF0A030"/>
+                        <TextBlock Text="{Binding UnitAwards}" FontSize="11" Foreground="#FFE8E8E8" TextWrapping="Wrap" ToolTip="{Binding UnitAwardsTip}"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Ships: compact cards in their own scroll area; the arrow opens one (weapons "16 / 16", air group, load, Ref) -->
+                <ScrollViewer x:Name="ShipsScroll" Visibility="{Binding ShipsVisibility}" MaxHeight="{Binding ShipsMaxHeight}" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                  <StackPanel>
+                    <!-- ((1.0.1 package 7, item 5) Once he has shifted his flag: the sand line saying so and why it matters -->
+                    <TextBlock Text="{Binding FlagNote}" Visibility="{Binding FlagNoteVisibility}" FontSize="11" Foreground="#FFD5A876" TextWrapping="Wrap" Margin="0,0,4,6"/>
+                    <ItemsControl ItemsSource="{Binding Ships}" Margin="0,0,4,0">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Margin="0,0,0,4" Padding="5,4" Background="{DynamicResource Brush.Window.BackgroundDark}"
+                                        BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1">
+                                    <StackPanel>
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="84"/>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="96"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid Height="32" VerticalAlignment="Top">
+                                                <Image Stretch="Uniform" Source="{Binding Profile}" Visibility="{Binding ProfileVisibility}"/>
+                                                <TextBlock Text="{Binding Placeholder}" Visibility="{Binding PlaceholderVisibility}" FontSize="18" FontWeight="Bold"
+                                                           Opacity="0.3" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Grid>
+                                            <StackPanel Grid.Column="1" Margin="6,0,4,0">
+                                                <!-- ((1.0.1 package 7, item 5) FLAGSHIP after her name in sand, the TEMPORARY tag's look; her
+                                                     place in the formation then after her type -->
+                                                <WrapPanel>
+                                                    <TextBlock FontSize="12" TextTrimming="CharacterEllipsis" VerticalAlignment="Center">
+                                                        <Run Text="{Binding Name}" FontWeight="Bold" Foreground="White"/><Run Text="  "/><Run Text="{Binding RoleBeside}" Foreground="#FF9AA0A6"/>
+                                                    </TextBlock>
+                                                    <Border BorderBrush="#FFD5A876" BorderThickness="1" Padding="5,0" Height="16" Margin="0,0,0,0" VerticalAlignment="Center" Visibility="{Binding FlagshipVisibility}"
+                                                            ToolTip="The ship the group's commander sails in: he is lost with her">
+                                                        <TextBlock Text="FLAGSHIP" FontSize="10" FontWeight="Bold" Foreground="#FFD5A876" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </WrapPanel>
+                                                <TextBlock FontSize="11" Foreground="#FFB8BEC4" TextTrimming="CharacterEllipsis"><Run Text="{Binding Type}"/><Run Text="{Binding RoleAfterType}" Foreground="#FF9AA0A6"/></TextBlock>
+                                                <TextBlock Text="{Binding Crew}" FontSize="10" Foreground="#FFB8BEC4" TextTrimming="CharacterEllipsis" Visibility="{Binding CrewVisibility}"
+                                                           ToolTip="Its crew's skill in battle (aim, reactions, repairs), its carrier's aircraft too: its navy's of the campaign's era, one step up after 3 battles it came through afloat, another after 8. A new ship starts at its navy's"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" VerticalAlignment="Top">
+                                                <TextBlock FontSize="10"><Run Text="Fuel "/><Run Text="{Binding Fuel}"/></TextBlock>
+                                                <Grid Height="4" Width="{Binding BarTotal}" HorizontalAlignment="Left" Margin="0,1,0,3">
+                                                    <Border Background="#40FFFFFF"/>
+                                                    <Border Background="#FFD9A441" HorizontalAlignment="Left" Width="{Binding FuelWidth}"/>
+                                                </Grid>
+                                                <TextBlock FontSize="10"><Run Text="Ammunition "/><Run Text="{Binding Ammo}"/></TextBlock>
+                                                <Grid Height="4" Width="{Binding BarTotal}" HorizontalAlignment="Left" Margin="0,1,0,0">
+                                                    <Border Background="#40FFFFFF"/>
+                                                    <Border Background="#FF8FD18F" HorizontalAlignment="Left" Width="{Binding AmmoWidth}"/>
+                                                </Grid>
+                                            </StackPanel>
+                                            <Button Grid.Column="3" Focusable="False" Width="26" MinHeight="24" Padding="0" VerticalAlignment="Top" Margin="4,0,0,0"
+                                                    Command="{Binding WeaponsCommand}" ToolTip="{Binding ExpandTip}">
+                                                <Path Data="{Binding ExpandGlyph}" Fill="#FFD0D4D8" Width="8" Height="8" Stretch="Uniform"/>
+                                            </Button>
+                                        </Grid>
+                                        <!-- ((Rework G6) Lent for an order or operation: the tag and until when -->
+                                        <Grid Visibility="{Binding TemporaryVisibility}" Margin="0,3,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border BorderBrush="#FFD8A03A" BorderThickness="1" Padding="5,1" VerticalAlignment="Center">
+                                                <TextBlock Text="TEMPORARY" FontSize="10" FontWeight="Bold" Foreground="#FFD8A03A"/>
+                                            </Border>
+                                            <TextBlock Grid.Column="1" Text="{Binding Temporary}" FontSize="11" Foreground="#FFD8A03A" TextWrapping="Wrap" VerticalAlignment="Center" Margin="8,0,0,0"
+                                                       ToolTip="Lent by your superior for this order or operation: she goes back by herself when it ends"/>
+                                        </Grid>
+                                        <!-- Its damage on a line of its own under the picture and bars, the card's full width, wrapping. ((1.0.1
+                                             package 7, item 5) Make flagship at its right, on the others of the group his flag flies in. -->
+                                        <Grid Visibility="{Binding FootVisibility}" Margin="0,3,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Damage}" FontSize="11" Foreground="#FFE06050" TextWrapping="Wrap" Visibility="{Binding DamageVisibility}" VerticalAlignment="Center"
+                                                       ToolTip="Battle damage: slower, and weaker in its next battle, until repaired in port (faster at a naval base)"/>
+                                            <Button Grid.Column="1" Focusable="False" MinHeight="22" Padding="8,2" Margin="6,0,0,0" Content="Make flagship" Command="{Binding MakeFlagshipCommand}"
+                                                    Visibility="{Binding MakeFlagshipVisibility}" VerticalAlignment="Center"
+                                                    ToolTip="Shift your flag to her, at sea or in port: she stays your flagship until she leaves this group or is sunk. The formation's leader stays as it is"/>
+                                        </Grid>
+                                        <StackPanel Visibility="{Binding ExpandedVisibility}" Margin="0,4,0,0">
+                                            <!-- Its loadout, the game's name; in refit, to what and how long -->
+                                            <TextBlock FontSize="11" TextWrapping="Wrap" Margin="0,0,0,2" Visibility="{Binding LoadoutVisibility}"><Run Text="LOADOUT  " FontSize="10" Foreground="#FF9AA0A6"/><Run Text="{Binding Loadout}" Foreground="White"/><Run Text="{Binding RefitNote}" Foreground="#FFD8A03A"/></TextBlock>
+                                            <TextBlock Text="{Binding AirGroup}" FontSize="11" Foreground="#FF9FC3E8" TextWrapping="Wrap" Visibility="{Binding AirGroupVisibility}"
+                                                       ToolTip="The aircraft it carries: all those it has are aboard in a played battle; in auto-resolve a quarter fly at once. A carrier's losses, and any shortfall she starts with, stay open slots until aircraft of those types are rebased or flown aboard from a field of ours; its aircraft arm from its magazine, refilled in port"/>
+                                            <TextBlock Text="{Binding Cargo}" FontSize="11" Foreground="#FFD9A441" TextWrapping="Wrap" Visibility="{Binding CargoVisibility}"
+                                                       ToolTip="What it carries for other ships: loaded in a port of ours, given at sea (right-click another of our groups: Replenish)"/>
+                                            <ItemsControl Visibility="{Binding WeaponsVisibility}" ItemsSource="{Binding Weapons}">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid>
+                                                            <TextBlock Margin="0,4,0,1" Text="{Binding Name}" FontSize="11" Opacity="0.75" Visibility="{Binding HeaderVisibility}"/>
+                                                            <Grid Margin="8,1,0,1" Visibility="{Binding ItemVisibility}">
+                                                                <Grid.ColumnDefinitions>
+                                                                    <ColumnDefinition Width="*"/>
+                                                                    <ColumnDefinition Width="Auto"/>
+                                                                </Grid.ColumnDefinitions>
+                                                                <TextBlock Text="{Binding Name}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                                                                <TextBlock Grid.Column="1" Text="{Binding Count}" FontSize="11" Foreground="White"/>
+                                                            </Grid>
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <Button Focusable="False" MinHeight="22" Padding="8,2" Margin="0,4,0,0" HorizontalAlignment="Left" Content="Ref" Visibility="{Binding ReferenceVisibility}"
+                                                    Command="{Binding ReferenceCommand}" ToolTip="The game's unit reference: description, dimensions, weapons, sensors, loadouts"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </ScrollViewer>
+
+                <!-- Air wing (carriers): each type ready, arming, airborne, full (ours: open slots, fly them aboard from a field); the magazine; AIR OPS.
+                     (Replace lost aircraft gone, the player's carriers refill only from fields.) -->
+                <StackPanel Visibility="{Binding AirVisibility}">
+                    <ItemsControl ItemsSource="{Binding AirLines}" ItemTemplate="{StaticResource DetailLineTemplate}"/>
+                    <WrapPanel Orientation="Horizontal" Margin="0,6,0,0">
+                        <Button Focusable="False" Content="AIR OPS" MinHeight="26" Padding="10,2" Margin="0,0,6,0" Command="{Binding AirOpsCommand}" Visibility="{Binding AirOpsVisibility}"
+                                ToolTip="AIR OPS: arm and launch her fixed-wing aircraft from the carrier (her helicopters stay aboard)"/>
+                    </WrapPanel>
+                </StackPanel>
+
+                <!-- Supply and damage: fuel with its days at sea, weapons, ports with their distance, replenishment ships, damage, repairs -->
+                <StackPanel Visibility="{Binding SupplyVisibility}">
+                    <ItemsControl ItemsSource="{Binding SupplyLines}" ItemTemplate="{StaticResource DetailLineTemplate}"/>
+                </StackPanel>
+
+                <!-- Commander: their record and career (the card is the header above; the steering is the MISSION panel's) -->
+                <StackPanel Visibility="{Binding CommanderSectionVisibility}">
+                    <TextBlock Text="{Binding CareerNote}" FontSize="11" Foreground="#FFB8BEC4" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                    <TextBlock Text="CAREER" FontSize="10" Foreground="#FF9AA0A6" Margin="0,0,0,3"/>
+                    <ItemsControl ItemsSource="{Binding CareerLines}" ItemTemplate="{StaticResource DetailLineTemplate}"/>
+                    <Button Focusable="False" Content="MISSION" MinHeight="26" Padding="10,2" Margin="0,6,0,0" HorizontalAlignment="Left" Command="{Binding MissionCommand}"
+                            Visibility="{Binding MissionVisibility}" ToolTip="Its commander's steering (stance, priorities, limits, Call me for) is set in the MISSION panel"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </StackPanel>
+    </ScrollViewer>
+</Grid>

@@ -1,0 +1,815 @@
+<!-- (Rework Q1.0) The Logistics window: a full game window like INTEL (CampaignUI.SyncStripWindow, StripWindowViewModel), its
+     header and styles the shared frame's (Kit/StripHeader.xaml, Kit/StripStyles.xaml); its body bound to ConvoysViewModel ({Binding Body}).
+     (Rework Q1.3; the window's width to wider columns of the same layouts) Each tab a list
+     on the left and the selected one on the right, each column its own scroll:
+     - Sea lanes: the sortable table (the lane and its weakest segment's sea · a day; quality as a number and a bar in the lane's colour; strain;
+       threats; the escort level as one segmented switch; Show), one cost line under it with the rule in its (i); the selected lane's chart (its
+       segments as the map's tracks in their quality's colour, a red ring where they are threatened), its segments, why it is held back, what it
+       feeds;
+     - Bases: the sortable list (the kind's glyph, name and kind, stocked level as five pips, fuel and weapons bars, priority); the selected base:
+       its name and line, Open and Show, four figure boxes, its stocks (the tonnage rule in the (i)), and what it asks for (the two step sliders,
+       priority as a segmented switch, its depot and Change, the lock line);
+     - Depots: the merchant fleet's band (Buy tonnage in sand), the depots' list, the selected depot (output, damage, the lanes it feeds);
+     - Airlifts: our transports (their profile and Ref, Buy a flight in sand), the bases an airlift can fly to (Send airlift in sand, Open);
+     - Fleet needs: the ships short of fuel or weapons as the Fleet panel's rows, the whole fleet's needs.
+     The cuts (view 9's and 10's red boxes): the summary, the lanes' note, the escort-cost and help paragraphs, the strain shown twice, the
+     Fronts link, the three loose escort buttons, the fixed-width cards, every base's sliders at once, the per-card buttons, the tonnage paragraph. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}" TextElement.FontSize="12"
+      Width="{Binding ViewWidth}" Height="{Binding ViewHeight}" Background="{DynamicResource Brush.Window.Background}">
+    <Grid.Resources>
+        <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+    </Grid.Resources>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <!-- include: StripHeader.xaml (the glyph, the title, the context line, the KPIs; the tabs) -->
+    <Grid Grid.Row="1" DataContext="{Binding Body}" Margin="16,10,8,12">
+        <Grid.Resources>
+            <!-- The short amber (the Fleet's), the threat red; the figure box's dark panel. ((Rework Q1.6) The bars' track and green are the
+                 shared Brush.BarTrack and Brush.GoodBar, Kit/StripStyles.xaml.) -->
+            <SolidColorBrush x:Key="Brush.Log.Limit" Color="#FFD9A441"/>
+            <SolidColorBrush x:Key="Brush.Log.Pip" Color="#FFD9DCE0"/>
+            <SolidColorBrush x:Key="Brush.Log.PipOff" Color="#FF3F4147"/>
+            <SolidColorBrush x:Key="Brush.Log.Chart" Color="#FF2B3A4A"/>
+            <!-- ((1.0.1 package 7, item 2)The Deliveries block: what was held back hatched in the amber, the costing causes in
+                 the warning ink, the labels' grey -->
+            <SolidColorBrush x:Key="Brush.Log.WarnInk" Color="#FFF0B0A6"/>
+            <SolidColorBrush x:Key="Brush.Log.Label" Color="#FF9AA0A6"/>
+            <LinearGradientBrush x:Key="Brush.Log.Held" MappingMode="Absolute" SpreadMethod="Repeat" StartPoint="0,0" EndPoint="4.2,4.2">
+                <GradientStop Color="#D9D9A441" Offset="0"/>
+                <GradientStop Color="#D9D9A441" Offset="0.5"/>
+                <GradientStop Color="#40D9A441" Offset="0.5"/>
+                <GradientStop Color="#40D9A441" Offset="1"/>
+            </LinearGradientBrush>
+            <!-- (The Q rules: the unit reference button wherever a class is named) "Ref" after a class, 22 high as a row's buttons (the Fleet's) -->
+            <Style x:Key="RefButton" TargetType="{x:Type Button}" BasedOn="{StaticResource GameButton}">
+                <Setter Property="Height" Value="22"/>
+                <Setter Property="Padding" Value="5,0"/>
+                <Setter Property="FontSize" Value="11"/>
+                <Setter Property="Margin" Value="6,0,0,0"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Content" Value="Ref"/>
+                <Setter Property="ToolTip" Value="The game's unit reference: description, dimensions, weapons, sensors, loadouts"/>
+            </Style>
+            <!-- A unit's picture (FleetPictureRow): the game's profile 96 x 38, else its type's letters faded (the Fleet's) -->
+            <DataTemplate x:Key="Picture">
+                <Grid Width="96" Height="38" ClipToBounds="True">
+                    <Image Source="{Binding Profile}" Stretch="Uniform" Visibility="{Binding ProfileVisibility}"/>
+                    <TextBlock Text="{Binding Placeholder}" Visibility="{Binding PlaceholderVisibility}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               FontSize="16" FontWeight="Bold" Opacity="0.25" Foreground="White"/>
+                </Grid>
+            </DataTemplate>
+            <!-- A figure with its 60 x 4 bar (FleetGauge, the Fleet's): amber when short; no bar for "nuclear" or "unarmed" -->
+            <DataTemplate x:Key="Gauge">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="Text" Text="{Binding Text}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Normal}" TextTrimming="CharacterEllipsis"/>
+                    <Grid Height="4" Width="60" HorizontalAlignment="Left" Margin="0,2,0,0" Visibility="{Binding BarVisibility}">
+                        <Border Background="{StaticResource Brush.BarTrack}"/>
+                        <Border x:Name="Bar" Background="{StaticResource Brush.GoodBar}" HorizontalAlignment="Left" Width="{Binding Width}"/>
+                    </Grid>
+                </StackPanel>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Short}" Value="True">
+                        <Setter TargetName="Text" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                        <Setter TargetName="Bar" Property="Background" Value="{StaticResource Brush.Strained}"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+            <!-- A base's share bar (ShareBar): "48 %" over its 56 x 4 bar in the stock's colour; its text amber when short -->
+            <DataTemplate x:Key="ShareBar">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="Text" Text="{Binding Text}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextTrimming="CharacterEllipsis"/>
+                    <Grid Height="4" Width="56" HorizontalAlignment="Left" Margin="0,2,0,0" Visibility="{Binding BarVisibility}">
+                        <Border Background="{StaticResource Brush.BarTrack}"/>
+                        <Border Background="{Binding Brush}" HorizontalAlignment="Left" Width="{Binding Width}"/>
+                    </Grid>
+                </StackPanel>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Short}" Value="True">
+                        <Setter TargetName="Text" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+            <!-- A figure box (FigureBox): the key 11 caps, the value 17 bold white, a sub line 11; Warn amber with a 2 px amber underline -->
+            <DataTemplate x:Key="FigureBox">
+                <Grid ToolTip="{Binding Tip}" Margin="0,0,8,0">
+                    <Border Style="{StaticResource Panel}"/>
+                    <Border x:Name="Under" Height="2" VerticalAlignment="Bottom" Background="{StaticResource Brush.Strained}" Visibility="Collapsed"/>
+                    <StackPanel Margin="10,7,10,8">
+                        <TextBlock Text="{Binding Key}" Style="{StaticResource Head}"/>
+                        <TextBlock x:Name="Value" Text="{Binding Value}" Style="{StaticResource Figure}" Margin="0,2,0,0"/>
+                        <TextBlock Text="{Binding Sub}" Style="{StaticResource Secondary}"/>
+                    </StackPanel>
+                </Grid>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Warn}" Value="True">
+                        <Setter TargetName="Under" Property="Visibility" Value="Visible"/>
+                        <Setter TargetName="Value" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+            <!-- A stock line (StockLine): the class, the rounds right-aligned; amber when short -->
+            <DataTemplate x:Key="StockLine">
+                <Border Style="{StaticResource RowLine}" Padding="0,5">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Name}" Style="{StaticResource Cell}"/>
+                        <TextBlock x:Name="Count" Grid.Column="1" Text="{Binding Count}" Style="{StaticResource Number}" FontWeight="Bold" Foreground="White" Margin="0"/>
+                    </Grid>
+                </Border>
+                <DataTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Short}" Value="True">
+                        <Setter TargetName="Count" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- The last order's refusal or result: one line -->
+        <TextBlock Text="{Binding Message}" Visibility="{Binding MessageVisibility}" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Emphasis}" Margin="0,0,0,8"/>
+
+        <!-- ============================== Sea lanes (view 9) ============================== -->
+        <Grid Grid.Row="1" Visibility="{Binding LanesTab.Visibility}">
+            <Grid.ColumnDefinitions>
+                <!-- ((1.0.3, B13) With the escort column 68 wider, a lane's name keeps its room at the narrowest window: the
+                     table 2/3 of the width where it was 3/5 (707 at 1100, its 3/5 636 + 68; the lane picked on the right 353). A MinWidth of 704
+                     is not given by Noesis from the other star column: it pushed the right column past the window's edge. -->
+                <ColumnDefinition Width="2*" MinWidth="560"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*" MinWidth="300"/>
+            </Grid.ColumnDefinitions>
+            <ScrollViewer x:Name="BodyScroll" Style="{StaticResource ColumnScroll}">
+                <StackPanel>
+                    <Grid Margin="12,0,6,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="3*"/>
+                            <ColumnDefinition Width="104"/>
+                            <ColumnDefinition Width="64"/>
+                            <ColumnDefinition Width="2*"/>
+                            <!-- ((1.0.3, B13)184 to 252: the switch and its Set · n -->
+                            <ColumnDefinition Width="252"/>
+                            <ColumnDefinition Width="56"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Orientation="Horizontal">
+                            <Button Focusable="False" Style="{StaticResource SortHead}" Content="LANE · WEAKEST · A DAY" Tag="{Binding NameTag}" Command="{Binding NameSortCommand}"/>
+                            <ContentControl Style="{StaticResource Info}" Margin="0" ToolTip="{Binding LanesHelp}"/>
+                        </StackPanel>
+                        <Button Focusable="False" Grid.Column="1" Style="{StaticResource SortHead}" Content="QUALITY" Tag="{Binding QualityTag}" Command="{Binding QualitySortCommand}"
+                                ToolTip="{Binding QualityTip}"/>
+                        <Button Focusable="False" Grid.Column="2" Style="{StaticResource SortHead}" Content="STRAIN" Tag="{Binding StrainTag}" Command="{Binding StrainSortCommand}"
+                                ToolTip="{Binding LaneStrainTip}"/>
+                        <TextBlock Grid.Column="3" Style="{StaticResource Head}" Text="THREATS"/>
+                        <StackPanel Grid.Column="4" Orientation="Horizontal">
+                            <TextBlock Style="{StaticResource Head}" Text="ESCORT" Margin="0"/>
+                            <ContentControl Style="{StaticResource Info}" ToolTip="{Binding EscortsTip}"/>
+                        </StackPanel>
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource Brush.RowRule}"/>
+                    <TextBlock Text="{Binding LanesEmpty}" Visibility="{Binding LanesEmptyVisibility}" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Normal}" Margin="12,8,0,0"/>
+                    <ItemsControl ItemsSource="{Binding SeaLanes}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Focusable="False" Style="{StaticResource RowButton}" Command="{Binding SelectCommand}">
+                                    <ContentControl Style="{StaticResource TableRow}" Padding="12,6,6,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="3*"/>
+                                                <ColumnDefinition Width="104"/>
+                                                <ColumnDefinition Width="64"/>
+                                                <ColumnDefinition Width="2*"/>
+                                                <!-- (The escort switch: the head's column width, fixed, so they can't drift apart; (1.0.3, B13) with its Set) -->
+                                                <ColumnDefinition Width="252"/>
+                                                <ColumnDefinition Width="56"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding Name}" FontWeight="Bold" Style="{StaticResource Cell}" Foreground="{DynamicResource Brush.Foreground.Highlight}" Margin="0"
+                                                           ToolTip="{Binding Name}"/>
+                                                <TextBlock Text="{Binding Sub}" Style="{StaticResource Secondary}" ToolTip="{Binding Sub}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Quality}" Width="28" FontSize="12" FontWeight="Bold" Foreground="{Binding QualityBrush}" TextAlignment="Right" VerticalAlignment="Center"/>
+                                                <Grid Width="56" Height="4" Margin="8,0,0,0" VerticalAlignment="Center">
+                                                    <Border Background="{StaticResource Brush.BarTrack}"/>
+                                                    <Border Background="{Binding QualityBrush}" HorizontalAlignment="Left" Width="{Binding QualityWidth}"/>
+                                                </Grid>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="2" Text="{Binding Strain}" Foreground="{Binding StrainBrush}" Style="{StaticResource Number}"/>
+                                            <TextBlock Grid.Column="3" Text="{Binding Threats}" FontSize="11" ToolTip="{Binding ThreatsTip}">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="{x:Type TextBlock}" BasedOn="{StaticResource Cell}">
+                                                        <Style.Triggers>
+                                                            <!-- (A cut lane's threats in the enemy's red, view 9) -->
+                                                            <DataTrigger Binding="{Binding Cut}" Value="True">
+                                                                <Setter Property="Foreground" Value="{StaticResource Brush.Theirs}"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <!-- ((1.0.3, B13) A level picked previewed in the orange outline; Set · n beside it while one is picked -->
+                                            <StackPanel Grid.Column="4" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                                                <ItemsControl ItemsSource="{Binding Escorts}" ItemTemplate="{StaticResource PreviewSegmentItem}" ItemsPanel="{StaticResource RowPanel}"
+                                                              Focusable="False" VerticalAlignment="Center"/>
+                                                <Button Focusable="False" Style="{StaticResource MainButton}" Height="22" Padding="8,0" Margin="6,0,0,0" VerticalAlignment="Center"
+                                                        Content="{Binding SetText}" Command="{Binding SetCommand}" IsEnabled="{Binding SetEnabled}" Visibility="{Binding SetVisibility}"
+                                                        ToolTip="{Binding SetTip}" ToolTipService.ShowOnDisabled="True"/>
+                                            </StackPanel>
+                                            <Button Focusable="False" Grid.Column="5" Style="{StaticResource TableButton}" Content="Show" HorizontalAlignment="Right" Command="{Binding ShowCommand}"
+                                                    ToolTip="Centre the map on its weakest segment"/>
+                                        </Grid>
+                                    </ContentControl>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <!-- One cost line; the rule in its (i) -->
+                    <StackPanel Orientation="Horizontal" Margin="12,10,0,0">
+                        <TextBlock Text="{Binding EscortCost}" Style="{StaticResource Secondary}" VerticalAlignment="Center"/>
+                        <ContentControl Style="{StaticResource Info}" ToolTip="{Binding EscortRule}"/>
+                    </StackPanel>
+                    <!-- ((1.0.3, B13)What each lane's Set will do, in sand -->
+                    <TextBlock Text="{Binding PendingEscorts}" Visibility="{Binding PendingEscortsVisibility}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Emphasis}"
+                               TextWrapping="Wrap" Margin="12,6,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+            <!-- The selected lane -->
+            <ScrollViewer Grid.Column="2" Style="{StaticResource ColumnScroll}" DataContext="{Binding Lane}">
+                <StackPanel>
+                    <TextBlock Text="Pick a lane to see its route." Visibility="{Binding NoneVisibility}" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+                    <StackPanel Visibility="{Binding Visibility}">
+                        <TextBlock Text="{Binding Name}" Style="{StaticResource Section}"/>
+                        <Border Style="{StaticResource Panel}" Background="{StaticResource Brush.Log.Chart}" Margin="0,0,0,12">
+                            <Viewbox Stretch="Uniform" StretchDirection="Both" MaxHeight="320">
+                                <Grid Width="{Binding Width}" Height="{Binding Height}" ClipToBounds="True">
+                                    <ItemsControl ItemsSource="{Binding Chart}" Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><Grid/></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Path Data="{Binding Data}" Stroke="{Binding Stroke}" Fill="{Binding Fill}" StrokeThickness="{Binding Thickness}" StrokeLineJoin="Round"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                    <ItemsControl ItemsSource="{Binding Labels}" Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate><Grid/></ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Text}" Margin="{Binding Margin}" FontSize="11" Foreground="White" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                            </Viewbox>
+                        </Border>
+                        <TextBlock Text="SEGMENTS" Style="{StaticResource Head}" Margin="0,0,0,4"/>
+                        <ItemsControl ItemsSource="{Binding Segments}" Focusable="False" Margin="0,0,0,12">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource RowLine}" Padding="0,4">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Place}" Style="{StaticResource Cell}" ToolTip="{Binding Place}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Quality}" Foreground="{Binding QualityBrush}" FontWeight="Bold" Style="{StaticResource Number}" Margin="0"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="WHY IT IS HELD BACK" Style="{StaticResource Head}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding Why}" Style="{StaticResource Body}" Margin="0,0,0,12"/>
+                        <TextBlock Text="FEEDS" Style="{StaticResource Head}" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding Feeds}" Style="{StaticResource Body}"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ============================== Bases (view 10) ============================== -->
+        <!-- (F12) No At sea tab: the named convoys are on the map, with their orders there. -->
+        <Grid Grid.Row="1" Visibility="{Binding SupplyTab.Visibility}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" MinWidth="420"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="3*" MinWidth="460"/>
+            </Grid.ColumnDefinitions>
+            <ScrollViewer Style="{StaticResource ColumnScroll}">
+                <StackPanel>
+                    <!-- ((1.0.1 package 7, item 2) The columns, NEXT among them) -->
+                    <Grid Margin="12,0,6,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="64"/>
+                            <ColumnDefinition Width="66"/>
+                            <ColumnDefinition Width="66"/>
+                            <ColumnDefinition Width="56"/>
+                            <ColumnDefinition Width="60"/>
+                        </Grid.ColumnDefinitions>
+                        <Button Focusable="False" Style="{StaticResource SortHead}" Content="BASE" Tag="{Binding BaseTag}" Command="{Binding BaseSortCommand}"
+                                ToolTip="As the lanes supply them: the bases a lane supplies, the airfields that draw from their port, the depots; each by name"/>
+                        <Button Focusable="False" Grid.Column="1" Style="{StaticResource SortHead}" Content="STOCKED" Tag="{Binding StockedTag}" Command="{Binding StockedSortCommand}"
+                                ToolTip="Stocked, against what it may hold (a depot: its own needs and ten days' production)"/>
+                        <Button Focusable="False" Grid.Column="2" Style="{StaticResource SortHead}" Content="FUEL" Tag="{Binding FuelTag}" Command="{Binding FuelSortCommand}"/>
+                        <Button Focusable="False" Grid.Column="3" Style="{StaticResource SortHead}" Content="WEAPONS" Tag="{Binding WeaponsTag}" Command="{Binding WeaponsSortCommand}"/>
+                        <!-- ((1.0.1 package 7, item 2)When its next delivery comes -->
+                        <TextBlock Grid.Column="4" Style="{StaticResource Head}" Text="NEXT"
+                                   ToolTip="When its lane's next delivery comes; an airfield that draws from its port: hourly; a depot makes its own"/>
+                        <Button Focusable="False" Grid.Column="5" Style="{StaticResource SortHead}" Content="PRIORITY" Tag="{Binding PriorityTag}" Command="{Binding PrioritySortCommand}"/>
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource Brush.RowRule}"/>
+                    <ItemsControl ItemsSource="{Binding Bases}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Focusable="False" Style="{StaticResource RowButton}" Command="{Binding SelectCommand}">
+                                    <ContentControl Style="{StaticResource TableRow}" Padding="12,6,6,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="64"/>
+                                                <ColumnDefinition Width="66"/>
+                                                <ColumnDefinition Width="66"/>
+                                                <ColumnDefinition Width="56"/>
+                                                <ColumnDefinition Width="60"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Grid Margin="0,0,8,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Data="{Binding Icon}" Width="16" Height="16" Stretch="Uniform" Fill="{DynamicResource Brush.Foreground.Normal}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Name}" FontWeight="Bold" Style="{StaticResource Cell}" Margin="0" ToolTip="{Binding Name}"/>
+                                                    <TextBlock Text="{Binding Kind}" Style="{StaticResource Secondary}"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <ItemsControl Grid.Column="1" ItemsSource="{Binding Pips}" ItemsPanel="{StaticResource RowPanel}" Focusable="False" VerticalAlignment="Center"
+                                                          ToolTip="{Binding StockedTip}" Background="Transparent">
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Border x:Name="Pip" Width="7" Height="10" Margin="0,0,2,0" Background="{StaticResource Brush.Log.PipOff}"/>
+                                                        <DataTemplate.Triggers>
+                                                            <DataTrigger Binding="{Binding On}" Value="True">
+                                                                <Setter TargetName="Pip" Property="Background" Value="{StaticResource Brush.Log.Pip}"/>
+                                                            </DataTrigger>
+                                                        </DataTemplate.Triggers>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                            <ContentControl Grid.Column="2" Content="{Binding Fuel}" ContentTemplate="{StaticResource ShareBar}" Focusable="False"/>
+                                            <ContentControl Grid.Column="3" Content="{Binding Weapons}" ContentTemplate="{StaticResource ShareBar}" Focusable="False"/>
+                                            <TextBlock Grid.Column="4" Text="{Binding Next}" Style="{StaticResource Cell}" FontSize="11" ToolTip="{Binding Next}" TextTrimming="None" TextWrapping="Wrap"/>
+                                            <TextBlock Grid.Column="5" Text="{Binding Priority}" Style="{StaticResource Cell}" FontSize="11"/>
+                                        </Grid>
+                                    </ContentControl>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+            <!-- The selected base -->
+            <ScrollViewer Grid.Column="2" Style="{StaticResource ColumnScroll}" DataContext="{Binding Base}">
+                <StackPanel>
+                    <TextBlock Text="Pick a base to see its stocks." Visibility="{Binding NoneVisibility}" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+                    <StackPanel Visibility="{Binding Visibility}">
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Path Data="{Binding Icon}" Width="22" Height="22" Stretch="Uniform" Fill="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource FigureLarge}" FontWeight="Normal"/>
+                                <TextBlock Text="{Binding Line}" Style="{StaticResource Secondary}" ToolTip="{Binding Line}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Top">
+                                <Button Focusable="False" Style="{StaticResource GameButton}" Content="Open" Command="{Binding OpenCommand}" ToolTip="Open the base screen"/>
+                                <Button Focusable="False" Style="{StaticResource GameButton}" Content="Show" Margin="4,0,0,0" Command="{Binding ShowCommand}" ToolTip="Centre the map on it and select it"/>
+                            </StackPanel>
+                        </Grid>
+                        <UniformGrid Rows="1" Columns="4" Margin="0,0,-8,14">
+                            <ContentControl Content="{Binding FuelBox}" ContentTemplate="{StaticResource FigureBox}" Focusable="False"/>
+                            <ContentControl Content="{Binding WeaponsBox}" ContentTemplate="{StaticResource FigureBox}" Focusable="False"/>
+                            <ContentControl Content="{Binding ForcesBox}" ContentTemplate="{StaticResource FigureBox}" Focusable="False"/>
+                            <ContentControl Content="{Binding SupplyBox}" ContentTemplate="{StaticResource FigureBox}" Focusable="False"/>
+                        </UniformGrid>
+                        <!-- ((1.0.1 package 7, item 2)Its lane's deliveries: the rhythm, Next, the last three
+                             (a bar each: green arrived, hatched amber held back), Held back with its causes, Sunk -->
+                        <Border Visibility="{Binding DeliveriesVisibility}" Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="10,8,10,9" Margin="0,0,0,14">
+                            <StackPanel>
+                                <DockPanel Margin="0,0,0,6">
+                                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                                        <TextBlock Text="Deliveries" Style="{StaticResource Section}" Margin="0"/>
+                                        <ContentControl Style="{StaticResource Info}" Margin="8,0,0,0" ToolTip="{Binding DeliveriesTip}"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding DeliveriesRhythm}" Style="{StaticResource Secondary}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                </DockPanel>
+                                <Grid Margin="0,0,0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="76"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Next" Foreground="{StaticResource Brush.Log.Label}" FontSize="12"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding DeliveriesNext}" Foreground="{DynamicResource Brush.Foreground.Highlight}" FontSize="12" TextWrapping="Wrap"/>
+                                </Grid>
+                                <Grid Margin="0,4,0,3">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="76"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Last three" Foreground="{StaticResource Brush.Log.Label}" FontSize="12" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding DeliveriesNone}" Visibility="{Binding DeliveriesNoneVisibility}" Style="{StaticResource Secondary}" VerticalAlignment="Center"/>
+                                    <ItemsControl Grid.Column="1" ItemsSource="{Binding DeliveryBars}" Visibility="{Binding LastVisibility}" ItemsPanel="{StaticResource RowPanel}" Focusable="False">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Margin="0,0,14,0" VerticalAlignment="Bottom" ToolTip="{Binding Tip}" Background="Transparent">
+                                                    <TextBlock Text="{Binding Text}" Style="{StaticResource Secondary}"/>
+                                                    <StackPanel Orientation="Horizontal" Height="8" Margin="0,2,0,0">
+                                                        <Border Width="{Binding ArrivedWidth}" Background="{StaticResource Brush.GoodBar}"/>
+                                                        <Border Width="{Binding HeldWidth}" Background="{StaticResource Brush.Log.Held}"/>
+                                                    </StackPanel>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+                                <Grid Margin="0,5,0,3" Visibility="{Binding HeldVisibility}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="76"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Held back" Foreground="{StaticResource Brush.Log.Label}" FontSize="12"/>
+                                    <TextBlock Grid.Column="1" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Foreground.Highlight}"><Run Text="{Binding HeldShare}" FontWeight="Bold" Foreground="{StaticResource Brush.Log.Limit}"/><Run Text="{Binding HeldText}"/><Run Text="{Binding HeldCauses}" Foreground="{StaticResource Brush.Log.WarnInk}"/><Run Text="{Binding HeldTail}"/></TextBlock>
+                                </Grid>
+                                <Grid Visibility="{Binding SunkVisibility}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="76"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Sunk" Foreground="{StaticResource Brush.Log.Label}" FontSize="12"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Sunk}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <!-- Its stocks by class -->
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Stocks" Style="{StaticResource Section}" Margin="0,0,0,6"/>
+                                    <ContentControl Style="{StaticResource Info}" Margin="8,0,0,6" ToolTip="{Binding StocksTip}"/>
+                                </StackPanel>
+                                <ItemsControl ItemsSource="{Binding Stocks}" ItemTemplate="{StaticResource StockLine}" Focusable="False"/>
+                            </StackPanel>
+                            <!-- What it asks for -->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="What it asks for" Style="{StaticResource Section}" Margin="0,0,0,6"/>
+                                <TextBlock Text="{Binding Supply}" Visibility="{Binding SupplyVisibility}" Style="{StaticResource Body}" Margin="0,0,0,8"/>
+                                <!-- (Rework N6) Its two sliders: how much of its full stock to hold, weapons and fuel, in steps (LogisticsReadout.LimitStep) -->
+                                <Grid Visibility="{Binding LimitsVisibility}" ToolTip="{Binding LimitsTip}" Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="64"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="44"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="Weapons" Style="{StaticResource Cell}"/>
+                                    <Button Focusable="False" Grid.Column="1" Style="{StaticResource GameButton}" Content="−" Width="24" Padding="0" Command="{Binding WeaponsDownCommand}" ToolTip="{Binding StepDownTip}"/>
+                                    <Grid Grid.Column="2" Height="6" Margin="8,0" VerticalAlignment="Center" MaxWidth="{Binding LimitWidth}" HorizontalAlignment="Stretch">
+                                        <Viewbox Stretch="Fill" StretchDirection="Both">
+                                            <Grid Width="{Binding LimitWidth}" Height="6">
+                                                <Border Background="{StaticResource Brush.BarTrack}"/>
+                                                <Border Background="{StaticResource Brush.Log.Limit}" HorizontalAlignment="Left" Width="{Binding WeaponsWidth}"/>
+                                            </Grid>
+                                        </Viewbox>
+                                    </Grid>
+                                    <Button Focusable="False" Grid.Column="3" Style="{StaticResource GameButton}" Content="+" Width="24" Padding="0" Command="{Binding WeaponsUpCommand}" ToolTip="{Binding StepUpTip}"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding WeaponsText}" Style="{StaticResource Number}" Foreground="White" Margin="0"/>
+                                    <TextBlock Grid.Row="1" Text="Fuel" Style="{StaticResource Cell}" Margin="0,6,8,0"/>
+                                    <Button Focusable="False" Grid.Row="1" Grid.Column="1" Style="{StaticResource GameButton}" Content="−" Width="24" Padding="0" Margin="0,6,0,0" Command="{Binding FuelDownCommand}" ToolTip="{Binding StepDownTip}"/>
+                                    <Grid Grid.Row="1" Grid.Column="2" Height="6" Margin="8,6,8,0" VerticalAlignment="Center" MaxWidth="{Binding LimitWidth}" HorizontalAlignment="Stretch">
+                                        <Viewbox Stretch="Fill" StretchDirection="Both">
+                                            <Grid Width="{Binding LimitWidth}" Height="6">
+                                                <Border Background="{StaticResource Brush.BarTrack}"/>
+                                                <Border Background="{StaticResource Brush.Log.Limit}" HorizontalAlignment="Left" Width="{Binding FuelWidth}"/>
+                                            </Grid>
+                                        </Viewbox>
+                                    </Grid>
+                                    <Button Focusable="False" Grid.Row="1" Grid.Column="3" Style="{StaticResource GameButton}" Content="+" Width="24" Padding="0" Margin="0,6,0,0" Command="{Binding FuelUpCommand}" ToolTip="{Binding StepUpTip}"/>
+                                    <TextBlock Grid.Row="1" Grid.Column="4" Text="{Binding FuelText}" Style="{StaticResource Number}" Foreground="White" Margin="0,6,0,0"/>
+                                </Grid>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8" Visibility="{Binding PriorityVisibility}" ToolTip="{Binding PriorityTip}">
+                                    <TextBlock Text="Priority" Style="{StaticResource Cell}" Width="64" Margin="0"/>
+                                    <ItemsControl ItemsSource="{Binding Priorities}" ItemTemplate="{StaticResource SegmentItem}" ItemsPanel="{StaticResource RowPanel}" Focusable="False"/>
+                                </StackPanel>
+                                <Grid Margin="0,0,0,6" Visibility="{Binding SourceVisibility}">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="64"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Source" Style="{StaticResource Cell}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Source}" Style="{StaticResource Body}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <Button Focusable="False" Grid.Column="2" Style="{StaticResource GameButton}" Content="Change" Command="{Binding SourceCommand}"
+                                            Visibility="{Binding SourceChangeVisibility}" ToolTip="Choose the depot its sea lane comes from (the lanes are drawn again)"/>
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding Sources}" Visibility="{Binding SourcesVisibility}" Focusable="False" Margin="64,0,0,6">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,1">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Button Focusable="False" Style="{StaticResource TableButton}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Command="{Binding Command}">
+                                                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                                </Button>
+                                                <TextBlock Grid.Column="1" Text="{Binding Note}" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="8,0,0,0"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <TextBlock Text="{Binding Strain}" Foreground="{Binding StrainBrush}" Visibility="{Binding StrainVisibility}" Style="{StaticResource Body}" FontWeight="Bold"
+                                           ToolTip="{Binding StrainTip}" Margin="0,2,0,0"/>
+                                <TextBlock Text="{Binding Limit}" Visibility="{Binding LimitVisibility}" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Normal}" Margin="0,2,0,0"/>
+                                <!-- (Rework F2b) The settings the player set himself, kept on Automatic (a lock). -->
+                                <TextBlock Text="{Binding LockNote}" Visibility="{Binding LockNoteVisibility}" Style="{StaticResource Body}" Foreground="{StaticResource Brush.Chosen}" Margin="0,6,0,0"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ============================== Depots ============================== -->
+        <Grid Grid.Row="1" Visibility="{Binding DepotsTab.Visibility}">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" MinWidth="420"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="3*" MinWidth="420"/>
+            </Grid.ColumnDefinitions>
+            <!-- (Rework N6) The merchant fleet: tonnes, % of the need, regrowth, the side's strain; Buy tonnage, the main action -->
+            <Border Grid.ColumnSpan="3" Style="{StaticResource Panel}" Padding="14,10" Margin="0,0,8,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
+                        <TextBlock Text="MERCHANT FLEET" Style="{StaticResource Head}"/>
+                        <TextBlock Text="{Binding PoolFigure}" Style="{StaticResource FigureLarge}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <TextBlock Text="{Binding Pool}" Style="{StaticResource Body}"/>
+                        <TextBlock Text="{Binding PoolStrain}" Foreground="{Binding PoolStrainBrush}" FontWeight="Bold" Style="{StaticResource Body}" ToolTip="{Binding SideStrainTip}"/>
+                    </StackPanel>
+                    <Button Focusable="False" Grid.Column="2" Style="{StaticResource MainButton}" Content="{Binding BuyText}" VerticalAlignment="Center"
+                            Command="{Binding BuyCommand}" IsEnabled="{Binding CanBuy}" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding BuyTip}"/>
+                </Grid>
+            </Border>
+            <ScrollViewer Grid.Row="1" Style="{StaticResource ColumnScroll}">
+                <StackPanel>
+                    <Grid Margin="12,0,6,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="110"/>
+                            <ColumnDefinition Width="64"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="DEPOT · DAMAGE" Style="{StaticResource Head}"/>
+                        <TextBlock Grid.Column="1" Text="OUTPUT" Style="{StaticResource Head}" HorizontalAlignment="Right"/>
+                        <TextBlock Grid.Column="2" Text="FEEDS" Style="{StaticResource Head}" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <Border Height="1" Background="{StaticResource Brush.RowRule}"/>
+                    <ItemsControl ItemsSource="{Binding Depots}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Focusable="False" Style="{StaticResource RowButton}" Command="{Binding SelectCommand}">
+                                    <ContentControl Style="{StaticResource TableRow}" Padding="12,6,6,6">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="110"/>
+                                                <ColumnDefinition Width="64"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                                <TextBlock Text="{Binding Name}" FontWeight="Bold" Style="{StaticResource Cell}" Margin="0"/>
+                                                <TextBlock Text="{Binding Damage}" Foreground="{Binding DamageBrush}" FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding Damage}"/>
+                                            </StackPanel>
+                                            <TextBlock Grid.Column="1" Text="{Binding Output}" Style="{StaticResource Number}"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding Feeds}" Style="{StaticResource Number}" Margin="0"/>
+                                        </Grid>
+                                    </ContentControl>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+            <ScrollViewer Grid.Row="1" Grid.Column="2" Style="{StaticResource ColumnScroll}" DataContext="{Binding Depot}">
+                <StackPanel>
+                    <TextBlock Text="No depot of ours." Visibility="{Binding NoneVisibility}" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+                    <StackPanel Visibility="{Binding Visibility}">
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <TextBlock Text="{Binding Name}" Style="{StaticResource FigureLarge}" FontWeight="Normal"/>
+                                <TextBlock Text="{Binding Output}" Style="{StaticResource Secondary}"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                <Button Focusable="False" Style="{StaticResource GameButton}" Content="Open" Command="{Binding OpenCommand}" ToolTip="Open the base screen"/>
+                                <Button Focusable="False" Style="{StaticResource GameButton}" Content="Show" Margin="4,0,0,0" Command="{Binding ShowCommand}" ToolTip="Centre the map on it and select it"/>
+                            </StackPanel>
+                        </Grid>
+                        <TextBlock Text="{Binding Damage}" Foreground="{Binding DamageBrush}" Style="{StaticResource Body}" ToolTip="{Binding DamageTip}" Margin="0,0,0,12"/>
+                        <TextBlock Text="{Binding Feeds}" Style="{StaticResource Section}"/>
+                        <ItemsControl ItemsSource="{Binding Lanes}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource RowLine}" Padding="0,5">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="60"/>
+                                                <ColumnDefinition Width="90"/>
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding To}" Style="{StaticResource Cell}"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Quality}" Foreground="{Binding QualityBrush}" FontWeight="Bold" Style="{StaticResource Number}"/>
+                                            <TextBlock Grid.Column="2" Text="{Binding Strain}" Foreground="{Binding StrainBrush}" Style="{StaticResource Number}" Margin="0"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ============================== Airlifts ============================== -->
+        <Grid Grid.Row="1" Visibility="{Binding AirliftsTab.Visibility}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" MinWidth="440"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*" MinWidth="440"/>
+            </Grid.ColumnDefinitions>
+            <ScrollViewer Style="{StaticResource ColumnScroll}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Our transports" Style="{StaticResource Section}"/>
+                        <ContentControl Style="{StaticResource Info}" Margin="8,0,0,8" ToolTip="{Binding AirliftRule}"/>
+                    </StackPanel>
+                    <TextBlock Text="{Binding AirliftsEmpty}" Visibility="{Binding AirliftsEmptyVisibility}" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+                    <ItemsControl ItemsSource="{Binding Airlifts}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource RowLine}" Padding="0,6">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="96"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Picture}" Focusable="False" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                                            <DockPanel LastChildFill="False">
+                                                <Image DockPanel.Dock="Left" Width="18" Height="12" Margin="0,0,6,0" Stretch="Uniform" Source="{Binding Flag}" Visibility="{Binding FlagVisibility}"/>
+                                                <TextBlock DockPanel.Dock="Left" Text="{Binding Name}" FontWeight="Bold" Style="{StaticResource Cell}" Margin="0"/>
+                                                <TextBlock DockPanel.Dock="Left" Text="{Binding Field}" Style="{StaticResource Secondary}" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                            </DockPanel>
+                                            <DockPanel LastChildFill="False" Margin="0,2,0,0">
+                                                <TextBlock DockPanel.Dock="Left" Text="{Binding Transports}" Style="{StaticResource Secondary}" VerticalAlignment="Center" ToolTip="{Binding Transports}"/>
+                                                <Button DockPanel.Dock="Left" Focusable="False" Style="{StaticResource RefButton}" Command="{Binding ReferenceCommand}" Visibility="{Binding ReferenceVisibility}"/>
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding Status}" Style="{StaticResource Secondary}" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                        <Button Focusable="False" Grid.Column="2" Style="{StaticResource MainButton}" Height="22" Padding="8,0" Content="{Binding BuyText}" VerticalAlignment="Center"
+                                                Command="{Binding BuyFlightCommand}" IsEnabled="{Binding CanBuy}" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding BuyFlightTip}"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+            <ScrollViewer Grid.Column="2" Style="{StaticResource ColumnScroll}">
+                <StackPanel>
+                    <TextBlock Text="Send an airlift to" Style="{StaticResource Section}"/>
+                    <TextBlock Text="{Binding DestinationsEmpty}" Visibility="{Binding DestinationsEmptyVisibility}" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+                    <ItemsControl ItemsSource="{Binding AirliftDestinations}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource RowLine}" Padding="0,6">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,8,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Name}" FontWeight="Bold" Style="{StaticResource Cell}" Margin="0"/>
+                                            <TextBlock Text="{Binding Lack}" Style="{StaticResource Body}" FontSize="11"/>
+                                            <TextBlock Text="{Binding From}" Style="{StaticResource Secondary}" ToolTip="{Binding From}"/>
+                                            <TextBlock Text="{Binding Danger}" Visibility="{Binding DangerVisibility}" Style="{StaticResource Body}" FontSize="11" Foreground="{StaticResource Brush.Strained}"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Button Focusable="False" Style="{StaticResource TableButton}" Content="Open" Command="{Binding OpenCommand}" ToolTip="Open the base screen"/>
+                                            <Button Focusable="False" Style="{StaticResource MainButton}" Height="22" Padding="8,0" Content="Send airlift" Margin="4,0,0,0"
+                                                    Command="{Binding SendCommand}" IsEnabled="{Binding CanSend}" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding SendTip}"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ============================== Fleet needs ============================== -->
+        <Grid Grid.Row="1" Visibility="{Binding NeedsTab.Visibility}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" MinWidth="520"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="2*" MinWidth="320"/>
+            </Grid.ColumnDefinitions>
+            <ScrollViewer Style="{StaticResource ColumnScroll}">
+                <StackPanel>
+                    <TextBlock Text="Ships short of fuel or ammunition" Style="{StaticResource Section}"/>
+                    <TextBlock Text="{Binding NeedsEmpty}" Visibility="{Binding NeedsEmptyVisibility}" Style="{StaticResource Body}" Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+                    <ItemsControl ItemsSource="{Binding NeedShips}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource RowLine}" Padding="0,5">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="96"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="70"/>
+                                            <ColumnDefinition Width="66"/>
+                                        </Grid.ColumnDefinitions>
+                                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource Picture}" Focusable="False" VerticalAlignment="Center"/>
+                                        <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                                            <DockPanel LastChildFill="False">
+                                                <Image DockPanel.Dock="Left" Width="18" Height="12" Margin="0,0,6,0" Stretch="Uniform" Source="{Binding Flag}" Visibility="{Binding FlagVisibility}"/>
+                                                <TextBlock DockPanel.Dock="Left" Text="{Binding Name}" FontWeight="Bold" Style="{StaticResource Cell}" Margin="0" ToolTip="{Binding Name}"/>
+                                            </DockPanel>
+                                            <DockPanel LastChildFill="False" Margin="0,2,0,0">
+                                                <TextBlock DockPanel.Dock="Left" Text="{Binding Type}" Style="{StaticResource Secondary}" VerticalAlignment="Center" ToolTip="{Binding Type}"/>
+                                                <Button DockPanel.Dock="Left" Focusable="False" Style="{StaticResource RefButton}" Command="{Binding ReferenceCommand}" Visibility="{Binding ReferenceVisibility}"/>
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding Where}" Style="{StaticResource Secondary}" Margin="0,1,0,0" ToolTip="{Binding Where}"/>
+                                        </StackPanel>
+                                        <ContentControl Grid.Column="2" Content="{Binding Fuel}" ContentTemplate="{StaticResource Gauge}" Focusable="False" Margin="0,0,8,0" ToolTip="Fuel"/>
+                                        <ContentControl Grid.Column="3" Content="{Binding Ammo}" ContentTemplate="{StaticResource Gauge}" Focusable="False" ToolTip="Ammunition"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="{Binding NeedsMore}" Visibility="{Binding NeedsMoreVisibility}" Style="{StaticResource Secondary}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </ScrollViewer>
+            <ScrollViewer Grid.Column="2" Style="{StaticResource ColumnScroll}">
+                <StackPanel>
+                    <TextBlock Text="The whole fleet" Style="{StaticResource Section}"/>
+                    <UniformGrid Rows="1" Columns="2" Margin="0,0,-8,14">
+                        <ContentControl Content="{Binding FuelNeeded}" ContentTemplate="{StaticResource FigureBox}" Focusable="False"/>
+                        <ContentControl Content="{Binding RoundsNeeded}" ContentTemplate="{StaticResource FigureBox}" Focusable="False"/>
+                    </UniformGrid>
+                    <ItemsControl ItemsSource="{Binding Missing}" ItemTemplate="{StaticResource StockLine}" Focusable="False"/>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Grid>

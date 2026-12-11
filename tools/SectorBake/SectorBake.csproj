@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- (Rework F3) The sector bake: campaign.json's "sectors" + the game's heightmap -> each campaign's sectors.bin
+       (src/Core/Sim/SectorMap, which holds the fill itself), and a preview PNG of the borders to check them by (System.Drawing:
+       hence net10.0-windows). Usage in Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <SeaPowerDir Condition="'$(SeaPowerDir)' == ''">F:\SteamLibrary\steamapps\common\Sea Power</SeaPowerDir>
+    <ManagedDir>$(SeaPowerDir)\Sea Power_Data\Managed</ManagedDir>
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+    <NoWarn>$(NoWarn);SYSLIB0050;CS0649;CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The mod's Core (no Unity, no game types): the campaign's definition, the heightmap, and SectorMap's fill and file layout. -->
+    <Compile Include="..\..\src\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\src\Game\Battle\MissionWriter.cs" Link="Game\MissionWriter.cs" />
+    <Compile Include="..\..\src\Game\Battle\MissionWriter.Insertion.cs" Link="Game\MissionWriter.Insertion.cs" />
+    <Reference Include="$(ManagedDir)\Newtonsoft.Json.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>SeaPowerDir</_Parameter1>
+      <_Parameter2>$(SeaPowerDir)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RepoDir</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)..\..</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

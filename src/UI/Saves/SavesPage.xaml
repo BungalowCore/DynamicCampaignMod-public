@@ -1,0 +1,34 @@
+<!-- (Rework Q4.3) The start screen's All saves, a page of the game's menu as the start screen is (its 62 px header with the 36 px title, the rules, the
+     button pane; the game's loading-screen backdrop dimmed): the save list and the selected save (SaveLoad.xaml) in its body, Back to the start screen.
+     Bound to SavesPageViewModel. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Normal}" TextElement.FontSize="12" Background="Transparent">
+    <Grid.Resources>
+        <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+    </Grid.Resources>
+    <Grid x:Name="PageRoot">
+        <Grid.Resources>
+            <!-- include: MenuPageStyles.xaml -->
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="62"/>
+            <RowDefinition Height="1"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="1"/>
+            <RowDefinition Height="62"/>
+        </Grid.RowDefinitions>
+        <!-- The game's loading-screen backdrop shows through its veil -->
+        <Rectangle Grid.RowSpan="5" Fill="{StaticResource PageVeil}" IsHitTestVisible="False"/>
+        <StackPanel Orientation="Horizontal" Margin="60,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="LOAD CAMPAIGN" FontSize="36" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+            <TextBlock Text="{Binding Version}" Style="{StaticResource Secondary}" VerticalAlignment="Bottom" Margin="24,0,0,6"/>
+        </StackPanel>
+        <Rectangle Grid.Row="1" Fill="{DynamicResource Brush.Border.Normal}"/>
+        <Grid Grid.Row="2" Margin="46,16" DataContext="{Binding Saves}">
+            <!-- include: SaveLoad.xaml -->
+        </Grid>
+        <Rectangle Grid.Row="3" Fill="{DynamicResource Brush.Border.Normal}"/>
+        <Button Grid.Row="4" Style="{StaticResource PageButton}" Content="Back" HorizontalAlignment="Left" Margin="60,0,0,0" Command="{Binding BackCommand}"/>
+    </Grid>
+</Grid>

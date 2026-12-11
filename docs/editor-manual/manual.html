@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dynamic Campaign Mod — Campaign Editor manual, version 1.0.5</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; line-height: 1.45; color: #1d2228; margin: 0; }
+h1, h2, h3 { font-family: "Segoe UI Semibold", "Segoe UI", Arial, sans-serif; color: #14202c; }
+h1 { font-size: 21pt; margin: 0 0 10pt; padding-bottom: 5pt; border-bottom: 2.5pt solid #d9a066; }
+h2 { font-size: 13.5pt; margin: 16pt 0 5pt; break-after: avoid; }
+h3 { font-size: 11pt; margin: 11pt 0 3pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 7pt; padding-left: 18pt; }
+li { margin-bottom: 2.5pt; }
+.chapter { break-before: page; }
+.ui { font-weight: 600; color: #7a4a12; }
+.key { display: inline-block; border: 1px solid #9aa3ad; border-radius: 3px; padding: 0 4px; font-size: 9pt; background: #f3f4f6; }
+code, .path { font-family: Consolas, "Courier New", monospace; font-size: 9pt; background: #f1f2f4; padding: 0 3px; border-radius: 2px; }
+figure { margin: 8pt 0 10pt; break-inside: avoid; }
+figure img { width: 100%; display: block; border: 1px solid #555; }
+figcaption { font-size: 8.8pt; color: #4b5560; margin-top: 3pt; font-style: italic; }
+table { border-collapse: collapse; width: 100%; margin: 4pt 0 9pt; font-size: 9.5pt; break-inside: auto; }
+th, td { border: 1px solid #c8cdd3; padding: 3pt 5pt; vertical-align: top; text-align: left; }
+th { background: #eef0f3; }
+tr { break-inside: avoid; }
+.note { border-left: 3pt solid #d9a066; background: #fbf6ef; padding: 5pt 8pt; margin: 6pt 0 9pt; }
+.warn { border-left: 3pt solid #c0503f; background: #fbefed; padding: 5pt 8pt; margin: 6pt 0 9pt; }
+.title { height: 255mm; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.title .top { font-size: 13pt; letter-spacing: 3pt; color: #7a4a12; margin-bottom: 10pt; }
+.title .big { font-size: 34pt; font-weight: 600; color: #14202c; margin: 0 0 8pt; }
+.title .sub { font-size: 15pt; color: #3b4652; }
+.title .small { margin-top: 40pt; font-size: 10pt; color: #5b6570; }
+.toc { break-before: page; }
+.toc ol { list-style: none; padding-left: 0; font-size: 11pt; }
+.toc ol ol { padding-left: 16pt; font-size: 10pt; }
+.toc a { color: #14202c; text-decoration: none; }
+.toc li { margin-bottom: 4pt; }
+@media screen { body { max-width: 190mm; margin: 0 auto; padding: 10mm; } .title { height: auto; padding: 40mm 0; } }
+</style>
+</head>
+<body>
+
+<div class="title">
+  <div class="top">SEA POWER · DYNAMIC CAMPAIGN MOD</div>
+  <div class="big">Campaign Editor manual</div>
+  <div class="sub">Dynamic Campaign Mod — Campaign Editor manual, version 1.0.5</div>
+  <div class="small">How to make your own campaign, and what every tool of the editor does.</div>
+</div>
+
+<div class="toc">
+  <h1>Contents</h1>
+  <ol>
+    <li><a href="#c1">1. What the editor is</a></li>
+    <li><a href="#c2">2. The screen</a></li>
+    <li><a href="#c3">3. A first campaign, step by step</a></li>
+    <li><a href="#c4">4. The tools, one by one</a>
+      <ol>
+        <li><a href="#t-setup">4.1 Setup</a></li>
+        <li><a href="#t-texts">4.2 Briefings and texts</a></li>
+        <li><a href="#t-tables">4.3 Tables</a></li>
+        <li><a href="#t-sectors">4.4 Sea sectors and fleets</a></li>
+        <li><a href="#t-patrols">4.5 Patrol routes</a></li>
+        <li><a href="#t-traffic">4.6 Traffic</a></li>
+        <li><a href="#t-supply">4.7 Supply</a></li>
+        <li><a href="#t-bases">4.8 Bases</a></li>
+        <li><a href="#t-forces">4.9 Naval and air forces</a></li>
+        <li><a href="#t-land">4.10 Land units</a></li>
+        <li><a href="#t-front">4.11 Front line</a></li>
+        <li><a href="#t-rail">4.12 Railways</a></li>
+        <li><a href="#t-fronts">4.13 Fronts</a></li>
+        <li><a href="#t-opening">4.14 Opening moves</a></li>
+        <li><a href="#t-territories">4.15 Territories</a></li>
+        <li><a href="#t-layers">4.16 Layers and Notes</a></li>
+      </ol></li>
+    <li><a href="#c5">5. Check and its messages</a></li>
+    <li><a href="#c6">6. Limits and known gaps</a></li>
+  </ol>
+  <p style="margin-top:14pt;color:#5b6570;font-size:9pt">The pictures were taken of the real editor page, with the mod's campaign <i>Atlantic 1972: Hold the Gap</i> open. They were taken on the developers' copy of the editor, which may write the mod's own campaigns: there the button at the top right reads <span class="ui">SAVE</span>. In the game it reads <span class="ui">SAVE AS MY OWN COPY</span> for the mod's campaigns (see chapter 1). In the first picture the developers' test campaigns were taken out of the <i>Yours</i> list.</p>
+</div>
+
+<!-- ============================================================ 1 -->
+<h1 class="chapter" id="c1">1. What the editor is</h1>
+
+<p>The Campaign Editor lets you make your own campaign for the Dynamic Campaign Mod, or change a copy of one of the mod's campaigns. It is a page in your web browser. The running game serves that page, so the game must stay open the whole time you work. The page can only be reached from your own computer.</p>
+
+<h2>Opening it</h2>
+<ol>
+  <li>Start Sea Power with the mod on and open the <span class="ui">Campaign</span> menu.</li>
+  <li>Choose <span class="ui">Campaign Editor</span>. It is the last entry, after the campaigns.</li>
+  <li>Press <span class="ui">PLAY</span>. Your browser opens on the editor. The game stays at its menu.</li>
+</ol>
+<p>The address is <code>http://127.0.0.1:8780/</code>. If something else on your computer already uses that port, the game takes the next free one, up to 8789. If the editor cannot start, the game says why in a message box on the Campaign menu. If the mod is off for this game, the entry reads <span class="ui">Campaign Editor (unavailable)</span> and PLAY does nothing.</p>
+<p>When you quit the game, the editor's page stops working. Save before you quit.</p>
+
+<h2>Where your campaigns are kept</h2>
+<p>Every campaign you save is kept in its own folder:</p>
+<p><code>%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\DynamicCampaignMod\mine\&lt;folder&gt;</code></p>
+<p>This place is apart from the mod's own files, so a mod update never touches your campaigns. The folder name is made from the campaign's name (lower case, spaces as <code>_</code>). The next time the Campaign menu opens, your campaign is in it.</p>
+<p>A campaign that has sea sectors also has a file <code>sea_regions_&lt;folder&gt;.json</code>. It lies <i>beside</i> the campaign's folder, in the <code>mine</code> folder, not inside it.</p>
+
+<h2>The mod's campaigns are read-only</h2>
+<p>You can open any of the mod's campaigns and change it on the page. You cannot write over it. Its top strip shows <span class="ui">THE MOD'S OWN CAMPAIGN</span>, and the save button reads <span class="ui">SAVE AS MY OWN COPY</span>. That button asks for a name (it suggests "&lt;name&gt; (my copy)") and saves your work as a new campaign of your own. <span class="ui">New, from a copy</span> in the campaign list does the same.</p>
+<p>The game keeps the saved games of your copy apart from those of the original.</p>
+
+<h2>Sharing a campaign</h2>
+<p>To give your campaign to another player, send them its folder from <code>mine</code>, and also the <code>sea_regions_&lt;folder&gt;.json</code> file beside it if your campaign has one. They put both in their own <code>mine</code> folder, in the same place. They need the Dynamic Campaign Mod, and any other mods whose ships or aircraft your campaign uses.</p>
+
+<!-- ============================================================ 2 -->
+<h1 class="chapter" id="c2">2. The screen</h1>
+
+<figure><img src="img/05-open.jpg" alt=""><figcaption>A campaign open: the top strip, the tool rail on the left, the globe, the status line and the three buttons at the bottom.</figcaption></figure>
+
+<h2>The globe</h2>
+<ul>
+  <li><b>Turn it:</b> hold a mouse button on empty globe and drag. While a tool waits for clicks (placing a base, drawing a shape), use the right button to turn the globe.</li>
+  <li><b>Zoom:</b> the mouse wheel, towards the pointer.</li>
+  <li><b>Pick something:</b> click it. The pointer shows its name. Clicking a base, a force, a land unit, a patrol route or a sector opens the tool it belongs to.</li>
+  <li><b>Move something:</b> in its own tool, drag it. Bases move in Bases, forces in Naval and air forces, divisions in Land units, stations in Railways.</li>
+</ul>
+<p>The light area is the campaign's <b>theatre</b>, the part of the world the war is fought in. Nothing can be placed outside it.</p>
+
+<h2>The tool rail</h2>
+<p>The icons on the left open one tool window at a time on the right of the screen. Click the same icon again, or <span class="ui">X</span>, to close it. Hover over an icon for its name. Before a campaign is open, the icons are greyed.</p>
+<table>
+  <tr><th style="width:24%">Tool</th><th>What it is for</th></tr>
+  <tr><th colspan="2">CAMPAIGN</th></tr>
+  <tr><td>Setup</td><td>Name, date, sides and nations, the theatre, the enemy AI's settings.</td></tr>
+  <tr><td>Briefings and texts</td><td>Briefings, messages, medals, commanders, reports (a wide window of its own).</td></tr>
+  <tr><td>Tables</td><td>Ranks, what can be bought, prices, yards, air wings, war will and more (a wide window of its own).</td></tr>
+  <tr><th colspan="2">SEA</th></tr>
+  <tr><td>Sea sectors and fleets</td><td>Draw the sea sectors and give them to fleets.</td></tr>
+  <tr><td>Patrol routes</td><td>Where each group of ships patrols.</td></tr>
+  <tr><td>Traffic</td><td>Shipping lanes and airways for neutral traffic in battles.</td></tr>
+  <tr><td>Supply</td><td>Depots, and which depot feeds which base.</td></tr>
+  <tr><th colspan="2">FORCES</th></tr>
+  <tr><td>Bases</td><td>Ports, naval bases and airfields.</td></tr>
+  <tr><td>Naval and air forces</td><td>Task forces, submarines, squadrons.</td></tr>
+  <tr><td>Land units</td><td>Corps and divisions.</td></tr>
+  <tr><th colspan="2">LAND</th></tr>
+  <tr><td>Front line</td><td>Paint whose ground each hex is at the start.</td></tr>
+  <tr><td>Railways</td><td>Stations and track.</td></tr>
+  <tr><td>Fronts</td><td>Where the land war is set, and the mainland places.</td></tr>
+  <tr><th colspan="2">WAR</th></tr>
+  <tr><td>Opening moves</td><td>Landings under way, bases already taken, what the enemy may try.</td></tr>
+  <tr><td>Territories</td><td>Each side's home land.</td></tr>
+</table>
+
+<h2>The top strip</h2>
+<ul>
+  <li><b>CAMPAIGN EDITOR</b> and the campaign's name: click it to open the <b>Campaigns</b> window (another campaign, a new one, quicksave).</li>
+  <li><b>START</b>: the start date, and for each side whether it is playable or AI only.</li>
+  <li><b>BASES</b>, <b>FORCES</b>, <b>LAND UNITS</b>, <b>FLEETS</b>: counts, with depots, bases taken, forces at sea, patrols, corps and sea sectors under them.</li>
+  <li><b>CHECK</b>: what the game would say about the campaign now: <i>Not checked yet</i>, <i>n to fix</i> (red: the game would refuse it), <i>n to look at</i> (warnings) or <i>Ready to play</i>. Click it to open the Check window.</li>
+  <li>On the right: how many changes are not saved, <span class="ui">UNDO</span>, <span class="ui">REDO</span> and <span class="ui">SAVE</span>.</li>
+</ul>
+
+<h2>Undo and redo</h2>
+<p>Every change is one step. <span class="ui">UNDO</span> (<span class="key">Ctrl+Z</span>) takes the last one back, <span class="ui">REDO</span> (<span class="key">Ctrl+Y</span> or <span class="key">Ctrl+Shift+Z</span>) does it again. Hover over the buttons to see which step they will undo or redo.</p>
+
+<h2>The status line</h2>
+<p>The line at the bottom left shows where the pointer is: latitude and longitude, and over land the country, the hex and which side holds it; over the sea the sector and its fleets. It also shows the editor's messages: a sand message tells you what happened, a <b>red</b> message is a <b>refusal</b>. When the editor refuses a change, nothing is changed, and the red line says why.</p>
+
+<h2>SAVE</h2>
+<p><span class="ui">SAVE</span> (<span class="key">Ctrl+S</span>) hands the campaign to the game's own loader first. If the game would refuse it, nothing is written, and the Check window opens to show why. If it is accepted, the campaign is written, and the game makes the land map and the sea sectors again where they have changed. The status line then says how long it took.</p>
+<p>If you leave or reload the page with unsaved changes, your browser asks first.</p>
+
+<h2>CHECK</h2>
+<p>About a second and a half after each change, the editor asks the game to check the campaign, and the CHECK cell in the top strip shows the result. Click it to see the full list (chapter 5).</p>
+
+<h2>The bottom buttons</h2>
+<ul>
+  <li><span class="ui">LAYERS</span>: what the globe shows (section 4.16).</li>
+  <li><span class="ui">NOTES</span>: pin notes on the globe for yourself (section 4.16).</li>
+  <li><span class="ui">GUIDE</span>: not working yet; it only shows a line saying it comes later.</li>
+</ul>
+
+<h2>The Campaigns window</h2>
+<figure><img src="img/01-start.jpg" alt=""><figcaption>The editor as it opens from the game: no campaign open, the Campaigns window on the left.</figcaption></figure>
+<p>The editor opens on this window. It holds:</p>
+<ul>
+  <li><span class="ui">New, on an empty map</span>: a new campaign (chapter 3).</li>
+  <li><span class="ui">New, from a copy</span>: a copy of the campaign that is open, with the work on the page, saved under your own campaigns.</li>
+  <li>While a campaign is open, <b>This campaign</b>: <span class="ui">Quicksave</span> puts the campaign aside in this browser (one slot per campaign); <span class="ui">Quickload</span> brings it back as one undo step. <span class="ui">Load edit file</span> applies an edit file exported by the older flat editor.</li>
+  <li><b>The mod's campaigns</b> and <b>Yours</b>: click one to open it. A campaign the game cannot load is greyed with "does not load"; hover it for the reason.</li>
+</ul>
+
+<!-- ============================================================ 3 -->
+<h1 class="chapter" id="c3">3. A first campaign, step by step</h1>
+
+<h2>Step 1. The NEW window</h2>
+<p>In the Campaigns window press <span class="ui">New, on an empty map</span>.</p>
+<figure><img src="img/02-new.jpg" alt=""><figcaption>The NEW window, filled in for a Baltic campaign. The theatre is not drawn yet.</figcaption></figure>
+<ol>
+  <li><b>Its name.</b> The <b>Folder</b> it will get is shown under it. A name cannot have <code>;</code> <code>#</code> <code>//</code> <code>[</code> or <code>]</code>. The folder must be new, at most 40 letters, and cannot contain the word "campaigns".</li>
+  <li><b>Starts (UTC):</b> the date and time the war starts (1900 or later).</li>
+  <li><b>Tables from:</b> one of the mod's campaigns, or <b>None, empty</b>. The editor picks the one whose start is nearest yours until you choose. The shop, the ranks and the prices of that campaign are copied for your nations. Shipyards are not copied: they name bases, so you set them in Tables once you have bases.</li>
+  <li><b>Side 1</b> and <b>Side 2:</b> give each a <b>Name</b>. Add its nations with <span class="ui">+ nation</span>. Nations are the game's flags for ships, aircraft and bases. The search also knows common names, such as USSR, United States, GDR or West Germany.</li>
+  <li><span class="ui">+ country</span>: the countries each side holds on land. A country belongs to one side; a country you leave out is neutral ground, closed to both sides.</li>
+  <li><b>Played by the player:</b> one side, the other, or <b>Either</b>. A side not played is the AI's only.</li>
+  <li>Press <span class="ui">DRAW THE THEATRE ON THE GLOBE</span>.</li>
+</ol>
+
+<h2>Step 2. Draw the theatre</h2>
+<figure><img src="img/03-theatre.jpg" alt=""><figcaption>Drawing the theatre: the window steps aside and shows the edges and the size.</figcaption></figure>
+<p>Drag a box on the globe with the left button. You can drag one of its edges afterwards. Edges go to whole half degrees, and the box is at least 3 degrees each way. While drawing, the right button turns the globe and the wheel zooms. Press <span class="ui">DONE</span> (or <span class="key">Esc</span>) when the box is right.</p>
+
+<h2>Step 3. CREATE</h2>
+<figure><img src="img/04-new-bottom.jpg" alt=""><figcaption>Everything filled in: CREATE is ready.</figcaption></figure>
+<p>Until everything is filled in, the window says in red what is still missing, and <span class="ui">CREATE</span> stays greyed. Press <span class="ui">CREATE</span>. The game makes the campaign and its land map, then opens it with the <b>Check</b> window. Check lists what the campaign still needs. Start with a base.</p>
+
+<h2>Step 4. Bases</h2>
+<p>Open <b>Bases</b>. Choose <span class="ui">New port</span>, <span class="ui">New naval base</span> or <span class="ui">New airfield</span>, then click the globe. The new base takes its side from the ground it stands on (on the coast, from the land beside it), and the nation of that country if the side has it. Otherwise it takes the nation of the side's nearest base. Type a <b>Name</b>. While the base is new, its id follows the name. Make at least one base of each side a <b>Depot</b>.</p>
+
+<h2>Step 5. Forces</h2>
+<p>In a base's window press <span class="ui">New force here</span>. At a port it makes a group of ships; at an airfield, a squadron. Add ships or aircraft from the game's list under it. A group of ships can start <b>In port</b> or <b>At sea</b>; at sea, drag it where it should be.</p>
+
+<h2>Step 6. Sea sectors and fleets (if you want fleets)</h2>
+<p>In <b>Sea sectors and fleets</b>, draw sectors on the sea, make a fleet for each side with <span class="ui">NEW FLEET</span>, and give every sector to exactly one fleet of each side that has fleets.</p>
+
+<h2>Step 7. Tables</h2>
+<p>Open <b>Tables</b>. Look at <b>What can be bought</b> and <b>Ranks</b> for the played side, and fill <b>Shipyards</b> with your bases. Check warns when a played side can buy nothing, has no ranks or has no shipyard.</p>
+
+<h2>Step 8. The land war (optional)</h2>
+<p>If your sides hold countries, the campaign has a land war. <b>Land units</b>, <b>Front line</b>, <b>Railways</b> and <b>Fronts</b> set it up.</p>
+
+<h2>Step 9. Texts</h2>
+<p>Write the <b>Description</b> (shown in the Campaign menu) and the opening briefing of the played side in <b>Briefings and texts</b>.</p>
+
+<h2>Step 10. Check and save</h2>
+<p>Click <b>CHECK</b> in the top strip. Fix the red marks until it says <i>The game would load it, with warnings.</i> or <i>The game would load this campaign.</i> Then press <span class="ui">SAVE</span>. Back in the game, your campaign is in the Campaign menu the next time it opens.</p>
+
+<!-- ============================================================ 4 -->
+<h1 class="chapter" id="c4">4. The tools, one by one</h1>
+<p>The tools are described in the order of the rail. Some things are true in every tool:</p>
+<ul>
+  <li>A field is taken when you leave it or press Enter. If the game would not accept the value, the editor keeps the old one and says why on the red status line.</li>
+  <li>Small chips with <span class="ui">×</span> take an entry out; a dashed chip such as <span class="ui">+ nation</span> adds one.</li>
+  <li><span class="key">Esc</span> stops what a tool is waiting for (placing, drawing), then closes the window.</li>
+  <li>Drawing on the globe works the same everywhere: click points, <span class="key">Enter</span> (or a double click, for areas) ends the shape, <span class="key">Backspace</span> takes the last point back, <span class="key">Esc</span> drops it. On a chosen shape: drag a point to move it, click an edge or leg to add a point, <span class="key">Delete</span> over a point takes it out.</li>
+</ul>
+
+<!-- 4.1 -->
+<h2 id="t-setup">4.1 Setup</h2>
+<figure><img src="img/06-setup.jpg" alt=""><figcaption>Campaign setup.</figcaption></figure>
+<h3>The campaign</h3>
+<ul>
+  <li><b>Name</b>: the name in the Campaign menu.</li>
+  <li><b>Random seed</b>: every random draw starts from it: weather, supply, convoys, intelligence, the AI. With none set, the campaign's name is used, so renaming gives new draws. <span class="ui">KEEP TODAY'S DRAWS</span> writes the name in as the seed.</li>
+  <li><b>Coming soon</b>: the campaign is listed greyed and cannot be started.</li>
+  <li><b>Starts (UTC)</b>, <b>Difficulty stars</b> (Not rated, 1 to 5), <b>Weather</b> (by its place, or a chosen one), <b>Map names</b> (the mod's place names for a theatre, or only the campaign's own).</li>
+  <li><b>Description</b>: <span class="ui">EDIT IN TEXTS</span> opens it in the Texts window.</li>
+  <li><b>Fog of war</b> and <b>Enemy airlifts</b>: ticks.</li>
+  <li><b>Opens at</b>: where the campaign map opens. <span class="ui">Use what I see now</span> takes the middle of the page; <span class="ui">Whole theatre</span> shows the whole theatre.</li>
+</ul>
+<h3>The theatre</h3>
+<p><b>North</b>, <b>South</b>, <b>West</b>, <b>East</b> in degrees, or <span class="ui">DRAW THE THEATRE ON THE GLOBE</span>. The theatre is at least 3 degrees each way, and it must still hold every base, force and place of the campaign: move those first. The land war's hex grid keeps its centre, which must stay inside. The land map and the sea sectors are made again on saving.</p>
+<h3>Side 1 and Side 2</h3>
+<ul>
+  <li><b>Name</b>, <b>Played by</b> (The player, or The AI only; at least one side is played), <b>Starting points</b>, <b>Headquarters</b>, <b>Orders from</b>, <b>Newspaper</b> (the names the game gives the side's headquarters, the command its orders come from, and its newspaper).</li>
+  <li><b>Nations</b>: <span class="ui">+ nation</span> and <span class="ui">×</span>.</li>
+  <li><b>Countries on land</b>: <span class="ui">+ country</span>. The × makes a country neutral ground. The land map is made again on saving.</li>
+</ul>
+<h3>Enemy AI</h3>
+<ul>
+  <li><b>Front latitude</b>: north of it one front, south of it the other (landing ships, landings, air arm). It is drawn on the globe while the field is in use. Blank: the game's own value, shown beside it.</li>
+  <li><b>Game master: the enemy builds and reinforces</b>, and <b>Starts held: attacks nothing until the hold is lifted</b>.</li>
+  <li><b>Crossings from</b> (<span class="ui">+ base</span>) and <b>Bound for</b> (<span class="ui">+ sea</span>): the big groups bound for these seas form at these bases and sail across. None: no crossings.</li>
+</ul>
+<h3>Cable tap, Map labels, Ranks</h3>
+<p><span class="ui">ADD A CABLE TAP</span> adds a cable the player's submarines can tap, at the middle of the globe. Give it a <b>Name</b> and a <b>Sea</b>, and drag it on the globe. If it lies on land, a note says whether a submarine can still reach it. <span class="ui">EDIT ITS STORY IN TEXTS</span>, <span class="ui">REMOVE THE TAP</span>. <b>Map labels</b> and <b>Ranks, yards and prices</b> open their tables in the Tables window.</p>
+
+<!-- 4.2 -->
+<h2 id="t-texts">4.2 Briefings and texts</h2>
+<figure><img src="img/18-texts.jpg" alt=""><figcaption>The Texts window: the list, the text, and the paper as the player reads it.</figcaption></figure>
+<p>A wide window with four tabs:</p>
+<ul>
+  <li><b>THIS CAMPAIGN</b>: the Description, the opening briefing of each played side (Situation, The enemy, Intent), the campaign's own texts (messages, Guide pages), the first orders of the Career starts, and the cable tap's story. A blank line starts a new paragraph.</li>
+  <li><b>MEDALS</b>: the mod's awards, the campaign's allied awards and each navy's citation wording.</li>
+  <li><b>COMMANDERS</b>: traits, and each navy's ranks and names.</li>
+  <li><b>INTELLIGENCE REPORTS</b>: the report sentences. The game decides what is reported; you can only reword them.</li>
+</ul>
+<p>The middle shows the fields; the right shows the text <b>As the player reads it</b>. Words in braces such as <code>{name}</code>, shown as chips above the text, are filled in by the game. A dot marks a text that is this campaign's own; a ring, the mod's text. <span class="ui">USE THE MOD'S TEXT</span> gives the mod's wording back; <span class="ui">REMOVE</span> takes out a text the campaign added. <span class="ui">PREVIOUS</span> and <span class="ui">NEXT</span> (<span class="key">Alt+Up</span>, <span class="key">Alt+Down</span>) step through the list. The button at the bottom left adds a text, an allied award or navy wording, or a navy, depending on the tab. A briefing of a side that is never played is listed under "Not read by the game".</p>
+
+<!-- 4.3 -->
+<h2 id="t-tables">4.3 Tables</h2>
+<figure><img src="img/16-tables.jpg" alt=""><figcaption>The Tables window, on What can be bought.</figcaption></figure>
+<p>A wide window. The list on the left has two parts. <b>THIS CAMPAIGN</b>: its own tables, every row is the campaign's. <b>RULE NUMBERS</b>: the mod's values, the same for every campaign. Typed over, a value is saved in this campaign only: the row is marked, the mod's value is kept under it, and ↺ gives it back. <span class="ui">ONLY WHAT THIS CAMPAIGN CHANGES</span> filters the rows; <i>Find in this table</i> searches; <span class="ui">+ ADD A ROW</span> adds one. Below 1500 pixels of screen width the list folds away behind <span class="ui">TABLES ▾</span>. The last line of the list sends you to the Texts window.</p>
+<p>Each table says at its top what the game does with it. A cell the game would refuse is marked, with the game's reason.</p>
+
+<table>
+<tr><th style="width:30%">Table</th><th>What it does in the game</th></tr>
+<tr><th colspan="2">Career and renown</th></tr>
+<tr><td>Ranks</td><td>The ranks a player climbs by renown, lowest first. A rank opens the classes of its number in What can be bought.</td></tr>
+<tr><td>Career starts</td><td>The commands a Career can begin with, and each one's first order. Starts at sea and order places are drawn on the globe and can be dragged there.</td></tr>
+<tr><th colspan="2">Yards and prices</th></tr>
+<tr><td>What can be bought</td><td>The classes a side can buy, from which rank on, and how many. A class not listed cannot be bought.</td></tr>
+<tr><td>Prices</td><td>What a class costs in points, and what sinking it is worth. Unlisted: the game's own price, shown grey.</td></tr>
+<tr><td>Shipyards</td><td>Where each nation's new ships are built and delivered: the safest of its yards that its side holds.</td></tr>
+<tr><td>Yards for one class</td><td>A class whose yard the player picks when ordering it.</td></tr>
+<tr><td>Aircraft delivered at</td><td>The yards a nation's bought aircraft can be ordered for.</td></tr>
+<tr><th colspan="2">Ships and aircraft</th></tr>
+<tr><td>Carrier air wings</td><td>The squadrons a carrier class (or one named ship) flies, in place of the game's own.</td></tr>
+<tr><td>Wing strength at the start</td><td>A named carrier that starts with part of her wing only.</td></tr>
+<tr><td>Stand-ins</td><td>A ship the game has no model for, played by another class under her own name.</td></tr>
+<tr><td>Replenishment ships</td><td>What each replenishment class carries for the groups it meets.</td></tr>
+<tr><td>Tanker aircraft</td><td>The fuel each tanker class gives away in the air.</td></tr>
+<tr><td>Convoy ships</td><td>The merchant ships, escorts and airlift transports of each nation's convoys and airlifts.</td></tr>
+<tr><td>Ship names for new hulls</td><td>The names new ships of a class take, in order.</td></tr>
+<tr><td>Weapons a class gets later</td><td>The year an aircraft may fly a loadout from in this campaign.</td></tr>
+<tr><td>Weapons a ship class sails with</td><td>A ship class's loadout in this campaign.</td></tr>
+<tr><td>Classes taken out</td><td>Classes taken out of the campaign: older saved games drop their ships as they load. Made when the last ship of a class leaves the forces.</td></tr>
+<tr><th colspan="2">The bases</th></tr>
+<tr><td>Defenders</td><td>Who fights for a base, by nation: coast guns, missile sites and SAM sites.</td></tr>
+<tr><td>Defences shop</td><td>What a base can buy in its Defences tab, by nation.</td></tr>
+<tr><td>Garrison size</td><td>How many SAM sites and troops a base of each kind has.</td></tr>
+<tr><td>Landing ships</td><td>How many battalions each class of landing ship carries.</td></tr>
+<tr><th colspan="2">The land war</th></tr>
+<tr><td>Settings</td><td>The pocket round each base taken at the start, the light garrison away from where the war starts, each side's land supply from its rear.</td></tr>
+<tr><td>Countries</td><td>A country's own numbers, who holds it at the start, its territorial reserve and its supply places (placed on the globe).</td></tr>
+<tr><td>Key cities</td><td>Every key city by name and tier: what losing or taking it does to war will. <span class="ui">+ ADD A CITY</span> places one on the globe.</td></tr>
+<tr><td>Land unit types</td><td>How strong each nation's land units are, by type. A land unit needs a row for its nation and type.</td></tr>
+<tr><td>Reinforcements</td><td>Divisions that come in a wave over the first days of their front.</td></tr>
+<tr><td>How it ends</td><td>What ends the war ashore for a side.</td></tr>
+<tr><th colspan="2">The war</th></tr>
+<tr><td>The enemy's groups</td><td>How the AI's admirals make up their task groups.</td></tr>
+<tr><td>Spy ships</td><td>The trawlers that may shadow a battle near a shipping lane.</td></tr>
+<tr><td>Bases taken out</td><td>Deleted bases, and where a saved game sends what was there.</td></tr>
+<tr><td>War plan</td><td>The orders a side's staff gives its player in turn, each to take one enemy base.</td></tr>
+<tr><th colspan="2">The map</th></tr>
+<tr><td>Map labels</td><td>Names written on the map. Shown only when no map names file applies.</td></tr>
+<tr><th colspan="2">RULE NUMBERS · The war</th></tr>
+<tr><td>War will</td><td>What each loss costs a side's will to fight, and when talks begin.</td></tr>
+</table>
+<figure><img src="img/17-warwill.jpg" alt=""><figcaption>War will, a table of rule numbers: the mod's values in grey.</figcaption></figure>
+
+<!-- 4.4 -->
+<h2 id="t-sectors">4.4 Sea sectors and fleets</h2>
+<figure><img src="img/10-sectors.jpg" alt=""><figcaption>A fleet chosen: its base, depot, navy and sectors.</figcaption></figure>
+<p>A <b>sector</b> is an area you draw on the sea; the game fills the water between the sectors. Each side gives every sector to one of its fleets. In the game, fleets are the commands that hold the sea.</p>
+<ul>
+  <li><span class="ui">Draw a sector</span>: click its points, close it with Enter or a double click, and give it a name. At most 127 sectors.</li>
+  <li>Choose a sector to rename it, <span class="ui">Add an area</span> (a sector may have several), take an area out (×), or <span class="ui">Delete sector</span>. <span class="ui">Reshape a sector</span> moves the chosen one's points.</li>
+  <li>About a second after a change, the game works out how it will fill the sectors, and the globe shows that.</li>
+  <li><b>Straits</b>: water too narrow for the game's terrain, carved into the sea for ships and sectors. <span class="ui">Draw a strait</span> (Enter ends it). The tick <b>The land stays linked across</b> makes it a tunnel or bridge: the land war goes on across it.</li>
+  <li><b>Fleets</b>: a tab per side. <span class="ui">NEW FLEET</span> asks for a <b>Name</b>, <b>Navy</b>, <b>Fleet base</b> (a port of the side) and <b>Depot</b>, then <span class="ui">Make the fleet</span>. On a chosen fleet's card, <span class="ui">+ sector</span> gives it a sector (taking it from another fleet of the side), and clicking a sector chip sets that sector's navy. <span class="ui">Delete fleet</span>.</li>
+</ul>
+<p>Red lines under the list say when sectors are in no fleet, or in more than one, of a side. If the sectors are shared with another campaign, saving gives this campaign its own.</p>
+
+<!-- 4.5 -->
+<h2 id="t-patrols">4.5 Patrol routes</h2>
+<p>A group of ships sails its route's points in order, then again from the first. The side the AI commands keeps to them when it has nothing else to do.</p>
+<ul>
+  <li><span class="ui">New route</span>: choose the <b>Group</b> in the window, or click a group at sea. A group that already has a route opens it. Then click the sea for its points, in order, and press Enter.</li>
+  <li><b>Bastion: it does nothing else (an SSBN's bastion)</b>: the group keeps to its route only.</li>
+  <li><span class="ui">Delete route</span>. Only groups of ships patrol.</li>
+</ul>
+
+<!-- 4.6 -->
+<h2 id="t-traffic">4.6 Traffic</h2>
+<p>Neutral ships and airliners in a battle follow these lines. Two tabs: <b>Shipping lanes</b> and <b>Airways</b>. <span class="ui">New lane</span> / <span class="ui">New airway</span>: click its points, press Enter.</p>
+<ul>
+  <li><b>Name</b>, and <b>Weight</b>: the more weight, the more traffic. Blank is the game's ordinary weight; 0 brings none; below 0 takes traffic away near the line.</li>
+  <li>Lanes: <b>Closed for the war</b>: an enemy carrier with no contact leaves it out of its search; its merchants still sail it. A lane keeps at least two points.</li>
+  <li>Airways: <b>Airliners</b> (<span class="ui">+ airliner</span>); none listed means the campaign's general airliner list.</li>
+</ul>
+
+<!-- 4.7 -->
+<h2 id="t-supply">4.7 Supply</h2>
+<figure><img src="img/11-supply.jpg" alt=""><figcaption>Supply: a depot opened, with what it feeds.</figcaption></figure>
+<p>You choose the depots and who feeds whom; the game routes the convoys round the land. The lines on the globe are the game's own sea lanes when it can work them out; otherwise straight lines.</p>
+<ul>
+  <li><b>Merchant pool</b> (per side tab): the share of its lanes' need this side's merchants start with (0: all of it; 1.2 a fifth more). Used for the player's side.</li>
+  <li><b>Depots</b>: click a card to open it. <b>Airlifts</b> (0: the game's one flight) and <b>Production</b> (weighs this depot against the side's others; 0 counts as 1). <b>Feeds</b> (<span class="ui">+ feeds</span>): bases supplied from it. <b>Tops up</b> (<span class="ui">+ tops up</span>): other depots of the side it refills. <span class="ui">No longer a depot</span>, <span class="ui">Open in Bases</span>.</li>
+  <li><b>Not reached by sea</b>: bases the game's lanes cannot reach, with its reason.</li>
+  <li><span class="ui">MAKE A BASE A DEPOT</span>.</li>
+</ul>
+
+<!-- 4.8 -->
+<h2 id="t-bases">4.8 Bases</h2>
+<figure><img src="img/07-bases.jpg" alt=""><figcaption>Bases: the three New buttons and the list.</figcaption></figure>
+<p>Ports, naval bases and airfields are what the sides hold, supply and fight for. <span class="ui">New port</span>, <span class="ui">New naval base</span>, <span class="ui">New airfield</span>, then click the globe. Drag a base to move it (an airfield's runway moves with it). The search finds bases by name, id, nation or kind. <span class="key">Esc</span> goes back from a base to the list.</p>
+<figure><img src="img/08-base-card.jpg" alt=""><figcaption>An airfield's card, with its runway drawn on the globe.</figcaption></figure>
+<ul>
+  <li><b>Name</b> (no <code>;</code> <code>#</code> <code>//</code> <code>[</code> <code>]</code>). <b>Id</b> and <b>Kind</b> only while the base is new.</li>
+  <li><b>Side</b>: a port and the airfields that name it change side together. <b>Nation</b>.</li>
+  <li><b>Weight</b>: key, major or minor. <b>Income</b>: the points it brings the side holding it, a whole number.</li>
+  <li><b>Port</b> (airfields): the port it belongs to. <b>Supplied from</b> (other bases): a depot, or the nearest depot.</li>
+  <li><b>Depot</b>, <b>Homeland</b> (on its side's home soil: the enemy wins without taking it), <b>Taken at the start</b>. <b>One marker with its port, at any distance</b> (airfields with a port).</li>
+  <li><b>Supply and war aims</b>: <b>Stocks at the start</b> (% of its target; blank: drawn by the game), <b>Extra stores</b> (<span class="ui">+ class</span>), <b>Not a target for</b> a side, <b>Outpost of</b> its side (a side with outposts has its homeland spared big landings, but on these).</li>
+  <li><b>The field in battle</b> (airfields): <b>Airbase model</b>, <b>Variant</b>, <b>Runway heading</b>, <b>Runway middle</b> (drag the square on the globe, at most a few nm from the base; drag the ring to turn it; <span class="ui">PUT IT AT THE BASE</span>), <b>Aircraft room</b>.</li>
+  <li><b>Forces here</b>, <span class="ui">New force here</span>, <span class="ui">New ground force here</span> (if the campaign has ground units), <span class="ui">Delete base</span>.</li>
+</ul>
+<p><b>Deleting:</b> a base still named elsewhere (a fleet, a route, a table) or with forces cannot be deleted; hover the greyed button for why. When it can, the editor asks where its ships, squadrons and troops go in games already saved (<span class="ui">DELETE, ITS OWN GO THERE</span>), or <span class="ui">DELETE ONLY</span>, after which those saves will not load.</p>
+
+<!-- 4.9 -->
+<h2 id="t-forces">4.9 Naval and air forces</h2>
+<figure><img src="img/09-force.jpg" alt=""><figcaption>A group at sea: its ships, their names, and the search in the game's list.</figcaption></figure>
+<p>Three tabs: <b>At sea</b>, <b>In port</b>, <b>Air</b>. Drag a group onto a port to dock it, onto the sea to start it there; a squadron goes onto an airfield. A new force is made in Bases.</p>
+<ul>
+  <li><b>Name</b>, <b>Side</b> (the force moves to the nearest fitting base of that side), <b>Base</b> (ships use ports, squadrons airfields).</li>
+  <li><b>Starts</b>: In port or At sea (ships only). At sea puts the group on the water nearest its base.</li>
+  <li><b>Flag</b>: the side's default or one of its nations.</li>
+  <li><b>Its replenishment ships start loaded</b>, when it has some.</li>
+  <li><b>Ships and aircraft</b>: a count and a class per row; for ships, <i>Names, split by ;</i>. × takes a row off. A ship named by the campaign's air wings or stand-ins must stay.</li>
+  <li><b>Add from the game's list</b>: search by name, type, id or nation; <b>Every type</b>; the tick <b>Not in service in &lt;year&gt; too</b>. The list is the running game's, with your other mods' units.</li>
+  <li><span class="ui">Show on the globe</span>, <span class="ui">Delete force</span>.</li>
+</ul>
+
+<!-- 4.10 -->
+<h2 id="t-land">4.10 Land units</h2>
+<figure><img src="img/12-land.jpg" alt=""><figcaption>A division chosen, with its corps.</figcaption></figure>
+<p>Divisions stand on hexes of land in the war. Zoom in to see them; further out the globe shows their corps. Drag a division to move it.</p>
+<ul>
+  <li><span class="ui">New division</span>: click land in the war. It takes the side whose ground it is. A unit needs a <b>Land unit types</b> row for its nation.</li>
+  <li>Division: <b>Name</b>, <b>Nation</b>, <b>Type</b>, <b>Strength</b> (above 0, at most 100), <b>Corps</b>, <b>Side</b>, <b>A brigade, not a division</b>. <span class="ui">Show on the globe</span>, <span class="ui">Delete</span>.</li>
+  <li><span class="ui">New corps</span>: <b>Name</b>, <b>Side</b>, <b>Nation</b>, <b>Echelon</b> (Corps or Army), <b>Parent</b>, then <span class="ui">Make it</span>. A corps has the tick <b>Support: no field army (airborne, marines, special forces)</b>.</li>
+  <li><b>Start areas</b>: land a side holds when the war starts. <span class="ui">Draw a start area</span>, give it a side. Pockets and start lines of a front, the ground round a base taken at the start, and hexes painted in Front line win over it.</li>
+</ul>
+
+<!-- 4.11 -->
+<h2 id="t-front">4.11 Front line</h2>
+<figure><img src="img/13-frontline.jpg" alt=""><figcaption>Front line: the brush and the whole-country tools.</figcaption></figure>
+<p>Paint whose ground each hex is at the start; the front is the line between the colours. Hold the left button and drag.</p>
+<ul>
+  <li><b>Brush</b>: a side, or <b>As at the start</b> (back to the campaign's own start). <b>Size</b>: 1 to 25 hexes across.</li>
+  <li><b>After a stroke</b>: <b>Units behind the new line fall back to it</b>; <b>Units come up to man an empty stretch</b>.</li>
+  <li><b>Whole countries</b>: <span class="ui">Paint a country</span> gives all its hexes to the brush's side at the start (whose country it is stays as Setup says). <span class="ui">Make it neutral</span>: it leaves the war, closed to both sides.</li>
+</ul>
+<p>Before the land map exists (a new campaign that was not saved yet), this tool asks you to save once.</p>
+
+<!-- 4.12 -->
+<h2 id="t-rail">4.12 Railways</h2>
+<p>Track follows the hexes; one enemy hex on it cuts the line.</p>
+<ul>
+  <li><span class="ui">New station</span>, <span class="ui">Lay track</span> (click station to station; a key city or port makes a station, plain land a waypoint), <span class="ui">Lift track</span>, <span class="ui">Sea crossing</span> (a ferry, tunnel, bridge or causeway between two stations: <b>Kind</b>, <b>Name</b>, <span class="ui">Make the crossing</span>).</li>
+  <li>Station: <b>Name</b>, <b>Id</b>, <b>Kind</b> (City, Junction, Port, Depot), <b>Key city</b>, <b>Port</b>, <b>Country</b>, <b>Theatre</b>, <b>Base</b>, <b>A source of its country's supply</b>. Junctions, depots and any station where three or more tracks meet are targets.</li>
+  <li>The list <b>Stations, key cities and ports</b> has a search. A place with no station yet has <span class="ui">Make it a station</span>.</li>
+</ul>
+<p>One station a hex. A link whose two stations no land joins is drawn dashed, and Check warns about it.</p>
+
+<!-- 4.13 -->
+<h2 id="t-fronts">4.13 Fronts</h2>
+<figure><img src="img/14-fronts.jpg" alt=""><figcaption>Fronts: a front chosen, its area drawn on the globe.</figcaption></figure>
+<p>Two tabs. <b>Fronts</b>: the regions the land war is fought in. <span class="ui">Draw a front</span>, click its area, name it. A chosen front has:</p>
+<ul>
+  <li><b>Name</b>, <b>Area</b> (<span class="ui">RESHAPE</span>), <b>The war starts here: its divisions, no garrison</b>, <b>Attacker</b> (blank: decided by ground held), <b>Tempo</b> (the days a well-supplied, clearly superior side takes to overrun it).</li>
+  <li><b>START LINE</b>: <span class="ui">DRAW</span>, then <span class="ui">RESHAPE</span>, <span class="ui">SWAP SIDES</span>, <span class="ui">DELETE</span>. The window says which side is left and right of it.</li>
+  <li><b>POCKETS</b>: <span class="ui">+ DRAW A POCKET</span>, each with a name and a side.</li>
+  <li><b>CITIES</b>: name and weight; <span class="ui">+ city</span> places one inside the area.</li>
+  <li><b>PORTS FEEDING IT</b>: per side, ports or naval bases.</li>
+</ul>
+<p><b>Mainland places</b>: a dot on each mainland. Land joined by land to one of them is mainland; any other land is an island, supplied only through its ports. <span class="ui">Add a place</span>, drag to move, Delete to remove.</p>
+
+<!-- 4.14 -->
+<h2 id="t-opening">4.14 Opening moves</h2>
+<figure><img src="img/15-opening.jpg" alt=""><figcaption>Opening moves: landings under way, bases taken, what the enemy may try.</figcaption></figure>
+<ul>
+  <li><b>Landings under way</b>: <span class="ui">NEW LANDING</span>: <b>Side</b>, <b>Landing group</b> (a group of ships at sea), <b>Escort</b>, <b>Target</b> (an enemy base; click it on the globe), <b>Troops</b> (ground forces), <b>Lands in (hours)</b>. The group waits that long, then sails for its target. <span class="ui">Make the landing</span>.</li>
+  <li><b>Bases taken before the start</b>: <span class="ui">+ base</span>: <b>Base</b>, <b>Taken by</b>, <b>Nation</b>, <span class="ui">Take it</span>. Held by the side that took it, with half a garrison and low stocks.</li>
+  <li><b>What the enemy may try</b>: the game master's plan for the side it plays. <span class="ui">New big landing</span> (Side, Name, Target or a beach in a land region) and <span class="ui">New distraction</span> (Small landing, Feint or Demonstration). Ticks: counter-landing, opening retry, weekly only. <b>Sails from</b> (<span class="ui">+ port</span>). An entry the game cannot use is marked in red with the game's reason; it is left out of the campaign.</li>
+</ul>
+
+<!-- 4.15 -->
+<h2 id="t-territories">4.15 Territories</h2>
+<p>A side's home land, one tab per side. <span class="ui">Draw a territory</span>, give it a name; <span class="ui">RESHAPE ON THE GLOBE</span>, <span class="ui">Delete</span>. Under fog of war, the land inside the player's territories is always shown. When a side has outposts, the enemy makes no big landing inside its territories, outposts aside. A war end may count the bases inside one.</p>
+
+<!-- 4.16 -->
+<h2 id="t-layers">4.16 Layers and Notes</h2>
+<figure><img src="img/20-layers.jpg" alt=""><figcaption>The Layers window.</figcaption></figure>
+<p><span class="ui">LAYERS</span> switches what the globe draws. MAP: Graticule, Country borders, Hex grid, Land sides, Front line, Sea sectors, Names, Notes. FORCES: Bases, Forces at sea, Land units, Railways, Patrol routes, Opening moves, Supply.</p>
+<p><span class="ui">NOTES</span>: while it is on, click the globe to pin a note, type it and press Enter. Click a note to read or remove it. Esc stops. Notes are for you only: they are kept in this browser, never in the campaign, and are not shared with it.</p>
+
+<!-- ============================================================ 5 -->
+<h1 class="chapter" id="c5">5. Check and its messages</h1>
+<figure><img src="img/19-check.jpg" alt=""><figcaption>The Check window on a campaign the game would load, with warnings.</figcaption></figure>
+<p>Check runs the game's own loader, the one that starts a campaign, and shows what it says in its own words. Open it with the <b>CHECK</b> cell in the top strip. <span class="ui">CHECK AGAIN</span> asks again.</p>
+<ul>
+  <li>A <b>red</b> mark is an <b>error</b>: the game would refuse to load the campaign, and SAVE writes nothing.</li>
+  <li>A <b>sand</b> mark is a <b>warning</b>: the game loads it, but something will not work as you may expect.</li>
+</ul>
+<p>The window has four parts:</p>
+<ol>
+  <li><b>The game says</b>: the loader's errors and warnings.</li>
+  <li><b>Ships and water</b>: checks of where ships can sail. They run only while this window is open, and are not counted in the top strip.</li>
+  <li><b>The editor sees</b>: what the page finds by itself. Click a line to fly to the place.</li>
+  <li><b>On saving</b>: the land map and the sea sectors are made again when they no longer match.</li>
+</ol>
+<p>The status reads <i>The game would not load this campaign.</i>, <i>The game would load it, with warnings.</i> or <i>The game would load this campaign.</i>. If you changed something since, it says so.</p>
+
+<h2>Common messages</h2>
+<table>
+<tr><th style="width:38%">Message (in short)</th><th>What to do</th></tr>
+<tr><td>"… has no ships or aircraft" (red)</td><td>Every force needs units. Add some in Naval and air forces, or delete the force.</td></tr>
+<tr><td>"… starts at a base that does not exist" (red)</td><td>Choose its Base again in Naval and air forces.</td></tr>
+<tr><td>"&lt;sector&gt;: in no fleet of &lt;side&gt;" or "in 2 fleets" (red)</td><td>Once a side has fleets, each sector belongs to exactly one of them. Use + sector or × on the fleet cards.</td></tr>
+<tr><td>"The fleets have no sea sectors" / "… has no sector" (red)</td><td>Draw sectors and give each fleet at least one.</td></tr>
+<tr><td>"… land units have no place" (red)</td><td>Put each division on land.</td></tr>
+<tr><td>"A patrol route names no force" (red)</td><td>Delete the route, or its force was renamed or deleted.</td></tr>
+<tr><td>"&lt;side&gt; has no nation…" (red)</td><td>Add a nation to the side in Setup.</td></tr>
+<tr><td>"No bases yet: neither side earns points…"</td><td>Place bases.</td></tr>
+<tr><td>"&lt;side&gt; has no forces…"</td><td>Make forces at its bases.</td></tr>
+<tr><td>"&lt;side&gt; can buy nothing…", "… has no ranks…", "… has no shipyard…"</td><td>Fill What can be bought, Ranks and Shipyards in Tables for the played side.</td></tr>
+<tr><td>"… holds every base it needs to win from the start…"</td><td>The game would give that side victory in the first hour: give the other side bases.</td></tr>
+<tr><td>"… has the &lt;class&gt; (&lt;nation&gt;), of no nation of &lt;side&gt;: the game flies it under the flag of …"</td><td>A unit of a nation the side does not have. Fine if meant; otherwise add the nation or pick another class.</td></tr>
+<tr><td>"… sits on land" / "… land units stand behind the enemy's front"</td><td>Drag the group out to sea; move the units or paint the front around them. The game still loads.</td></tr>
+<tr><td>"The land map has not been made yet" / "… is older than the campaign"; same for the sea sectors</td><td>Save: the game makes them again.</td></tr>
+<tr><td>"The opening view … is outside the theatre"</td><td>Setup › Opens at › Use what I see now, or Whole theatre.</td></tr>
+<tr><td>Warnings about games already saved (countries, hex grid, theatre)</td><td>Only matter if someone has saved games of this campaign: those forget the land concerned.</td></tr>
+</table>
+<p>Many refusals never reach Check: the editor refuses the change at once, in red on the status line. Typical ones: "That is outside the campaign's map.", "Another force is called …", "… has forces based there: move them first.", "… is still named by …", "… can't base at …: ships use ports.", "The theatre is at least 3 degrees each way.", "One side at least is played: the game starts no campaign with none."</p>
+
+<!-- ============================================================ 6 -->
+<h1 class="chapter" id="c6">6. Limits and known gaps</h1>
+<ul>
+  <li><b>The game must run.</b> The editor lives inside the running game; it cannot be used without it, nor from another computer.</li>
+  <li><b>The GUIDE button does nothing yet</b> beyond a line saying it comes later. This manual is the guide for now.</li>
+  <li><b>The editor's own wording is English only.</b></li>
+  <li><b>No tutorial lessons.</b> The editor makes no tutorial lessons; a campaign's lessons, if any, are kept untouched.</li>
+  <li><b>Some things stay in the file untouched and have no control:</b> the ground units list and garrison strength, steady reinforcements and reinforcement pools (the game no longer reads them; only waves send divisions).</li>
+  <li><b>Battle calibration numbers cannot be edited:</b> hit chances, ship ratings, countermeasures, ship speed on the map, the land hex size. Most interface wording and the Guide also stay as they are.</li>
+  <li><b>Changes to rule numbers and the mod's texts go into your campaign only.</b> The mod's own files are never changed.</li>
+  <li><b>The mod's campaigns cannot be overwritten</b>, only copied.</li>
+  <li><b>Base kind and id</b> can only be changed while a base is new (not yet saved).</li>
+  <li><b>Map labels</b> are edited as a table (text, place, size), not dragged on the globe.</li>
+  <li><b>Ships and water</b> checks run only while the Check window is open; the top strip can read <i>Ready to play</i> while one of them is listed.</li>
+  <li><b>Notes and quicksaves</b> are kept in your browser only, for the editor's address. They are not part of the campaign, and clearing the browser's site data removes them.</li>
+  <li><b>No delete of a whole campaign</b> in the page: remove its folder (and its sea regions file) by hand while the game is closed.</li>
+  <li><b>Shared campaigns</b> need the same mods for the units they use; a unit the receiving game lacks is flagged.</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!-- (0.25, Battle AI overhaul, package G) The Battle AI tests (Options, Technical, "Developer: Battle AI test battles"): each canned battle,
+     what it puts to work, where this campaign fights it (or why it can't), its Day and Night buttons; what the last one said. Bound to
+     AiTestsViewModel.
+     (0.26, auto-resolve test menu: a second tab next to the AI dev battles in the same cheats/test panel) Two tabs:
+     BATTLE AI (the above) and AUTO-RESOLVE (ResolveTestsViewModel: the options row - the side you command, the weather, the start, EMCON for
+     your ships - then the approved benchmarks with their ranges, the AI dev battles auto-resolved and the big battles, each with WATCH and
+     RUN 1,000 TIMES; no Day / Night there, auto-resolve has no hour). -->
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}"
+            Margin="14" Width="840">
+    <StackPanel.Resources>
+        <!-- An auto-resolve test's row: its title, what it is, its approved ranges (a benchmark's), WATCH and RUN 1,000 TIMES. -->
+        <DataTemplate x:Key="ResolveRow">
+            <Grid Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                    <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="Bold" Foreground="White" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding Detail}" FontSize="12" TextWrapping="Wrap" Opacity="0.85"/>
+                    <TextBlock Text="{Binding Ranges}" Visibility="{Binding RangesVisibility}" FontSize="12" TextWrapping="Wrap"
+                               Foreground="{DynamicResource Brush.Foreground.Emphasis}" Margin="0,2,0,0"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                    <Button Content="WATCH" Command="{Binding WatchCommand}" IsEnabled="{Binding Available}" ToolTip="{Binding Why}" ToolTipService.ShowOnDisabled="True"
+                            Focusable="False" MinWidth="80" Height="28" Margin="0,0,6,0"/>
+                    <Button Content="RUN 1,000 TIMES" Command="{Binding RunCommand}" IsEnabled="{Binding Available}" ToolTip="{Binding Why}" ToolTipService.ShowOnDisabled="True"
+                            Focusable="False" MinWidth="130" Height="28"/>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </StackPanel.Resources>
+    <TextBlock Text="TEST BATTLES" FontSize="13" FontWeight="Bold" Foreground="#FFF0A030"/>
+    <TextBlock Text="Battle AI tests (played) and auto-resolve tests, fought on copies of the campaign. A developer's tool." FontSize="11" Opacity="0.7" Margin="0,0,0,8"/>
+    <ItemsControl ItemsSource="{Binding Tabs.Items}" Margin="0,0,0,10">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <StackPanel Margin="0,0,6,0">
+                    <Button Focusable="False" Content="{Binding Name}" MinWidth="130" Height="30" FontSize="14"
+                            Command="{Binding Command}" Foreground="{Binding Brush}" FontWeight="{Binding Weight}" ToolTip="{Binding ToolTip}"/>
+                    <Border Height="3" Background="#FFF0A030" Visibility="{Binding BarVisibility}"/>
+                </StackPanel>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <!-- BATTLE AI: the canned battles, played. -->
+    <StackPanel Visibility="{Binding AiTab.Visibility}">
+        <!-- (0.25.0, the battle AI's first test) The battle AI unable to run with this game version: no test starts. -->
+        <Border Visibility="{Binding WarningVisibility}" BorderBrush="#FFE06050" BorderThickness="1" Background="#40E06050" Padding="8,6" Margin="0,0,0,8">
+            <TextBlock Text="{Binding Warning}" FontSize="12" FontWeight="Bold" Foreground="#FFE06050" TextWrapping="Wrap"/>
+        </Border>
+        <ScrollViewer MaxHeight="560" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
+            <ItemsControl ItemsSource="{Binding Rows}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,0,0,10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                                <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="{Binding Exercises}" FontSize="12" TextWrapping="Wrap" Opacity="0.85"/>
+                                <TextBlock Text="{Binding Where}" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Foreground.Emphasis}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Top">
+                                <Button Content="Day" Command="{Binding DayCommand}" IsEnabled="{Binding Available}" ToolTip="{Binding Why}" ToolTipService.ShowOnDisabled="True"
+                                        MinWidth="70" Height="28" Margin="0,0,6,0"/>
+                                <Button Content="Night" Command="{Binding NightCommand}" IsEnabled="{Binding Available}" ToolTip="{Binding Why}" ToolTipService.ShowOnDisabled="True"
+                                        MinWidth="70" Height="28"/>
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+        <TextBlock Text="{Binding Message}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Emphasis}" TextWrapping="Wrap" Margin="0,4,0,10"/>
+    </StackPanel>
+
+    <!-- AUTO-RESOLVE: the options, then the three lists. -->
+    <StackPanel Visibility="{Binding ResolveTab.Visibility}">
+        <Grid DataContext="{Binding AutoResolve}" Margin="0,0,0,8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0" Margin="0,0,8,0">
+                <TextBlock Text="YOU COMMAND" FontSize="11" Opacity="0.85"/>
+                <ComboBox ItemsSource="{Binding Sides}" SelectedItem="{Binding Side, Mode=TwoWay}" Height="26" ToolTip="The side you command: changing it alone keeps a benchmark judged">
+                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Text}"/></DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                <TextBlock Text="WEATHER" FontSize="11" Opacity="0.85"/>
+                <ComboBox ItemsSource="{Binding Weathers}" SelectedItem="{Binding Weather, Mode=TwoWay}" Height="26" ToolTip="The weather of the battle">
+                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Text}"/></DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                <TextBlock Text="START" FontSize="11" Opacity="0.85"/>
+                <ComboBox ItemsSource="{Binding Starts}" SelectedItem="{Binding Start, Mode=TwoWay}" Height="26"
+                          ToolTip="A benchmark: its approved start or this range. An AI dev or big battle: the nearest enemy group this far from your group, every enemy group moved by the same amount">
+                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Text}"/></DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Column="3">
+                <TextBlock Text="EMCON (YOUR SHIPS)" FontSize="11" Opacity="0.85"/>
+                <ComboBox ItemsSource="{Binding Emcons}" SelectedItem="{Binding Emcon, Mode=TwoWay}" Height="26"
+                          ToolTip="Silent: your ships' radars off from the start, held as the viewer's order holds; Radiating: on from the start">
+                    <ComboBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding Text}"/></DataTemplate></ComboBox.ItemTemplate>
+                </ComboBox>
+            </StackPanel>
+        </Grid>
+        <ScrollViewer DataContext="{Binding AutoResolve}" MaxHeight="520" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,8,0">
+            <StackPanel>
+                <TextBlock Text="APPROVED BENCHMARKS (their ranges; PENDING: out of range, known)" FontSize="12" FontWeight="Bold" Foreground="#FFF0A030" Margin="0,0,0,6"/>
+                <ItemsControl ItemsSource="{Binding BenchmarkRows}" ItemTemplate="{StaticResource ResolveRow}"/>
+                <TextBlock Text="AI DEV BATTLES, AUTO-RESOLVED" FontSize="12" FontWeight="Bold" Foreground="#FFF0A030" Margin="0,6,0,6"/>
+                <ItemsControl ItemsSource="{Binding AiRows}" ItemTemplate="{StaticResource ResolveRow}"/>
+                <TextBlock Text="BIG BATTLES (no approved ranges)" FontSize="12" FontWeight="Bold" Foreground="#FFF0A030" Margin="0,6,0,6"/>
+                <ItemsControl ItemsSource="{Binding BigRows}" ItemTemplate="{StaticResource ResolveRow}"/>
+            </StackPanel>
+        </ScrollViewer>
+        <TextBlock DataContext="{Binding AutoResolve}" Text="{Binding Message}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Emphasis}" TextWrapping="Wrap" Margin="0,4,0,10"/>
+    </StackPanel>
+    <Button Content="Close" HorizontalAlignment="Right" Height="30" MinWidth="100" Command="{Binding CloseCommand}"/>
+</StackPanel>

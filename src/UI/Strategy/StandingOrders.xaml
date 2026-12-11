@@ -1,0 +1,504 @@
+<!-- The Options window (CampaignUI.ToggleOptions), bound to OptionsViewModel.
+     (Rework M1f-3b) Four tabs: Clock and alerts (the presets, one table of events grouped BATTLE / COMMAND / BASES, SUPPLY AND
+     FRONTS with a Pause and a Stop fast-forward switch each, locked on where it always happens, a dash where it has none; the clock's speed
+     after a pause), Display (the interface scale's slider, x:Name ScaleSlider, applied as it is let go: CampaignUI.ToggleOptions),
+     Battles, Saves and log. (The map layers are in the left strip's MAP flyout.)
+     ((Rework M1g-3b) Titled "Options" again and drawn as the game's own Options page: on
+     the left a dark column with the OPTIONS header (36), the tabs as one full-width row, the page on the window grey under the chosen tab's
+     orange edge: section headers (14) over the game's rule (1 px at 35 %), label-and-control rows (the label 150 wide at least), 12 px hints
+     under them, the game's tick boxes (20 x 20, its check) for every switch; Back and Defaults at the foot as the game's button row. On the
+     right the campaign map shows through (no window frame: BareWindow; the root's clear background keeps clicks off the map), with the Last stops panel on the
+     Clock tab (each stop of the clock, newest first, by group or one kind; the table's LAST column gives each row's last stop, a click shows
+     only its kind) and the live scale preview on the Display tab. The game's theme keys with its own values as fallbacks (UI/Kit/GameTheme);
+     the chosen the mod's orange, hover the game's red.) -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Normal}" TextElement.FontSize="12" Background="Transparent"
+      Width="{Binding ViewWidth}" Height="{Binding ViewHeight}">
+    <Grid.Resources>
+        <!-- (Header vs. content window size) The window without the game's frame: its title bar ran the whole width of
+             a window whose page is a column on the left, the map showing through the rest. WindowLayout.CenteredBare takes this; the page has its
+             own OPTIONS header and Back. -->
+        <ControlTemplate x:Key="BareWindow" TargetType="{x:Type HeaderedContentControl}">
+            <ContentPresenter/>
+        </ControlTemplate>
+        <!-- The game's button: grey, its text grey; hover the game's red, the text white; off, dark -->
+        <Style x:Key="GameButton" TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="MinHeight" Value="26"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Button.Foreground}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="Back" Background="{DynamicResource Brush.Button.Background}"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Button.BackgroundOver}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.Button.ForegroundOver}"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Button.BackgroundDisabled}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.Button.ForegroundDisabled}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- A choice (a tab, a preset, a speed, a size, a filter): the game's button, the one chosen orange with its text dark and bold
+             (its DataContext's On; listed last, it stays orange under the mouse) -->
+        <Style x:Key="Choice" TargetType="{x:Type Button}" BasedOn="{StaticResource GameButton}">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid>
+                            <Border x:Name="Back" Background="{DynamicResource Brush.Button.Background}"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Button.BackgroundOver}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.Button.ForegroundOver}"/>
+                            </Trigger>
+                            <DataTrigger Binding="{Binding On}" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="#FFF0A030"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.Window.Header}"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </DataTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <DataTemplate x:Key="ChoiceItem">
+            <Button Style="{StaticResource Choice}" Command="{Binding Command}" ToolTip="{Binding Tip}" Margin="0,0,4,0">
+                <TextBlock Text="{Binding Name}"/>
+            </Button>
+        </DataTemplate>
+        <ItemsPanelTemplate x:Key="Row"><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+        <!-- The game's tick box: a 20 x 20 box on the dark grey, its edge the lines' grey (the game's red under the mouse); ticked, the mod's
+             orange with the game's check in dark; locked, faded -->
+        <Style x:Key="Tick" TargetType="{x:Type CheckBox}">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type CheckBox}">
+                        <Grid Background="Transparent">
+                            <Border x:Name="Box" Width="20" Height="20" Background="{DynamicResource Brush.TextBox.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1"/>
+                            <Path x:Name="Check" Data="{DynamicResource Geometry.CheckBox.Check}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource Brush.Window.Header}"
+                                  Visibility="Hidden" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Brush.Border.FocusAccent}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Box" Property="Background" Value="#FFF0A030"/>
+                                <Setter TargetName="Box" Property="BorderBrush" Value="#FFF0A030"/>
+                                <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- The game's Options page: section header and its rule, row label, hint -->
+        <Style x:Key="SectionHeader" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Margin" Value="0,12,0,4"/>
+        </Style>
+        <Style x:Key="SectionRule" TargetType="{x:Type Border}">
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Background" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+            <Setter Property="Opacity" Value="0.35"/>
+            <Setter Property="Margin" Value="0,0,0,12"/>
+        </Style>
+        <Style x:Key="Label" TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="MinWidth" Value="150"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="LineHeight" Value="17"/>
+            <Setter Property="Margin" Value="5,0,0,15"/>
+        </Style>
+        <!-- The table's small headings -->
+        <Style x:Key="Head" TargetType="{x:Type TextBlock}">
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+        </Style>
+        <!-- A "last time" cell: plain text, white under the mouse (a click shows only its kind in the Last stops) -->
+        <Style x:Key="Quiet" TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Normal}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid Background="Transparent">
+                            <ContentPresenter/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Grid.Resources>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="640"/>
+        <ColumnDefinition Width="*"/>
+    </Grid.ColumnDefinitions>
+
+    <!-- ===================== The page: the game's menu page's dark column ===================== -->
+    <Grid Background="{DynamicResource Brush.Window.BackgroundDark}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="OPTIONS" FontSize="36" Foreground="{DynamicResource Brush.Foreground.Highlight}" Margin="33,14,33,14"/>
+
+        <!-- The tabs: one full-width row -->
+        <ItemsControl Grid.Row="1" ItemsSource="{Binding Tabs}" Margin="33,0,33,0">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Button Style="{StaticResource Choice}" Command="{Binding Command}" Height="34" Padding="4,0" Margin="0,0,2,0">
+                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                    </Button>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <Border Grid.Row="2" Background="{DynamicResource Brush.Window.Background}" BorderBrush="#FFF0A030" BorderThickness="0,2,0,0" Margin="33,0,33,0">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <Grid Margin="18,15,33,18">
+
+                    <!-- ===== Clock and alerts ===== -->
+                    <StackPanel Visibility="{Binding ClockVisibility}">
+                        <TextBlock Text="Clock and alerts" Style="{StaticResource SectionHeader}" Margin="0,0,0,4"/>
+                        <Border Style="{StaticResource SectionRule}"/>
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,12"
+                                   Text="For each event: does the clock pause when it happens at normal speed, and does a fast-forward stop for it. Faded boxes always happen; LAST is when it last did."/>
+                        <ItemsControl ItemsSource="{Binding Presets}" Margin="0,0,0,14">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><UniformGrid Rows="1"/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource Choice}" Command="{Binding Command}" ToolTip="{Binding Tip}" Padding="4,0" Margin="0,0,4,0">
+                                        <TextBlock Text="{Binding Name}"/>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <!-- The table's headings -->
+                        <Border BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,0,1" Padding="0,0,0,4">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="54"/>
+                                    <ColumnDefinition Width="84"/>
+                                    <ColumnDefinition Width="134"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="EVENT" Style="{StaticResource Head}"/>
+                                <TextBlock Grid.Column="1" Text="PAUSE" Style="{StaticResource Head}" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Column="2" Text="STOP FAST-FWD" Style="{StaticResource Head}" HorizontalAlignment="Center"/>
+                                <TextBlock Grid.Column="3" Text="LAST" Style="{StaticResource Head}" Margin="8,0,0,0"/>
+                            </Grid>
+                        </Border>
+                        <ItemsControl ItemsSource="{Binding EventGroups}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Emphasis}" Margin="0,10,0,4"/>
+                                        <ItemsControl ItemsSource="{Binding Rows}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,4">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="54"/>
+                                                            <ColumnDefinition Width="84"/>
+                                                            <ColumnDefinition Width="134"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel VerticalAlignment="Center">
+                                                            <TextBlock Text="{Binding Name}" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextWrapping="Wrap"/>
+                                                            <TextBlock Text="{Binding Detail}" FontSize="11" TextWrapping="Wrap"/>
+                                                        </StackPanel>
+                                                        <Grid Grid.Column="1" DataContext="{Binding Pause}" VerticalAlignment="Center">
+                                                            <CheckBox Style="{StaticResource Tick}" IsChecked="{Binding On, Mode=TwoWay}" IsEnabled="{Binding Enabled}" Visibility="{Binding Visibility}"
+                                                                      ToolTip="{Binding Tip}" ToolTipService.ShowOnDisabled="True"/>
+                                                            <Path Data="M 0,1 L 10,1" Stroke="{DynamicResource Brush.Border.Normal}" StrokeThickness="1.5" Width="10" Height="2" HorizontalAlignment="Center"
+                                                                  Visibility="{Binding DashVisibility}"/>
+                                                        </Grid>
+                                                        <Grid Grid.Column="2" DataContext="{Binding Stop}" VerticalAlignment="Center">
+                                                            <CheckBox Style="{StaticResource Tick}" IsChecked="{Binding On, Mode=TwoWay}" IsEnabled="{Binding Enabled}" Visibility="{Binding Visibility}"
+                                                                      ToolTip="{Binding Tip}" ToolTipService.ShowOnDisabled="True"/>
+                                                            <Path Data="M 0,1 L 10,1" Stroke="{DynamicResource Brush.Border.Normal}" StrokeThickness="1.5" Width="10" Height="2" HorizontalAlignment="Center"
+                                                                  Visibility="{Binding DashVisibility}"/>
+                                                        </Grid>
+                                                        <!-- ((Rework M1g-3b) When it last stopped the clock -->
+                                                        <Button Grid.Column="3" Style="{StaticResource Quiet}" Command="{Binding ShowLastCommand}" ToolTip="{Binding LastTip}" VerticalAlignment="Center" Margin="8,0,0,0">
+                                                            <TextBlock Text="{Binding LastTime}" FontSize="11" TextWrapping="Wrap"/>
+                                                        </Button>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <!-- (0.22.1: default time compression in the options) The clock's speed after a pause -->
+                        <TextBlock Text="The clock after a pause" Style="{StaticResource SectionHeader}" Margin="0,18,0,4"/>
+                        <Border Style="{StaticResource SectionRule}"/>
+                        <ItemsControl ItemsSource="{Binding Speeds}" ItemTemplate="{StaticResource ChoiceItem}" ItemsPanel="{StaticResource Row}"/>
+                        <TextBlock Style="{StaticResource Hint}" Margin="5,6,0,0"
+                                   Text="Space or Play starts it again at this speed, not at x1. The speed buttons themselves are the game's, at the top right."/>
+                    </StackPanel>
+
+                    <!-- ===== Display ===== -->
+                    <StackPanel Visibility="{Binding DisplayVisibility}">
+                        <TextBlock Text="Display" Style="{StaticResource SectionHeader}" Margin="0,0,0,4"/>
+                        <Border Style="{StaticResource SectionRule}"/>
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,14"
+                                   Text="The size of every campaign window, bar and panel, and of the start screens. The game's own UI scale is the starting point."/>
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="Interface scale" Style="{StaticResource Label}"/>
+                            <!-- (Focusable: its arrow keys step it by 5; applied as it is let go, or with Apply after the keys) -->
+                            <Slider x:Name="ScaleSlider" Grid.Column="1" Minimum="{Binding Least}" Maximum="{Binding Most}" SmallChange="5" LargeChange="5" TickFrequency="5"
+                                    IsSnapToTickEnabled="True" Value="{Binding PendingScale, Mode=TwoWay}" VerticalAlignment="Center" Margin="10,0"/>
+                            <Border Grid.Column="2" Width="52" Background="{DynamicResource Brush.Button.Background}" Padding="0,4">
+                                <TextBlock Text="{Binding PendingText}" Foreground="{DynamicResource Brush.Foreground.Highlight}" HorizontalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                        <!-- The ticks under the slider: 75, 100, 125 and 150 % at its quarters of the range -->
+                        <Grid Margin="170,0,72,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="75 %" FontSize="11" HorizontalAlignment="Left"/>
+                            <TextBlock Grid.ColumnSpan="2" Text="100 %" FontSize="11" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Grid.ColumnSpan="2" Text="125 %" FontSize="11" HorizontalAlignment="Center"/>
+                            <TextBlock Grid.Column="2" Text="150 %" FontSize="11" HorizontalAlignment="Right"/>
+                        </Grid>
+                        <TextBlock Text="{Binding UiScaleTip}" Style="{StaticResource Hint}" Margin="5,6,0,6"/>
+                        <StackPanel Orientation="Horizontal" Margin="5,0,0,15">
+                            <Button Style="{StaticResource GameButton}" Command="{Binding ApplyScaleCommand}" Visibility="{Binding ApplyVisibility}" Margin="0,0,6,0"
+                                    ToolTip="The size picked: a drag applies itself as the slider is let go; a size stepped with the arrow keys is applied here">
+                                <TextBlock><Run Text="Apply "/><Run Text="{Binding PendingText}"/></TextBlock>
+                            </Button>
+                            <Button Style="{StaticResource GameButton}" Command="{Binding UiScaleGameCommand}" ToolTip="Follow the game's own UI scale again">
+                                <TextBlock Text="Back to the game's"/>
+                            </Button>
+                        </StackPanel>
+                        <DockPanel Margin="0,0,0,2">
+                            <TextBlock Text="Portraits" Style="{StaticResource Label}"/>
+                            <ItemsControl ItemsSource="{Binding PortraitChips}" ItemTemplate="{StaticResource ChoiceItem}" ItemsPanel="{StaticResource Row}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Hint}" Text="the commander cards, the Service Record and the top bar's card, as each opens"/>
+                        <DockPanel Margin="0,0,0,2">
+                            <TextBlock Text="Map labels" Style="{StaticResource Label}"/>
+                            <ItemsControl ItemsSource="{Binding LabelChips}" ItemTemplate="{StaticResource ChoiceItem}" ItemsPanel="{StaticResource Row}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Hint}" Text="the names of bases, sectors and the land war's cities"/>
+                        <!-- ((1.0.1 package 7, item 4) The citation pop-up, on by default -->
+                        <DockPanel Margin="0,0,0,2">
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Tick}" IsChecked="{Binding ShowAwardWindows, Mode=TwoWay}"/>
+                            <TextBlock Text="Show award windows" Style="{StaticResource Label}"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="on: each medal comes up as its citation and the clock waits for you; off: a line at the top of the map says it, the medal goes straight to your Service Record, and the clock runs on"/>
+                    </StackPanel>
+
+                    <!-- ===== Battles ===== -->
+                    <StackPanel Visibility="{Binding BattlesVisibility}">
+                        <TextBlock Text="Battles" Style="{StaticResource SectionHeader}" Margin="0,0,0,4"/>
+                        <Border Style="{StaticResource SectionRule}"/>
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,14" Text="How the battles you play are fought and how they end."/>
+                        <!-- (Review TACTICAL-4) The battle AI's switch gone (the developer file keeps the classic battle); its warning stays -->
+                        <TextBlock Text="{Binding BattleAiWarning}" Visibility="{Binding BattleAiWarningVisibility}" ToolTip="{Binding BattleAiTip}" FontWeight="Bold"
+                                   Foreground="{DynamicResource Brush.Glyph.SeaPowerRed}" TextWrapping="Wrap" Margin="5,0,0,4"/>
+                        <DockPanel Margin="0,0,0,2">
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Tick}" IsChecked="{Binding AutoEndBattle, Mode=TwoWay}"/>
+                            <TextBlock Text="End a battle when it's decided" Style="{StaticResource Label}"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="when every enemy is sunk or out of the fight, the battle ends by itself two minutes on unless you choose Continue; off: the game asks"/>
+                        <!-- ((1.0.1 package 7, item 9) No allied side in the battles he plays -->
+                        <DockPanel Margin="0,0,0,2">
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Tick}" IsChecked="{Binding DisableFriendlyAi, Mode=TwoWay}"/>
+                            <TextBlock Text="Disable friendly AI in battle" Style="{StaticResource Label}"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Hint}"
+                                   Text="ticked: you command every allied group, flight and base in the battles you play, and their kills count for you; unticked (the default): those not under your command fight beside you under their own commanders (you can ask them to join you, hold back, withdraw or attack)"/>
+                        <!-- (Rework O2) The side's EMCON default, this campaign's: Full / Off -->
+                        <StackPanel Visibility="{Binding EmconVisibility}">
+                            <DockPanel Margin="0,0,0,2">
+                                <TextBlock Text="EMCON default" Style="{StaticResource Label}"/>
+                                <ItemsControl ItemsSource="{Binding EmconChips}" ItemTemplate="{StaticResource ChoiceItem}" ItemsPanel="{StaticResource Row}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                            </DockPanel>
+                            <TextBlock Style="{StaticResource Hint}"
+                                       Text="this campaign's groups left at Default in their MISSION panel, on the campaign map: Full, radars on; Off, radars silent (eyes, ESM and sonar only, unheard by enemy ESM). Battles, played or auto-resolved, choose their own emissions."/>
+                        </StackPanel>
+                        <!-- (Audit) The developer's tick, its hint and its button only with the developer tools (a Debug build), as F7 -->
+                        <DockPanel Margin="0,0,0,2" Visibility="{Binding DevToolsVisibility}">
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Tick}" IsChecked="{Binding AiTestBattles, Mode=TwoWay}"/>
+                            <TextBlock Text="Developer: battle AI test battles" Style="{StaticResource Label}"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Hint}" Margin="5,0,0,8" Visibility="{Binding DevToolsVisibility}"
+                                   Text="canned fights on a copy of the campaign, then a report of the battle AI's decisions; nothing of them reaches the campaign"/>
+                        <Button Style="{StaticResource GameButton}" Command="{Binding OpenAiTestsCommand}" Visibility="{Binding AiTestsVisibility}" HorizontalAlignment="Left" Margin="5,0,0,0">
+                            <TextBlock Text="Battle AI tests..."/>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- ===== Saves and log ===== -->
+                    <StackPanel Visibility="{Binding SavesVisibility}">
+                        <TextBlock Text="Saves and log" Style="{StaticResource SectionHeader}" Margin="0,0,0,4"/>
+                        <Border Style="{StaticResource SectionRule}"/>
+                        <TextBlock Style="{StaticResource Hint}" Margin="0,0,0,14" Text="Autosaves, and what goes into the log for a bug report."/>
+                        <DockPanel Margin="0,0,0,2">
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Tick}" IsChecked="{Binding DailyAutosave, Mode=TwoWay}"/>
+                            <TextBlock Text="Autosave" Style="{StaticResource Label}"/>
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding AutosaveChips}" ItemTemplate="{StaticResource ChoiceItem}" ItemsPanel="{StaticResource Row}" Margin="0,4,0,4"/>
+                        <TextBlock Style="{StaticResource Hint}" Text="a save named Autosave, as often as chosen, in campaign time; the newest three are kept; one is always made before a battle, played or auto-resolved"/>
+                        <DockPanel Margin="0,0,0,2">
+                            <CheckBox DockPanel.Dock="Right" Style="{StaticResource Tick}" IsChecked="{Binding VerboseLog, Mode=TwoWay}"/>
+                            <TextBlock Text="Detailed log" Style="{StaticResource Label}"/>
+                        </DockPanel>
+                        <TextBlock Style="{StaticResource Hint}" Text="every ship type's stores and every aircraft loadout when a campaign starts; turn it on when you report a problem"/>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Border>
+
+        <!-- The foot: the game's button row -->
+        <Grid Grid.Row="3" Margin="33,16,33,22">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="33"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Style="{StaticResource GameButton}" Command="{Binding BackCommand}" Height="33" ToolTip="Close the Options (every change is kept as it is made)">
+                <TextBlock Text="Back" FontSize="14"/>
+            </Button>
+            <Button Grid.Column="2" Style="{StaticResource GameButton}" Command="{Binding DefaultsCommand}" Height="33" ToolTip="{Binding DefaultsTip}">
+                <TextBlock Text="Defaults" FontSize="14"/>
+            </Button>
+        </Grid>
+    </Grid>
+
+    <!-- ===================== Beside it: the campaign map, seen through ===================== -->
+    <Grid Grid.Column="1" ClipToBounds="True">
+        <!-- ((Rework M1g-3b) The Last stops (Clock and alerts) -->
+        <Border Visibility="{Binding ClockVisibility}" MaxWidth="560" Margin="32" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                Background="#F2242629" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1" Padding="14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Last stops" FontSize="16" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Grid.Row="1" FontSize="11" TextWrapping="Wrap" Margin="0,2,0,10"
+                           Text="Each time the clock paused or a fast-forward stopped, newest first; the last five of each kind, kept with the campaign."/>
+                <WrapPanel Grid.Row="2" Margin="0,0,0,8">
+                    <ItemsControl ItemsSource="{Binding LastFilters}" ItemTemplate="{StaticResource ChoiceItem}" ItemsPanel="{StaticResource Row}"/>
+                    <!-- One kind, picked from the table's LAST column: shown as the chosen filter, a click puts every kind back -->
+                    <Button Style="{StaticResource GameButton}" Command="{Binding ClearKindCommand}" Visibility="{Binding KindFilterVisibility}" ToolTip="Show every kind again">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding KindFilterText}" Foreground="#FFF0A030" FontWeight="Bold"/>
+                            <Path Data="M 0,0 L 8,8 M 8,0 L 0,8" Stroke="{DynamicResource Brush.Foreground.Highlight}" StrokeThickness="1.5" Width="8" Height="8" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </WrapPanel>
+                <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Grid>
+                        <TextBlock Text="{Binding NoStopsText}" Visibility="{Binding NoStopsVisibility}" TextWrapping="Wrap" Margin="0,4"/>
+                        <ItemsControl ItemsSource="{Binding LastStopLines}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,0,1" Padding="0,5">
+                                        <StackPanel>
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock TextTrimming="CharacterEllipsis">
+                                                    <Run Text="{Binding Kind}" Foreground="{DynamicResource Brush.Foreground.Highlight}"/><Run Text="  "/><Run Text="{Binding How}" FontSize="11"/>
+                                                </TextBlock>
+                                                <TextBlock Grid.Column="1" Text="{Binding When}" FontSize="11" Margin="10,0,0,0"/>
+                                            </Grid>
+                                            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Foreground.Emphasis}" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- The live preview of the size picked (Display) -->
+        <Border Visibility="{Binding DisplayVisibility}" Margin="32,96,32,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                Background="#F2242629" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1" Padding="14">
+            <StackPanel>
+                <TextBlock Text="{Binding PreviewTitle}" FontSize="11" Margin="0,0,0,8"/>
+                <Viewbox Width="{Binding PreviewWidth}" Height="{Binding PreviewHeight}" Stretch="Fill" HorizontalAlignment="Left">
+                    <Border Width="480" Height="100" Background="{DynamicResource Brush.Button.Background}" Padding="8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Width="64" Height="84" Background="{DynamicResource Brush.TextBox.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1">
+                                <Path Data="M 32,18 A 12,12 0 1 1 31.99,18 Z M 10,84 Q 12,52 32,50 Q 52,52 54,84 Z" Fill="{DynamicResource Brush.Border.Normal}" Stretch="None"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center">
+                                <TextBlock Text="Capt. Robert Stroud" FontSize="14" FontWeight="Bold" Foreground="White"/>
+                                <TextBlock Text="DESRON 3 · Philippine Sea sector" FontSize="11"/>
+                                <TextBlock FontSize="11" Margin="0,4,0,0"><Run Text="next: Commodore · 41 / 60 · "/><Run Text="+12 today" Foreground="{DynamicResource Brush.Glyph.SeaPowerGreen}"/></TextBlock>
+                            </StackPanel>
+                            <Border Grid.Column="2" Background="{DynamicResource Brush.Window.Background}" Padding="10,5" VerticalAlignment="Center">
+                                <TextBlock Text="FAST-FORWARD" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </Viewbox>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Grid>

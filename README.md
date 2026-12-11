@@ -1,0 +1,166 @@
+# Dynamic Campaign Mod
+
+Victory at Sea style dynamic campaigns for Sea Power.
+
+- How the code is organised and why: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+
+The 1.0 line, on the Steam Workshop (the first public alpha was 0.22.0). Each campaign is played as Theatre Commander (the whole
+fleet) or, where it has Career starts, in Career (one officer rising through the ranks), with a land war on its fronts. Five
+campaigns: **DCM Black Sea 1985 Tutorial: First Command** (1 star), the tutorial, played as NATO in fourteen short lessons;
+**DCM Pacific 1985: Island by Island** (2 stars), played as Blue (US / Japan / Australia), and **DCM Pacific 1985: Red Tide**
+(4 stars), played as Red (Soviet Union / China); **DCM Atlantic 1972: Hold the Gap** (3 stars), played as NATO in the North
+Atlantic, the Baltic and the Mediterranean in July 1972, and **DCM Atlantic 1972: Red Storm Rising** (5 stars), the Warsaw Pact's
+side of that war.
+
+## Install and play
+
+This is a code mod: it needs the mod loader [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459) (the
+successor of AnchorChain; it adds BepInEx 5 itself), once.
+
+1. Subscribe to [Keel](https://steamcommunity.com/sharedfiles/filedetails/?id=3835527459) and to this mod on the Steam Workshop.
+2. Run `KeelSetup.exe` from Keel's Workshop folder (`steamapps\workshop\content\1286220\3835527459`) and click Install.
+3. Start the game, switch Keel and this mod on in Mods, and restart once.
+
+Coming from AnchorChain: nothing to delete, Keel takes over. The mod is built as an AnchorChain plugin, which Keel runs as it is.
+
+**Linux / Steam Deck (Proton):** BepInEx starts only with `WINEDLLOVERRIDES="winhttp=n,b" %command%` in Sea Power's Steam
+Properties › Launch Options (Proton otherwise loads its own `winhttp.dll`, so the mods show as enabled but none of their code
+runs). `BepInEx/LogOutput.log` should then say "Dynamic Campaign Mod ... loaded".
+
+Then: main menu, Campaign, **DCM Black Sea 1985 Tutorial: First Command** (or any campaign), START CAMPAIGN. The campaign opens
+paused: read the SITREP, press Space to run the clock; the Guide (book icon, left strip) explains the rest.
+
+- **Game version:** Sea Power 0.9.2 or later, below 0.10.0 (`mod/_info.ini`). After a game
+  update that breaks what the mod needs, the campaign's entry in the Campaign menu says so. A campaign whose `campaign.json` can't be read
+  stays in the menu as "<folder> (can't load)", with the file's line and the reason in its description.
+- **Saves:** from the game's Esc menu, or Continue on the campaign's start screen; an autosave as often as Options, Saves and log
+  says (every 3, 6, 12 or 24 campaign hours, or off), and before and after every battle played. They live outside the mod's folder, with its options, in
+  `%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\DynamicCampaignMod\` (`saves\bungalow.east_asia_1985\`,
+  `options.json`), so updating or unsubscribing the mod keeps them. Saves made by version 0.25 or older don't load: they are greyed in the list (Delete only)
+  and Continue passes over them; start a new campaign.
+- **Battles:** leave a battle through its debrief to bring its result back into the campaign.
+- **The log:** `<Sea Power>\BepInEx\LogOutput.log`, the lines marked `Dynamic Campaign Mod`.
+
+## Bugs and feedback
+
+In the **Bugs and feedback** discussion on the mod's Steam Workshop page: the mod and game versions, what happened, the
+`Dynamic Campaign Mod` lines of the log and, if you can, a link to the save. Testers: [docs/SMOKE-TEST.md](docs/SMOKE-TEST.md)
+is the list to play through and the log lines to expect.
+
+## Contributing
+
+Changes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) for how to build, test and send a pull request.
+
+## Build
+
+```
+dotnet build -c Release
+```
+
+To build against your own game folder: `dotnet build -p:SeaPowerDir="<your Sea Power folder>"`.
+
+Builds against the game install (`SeaPowerDir` in the csproj) and deploys the DLL, `_info.ini`, the logo and
+`dynamic_campaigns/` to `Sea Power_Data\StreamingAssets\Dynamic Campaign Mod` (the folder uploaded to the Workshop). Enable the
+mod in the in-game Mod Manager; campaigns then appear in the Campaign menu. Needs Keel (or AnchorChain) and BepInEx.
+
+The Release build has no developer tools: no F7 test menu, no Battle AI tests, no map timing overlay.
+
+### Developer tools
+
+```
+dotnet build -c Debug
+```
+
+The same mod (same DLL name, plugin GUID, mod folder and saves), deployed to the same folder, with the developer tools on:
+
+- the F7 test menu on the campaign map (points, renown, stocks, an enemy landing or an Admiralty operation now, +1 day);
+- the Battle AI tests in Options (`docs/AI-TESTING.md`);
+- the map timing overlay, and timing lines in the log (the fog's sweep, saving, the map's frames);
+- the `devtools` file (`%USERPROFILE%\AppData\LocalLow\Triassic Games\Sea Power\DynamicCampaignMod\devtools`): a line
+  `classic battle ai` in it plays battles with the game's classic scripted AI, for a comparison.
+
+Build Release again before uploading to the Workshop.
+
+## Tests
+
+```
+dotnet run --project tests/Core.Tests
+```
+
+Runs the Core tests (sea routing on the game's real heightmap, the campaign simulation). Pass part of a
+test name to run only those. Exits non-zero on a failure. Core is compiled there without Unity or game
+assemblies, so a game dependency creeping into Core breaks this build. The unit snapshot files it reads
+(`tests/Core.Tests/fixtures/game_units_*.json`) are the game's data and are not in the repository: generate them first with
+`tools/UnitSnapshot` (see "Regenerating the unit snapshot" below).
+
+```
+dotnet run --project tests/UI.Tests -- Fleet
+```
+
+Runs the panels' real view models over a live campaign (the real campaign and the game's unit snapshot), on the game's own
+Noesis from the game folder (its managed assembly and native library). Each panel's view model is compiled there unchanged;
+only the mod's entry point (its log) is a stand-in, and anything logged as an error or warning fails the test.
+
+### Auto-resolve benchmark scoreboard
+
+```
+dotnet run --project tests/Core.Tests -- --benchmarks          # all 29, writes tests/Core.Tests/benchmarks-scoreboard.txt
+dotnet run --project tests/Core.Tests -- --benchmarks N2 L3a   # some, printed only
+```
+
+The approved benchmark engagements (`docs/AUTO-RESOLVE-BENCHMARKS.md`), 1,000 runs each through the auto-resolve, with
+each metric's measured value against its approved range. A scoreboard, not tests: it never fails the suite.
+
+### Regenerating the unit snapshot
+
+Tests that need real unit data (the auto-resolve benchmarks) read `tests/Core.Tests/fixtures/game_units_1985.json` and
+`game_units_1972.json` through `SnapshotCatalog`: ships, land units, aircraft and weapons as the mod's `UnitCatalog` reads
+them for a campaign of that year (loadouts in service, date-based weapons, magazines and launcher rounds). After a game
+update, or to cover a new unit (named in `docs/AUTO-RESOLVE-BENCHMARKS.md` or in a campaign), regenerate them:
+
+```
+dotnet run --project tools/UnitSnapshot
+```
+
+The tool compiles `src/Game/Units/UnitCatalog.cs` and `ShipStores.cs` unchanged over `tools/UnitSnapshot/GameShim`, a port
+of the game's ini reader and unit metadata, and reads only the base game's files (`StreamingAssets/original`, no mods). It
+refuses to run if those files use an ini directive the port doesn't handle. `UnitSnapshotTests.SnapshotIsOfTheInstalledGame`
+fails when the installed game's build differs from the snapshot's: regenerate, and review the fixture's diff.
+
+### Regenerating the ratings table
+
+The mod's own unit ratings (`src/Core/Data/Ratings.cs`) follow the approved table, `docs/ratings/ratings-table.csv`
+(with `.md`, `surprises.txt` and the proposal beside it). Its generator reads the snapshot and the game's ini files itself:
+
+```
+dotnet run --project tools/Ratings
+```
+
+`RatingsTests.EveryRowOfTheApprovedTable` recomputes every row with the mod's own code from the snapshot and fails on any
+difference: a change to the formula goes into both, then the table is regenerated and approved again.
+
+## Adding or editing a campaign
+
+Each campaign is `mod/dynamic_campaigns/<id>/campaign.json`: sides (the first is the player's), bases
+(game nation, kind, income, shipyard, optional `aircraftCapacity`), map labels and starting forces
+(`"unit_ini x12"` for several of a unit). The JSON is re-read every time the campaign is started from the
+menu, so edits to the deployed copy apply without restarting the game.
+
+## Checking a campaign offline
+
+`tools/NavCheck` validates the JSON, builds the navigation grid from the game's heightmap, routes between
+bases, renders a PNG and writes the files the mod generates for the game's campaign engine to
+`game_files/` next to the PNG:
+
+```
+dotnet run --project tools/NavCheck -- mod/dynamic_campaigns/east_asia_1985/campaign.json "<game>/Sea Power_Data/StreamingAssets/original/terrain/data/lowres.raw" nav.png [fromId:toId ...]
+```
+
+With no pairs it routes every naval base to every other naval base. It also routes every patrol (drawn on
+the PNG) and writes a sample battle mission (`game_files/battles/`) the way a contact would generate it. It
+exits non-zero if a port has no water nearby, a garrison has no room ashore, a port's egress isn't afloat ("Ships
+afloat": open water, or shallow water 5 m deep all round where nothing deeper is near, which it lists), or a route or patrol can't be found.
+
+## Licence
+
+MIT: see `LICENSE`. What the mod ships besides its code, and where it comes from: `ASSETS.md`.

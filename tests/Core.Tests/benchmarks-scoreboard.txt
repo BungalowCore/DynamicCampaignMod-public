@@ -1,0 +1,606 @@
+AUTO-RESOLVE BENCHMARK SCOREBOARD
+docs/AUTO-RESOLVE-BENCHMARKS.md: 29 of 29 benchmarks, 38 cases, 1000 runs each (seeds 0-999), through AutoResolve.Resolve as built; game data 0.9.3 Build 261116 (tests/Core.Tests/fixtures/game_units_*.json).
+(0.26, step 8) Hard tests: every metric but a PENDING one, and every invariant, must pass (BenchmarkHardTests). Run: dotnet run --project tests/Core.Tests -- --benchmarks [id ...]
+
+SUMMARY
+  metrics:    120 PASS, 0 FAIL, 12 PENDING, 20 N/A (of 152)
+  invariants: 303 PASS, 0 FAIL, 1 N/A (of 304 case checks)
+    I1 no weapon fired outside its range (partial): 38 pass, 0 fail, 0 n/a
+    I2 rounds fired <= rounds aboard: 38 pass, 0 fail, 0 n/a
+    I3 units hit <= rounds fired (partial, a count): 38 pass, 0 fail, 0 n/a
+    I4 nothing fired at an undetected unit: 38 pass, 0 fail, 0 n/a
+    I5 weapons only at targets they can attack (partial): 38 pass, 0 fail, 0 n/a
+    I6 swapping the player's side moves no rate > max(3 points, 3 standard errors): 37 pass, 0 fail, 1 n/a
+    I7 same seed, same result and log: 38 pass, 0 fail, 0 n/a
+    I8 the salvo report adds up to the outcome: 38 pass, 0 fail, 0 n/a
+  time a resolution: 0.329 ms mean over the cases, slowest case L5 0.782 ms (its worst run 11.4 ms); target a typical battle < 2 ms: met
+
+WORST OFFENDERS (furthest outside the approved range, in range widths)
+
+== A1  2 F-14A vs a lone Tu-142M (report: "an F-14 can't kill a Tu-142")  [1985]
+   2 F-14A AirToAirLongRange vs 1 Tu-142M ASW
+   gap: (0.26, step 5) the E-2C track: an E-2C (AEW) of the plan
+   PASS              Tu-142M shot down                                        97.3 %  approved 85-98 %
+   PASS              F-14A lost                                                  0 %  approved 0-1 %
+   PASS              air-to-air missiles fired a run                            3.68  approved 2-5
+   N/A until step 4  Tu-142 escapes (went home)                              (2.7 %)  approved 2-15 %  (Outcome has no went-home flag; info: not shot down)
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0.7, allowed 3: Tu-142M shot down)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== A2  F-4E pair vs MiG-23MLD pair (an even fight)  [1985]
+   2 F-4E AirToAir vs 2 MiG-23MLD AirToAir
+   gap: F-4E AirToAir resolves in 1985 to 4 AIM-7F + 4 AIM-9P (the list: AIM-9J; the game's loadout used, approved ranges kept, revisited at tuning, step 8)
+   gap: MiG-23MLD AirToAir in the game: 1 AA-7C, 1 AA-7D and 4 AA-8 (the list: 2 AA-8; the game's loadout used, approved ranges kept, revisited at tuning, step 8)
+   PASS              F-4E lost a run                                            0.71  approved 0.5-1.1
+   PASS              MiG-23 lost a run                                          0.81  approved 0.6-1.2
+   PASS              MiG losses - F-4 losses (mean)                              0.1  approved >= 0
+   PASS              at least one aircraft lost                               89.7 %  approved 55-92 %
+   PASS              both F-4E lost                                           14.1 %  approved 5-25 %
+   PASS              both MiG-23 lost                                         16.1 %  approved 5-25 %
+   N/A until step 4  AIM-9 and AA-8 fired before the close band                    -  approved 0 %  (needs the event log (who fired what, in which band, what stopped it))
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 1.2 points (standard error 1.6, allowed 4.9: both MiG-23 lost)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== A3  Unarmed MPA vs fighters  [1985]
+   1 P-3C ASW vs 2 MiG-23MLD AirToAir
+   PASS              P-3C shot down                                           92.2 %  approved 75-97 %
+   PASS              MiG-23 lost                                                 0 %  approved 0 %
+   PENDING           air-to-air missiles fired a run                            5.07  approved 1.5-4  (pending: shoot-shoot pairs at a lone P-3C until it is down (step 6))
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 1.2, allowed 3.6: P-3C shot down)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== A4  Outmatched fighter sweep breaks off: 4 MiG-23MS vs 4 F-15C  [1985]
+   4 MiG-23MS AirToAir vs 4 F-15C AirToAir
+   PASS              MiG-23 lost a run                                          2.33  approved 1.8-3.2
+   PASS              all four MiG-23 lost                                       10 %  approved 8-45 %
+   PASS              F-15C lost a run                                              0  approved 0-0.25
+   PASS              two or more F-15C lost                                      0 %  approved 0-3 %
+   PASS              MiG survivors broke off (when any survives)               100 %  approved 65-100 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 1.3, allowed 4: all four MiG-23 lost)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== S1  Backfire regiment vs a carrier group (with and without its fighters)  [1985, no air group aloft]
+   8 Tu-22M2 AntiShip vs Kitty Hawk, Ticonderoga, 2 Spruance, Perry; 6 F-14A and an E-2C up
+   gap: her wing's 25 % (6 F-14A, the E-2C) flown as aircraft of the plan, the air groups aboard kept on deck (launch off): the wing's other types, which today's AirWing would also fly, aren't in it ((0.26, step 5) the E-2C's detection is exact: it sees the raid at 200 nm)
+   PASS              Backfires lost a run                                       1.47  approved 0.8-3  (all Backfire losses: Outcome doesn't say before launch or by whom; today only the F-14s reach them)
+   N/A until step 4  Backfires lost to SAMs                                        -  approved 0  (Outcome doesn't say who shot an aircraft down)
+   PASS              all 8 Backfires lost                                        0 %  approved 0-1 %
+   PENDING           carrier hit at least once                                92.2 %  approved 40-75 %  (pending: 16 AS-4 at the group; the sink rate passes)
+   PASS              carrier sunk                                             33.6 %  approved 15-45 %
+   PASS              some escort hit                                            22 %  approved 20-55 %
+   PASS              F-14A lost                                                  0 %  approved 0-1 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 5.1 points (standard error 2.1, allowed 6.2: carrier sunk)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== S1b  Backfire regiment vs a carrier group (with and without its fighters)  [1985, no air group aloft]
+   the same raid, no fighters aloft
+   PASS              no Backfire lost                                          100 %  approved 99-100 %
+   PASS              carrier sunk                                               32 %  approved 25-60 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0.2 points (standard error 2.1, allowed 6.3: carrier sunk)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== S1c  Backfire regiment vs a carrier group (with and without its fighters)  [1985, no air group aloft]
+   S1 at real positions: the 8 Tu-22M2 from a field 300 nm off; 6 F-14A and an E-2C up
+   gap: the raid launched on a fresh contact of the group (BattleUnit.Tracked), S1's third-party track; (step 8) an air-only raid gets the opening band at its real distance (Geometry.Separation)
+   PASS              Backfires lost a run                                       3.87  approved 2.5-5
+   PASS              carrier hit at least once                                83.3 %  approved 60-95 %
+   PASS              carrier sunk                                             23.8 %  approved 15-45 %
+   PASS              some escort hit                                           5.8 %  approved 5-30 %
+   PASS              F-14A lost                                                  0 %  approved 0-1 %
+   PASS              range of the band the first AS-4 is released in (nm)      199.6  approved 100-200
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 1.6 points (standard error 1, allowed 3: some escort hit)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== S2a  Badgers vs a lone frigate (1985 and 1972)  [1985]
+   4 Tu-16K Strike (AS-6) vs 1 Perry (Late)
+   PASS              Perry sunk                                               89.9 %  approved 80-98 %
+   PASS              Perry hit                                                89.9 %  approved 85-99 %
+   PASS              no Badger lost                                            100 %  approved 100 %
+   PASS              AS-6 fired a run                                              8  approved 2-8
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 1.3, allowed 4: Perry sunk)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== S2b  Badgers vs a lone frigate (1985 and 1972)  [1972]
+   4 Tu-16K StrikeLongRange (AS-2) vs 1 Knox (1972)
+   PASS              Knox sunk                                                41.9 %  approved 35-70 %
+   PASS              no Badger lost                                            100 %  approved 100 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 2.2, allowed 6.6: Knox sunk)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== S3  A-6E Harpoon strike vs a Kresta SAG  [1985]
+   2 A-6E AntiShipHeavy (4 AGM-84C) vs 2 Kresta I + 1 Kresta II
+   PASS              A-6E lost                                                   0 %  approved 0-1 %
+   PASS              at least one ship hit                                    88.3 %  approved 70-95 %
+   PASS              at least one Kresta sunk                                 42.1 %  approved 25-60 %
+   PASS              two or more sunk                                          3.8 %  approved 3-20 %
+   N/A until step 4  Harpoons stopped (SAM, gun or ECM)                            -  approved 30-60 % of those fired  (needs the event log (who fired what, in which band, what stopped it))
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: A-6E lost)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== S3b  A-6E Harpoon strike vs a Kresta SAG  [1985]
+   4 A-6E AntiShip (Harpoons and Rockeyes) vs the same SAG
+   gap: A-6E AntiShip in the game: 2 AGM-84C + 4 Rockeye (the list: 2 + 2; the game's loadout used, approved ranges kept, revisited at tuning, step 8)
+   PASS              A-6E lost a run                                               0  approved 0-1.2
+   N/A until step 4  A-6E lost before its Harpoons were released                   -  approved none  (needs the event log (who fired what, in which band, what stopped it))
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   N/A               I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) no rate metric measured today
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== N1  Kirov SAG vs 2 Spruance  [1985]
+   Kirov, Sovremenny, Udaloy vs 2 Spruance
+   gap: (0.26, step 5) the Ka-25RT and LAMPS tracks: a Ka-25Ts (AEW loadout) and an SH-2F (ASW) of the plan spot for them; the ships fly their own helicopters too (today's AirWing)
+   PASS              at least one Spruance sunk                                100 %  approved 90-100 %
+   PASS              both Spruance sunk                                       85.4 %  approved 65-90 %
+   PASS              Kirov sunk                                                  0 %  approved 0-3 %
+   PENDING           any Soviet ship hit                                         0 %  approved 15-50 %  (pending: the Spruances, outranged, break off after the first band)
+   N/A until step 4  SS-N-19 fired inside 30 nm                                    -  approved 0 %  (needs the event log (who fired what, in which band, what stopped it))
+   N/A until step 4  SS-N-22 fired beyond 50 nm                                    -  approved 0 %  (needs the event log (who fired what, in which band, what stopped it))
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: at least one Spruance sunk)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== N2  Slava vs Ticonderoga  [1985]
+   Slava vs Ticonderoga (1985 Default: RIM-66C)
+   gap: (0.26, step 5) the Tu-95RT and LAMPS cues: a Tu-95RT (Recon) and an SH-2F (ASW) of the plan spot for them
+   PASS              Ticonderoga sunk                                         80.1 %  approved 60-90 %
+   PASS              Ticonderoga hit at least once                            86.4 %  approved 75-95 %
+   N/A until step 4  SS-N-12 stopped                                               -  approved 55-80 % of those fired  (needs the event log (who fired what, in which band, what stopped it))
+   PASS              Slava hit at least once                                  51.1 %  approved 30-60 %
+   PASS              Slava sunk                                               37.4 %  approved 20-45 %
+   PASS              SS-N-12 fired a run                                       14.28  approved 8-16
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 1.7 points (standard error 1.8, allowed 5.4: Ticonderoga sunk)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== N3  Luda pair vs Knox  [1985]
+   2 Luda I vs Knox (1984)
+   PASS              Knox fires 3 or more of her Harpoons                      100 %  approved 90-100 %
+   PASS              at least one Luda hit                                    84.4 %  approved 70-95 %
+   PASS              at least one Luda sunk                                   46.5 %  approved 30-65 %
+   PASS              Knox sunk                                                27.4 %  approved 15-50 %
+   PASS              both Ludas sunk                                             0 %  approved 0-10 %
+   N/A until step 4  each Luda's guns stop Harpoons                                -  approved <= 25 %  (needs the event log (who fired what, in which band, what stopped it))
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 3 points (standard error 2, allowed 5.9: Knox sunk)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== N4  Mirror match (report: "every auto-resolve = 100 % own losses")  [1985]
+   2 Perry (Late) vs 2 Perry (Late), blue the player
+   PASS              ship-loss rate blue - red (points)                        -0.15  approved -3 to 3
+   PASS              ship-loss rate blue - red (points) after the swap          0.15  approved -3 to 3
+   PASS              both sides wiped out                                      1.8 %  approved 0-10 %
+   PASS              each side keeps a survivor                               81.6 %  approved 60-90 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0.6, allowed 3: both sides wiped out)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== N5  A favourable fight costs the player little  [1985]
+   Ticonderoga + 2 Spruance vs Kresta I + Krivak I
+   PASS              player ships lost a run                                    0.04  approved 0-0.4
+   PASS              at least one player ship sunk                             3.6 %  approved 1-25 %
+   PASS              Kresta I sunk                                               0 %  approved 0-15 %
+   PASS              Krivak fires at ships only in gun reach, nothing when she breaks off      100 %  approved 100 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0.6 points (standard error 0.8, allowed 3: at least one player ship sunk)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== N6  A damaged ship retires  [1985]
+   2 Spruance (one at 60 % damage) vs Sovremenny
+   PASS              the damaged Spruance retired or sunk in band 1            100 %  approved 100 %
+   PASS              the damaged Spruance survives                            75.7 %  approved 70-95 %
+   PASS              Sovremenny sunk                                          37.8 %  approved 25-60 %  (pending: the Spruances outrange her (Harpoon 65 nm, SS-N-22 50 nm))
+   PASS              the sound Spruance sunk                                     0 %  approved 0-15 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 1.4 points (standard error 2.2, allowed 6.5: Sovremenny sunk)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== U1  Los Angeles vs an escorted Soviet convoy (undetected submarine)  [1985]
+   Los Angeles (Late) vs 4 Poltava, 2 Kommunist, Krivak I, Grisha III
+   N/A until step 4  LA's first salvo before any escort ASW weapon                 -  approved 100 %  (needs the event log (who fired what, in which band, what stopped it))
+   PASS              merchants sunk a run                                       4.27  approved 3-5
+   PASS              at least one merchant sunk                               99.9 %  approved 85-100 %
+   N/A until step 6  each Mk 48 hit on a merchant <= 13,000 t sinks it             -  approved 60-90 % of hits  (needs damage by chance and the event log)
+   PENDING           LA lost                                                     0 %  approved 5-25 %  (pending: the locked detection: escorts rarely find a quiet SSN)
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0.1 points (standard error 0.1, allowed 3: at least one merchant sunk)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== U2  Victor III vs a lone Spruance  [1985]
+   Victor III vs Spruance (2 SH-2F aboard)
+   PENDING           Spruance sunk                                            88.3 %  approved 30-60 %  (pending: the locked detection: the Victor attacks band after band unfound)
+   PENDING           Victor III lost                                           8.8 %  approved 15-45 %  (pending: as Spruance sunk)
+   PENDING           neither harmed                                            5.1 %  approved 15-40 %  (pending: as Spruance sunk)
+   N/A until step 4  Victor fires first                                            -  approved >= 80 %  (needs the event log (who fired what, in which band, what stopped it))
+   N/A until step 4  ASROC fired at the Victor beyond 6 nm                         -  approved 0 %  (needs the event log (who fired what, in which band, what stopped it); I1 below catches it when no band of 6 nm or less was fought)
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 1.8 points (standard error 1.3, allowed 4: Victor III lost)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== U3  Diesel submarine vs unescorted merchants  [1985]
+   Kilo vs 4 freighters
+   PASS              Kilo lost                                                   0 %  approved 0 %
+   PASS              merchants sunk a run                                       2.52  approved 1.5-3
+   PASS              at least one merchant sunk                               97.3 %  approved 90-100 %
+   PASS              all 4 merchants sunk                                     23.1 %  approved 3-35 %
+   PASS              merchants fire nothing                                    100 %  approved 100 %  (merchants carry no weapon)
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: Kilo lost)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== U4  P-3C vs a Foxtrot  [1985]
+   P-3C ASW vs Foxtrot (Late), calm
+   PASS              Foxtrot detected                                         97.2 %  approved 85-99 %
+   PASS              Foxtrot sunk                                             58.9 %  approved 50-75 %
+   PASS              P-3C lost                                                   0 %  approved 0 %
+   PASS              no torpedo dropped before detection                       100 %  approved 100 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0.7, allowed 3: Foxtrot detected)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== U5  Udaloy pair vs a Los Angeles  [1985]
+   2 Udaloy (Ka-27s aboard) vs Los Angeles (Late)
+   PASS              at least one Udaloy hit                                  99.8 %  approved 85-100 %
+   PASS              at least one Udaloy sunk                                 97.3 %  approved 70-99 %
+   PASS              LA lost                                                   7.5 %  approved 3-40 %
+   PENDING           LA breaks off after its first counter-attack (when it survives)     24.2 %  approved 50-100 %  (pending: an undetected boat with torpedoes keeps attacking (step 7 rule))
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0.9 points (standard error 0.4, allowed 3: at least one Udaloy hit)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== C1a  Convoy vs a Badger raid (the escort must not reach what it can't reach)  [1985]
+   6 freighters, Perry, Knox (1984) vs 6 Tu-16K Strike (AS-6)
+   PASS              no Badger lost                                            100 %  approved 100 %
+   PASS              ships hit a run                                            4.14  approved 3-6
+   PASS              merchants sunk a run                                       3.22  approved 2-5
+   N/A until step 4  Phalanx and guns engage only missiles at their own hull          -  approved 100 %  (needs the event log (who fired what, in which band, what stopped it))
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: no Badger lost)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== C1b  Convoy vs a Badger raid (the escort must not reach what it can't reach)  [1972]
+   6 freighters, Knox (1972), Adams vs 6 Tu-16K StrikeLongRange (AS-2)
+   PASS              no Badger lost                                            100 %  approved 100 %
+   PASS              ships hit a run                                            1.41  approved 1-3
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: no Badger lost)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== C2  Dispersed convoy: point defence covers only its own hull  [1972]
+   Dispersed: 4 freighters, Knox (1972) vs 2 Tu-16K StrikeHeavy
+   PASS              missiles at merchants engaged by the Knox's Sea Sparrow or gun        0 %  approved 0 %
+   N/A until step 4  missiles reaching a merchant that hit                         -  approved 55-80 %  (needs the event log (who fired what, in which band, what stopped it))
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: missiles at merchants engaged by the Knox's Sea Sparrow or gun)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== C3  Convoy scatter vs a Victor III  [1985, no air group aloft]
+   6 freighters, Knox (1984), Perry (no helicopter aloft) vs Victor III
+   PASS              merchants sunk a run                                       2.28  approved 1-3
+   PASS              at least 3 merchants survive                             87.5 %  approved 80-99 %
+   PENDING           Victor III lost                                             0 %  approved 10-35 %  (pending: the locked detection: hull sonar only, no helicopter aloft)
+   PASS              convoy scattered once the first merchant is hit           100 %  approved 100 %
+   N/A until step 4  ASROC fired beyond 6 nm, Mk 46 beyond 8 nm                    -  approved 0 %  (needs the event log (who fired what, in which band, what stopped it); I1 below catches it when no band of 6 nm or less was fought)
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 3.1 points (standard error 1.6, allowed 4.7: at least 3 merchants survive)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== L1a  Tomahawk salvo vs a SAM site (and against a mobile target)  [1985]
+   Iowa fires 8 TLAM-C at an SA-2 site
+   gap: the Iowa carries only the salvo's TLAM-C (her guns and other missiles left out: today's exchange closes to 3 nm, where the 16-inch would join)
+   gap: the salvo unseen until the site's radar horizon (15 nm): no detection until step 5
+   PASS              site destroyed                                            100 %  approved 90-100 %
+   N/A until step 4  TLAMs shot down a run                                         -  approved 0.5-2.5 of 8  (needs the event log (who fired what, in which band, what stopped it))
+   PASS              Iowa unharmed                                             100 %  approved 100 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: site destroyed)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== L1b  Tomahawk salvo vs a SAM site (and against a mobile target)  [1985]
+   the same with 2 TLAM-C
+   gap: the Iowa carries only the salvo's TLAM-C (her guns and other missiles left out: today's exchange closes to 3 nm, where the 16-inch would join)
+   gap: the salvo unseen until the site's radar horizon (15 nm): no detection until step 5
+   PASS              site destroyed                                           89.3 %  approved 75-95 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 1.4, allowed 4.1: site destroyed)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== L1c  Tomahawk salvo vs a SAM site (and against a mobile target)  [1985]
+   4 TLAM-C at an SA-8 launcher (IsMobile=True)
+   gap: the Iowa carries only the salvo's TLAM-C (her guns and other missiles left out: today's exchange closes to 3 nm, where the 16-inch would join)
+   PASS              no TLAM-C hit (SA-8 not destroyed)                        100 %  approved 100 %  (one hit (64) destroys a unit ashore (30), so not destroyed = no hit)
+   PASS              no TLAM-C fired at the SA-8                               100 %  approved 100 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: no TLAM-C hit (SA-8 not destroyed))
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== L2  Coastal battery vs a ship near the coast  [1985]
+   Rubezh battery vs Knox (1984) 25 nm off
+   PASS              Knox hit                                                 31.5 %  approved 20-55 %
+   PASS              Knox sunk                                                21.5 %  approved 10-45 %
+   PASS              battery destroyed                                           0 %  approved 0 %
+   PASS              anti-ship missiles fired <= 4                             100 %  approved 100 %  (whatever the battery fires (today "ground-ssm" from its rating, not SS-N-2C); its fire counted on the runs it survives)
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 2.1, allowed 6.2: Knox hit)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== L3a  One launcher, one missile (report: "one ASHM launcher with one missile damages three ships")  [1985]
+   Redut (1 SS-N-3B in its file) vs Knox, Perry, Spruance at 40 nm
+   PASS              anti-ship missiles fired <= 1                             100 %  approved 100 %
+   PASS              ships damaged <= 1                                        100 %  approved 100 %  (by any weapon: only the battery fires at them)
+   PASS              at least one ship hit                                     2.5 %  approved 1-15 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: anti-ship missiles fired <= 1)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== L3b  One launcher, one missile (report: "one ASHM launcher with one missile damages three ships")  [1985]
+   Kresta I with 1 SS-N-3B left vs the same 3 ships at 40 nm
+   PASS              anti-ship missiles fired <= 1                             100 %  approved 100 %
+   PASS              ships damaged <= 1                                        100 %  approved 100 %  (by any weapon: Outcome doesn't say which (step 4); today the guns close in too)
+   PASS              at least one ship hit                                     2.6 %  approved 1-15 %
+   N/A until step 4  SA-N-1 not used against ships above its reserve               -  approved 100 %  (needs the event log (who fired what, in which band, what stopped it))
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0.1 points (standard error 0.7, allowed 3: at least one ship hit)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== L4  A-6E strike on a defended airbase  [1985]
+   8 A-6E Strike (Mk-83) vs airbase 2 with an SA-3 site, an SA-8, a ZSU-57
+   gap: the start isn't given: fought from the 100 nm band
+   gap: A-6E Strike in the game: 10 Mk-83 (the list: 4; the game's loadout used, approved ranges kept, revisited at tuning, step 8)
+   gap: (flagged until base strikes join the engine) the field, its runway and its 8 parked MiG-23MLD are settled by Sim/BaseStrikes, not the exchange: the field is in the plan as a Field (it fights nothing), the A-6Es strike its defences
+   PASS              A-6E lost a run                                            1.24  approved 0.2-1.4
+   PASS              three or more A-6E lost                                   3.6 %  approved 0-7 %
+   N/A               runway closed (up to 48 h)                                    -  approved 95-100 %  (base strikes are Sim/BaseStrikes', not AutoResolve's)
+   N/A               parked aircraft destroyed                                     -  approved 5-25 % of them  (base strikes are Sim/BaseStrikes', not AutoResolve's)
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0.8, allowed 3: three or more A-6E lost)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== L5  Beach landing against a defended coast  [1985]
+   4 Newport, Austin, Iowa, 2 Perry vs 2 Rubezh, Redut, SA-3 site, SA-8, 2 T-72A
+   PASS              anti-ship missiles fired at the force <= 9                100 %  approved 100 %
+   PENDING           landing ships sunk a run                                      0  approved 0.2-1  (pending: the force's CIWS stop two in three SS-N-2C)
+   PENDING           at least 4 of 5 landing ships survive                     100 %  approved 75-95 %  (pending: as landing ships sunk)
+   PASS              Iowa sunk                                                 0.3 %  approved 0-2 %
+   PENDING           all three batteries destroyed                            45.3 %  approved 65-95 %  (pending: the Iowa's 20 rounds a band of each 16-inch round (HC, and AP and ICM since game 0.9.3), the beach at 20 nm (TLAM-C minimum 20 nm since game 0.9.3, 40 before; none fired))
+   PASS              T-72s fire at ships                                         0 %  approved 0 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 1.7 points (standard error 2.2, allowed 6.7: all three batteries destroyed)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== D1  A submarine that is never detected is never shot at  [1985, no air group aloft]
+   Victor III passing 20 nm from 2 Perry (hull sonar only), ordered to evade
+   PASS              Victor detected                                             0 %  approved 0 %  ((hull sonar reaches 12 nm, the Victor passes at 20 nm: never))
+   PASS              never detected: ASW weapons fired at it, or Victor lost        0 %  approved 0 %
+   PASS              Victor lost overall                                         0 %  approved 0-10 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: Victor detected)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== D2  A group in EMCON  [1985, no air group aloft]
+   Ticonderoga + 2 Spruance in EMCON vs Sovremenny + Udaloy radiating, no aircraft
+   PASS              red anti-ship missiles fired beyond its 70 nm radar range without a spotter        0 %  approved 0 %
+   PASS              blue fires first (ESM fix)                                100 %  approved 60-100 %
+   PASS              red ships lost - blue ships lost (mean)                    0.95  approved > 0
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: red anti-ship missiles fired beyond its 70 nm radar range without a spotter)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== D3a  Bad weather (sonar, carrier and helicopter operations)  [1985]
+   U4 at sea state 6 with rain
+   PASS              Foxtrot detected                                         89.6 %  approved 70-95 %
+   PASS              detected - 0.95 x detected in calm (rate points, <= 0: at most 0.95 x the calm rate)      -2.74  approved -100 to 0
+   PASS              Foxtrot sunk                                             53.1 %  approved 40-70 %
+   PASS              P-3C lost                                                   0 %  approved 0 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 1.4, allowed 4.1: Foxtrot detected)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+
+== D3b  Bad weather (sonar, carrier and helicopter operations)  [1985]
+   S3 flown from a carrier in a typhoon (sea state 8)
+   gap: (0.26, step 5: closed decks stop launches only) the strike is the Kitty Hawk's own wing (her A-6Es and the rest, as AirWing flies them), the carrier in the battle (a target too)
+   PASS              no sortie launched                                        100 %  approved 100 %  (a sortie: any aircraft of a ship's air group in the battle)
+   PASS              helicopters grounded from sea state 7 (the same fight at sea state 7: a helicopter flies)        0 %  approved 0 %
+   PASS              I1 no weapon fired outside its range (partial)       1000 runs
+   PASS              I2 rounds fired <= rounds aboard                     1000 runs
+   PASS              I3 units hit <= rounds fired (partial, a count)      1000 runs
+   PASS              I4 nothing fired at an undetected unit               1000 runs
+   PASS              I5 weapons only at targets they can attack (partial) 1000 runs
+   PASS              I6 swapping the player's side moves no rate > max(3 points, 3 standard errors) largest shift 0 points (standard error 0, allowed 3: no sortie launched)
+   PASS              I7 same seed, same result and log                    1000 seeds repeated
+   PASS              I8 the salvo report adds up to the outcome           1000 runs
+

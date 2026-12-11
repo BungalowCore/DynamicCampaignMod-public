@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Campaign Editor Tests</title>
+<style>
+html,body{margin:0;background:#111;overflow:hidden}
+#page{position:fixed;left:0;top:0;width:1280px;height:820px;border:0;background:#000}
+#testPanel{position:fixed;right:0;top:0;bottom:0;width:520px;z-index:50;display:flex;flex-direction:column;background:#0b141c;color:#dfe6ea;font:13px/1.4 "Segoe UI",system-ui,sans-serif;border-left:2px solid #2d4252}
+#testSummary{padding:14px 18px;font-size:44px;font-weight:700;letter-spacing:.02em;background:#2d4252;color:#fff}
+#testSummary.pass{background:#1f7a4d}#testSummary.fail{background:#b03a35}
+#testCounts{padding:8px 18px;font-size:14px;border-bottom:1px solid #2d4252;white-space:pre-wrap}
+#testList{flex:1;overflow:auto;padding:6px 18px}
+#testList .r{padding:3px 0;border-bottom:1px solid #1f3140;overflow-wrap:anywhere}
+#testList .r.fail b{color:#f0b64a}#testList .r.pass{color:#7f9aa8}#testList .r.skip{color:#8ea2b0;font-style:italic}
+#testList .r div{color:#dfe6ea;font-size:12px}
+#testList h2{font-size:13px;margin:12px 0 4px;color:#8ea2b0;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<iframe id="page" title="The editor under test"></iframe>
+<div id="testPanel"><div id="testSummary">WAIT</div><div id="testCounts">Starting.</div><div id="testList"></div></div>
+<script>
+'use strict';
+// The campaign editor's own test suite (tools/EditorHost/tests, served by the developers' host under /tests/, never shipped). The real page
+// runs in the frame on the left (frame.html), on copies of shipped campaigns this suite makes itself; its storage is a Map kept here, so
+// the person's quicksaves and notes are never touched. tests.js drives it and writes window.testResults. ?only=<group> runs one group.
+// (The browser's own storage for this host, as it was: the run must leave it so.)
+const realStorage = () => { try { return JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k)])); } catch { return 'unreadable'; } };
+const storageBefore = realStorage();
+window.testEnv = {
+    realUntouched: () => realStorage() === storageBefore,
+    store: new Map(),
+    hidden: true,
+    leaving: false,
+    pageErrors: [],
+    frameReady: null,
+    frameFailed: text => { window.testEnv.lastFrameError = text; },
+};
+</script>
+<script type="module" src="/tests/tests.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- (0.26, own ratings) Writes docs/ratings/ratings-table.csv, .md and surprises.txt: the approved table of the mod's own ratings,
+       from tests/Core.Tests/fixtures/game_units_<year>.json and the game's ini files. Usage in the README. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <SeaPowerDir Condition="'$(SeaPowerDir)' == ''">F:\SteamLibrary\steamapps\common\Sea Power</SeaPowerDir>
+    <ManagedDir>$(SeaPowerDir)\Sea Power_Data\Managed</ManagedDir>
+    <DefineConstants>$(DefineConstants);UNIT_SNAPSHOT_TOOL</DefineConstants>
+    <NoWarn>$(NoWarn);CS0649;CS8632</NoWarn>
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The snapshot's specs and file format and the roles, linked from the repo, not copied. (Game 0.9.2, 2026-11-16) The whole of
+         Core, as tools/UnitSnapshot links it: the ratings reach the custom weapons' fits (StorePool, FitFacts, Sim/Fits) and the
+         sensors (SightFacts) since, and a hand-kept file list fell behind. -->
+    <Compile Include="..\..\src\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\src\Game\Battle\MissionWriter.cs" Link="Game\MissionWriter.cs" />
+    <Compile Include="..\..\src\Game\Battle\MissionWriter.Insertion.cs" Link="Game\MissionWriter.Insertion.cs" />
+    <Compile Include="..\..\tests\Core.Tests\SnapshotCatalog.cs" Link="Tests\SnapshotCatalog.cs" />
+    <Reference Include="$(ManagedDir)\Newtonsoft.Json.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>SeaPowerDir</_Parameter1>
+      <_Parameter2>$(SeaPowerDir)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RepoDir</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)..\..</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

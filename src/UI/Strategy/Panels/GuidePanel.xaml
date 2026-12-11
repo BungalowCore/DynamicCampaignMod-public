@@ -1,0 +1,424 @@
+<!-- (The new Guide) The Guide's docked panel, put into StrategyBar.xaml's docked Border (include:
+     GuidePanel.xaml), the whole screen but the bars. Bound to StrategyViewModel (its Guide, GuideViewModel). The left column: nine topics and the
+     Encyclopedia, always in view, the clock's note at its foot. On the right a topic's page (a line, then cards of a picture and a few sentences,
+     each ending in its Encyclopedia entry; or numbered steps with notes beside them), or the Encyclopedia: search as you type, subjects, the entries
+     in a column of their own, the entry with its See also. Only the shown page exists, built when first chosen (GuideViewModel.Page). -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.FontSize="12" Background="{DynamicResource Brush.Window.BackgroundDark}" Visibility="{Binding GuideVisibility}">
+    <Grid.Resources>
+        <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+            <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+        </ResourceDictionary.MergedDictionaries>
+        <SolidColorBrush x:Key="Brush.Sand" Color="#FFD5A876"/>
+        <SolidColorBrush x:Key="Brush.Hover" Color="#FF2F3136"/>
+        <!-- A row of the left column or of the entries: the row, its tint and 3 px orange edge while chosen -->
+        <Style x:Key="GuideRow" TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid x:Name="Back" Background="Transparent">
+                            <ContentPresenter/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{StaticResource Brush.Hover}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- An underlined-on-hover text button in sand: a card's way to its entry -->
+        <Style x:Key="GuideLink" TargetType="{x:Type Button}">
+            <Setter Property="Focusable" Value="False"/>
+            <Setter Property="Foreground" Value="{StaticResource Brush.Sand}"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid Background="Transparent">
+                            <TextBlock x:Name="Text" Text="{TemplateBinding Content}" FontSize="12" TextWrapping="Wrap"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Text" Property="Foreground" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+                                <Setter TargetName="Text" Property="TextDecorations" Value="Underline"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- A line of an Encyclopedia entry (UI/Strategy/GuideViewModel.GuideBlock): each kind shows its own part -->
+        <DataTemplate x:Key="GuideBlockTemplate">
+            <Grid>
+                <TextBlock Visibility="{Binding SubVisibility}" Text="{Binding Text}" FontSize="17" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Highlight}" Margin="0,14,0,6"/>
+                <TextBlock Visibility="{Binding ParaVisibility}" Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" LineHeight="20" Margin="0,2,0,6"/>
+                <Grid Visibility="{Binding BulletVisibility}" Margin="4,1,0,3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="•" FontSize="14" Foreground="#FFF0A030"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" LineHeight="20"/>
+                </Grid>
+                <Grid Visibility="{Binding LegendVisibility}" Margin="0,3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="190"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Background="{Binding Chip.Brush}" CornerRadius="2" Padding="7,2" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <TextBlock Text="{Binding Chip.Text}" FontSize="12" FontWeight="Bold" Foreground="#FF1A1D21"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </Grid>
+                <ItemsControl Visibility="{Binding FlowVisibility}" ItemsSource="{Binding Chips}" Margin="0,4,0,6">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                <TextBlock Text="→" FontSize="16" Opacity="0.7" Margin="6,0" VerticalAlignment="Center" Visibility="{Binding ArrowVisibility}"/>
+                                <Border Background="{Binding Brush}" CornerRadius="2" Padding="9,4">
+                                    <TextBlock Text="{Binding Text}" FontSize="13" FontWeight="Bold" Foreground="#FF1A1D21"/>
+                                </Border>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Grid Visibility="{Binding IconVisibility}" Margin="0,4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="40"/>
+                        <ColumnDefinition Width="190"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="30" Height="30" Background="{Binding GlyphPlate}" BorderBrush="#40FFFFFF" BorderThickness="1" CornerRadius="2" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <Path Data="{Binding Glyph}" Fill="{Binding GlyphFill}" Stroke="{Binding GlyphStroke}" StrokeThickness="1.6" Stretch="Uniform" Margin="5"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="{Binding Label}" FontSize="14" FontWeight="Bold" Foreground="White" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Grid.Column="2" Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                </Grid>
+                <Grid Visibility="{Binding StepVisibility}" Margin="0,3">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="34"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Width="24" Height="24" CornerRadius="12" Background="#FFF0A030" HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <TextBlock Text="{Binding Label}" FontSize="13" FontWeight="Bold" Foreground="#FF1A1D21" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <TextBlock Grid.Column="1" Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" LineHeight="20" VerticalAlignment="Center"/>
+                </Grid>
+                <Border Visibility="{Binding ExampleVisibility}" Background="#FF1E2A33" BorderBrush="#FF8CD8FF" BorderThickness="3,0,0,0" Padding="12,8" Margin="0,6,0,6">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Label}" FontSize="12" FontWeight="Bold" Foreground="#FF8CD8FF" Margin="0,0,0,3"/>
+                        <TextBlock Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" LineHeight="20" FontStyle="Italic"/>
+                    </StackPanel>
+                </Border>
+                <Border Visibility="{Binding RowVisibility}" BorderBrush="#30FFFFFF" BorderThickness="0,0,0,1" Padding="2,4">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="2*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="{Binding Cell0}" FontSize="13" FontWeight="{Binding RowWeight}" Foreground="{Binding RowBrush}" TextWrapping="Wrap" Margin="0,0,8,0"/>
+                        <TextBlock Grid.Column="1" Text="{Binding Cell1}" FontSize="13" FontWeight="{Binding RowWeight}" Foreground="{Binding RowBrush}" TextWrapping="Wrap"/>
+                        <TextBlock Grid.Column="2" Text="{Binding Cell2}" FontSize="13" FontWeight="{Binding RowWeight}" Foreground="{Binding RowBrush}" TextWrapping="Wrap"/>
+                        <TextBlock Grid.Column="3" Text="{Binding Cell3}" FontSize="13" FontWeight="{Binding RowWeight}" Foreground="{Binding RowBrush}" TextWrapping="Wrap"/>
+                    </Grid>
+                </Border>
+                <!-- (0.22) An action: its button, and what it does -->
+                <Grid Visibility="{Binding ActionVisibility}" Margin="0,6,0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Focusable="False" Content="{Binding Label}" Height="28" Padding="12,0" FontSize="13" Command="{Binding Command}" VerticalAlignment="Top"
+                            Foreground="{DynamicResource Brush.Foreground.Emphasis}"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Text}" FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center" Margin="10,0,0,0"/>
+                </Grid>
+            </Grid>
+        </DataTemplate>
+        <!-- A topic in the left column -->
+        <DataTemplate x:Key="GuideTopicRow">
+            <Button Focusable="False" Style="{StaticResource GuideRow}" Command="{Binding Tab.Command}">
+                <Grid Height="42">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="46"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.ColumnSpan="2" Background="{StaticResource Brush.ChosenTint}" Visibility="{Binding Tab.BarVisibility}"/>
+                    <Border Width="3" HorizontalAlignment="Left" Background="{StaticResource Brush.Chosen}" Visibility="{Binding Tab.BarVisibility}"/>
+                    <TextBlock Text="{Binding Number}" FontSize="18" FontWeight="Light" Foreground="{Binding Tab.Brush}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               Visibility="{Binding NumberVisibility}"/>
+                    <Path Data="M 5.5,1.5 A 4,4 0 1 1 5.49,1.5 M 8.5,8.5 L 12,12" Width="14" Height="14" Stroke="{Binding Tab.Brush}" StrokeThickness="1.4" HorizontalAlignment="Center" VerticalAlignment="Center"
+                          Visibility="{Binding SearchVisibility}"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Tab.Name}" FontSize="14" Foreground="{DynamicResource Brush.Foreground.Highlight}" FontWeight="{Binding Tab.Weight}" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Tab.ToolTip}" FontSize="11" Foreground="{DynamicResource Brush.Foreground.Normal}" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+                </Grid>
+            </Button>
+        </DataTemplate>
+        <!-- A card's picture, drawn from GuidePicture: 520 x 190 scaled to the card, nothing out of its frame -->
+        <DataTemplate x:Key="GuidePictureView">
+            <Viewbox Stretch="Uniform">
+                <Grid Width="520" Height="190" Background="{Binding Back}" ClipToBounds="True">
+                    <ItemsControl ItemsSource="{Binding Shapes}" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><Grid/></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Path Data="{Binding Data}" Fill="{Binding Fill}" Stroke="{Binding Stroke}" StrokeThickness="{Binding Thickness}" StrokeDashArray="{Binding Dashes}"
+                                      StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeDashCap="Round" StrokeLineJoin="Round"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <Image Source="{Binding Profile}" Stretch="Uniform" Margin="44,28" Visibility="{Binding ProfileVisibility}"/>
+                    <ItemsControl ItemsSource="{Binding Labels}" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate><Grid/></ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Text}" Margin="{Binding Place}" Foreground="{Binding Ink}" FontSize="{Binding Size}" Width="{Binding Width}" TextAlignment="{Binding Align}"
+                                           HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </Grid>
+            </Viewbox>
+        </DataTemplate>
+        <!-- A line of notes beside the steps, or under a page -->
+        <DataTemplate x:Key="GuideNoteItem">
+            <StackPanel Margin="0,0,0,14">
+                <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Highlight}" Margin="0,0,0,6"/>
+                <TextBlock Text="{Binding Text}" FontSize="13" LineHeight="19" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+            </StackPanel>
+        </DataTemplate>
+        </ResourceDictionary>
+    </Grid.Resources>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+    <!-- The game's window strip: 26 high, the title, the X (the game's red under the mouse) -->
+    <Border Background="{DynamicResource Brush.Window.Header}" Height="26" Padding="10,0,0,0">
+        <Grid>
+            <TextBlock Text="{Binding PanelTitle}" FontSize="13" Foreground="{DynamicResource Brush.Foreground.Highlight}" VerticalAlignment="Center"/>
+            <Button Focusable="False" HorizontalAlignment="Right" Width="26" Height="26" Command="{Binding CloseCommand}" ToolTip="Close">
+                <Button.Template>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Grid x:Name="Back" Background="Transparent">
+                            <Path x:Name="Cross" Data="M 0,0 L 9,9 M 9,0 L 0,9" Stroke="{DynamicResource Brush.Foreground.Normal}" StrokeThickness="1.5" Width="9" Height="9"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Back" Property="Background" Value="{DynamicResource Brush.Button.BackgroundOver}"/>
+                                <Setter TargetName="Cross" Property="Stroke" Value="{DynamicResource Brush.Foreground.Highlight}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+            </Button>
+        </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" DataContext="{Binding Guide}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="262"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===================== The left column ===================== -->
+        <Border Background="{DynamicResource Brush.Window.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="TOPICS" Style="{StaticResource Head}" Margin="16,12,0,6"/>
+                <ItemsControl Grid.Row="1" ItemsSource="{Binding Topics}" ItemTemplate="{StaticResource GuideTopicRow}" Focusable="False"/>
+                <StackPanel Grid.Row="2">
+                    <Border Height="1" Background="{DynamicResource Brush.Border.Normal}" Margin="16,8"/>
+                    <ContentControl Content="{Binding Library}" ContentTemplate="{StaticResource GuideTopicRow}" Focusable="False"/>
+                </StackPanel>
+                <TextBlock Grid.Row="3" Text="{Binding ClockNote}" FontSize="11" LineHeight="15" TextWrapping="Wrap" VerticalAlignment="Bottom" Margin="16,8,12,12"
+                           Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+            </Grid>
+        </Border>
+
+        <!-- ===================== The right: a page or the Encyclopedia ===================== -->
+        <Grid Grid.Column="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- The Encyclopedia's column: search, subjects, the entries -->
+            <Border Width="340" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,1,0" Visibility="{Binding LibraryVisibility}">
+                <Grid DataContext="{Binding Encyclopedia}">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="14,14,14,10">
+                        <Grid Height="30">
+                            <TextBox Text="{Binding Find, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Padding="24,0,70,0" FontSize="13" VerticalContentAlignment="Center" ToolTip="Search every entry"/>
+                            <Path Data="M 5.5,1.5 A 4,4 0 1 1 5.49,1.5 M 8.5,8.5 L 12,12" Width="13" Height="13" Stroke="{DynamicResource Brush.Foreground.Normal}" StrokeThickness="1.4" HorizontalAlignment="Left" Margin="7,0,0,0" IsHitTestVisible="False"/>
+                            <TextBlock Text="{Binding CountText}" Style="{StaticResource Secondary}" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0" IsHitTestVisible="False"/>
+                        </Grid>
+                        <ItemsControl ItemsSource="{Binding Subjects}" Focusable="False" Margin="0,8,0,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Focusable="False" Style="{StaticResource Segment}" Command="{Binding Command}" Margin="0,0,2,2">
+                                        <TextBlock Text="{Binding Name}"/>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                    <ScrollViewer Grid.Row="1" Style="{StaticResource ColumnScroll}">
+                        <StackPanel>
+                            <ItemsControl ItemsSource="{Binding Rows}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Focusable="False" Style="{StaticResource GuideRow}" Command="{Binding Command}">
+                                            <Border BorderBrush="{StaticResource Brush.RowRule}" BorderThickness="0,0,0,1">
+                                                <Grid>
+                                                    <Border Background="{StaticResource Brush.ChosenTint}" Visibility="{Binding BarVisibility}"/>
+                                                    <Border Width="3" HorizontalAlignment="Left" Background="{StaticResource Brush.Chosen}" Visibility="{Binding BarVisibility}"/>
+                                                    <StackPanel Margin="14,7,8,7">
+                                                        <TextBlock Text="{Binding Title}" FontSize="13" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextTrimming="CharacterEllipsis"/>
+                                                        <TextBlock Text="{Binding Subject}" Style="{StaticResource Secondary}"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </Button>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <TextBlock Text="{Binding EmptyText}" Visibility="{Binding EmptyVisibility}" FontSize="13" TextWrapping="Wrap" Margin="14,10"
+                                       Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- ((0.25, audit F39) Named: back to its top whenever another page or entry is shown (CampaignUI, StrategyViewModel.Switched).) -->
+            <ScrollViewer x:Name="PanelScroll" Grid.Column="1" Style="{StaticResource ColumnScroll}">
+                <Grid>
+                    <!-- A topic's page -->
+                    <Grid Visibility="{Binding PageVisibility}">
+                    <StackPanel DataContext="{Binding Page}" Margin="24,16,16,8">
+                        <TextBlock Text="{Binding Title}" FontSize="28" FontWeight="Light" Foreground="White"/>
+                        <TextBlock Text="{Binding Intro}" FontSize="14" TextWrapping="Wrap" Margin="0,2,0,14" Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+                        <!-- Its cards, three across -->
+                        <ItemsControl ItemsSource="{Binding Cards}" Focusable="False" Visibility="{Binding CardsVisibility}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="0,0,12,12" Background="{DynamicResource Brush.Window.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1">
+                                        <Grid>
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="Auto"/>
+                                                <RowDefinition Height="*"/>
+                                                <RowDefinition Height="Auto"/>
+                                            </Grid.RowDefinitions>
+                                            <Border BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="0,0,0,1">
+                                                <ContentControl Content="{Binding Picture}" ContentTemplate="{StaticResource GuidePictureView}" Focusable="False"/>
+                                            </Border>
+                                            <StackPanel Grid.Row="1" Margin="14,10,14,6">
+                                                <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextWrapping="Wrap" Margin="0,0,0,5"/>
+                                                <TextBlock Text="{Binding Text}" FontSize="13" LineHeight="19" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+                                            </StackPanel>
+                                            <Button Grid.Row="2" Focusable="False" Style="{StaticResource GuideLink}" Content="{Binding LinkText}" Command="{Binding LinkCommand}" ToolTip="Open this in the Encyclopedia" Margin="14,0,14,10"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <!-- Or its steps, the notes beside them -->
+                        <Grid Visibility="{Binding StepsVisibility}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="320"/>
+                            </Grid.ColumnDefinitions>
+                            <ItemsControl ItemsSource="{Binding Steps}" Focusable="False">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Margin="0,0,14,10" Padding="16,12" MinHeight="84" Background="{DynamicResource Brush.Window.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="56"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Border Width="38" Height="38" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{StaticResource Brush.Chosen}">
+                                                    <TextBlock Text="{Binding Number}" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource Brush.Window.Header}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Highlight}" Margin="0,0,0,3"/>
+                                                    <TextBlock Text="{Binding Text}" FontSize="13" LineHeight="19" TextWrapping="Wrap" Foreground="{DynamicResource Brush.Foreground.Normal}"/>
+                                                </StackPanel>
+                                                <!-- The real button, drawn or working: Read SITREP 001 reads it -->
+                                                <ItemsControl Grid.Column="2" ItemsSource="{Binding Keys}" Focusable="False" VerticalAlignment="Center" Margin="12,0,0,0">
+                                                    <ItemsControl.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <Button Focusable="False" Style="{StaticResource TableButton}" Content="{Binding Text}" Command="{Binding Command}" IsHitTestVisible="{Binding Live}" Margin="0,2"/>
+                                                        </DataTemplate>
+                                                    </ItemsControl.ItemTemplate>
+                                                </ItemsControl>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                            <Border Grid.Column="1" VerticalAlignment="Top" Margin="0,0,12,0" Padding="16,14,16,2" Background="{DynamicResource Brush.Window.Background}" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1">
+                                <ItemsControl ItemsSource="{Binding Notes}" ItemTemplate="{StaticResource GuideNoteItem}" Focusable="False"/>
+                            </Border>
+                        </Grid>
+                    </StackPanel>
+                    </Grid>
+
+                    <!-- The Encyclopedia's entry: its subject, its title, its lines, See also -->
+                    <Grid Visibility="{Binding LibraryVisibility}">
+                    <StackPanel DataContext="{Binding Encyclopedia.Entry}" Margin="28,16,20,16" MaxWidth="980" HorizontalAlignment="Left">
+                        <TextBlock Text="{Binding Subject}" Style="{StaticResource Head}"/>
+                        <TextBlock Text="{Binding Title}" FontSize="28" FontWeight="Light" Foreground="White" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                        <ItemsControl ItemsSource="{Binding Blocks}" ItemTemplate="{StaticResource GuideBlockTemplate}" Focusable="False"/>
+                        <StackPanel Visibility="{Binding SeeAlsoVisibility}" Margin="0,14,0,0">
+                            <TextBlock Text="SEE ALSO" Style="{StaticResource Head}" Margin="0,0,0,6"/>
+                            <ItemsControl ItemsSource="{Binding SeeAlso}" Focusable="False">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate><WrapPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Button Focusable="False" Style="{StaticResource TableButton}" Content="{Binding Text}" Command="{Binding Command}" Margin="0,0,6,6"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </StackPanel>
+                    </Grid>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Grid>

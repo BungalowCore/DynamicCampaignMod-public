@@ -1,0 +1,172 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ((Rework Q1.2) Tests of the mod's real view models outside the game: a panel's view model compiled unchanged with src/Core, over a real
+       campaign (tests/Core.Tests' TestWorld and the game's unit snapshot), on the game's own Noesis (its managed assembly and its native
+       library from the game folder, initialised by the runner: brushes, geometries and bindable types are the real ones) and the game's
+       DelegateCommand (Seapower-Scripts.dll: only that pure class is touched). Only the mod's entry point (Plugin, its log) is a stand-in
+       here (Shims.cs): it needs the game's mod loader. Core stays guarded by tests/Core.Tests, which compiles it with no game reference.
+       How to run: dotnet run -/-project tests/UI.Tests [-/- filter]. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <SeaPowerDir Condition="'$(SeaPowerDir)' == ''">F:\SteamLibrary\steamapps\common\Sea Power</SeaPowerDir>
+    <ManagedDir>$(SeaPowerDir)\Sea Power_Data\Managed</ManagedDir>
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+    <NoWarn>$(NoWarn);SYSLIB0050;CS0649;CS0169;CS0414</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\src\Core\**\*.cs" Link="Core\%(RecursiveDir)%(Filename)%(Extension)" />
+    <Compile Include="..\..\src\Game\Session\Watchdog.cs" Link="Game\Watchdog.cs" />
+    <Compile Include="..\..\src\StartupLog.cs" Link="StartupLog.cs" />
+    <!-- (1.0.5)The game not being the one the mod was built for, told from the mod's own log (ModLog, which hands it the lines, needs BepInEx). -->
+    <Compile Include="..\..\src\GameMismatch.cs" Link="GameMismatch.cs" />
+    <!-- (No Windows user name in the logged file paths)The log's privacy cleaner (src/ModLog.cs, which runs every line through it, needs BepInEx's real log source). -->
+    <Compile Include="..\..\src\LogPrivacy.cs" Link="LogPrivacy.cs" />
+    <Compile Include="..\..\src\UI\Kit\ViewModel.cs" Link="UI\Kit\ViewModel.cs" />
+    <Compile Include="..\..\src\UI\Kit\PanelHeader.cs" Link="UI\Kit\PanelHeader.cs" />
+    <Compile Include="..\..\src\UI\Kit\Tabs.cs" Link="UI\Kit\Tabs.cs" />
+    <Compile Include="..\..\src\UI\Strategy\FleetViewModel.cs" Link="UI\Strategy\FleetViewModel.cs" />
+    <!-- ((Rework Q1.3) The Logistics window's view model, its rows, and the stock lists' helper it uses.) -->
+    <Compile Include="..\..\src\UI\Kit\Supplies.cs" Link="UI\Kit\Supplies.cs" />
+    <Compile Include="..\..\src\UI\Strategy\ConvoysViewModel.cs" Link="UI\Strategy\ConvoysViewModel.cs" />
+    <Compile Include="..\..\src\UI\Strategy\SeaLaneRow.cs" Link="UI\Strategy\SeaLaneRow.cs" />
+    <Compile Include="..\..\src\UI\Strategy\StockBaseRow.cs" Link="UI\Strategy\StockBaseRow.cs" />
+    <Compile Include="..\..\src\UI\Strategy\LogisticsRows.cs" Link="UI\Strategy\LogisticsRows.cs" />
+    <!-- ((Rework Q1.4) The Victory window's view models.) -->
+    <Compile Include="..\..\src\UI\Strategy\VictoryPanelViewModel.cs" Link="UI\Strategy\VictoryPanelViewModel.cs" />
+    <Compile Include="..\..\src\UI\Strategy\WarWillPanel.cs" Link="UI\Strategy\WarWillPanel.cs" />
+    <Compile Include="..\..\src\UI\Strategy\CampaignLogViewModel.cs" Link="UI\Strategy\CampaignLogViewModel.cs" />
+    <!-- ((Rework Q1.6) The Economy window's view model.) -->
+    <Compile Include="..\..\src\UI\Strategy\EconomyViewModel.cs" Link="UI\Strategy\EconomyViewModel.cs" />
+    <!-- ((Rework Q1.7) The Shipyard window's view model.) -->
+    <Compile Include="..\..\src\UI\Strategy\ProcurementViewModel.cs" Link="UI\Strategy\ProcurementViewModel.cs" />
+    <!-- ((Rework G6) Its Career requests, and the task force panel's Ask for air cover (the panel itself, the game's, left out).) -->
+    <Compile Include="..\..\src\UI\Strategy\ProcurementRequests.cs" Link="UI\Strategy\ProcurementRequests.cs" />
+    <!-- (Custom weapons) The weapons editor the Shipyard, the Refits tab and the Career builder share. -->
+    <Compile Include="..\..\src\UI\Kit\StoresEditor.cs" Link="UI\Kit\StoresEditor.cs" />
+    <!-- (Custom weapons, mockup views 5 and 6) The Career builder's ships and weapons (the setup screen's own model, CareerSetupViewModel, needs the game),
+         its rows and inks, the game's palette they take. -->
+    <Compile Include="..\..\src\UI\Start\CareerWeapons.cs" Link="UI\Start\CareerWeapons.cs" />
+    <Compile Include="..\..\src\UI\Start\CareerSetupRows.cs" Link="UI\Start\CareerSetupRows.cs" />
+    <Compile Include="..\..\src\UI\Kit\GameTheme.cs" Link="UI\Kit\GameTheme.cs" />
+    <Compile Include="..\..\src\UI\Details\AirCoverAsk.cs" Link="UI\Details\AirCoverAsk.cs" />
+    <Compile Include="..\..\src\UI\Details\GroupHelpAsk.cs" Link="UI\Details\GroupHelpAsk.cs" />
+    <!-- (The flight details panel: its view model.) -->
+    <Compile Include="..\..\src\UI\Details\FlightDetailsViewModel.cs" Link="UI\Details\FlightDetailsViewModel.cs" />
+    <Compile Include="..\..\src\UI\Details\DetailsDoor.cs" Link="UI\Details\DetailsDoor.cs" />
+    <!-- ((Rework Q1.8) The Admiralty window's view model: its Orders, Command and Commanders tabs (its game pictures, AdmiraltyPictures.cs, left out).) -->
+    <Compile Include="..\..\src\UI\Strategy\AdmiraltyViewModel.cs" Link="UI\Strategy\AdmiraltyViewModel.cs" />
+    <Compile Include="..\..\src\UI\Strategy\AdmiraltyOrganigram.cs" Link="UI\Strategy\AdmiraltyOrganigram.cs" />
+    <Compile Include="..\..\src\UI\Strategy\AdmiraltyCommanders.cs" Link="UI\Strategy\AdmiraltyCommanders.cs" />
+    <!-- ((Rework G5) Its operation planner, answer card and changes (the map's placing, Map/PlanPick.cs, left out: PlaceOnMap a stand-in).) -->
+    <Compile Include="..\..\src\UI\Strategy\AdmiraltyPlanner.cs" Link="UI\Strategy\AdmiraltyPlanner.cs" />
+    <Compile Include="..\..\src\UI\Strategy\GuideViewModel.cs" Link="UI\Strategy\GuideViewModel.cs" />
+    <Compile Include="..\..\src\UI\Strategy\GuidePages.cs" Link="UI\Strategy\GuidePages.cs" />
+    <Compile Include="..\..\src\UI\Strategy\GuideEntries.cs" Link="UI\Strategy\GuideEntries.cs" />
+    <Compile Include="..\..\src\UI\Strategy\GuideEncyclopedia.cs" Link="UI\Strategy\GuideEncyclopedia.cs" />
+    <Compile Include="..\..\src\UI\Strategy\GuidePicture.cs" Link="UI\Strategy\GuidePicture.cs" />
+    <!-- ((Rework Q1.5) The Fronts window's view model and the corps' shared look (the map's symbols, the card's chips).) -->
+    <Compile Include="..\..\src\UI\Kit\CorpsLook.cs" Link="UI\Kit\CorpsLook.cs" />
+    <Compile Include="..\..\src\UI\Strategy\FrontsViewModel.cs" Link="UI\Strategy\FrontsViewModel.cs" />
+    <!-- ((Rework Q2.1) The BASE window's view models: the base screen and its commander's column and Command tab.) -->
+    <Compile Include="..\..\src\UI\Base\BaseScreenViewModel.cs" Link="UI\Base\BaseScreenViewModel.cs" />
+    <Compile Include="..\..\src\UI\Base\BaseCommandPanel.cs" Link="UI\Base\BaseCommandPanel.cs" />
+    <Compile Include="..\..\src\UI\Base\BaseDefencesPanel.cs" Link="UI\Base\BaseDefencesPanel.cs" />
+    <Compile Include="..\..\src\UI\Base\BaseRefitsPanel.cs" Link="UI\Base\BaseRefitsPanel.cs" />
+    <!-- ((Rework Q2.2) The shared AIR OPS window's view model, fields and carriers.) -->
+    <Compile Include="..\..\src\UI\AirBase\AirOpsViewModel.cs" Link="UI\AirBase\AirOpsViewModel.cs" />
+    <!-- ((Rework Q3.1) The docked papers' one window and the away report: their view models, the XAML parser they make the paper with (their
+         game pictures, PaperPictures.cs, left out).) -->
+    <Compile Include="..\..\src\UI\Kit\XamlLoader.cs" Link="UI\Kit\XamlLoader.cs" />
+    <!-- (Game 0.9 port) What XamlLoader, the icon view models and the map layers' colours now go through. -->
+    <Compile Include="..\..\src\UI\Kit\IconPalette.cs" Link="UI\Kit\IconPalette.cs" />
+    <Compile Include="..\..\src\UI\Kit\GameMapColors.cs" Link="UI\Kit\GameMapColors.cs" />
+    <Compile Include="..\..\src\UI\Report\PaperViewModel.cs" Link="UI\Report\PaperViewModel.cs" />
+    <Compile Include="..\..\src\UI\Report\BriefingViewModel.cs" Link="UI\Report\BriefingViewModel.cs" />
+    <Compile Include="..\..\src\UI\Report\SitrepViewModel.cs" Link="UI\Report\SitrepViewModel.cs" />
+    <Compile Include="..\..\src\UI\Report\OutcomeViewModel.cs" Link="UI\Report\OutcomeViewModel.cs" />
+    <Compile Include="..\..\src\UI\Report\PeaceViewModel.cs" Link="UI\Report\PeaceViewModel.cs" />
+    <Compile Include="..\..\src\UI\Report\AwayReportViewModel.cs" Link="UI\Report\AwayReportViewModel.cs" />
+    <!-- ((Rework Q3.2) The battle report's view model. -->
+    <Compile Include="..\..\src\UI\Report\BattleReportViewModel.cs" Link="UI\Report\BattleReportViewModel.cs" />
+    <Compile Include="..\..\src\UI\Report\ReportGate.cs" Link="UI\Report\ReportGate.cs" />
+    <!-- ((Rework Q3.3) The battle flow's odds window: its view model.) -->
+    <Compile Include="..\..\src\UI\Contact\AutoResolveViewModel.cs" Link="UI\Contact\AutoResolveViewModel.cs" />
+    <!-- ((Rework Q4.1) The bottom bar, the Formation Manager and the weather panel: their view models (the bar's orders from the game, BarOrders.cs, left out; the weather's options a stand-in, ToolsViewModelTests.cs).) -->
+    <Compile Include="..\..\src\UI\Kit\Signature.cs" Link="UI\Kit\Signature.cs" />
+    <Compile Include="..\..\src\UI\Kit\AgeBrushes.cs" Link="UI\Kit\AgeBrushes.cs" />
+    <Compile Include="..\..\src\UI\Kit\BottomBarOverlay.cs" Link="UI\Kit\BottomBarOverlay.cs" />
+    <Compile Include="..\..\src\UI\BottomBar\BottomBarViewModel.cs" Link="UI\BottomBar\BottomBarViewModel.cs" />
+    <Compile Include="..\..\src\UI\Forces\ForcesViewModel.cs" Link="UI\Forces\ForcesViewModel.cs" />
+    <Compile Include="..\..\src\UI\WeatherPanel\WeatherViewModel.cs" Link="UI\WeatherPanel\WeatherViewModel.cs" />
+    <!-- ((Rework Q4.4) The end of the war: its view model, a ribbon's. -->
+    <Compile Include="..\..\src\UI\Ending\VictoryViewModel.cs" Link="UI\Ending\VictoryViewModel.cs" />
+    <Compile Include="..\..\src\UI\Honours\RibbonModel.cs" Link="UI\Honours\RibbonModel.cs" />
+    <!-- ((Rework Q4.2) Merge and the escort stations: their view models and the plot. -->
+    <Compile Include="..\..\src\UI\Merge\MergeViewModel.cs" Link="UI\Merge\MergeViewModel.cs" />
+    <Compile Include="..\..\src\UI\Formation\FormationViewModel.cs" Link="UI\Formation\FormationViewModel.cs" />
+    <Compile Include="..\..\src\UI\Formation\FormationPlot.cs" Link="UI\Formation\FormationPlot.cs" />
+    <!-- ((Rework Q3.4) The battle flow's contact window and step strip: their view models. -->
+    <Compile Include="..\..\src\UI\Contact\DeploymentViewModel.cs" Link="UI\Contact\DeploymentViewModel.cs" />
+    <Compile Include="..\..\src\UI\Kit\BattleSteps.cs" Link="UI\Kit\BattleSteps.cs" />
+    <!-- ((Rework Q3.5) The battle viewer's window: its view model (the plot and its sounds, the game's, left out). -->
+    <Compile Include="..\..\src\UI\Viewer\BattleViewerViewModel.cs" Link="UI\Viewer\BattleViewerViewModel.cs" />
+    <!-- ((Rework Q4.3) The start screen and Save/Load: their view models (the game's store and chart, GameSaveStore and Kit/TheatreChart, left out). -->
+    <Compile Include="..\..\src\UI\Saves\SaveLoadViewModel.cs" Link="UI\Saves\SaveLoadViewModel.cs" />
+    <Compile Include="..\..\src\UI\Saves\SaveListScroll.cs" Link="UI\Saves\SaveListScroll.cs" />
+    <Compile Include="..\..\src\UI\Start\StartScreenViewModel.cs" Link="UI\Start\StartScreenViewModel.cs" />
+    <Compile Include="..\..\src\UI\Start\StartChoice.cs" Link="UI\Start\StartChoice.cs" />
+    <!-- ((Rework Q4.5) The map labels' look on the game's own name, in a copy of its template. -->
+    <Compile Include="..\..\src\UI\Map\MapLabelLook.cs" Link="UI\Map\MapLabelLook.cs" />
+    <!-- ((Rework G7, stage C) What the Admiralty's layer draws (the layer itself, the game's map, left out).) -->
+    <Compile Include="..\..\src\UI\Map\AdmiraltyMarks.cs" Link="UI\Map\AdmiraltyMarks.cs" />
+    <Compile Include="..\..\src\UI\Strategy\AdmiraltyStrikes.cs" Link="UI\Strategy\AdmiraltyStrikes.cs" />
+    <!-- ((Tutorial lessons, 2026-11-16) The lesson card's view model and what the lesson marks on the globe (the layer itself, the game's map, left out).) -->
+    <Compile Include="..\..\src\UI\Lessons\LessonPanelViewModel.cs" Link="UI\Lessons\LessonPanelViewModel.cs" />
+    <Compile Include="..\..\src\UI\Map\LessonMarks.cs" Link="UI\Map\LessonMarks.cs" />
+    <!-- ((The lock in the UI) The keys the screen asks and the orders lists' grey pass (the lists' own type, moved out of OrdersMenu for it).) -->
+    <Compile Include="..\..\src\UI\Lessons\LessonGates.cs" Link="UI\Lessons\LessonGates.cs" />
+    <!-- ((2026-11-16, brought in line with the mockup) The refused line's LESSON strip under the top bar: what it takes and how long it shows.) -->
+    <Compile Include="..\..\src\UI\Lessons\LessonLine.cs" Link="UI\Lessons\LessonLine.cs" />
+    <!-- ((Tutorial fixes, 2026-11-17) How the window service puts a frameless window (the lesson card) at its place, and the log's line of it. -->
+    <Compile Include="..\..\src\UI\Kit\BareWindowPlace.cs" Link="UI\Kit\BareWindowPlace.cs" />
+    <Compile Include="..\..\src\UI\Map\OrderEntry.cs" Link="UI\Map\OrderEntry.cs" />
+    <!-- ((1.0.4 contact rings) The words of a group's ring (the MISSION row, the map layer) and the pending contact's racetracks, pure. -->
+    <Compile Include="..\..\src\UI\Map\ContactRingTexts.cs" Link="UI\Map\ContactRingTexts.cs" />
+    <Compile Include="..\..\src\UI\Map\ContactOutline.cs" Link="UI\Map\ContactOutline.cs" />
+    <Compile Include="..\..\src\UI\Strategy\AdmiraltyHanded.cs" Link="UI\Strategy\AdmiraltyHanded.cs" />
+    <!-- ((1.0.5, C3) The Situation tab, which took the old band's other operations.) -->
+    <Compile Include="..\..\src\UI\Strategy\AdmiraltySituation.cs" Link="UI\Strategy\AdmiraltySituation.cs" />
+    <Compile Include="..\..\src\UI\Strategy\AdmiraltyRescues.cs" Link="UI\Strategy\AdmiraltyRescues.cs" />
+    <!-- ((Rework G8) A SEAL insertion's lines in the Orders view and the planner.) -->
+    <Compile Include="..\..\src\UI\Strategy\AdmiraltySeals.cs" Link="UI\Strategy\AdmiraltySeals.cs" />
+    <!-- ((Rework P8, package U) The INTELLIGENCE window's view model and its rows (the chart texture, the window host and the game's pictures
+         stood in: IntelStandIns.cs). -->
+    <Compile Include="..\..\src\UI\Intel\IntelWindowViewModel*.cs" Link="UI\Intel\%(Filename)%(Extension)" />
+    <Compile Include="..\..\src\UI\Intel\IntelRows.cs" Link="UI\Intel\IntelRows.cs" />
+    <Compile Include="..\Core.Tests\TestSupport.cs" Link="Shared\TestSupport.cs" />
+    <Compile Include="..\Core.Tests\TestWorld.cs" Link="Shared\TestWorld.cs" />
+    <Compile Include="..\Core.Tests\SnapshotCatalog.cs" Link="Shared\SnapshotCatalog.cs" />
+    <Reference Include="$(ManagedDir)\Newtonsoft.Json.dll" />
+    <Reference Include="$(ManagedDir)\Noesis.NoesisGUI.dll" />
+    <Reference Include="$(ManagedDir)\Seapower-Scripts.dll" />
+    <Reference Include="$(ManagedDir)\UnityEngine.CoreModule.dll" />
+    <Reference Include="$(SeaPowerDir)\BepInEx\core\BepInEx.dll" />
+    <None Include="$(SeaPowerDir)\Sea Power_Data\Plugins\x86_64\Noesis.dll" Link="Noesis.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>SeaPowerDir</_Parameter1>
+      <_Parameter2>$(SeaPowerDir)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RepoDir</_Parameter1>
+      <_Parameter2>$(MSBuildThisFileDirectory)..\..</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

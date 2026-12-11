@@ -1,0 +1,21 @@
+<!-- (Rework F6c: the commanders and Career mode are meant to make the simulation alive)
+     The commander as the panel's header, on top of the MISSION panel and the base screen (and of DETAILS with F6b): the commander's card
+     (CommanderCard.xaml: the portrait, name, rank, navy, grade and experience, traits, Relieve) and, beside it, the Direct
+     control switch with Release to commander after a direct order. Bound to its host (MissionPanelViewModel, BaseCommandPanel), which has
+     CommanderVisibility, Card, DirectControl, DirectTip, ReleaseCommand and ReleaseVisibility; the steering (stance, priorities, limits,
+     Call me for) stays lower down, in the host's own commander block. -->
+<Border xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        Visibility="{Binding CommanderVisibility}" Background="{DynamicResource Brush.Window.BackgroundDark}" Padding="8,6,8,2" Margin="0,0,0,8">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <!-- include: CommanderCard.xaml (Rework F6c: the card itself) -->
+        <StackPanel Grid.Column="1" Margin="10,2,0,0" VerticalAlignment="Top">
+            <CheckBox Content="Direct control" IsChecked="{Binding DirectControl, Mode=TwoWay}" ToolTip="{Binding DirectTip}" FontSize="12" Focusable="False" MinHeight="22"/>
+            <Button Content="Release to commander" Command="{Binding ReleaseCommand}" Visibility="{Binding ReleaseVisibility}" Focusable="False" MinHeight="24" Padding="8,2" Margin="0,4,0,0"
+                    ToolTip="A direct order took it under your control: give it back to its commander, on the mission it has now."/>
+        </StackPanel>
+    </Grid>
+</Border>

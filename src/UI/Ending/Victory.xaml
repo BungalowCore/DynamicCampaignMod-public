@@ -1,0 +1,229 @@
+<!-- ((Rework Q4.4) The end of the war, a full screen on the game's paper. Left, the front page on the game's
+     paper (Kit/PaperStyles.xaml's inks and type; the paper stays, the page scrolls on it, the column's one scroll): the newspaper and the date,
+     the headline, the line under it, how it ended beside the war will chart (classic rules: the campaign's story beside the objectives held),
+     then the end-of-war paper's sections in two columns, its closing and sender at the foot. Right, the result in its tone and its line, the war in
+     figures (the recap, in full in each tile's tooltip; how it is counted in the (i)), your honours with the game's ribbons (the column's one
+     scroll), then the one line with its (i) and CONTINUE in sand. Sized by its model, at most 1400 x 930. Bound to VictoryViewModel. -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}"
+      Width="{Binding ViewWidth}" Height="{Binding ViewHeight}">
+    <Grid.Resources>
+        <!-- include: StripStyles.xaml (the Q rules' shared styles) -->
+    </Grid.Resources>
+    <Grid>
+        <Grid.Resources>
+            <!-- include: PaperStyles.xaml (the papers' inks, type and tones) -->
+        </Grid.Resources>
+    <Grid>
+        <Grid.Resources>
+            <!-- A block of the front page: its heading, its lines -->
+            <DataTemplate x:Key="PageBlock">
+                <StackPanel>
+                    <TextBlock Text="{Binding Title}" Style="{StaticResource PaperSection}"/>
+                    <ItemsControl ItemsSource="{Binding Lines}" ItemTemplate="{StaticResource PaperLine}" Focusable="False"/>
+                </StackPanel>
+            </DataTemplate>
+            <!-- A figure: key, value, the line under it, on the darker panel -->
+            <DataTemplate x:Key="EndFigure">
+                <Border Style="{StaticResource Card}" ToolTip="{Binding Tip}">
+                    <StackPanel>
+                        <TextBlock Text="{Binding Key}" Style="{StaticResource Head}"/>
+                        <TextBlock Text="{Binding Value}" Style="{StaticResource Figure}" Margin="0,2,0,0"/>
+                        <TextBlock Text="{Binding Sub}" Style="{StaticResource Secondary}"/>
+                    </StackPanel>
+                </Border>
+            </DataTemplate>
+            <!-- ((Rework G6) A line of Your career: its label, its value) -->
+            <DataTemplate x:Key="CareerLine">
+                <Grid Margin="0,3,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="82"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="{Binding Label}" Style="{StaticResource Head}" VerticalAlignment="Top" Margin="0,1,0,0"/>
+                    <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="12" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextWrapping="Wrap"/>
+                </Grid>
+            </DataTemplate>
+            <!-- A ribbon in the game's art (its stripes drawn where the art can't be read), "x2" beside it -->
+            <DataTemplate x:Key="EndRibbon">
+                <StackPanel Orientation="Horizontal" Margin="0,0,3,3" ToolTip="{Binding ToolTip}">
+                    <Grid Width="{Binding Width}" Height="{Binding Height}">
+                        <Image Source="{Binding Picture}" Visibility="{Binding PictureVisibility}" Stretch="Fill"/>
+                        <ItemsControl ItemsSource="{Binding Stripes}" Visibility="{Binding StripesVisibility}" ItemsPanel="{StaticResource RowPanel}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Width="{Binding Width}" Background="{Binding Brush}"/>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </Grid>
+                    <TextBlock Text="{Binding Count}" Visibility="{Binding CountVisibility}" Style="{StaticResource Secondary}" VerticalAlignment="Center" Margin="3,0,0,0"/>
+                </StackPanel>
+            </DataTemplate>
+        </Grid.Resources>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="420"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- The front page -->
+        <Border Background="{StaticResource Brush.Paper}"/>
+        <Border Background="{Binding PaperBrush}"/>
+        <ScrollViewer x:Name="PageScroll" Style="{StaticResource ColumnScroll}" Padding="0">
+            <StackPanel Margin="44,30,44,28">
+                <TextBlock Text="{Binding Masthead}" Style="{StaticResource PaperTitle}" FontSize="15" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <Border Height="3" Margin="0,8,0,10" BorderBrush="{StaticResource Brush.Ink}" BorderThickness="0,1,0,1"/>
+                <!-- (Down to the room there is, never cut) -->
+                <Viewbox StretchDirection="DownOnly" Stretch="Uniform" HorizontalAlignment="Center">
+                    <TextBlock x:Name="Headline" Text="{Binding Headline}" Style="{StaticResource PaperTitle}" FontSize="64" TextAlignment="Center"/>
+                </Viewbox>
+                <TextBlock Text="{Binding Deck}" Visibility="{Binding DeckVisibility}" Style="{StaticResource PaperTitle}" FontWeight="Normal" TextWrapping="Wrap" TextAlignment="Center" Margin="0,4,0,0"/>
+                <Grid Margin="0,20,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="22"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <ItemsControl ItemsSource="{Binding Lead}" ItemTemplate="{StaticResource PaperLine}" Focusable="False"/>
+                    <!-- The war will, the whole war -->
+                    <StackPanel Grid.Column="2" Visibility="{Binding ChartVisibility}">
+                        <Grid Height="130">
+                            <Path Data="{Binding TalksLine}" Stretch="Fill" Stroke="{StaticResource Brush.InkSoft}" StrokeThickness="1" StrokeDashArray="4 3"/>
+                            <Path Data="{Binding TheirLine}" Stretch="Fill" Stroke="{StaticResource Brush.Theirs}" StrokeThickness="2.5" StrokeLineJoin="Round"/>
+                            <Path Data="{Binding OurLine}" Stretch="Fill" Stroke="{StaticResource Brush.Ours}" StrokeThickness="2.5" StrokeLineJoin="Round"/>
+                        </Grid>
+                        <Grid Margin="0,4,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Text="DAY 1" Style="{StaticResource PaperText}" FontSize="11" TextWrapping="NoWrap"/>
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Center">
+                                <TextBlock Text="OURS" Style="{StaticResource PaperText}" FontSize="11" TextWrapping="NoWrap" FontWeight="Bold" Foreground="{StaticResource Brush.Ours}"/>
+                                <TextBlock Text=" · " Style="{StaticResource PaperText}" FontSize="11" TextWrapping="NoWrap"/>
+                                <TextBlock Text="THEIRS" Style="{StaticResource PaperText}" FontSize="11" TextWrapping="NoWrap" FontWeight="Bold" Foreground="{StaticResource Brush.Theirs}"/>
+                                <TextBlock Text=" · " Style="{StaticResource PaperText}" FontSize="11" TextWrapping="NoWrap"/>
+                                <TextBlock Text="{Binding TalksCaption}" Style="{StaticResource PaperText}" FontSize="11" TextWrapping="NoWrap"/>
+                            </StackPanel>
+                            <TextBlock Grid.Column="2" Text="{Binding LastDay}" Style="{StaticResource PaperText}" FontSize="11" TextWrapping="NoWrap"/>
+                        </Grid>
+                        <TextBlock Text="WAR WILL, THE WHOLE WAR" Style="{StaticResource PaperText}" FontSize="11" TextWrapping="NoWrap" HorizontalAlignment="Center" Margin="0,2,0,0"/>
+                    </StackPanel>
+                    <!-- The objectives held, classic rules -->
+                    <StackPanel Grid.Column="2" Visibility="{Binding ObjectivesVisibility}">
+                        <TextBlock Text="OBJECTIVES HELD" Style="{StaticResource PaperSection}" Margin="0,0,0,2"/>
+                        <TextBlock x:Name="Objectives" Text="{Binding ObjectivesText}" Style="{StaticResource PaperTitle}" FontSize="34"/>
+                        <Grid Height="10" Margin="0,6,0,0" Background="{StaticResource Brush.InkTrack}">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="{Binding HeldWidth}"/>
+                                <ColumnDefinition Width="{Binding RestWidth}"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Background="{StaticResource Brush.Ink}"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+                <Grid Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="22"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <ItemsControl ItemsSource="{Binding Left}" ItemTemplate="{StaticResource PageBlock}" Focusable="False"/>
+                    <ItemsControl Grid.Column="2" ItemsSource="{Binding Right}" ItemTemplate="{StaticResource PageBlock}" Focusable="False"/>
+                </Grid>
+                <TextBlock Text="{Binding Closing}" Visibility="{Binding ClosingVisibility}" Style="{StaticResource PaperText}" Margin="0,16,0,0"/>
+                <TextBlock Text="{Binding Signed}" Visibility="{Binding SignedVisibility}" Style="{StaticResource PaperText}" Margin="0,4,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- The result, its figures, honours; the line and CONTINUE -->
+        <Grid Grid.Column="1" Margin="20,18,12,18">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <ScrollViewer Style="{StaticResource ColumnScroll}">
+                <StackPanel>
+                    <TextBlock Text="{Binding Heading}" Style="{StaticResource ToneHeading}" FontSize="34"/>
+                    <TextBlock Text="{Binding ResultLine}" Style="{StaticResource Secondary}" FontSize="12" Margin="0,2,0,0"/>
+                    <StackPanel Visibility="{Binding FiguresVisibility}" Margin="0,16,0,0">
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <TextBlock Text="The war in figures" Style="{StaticResource Section}" Margin="0"/>
+                            <ContentControl Style="{StaticResource Info}" ToolTip="{Binding RecapTip}"/>
+                        </StackPanel>
+                        <ItemsControl ItemsSource="{Binding Tiles}" ItemTemplate="{StaticResource EndFigure}" Focusable="False" Margin="0,0,-8,0">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                    </StackPanel>
+                    <TextBlock Text="Your honours" Style="{StaticResource Section}" Margin="0,10,0,8"/>
+                    <StackPanel Visibility="{Binding HonoursVisibility}">
+                        <ItemsControl ItemsSource="{Binding Ribbons}" ItemTemplate="{StaticResource EndRibbon}" Focusable="False">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                        <TextBlock Text="{Binding HonourNames}" Style="{StaticResource Secondary}" TextTrimming="None" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                    </StackPanel>
+                    <TextBlock Text="No awards to your name" Visibility="{Binding NoHonoursVisibility}" Style="{StaticResource Secondary}"/>
+                    <!-- ((Rework G6) Your career, Career only: portrait, ranks, post, promotions; his command's figures; his superior's closing line on the paper -->
+                    <StackPanel Visibility="{Binding CareerVisibility}">
+                        <TextBlock Text="Your career" Style="{StaticResource Section}" Margin="0,12,0,8"/>
+                        <Border Style="{StaticResource Panel}" Margin="0,0,8,0" Padding="10,8,10,10">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="84"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="84" Height="108" VerticalAlignment="Top" BorderBrush="{StaticResource Brush.KpiRule}" BorderThickness="1" Background="#FF1B1D21">
+                                        <Image Source="{Binding CareerPortrait}" Visibility="{Binding CareerPortraitVisibility}" Stretch="UniformToFill"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="{Binding CareerName}" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextTrimming="CharacterEllipsis"/>
+                                        <ItemsControl ItemsSource="{Binding CareerFacts}" ItemTemplate="{StaticResource CareerLine}" Focusable="False"/>
+                                    </StackPanel>
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding CareerFigures}" ItemTemplate="{StaticResource CareerLine}" Focusable="False"/>
+                                <Grid Margin="0,8,0,0">
+                                    <Border Background="{StaticResource Brush.PaperShade}" Margin="3,3,-3,-3"/>
+                                    <Border Background="{StaticResource Brush.Paper}"/>
+                                    <Border Background="{Binding PaperBrush}" Padding="12,8">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding CareerClosing}" Style="{StaticResource PaperText}" FontSize="12.5"/>
+                                            <TextBlock Text="{Binding CareerSigned}" Style="{StaticResource PaperText}" FontSize="11.5" TextAlignment="Right" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+            <!-- ((Rework G6) The line and its (i); the choice: END THE CAMPAIGN (the main menu, the saves kept), CONTINUE THE AFTERMATH in sand -->
+            <Grid Grid.Row="1" Margin="0,10,8,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="{Binding Note}" FontSize="12" Style="{StaticResource Secondary}" TextTrimming="None" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                <ContentControl Grid.Column="1" Style="{StaticResource Info}" ToolTip="{Binding NoteTip}"/>
+                <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,6,0,0">
+                    <Button Style="{StaticResource GameButton}" Content="{Binding SecondText}" Visibility="{Binding SecondVisibility}" Margin="0,0,6,0" Command="{Binding SecondCommand}"
+                            ToolTip="{Binding SecondTip}"/>
+                    <Button Style="{StaticResource MainButton}" Content="{Binding MainText}" MinWidth="120" Padding="20,0" Command="{Binding MainCommand}"
+                            ToolTip="{Binding MainTip}"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+    </Grid>
+</Grid>

@@ -1,0 +1,247 @@
+<!-- (Flight details) The panel of one of our flights in the air, in the task force panel's window and key (CampaignUI.ShowFlightDetails),
+     docked bottom-right: its picture, callsign, count and type, its one line; MISSION, RTB, Land at..., Show, Follow; the status lines on the left, Weapons left on the right; the full-width
+     fuel bar with its white bingo tick and its words. Land at... lights up and its list takes the status and weapons' place, the fuel staying on top; the list as AIR OPS's rebase list
+     (Kit/StripStyles.xaml's rows). Bound to FlightDetailsViewModel. Buttons not focusable, no fixed heights (the game's template clipped text), the content scrolling in the window as the
+     task force panel's (PanelBody: the game's own ScrollViewer, no keyed style). -->
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TextElement.Foreground="{DynamicResource Brush.Foreground.Highlight}"
+      Margin="10" Width="600">
+    <Grid.Resources>
+        <!-- include: StripStyles.xaml (the rows of the rebase list, the sand button) -->
+    </Grid.Resources>
+    <ScrollViewer x:Name="PanelBody" MaxHeight="{Binding ContentMaxHeight}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+    <StackPanel Margin="0,0,6,0">
+        <TextBlock Text="This flight has landed, or is lost." Visibility="{Binding GoneVisibility}" FontSize="12" FontStyle="Italic" Foreground="#FF9AA0A6" Margin="0,4"/>
+
+        <!-- The header: picture, callsign, count and type, its one line, the amber line outside the player's command; its buttons -->
+        <StackPanel Visibility="{Binding BodyVisibility}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Width="84" Height="40" Background="{DynamicResource Brush.Window.BackgroundDark}" Margin="0,0,10,0" VerticalAlignment="Top">
+                    <Image Source="{Binding Icon}" Stretch="Uniform" Margin="2"/>
+                </Border>
+                <StackPanel Grid.Column="1">
+                    <TextBlock TextTrimming="CharacterEllipsis"><Run Text="{Binding Name}" FontSize="15" FontWeight="Bold" Foreground="White"/><Run Text="  "/><Run Text="{Binding Count}" FontSize="13" Foreground="#FF9AA0A6"/></TextBlock>
+                    <TextBlock Text="{Binding Header}" FontSize="12" Foreground="#FFB8BEC4" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                    <TextBlock Text="{Binding Outside}" Visibility="{Binding OutsideVisibility}" FontSize="11" Foreground="#FFD8A03A" TextWrapping="Wrap" Margin="0,2,0,0"/>
+                </StackPanel>
+            </Grid>
+            <WrapPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <Button Focusable="False" Content="MISSION" MinHeight="26" Padding="10,2" Margin="0,0,4,4" Command="{Binding MissionCommand}" Visibility="{Binding MissionVisibility}"
+                        IsEnabled="{Binding MissionEnabled}" ToolTip="{Binding MissionTip}" ToolTipService.ShowOnDisabled="True"/>
+                <Button Focusable="False" Content="RTB" MinHeight="26" Padding="10,2" Margin="0,0,4,4" Command="{Binding RtbCommand}" Visibility="{Binding RtbVisibility}"
+                        IsEnabled="{Binding RtbEnabled}" ToolTip="{Binding RtbTip}" ToolTipService.ShowOnDisabled="True"/>
+                <!-- Land at...: lit in the game's orange while its list is open, as the task force panel's section chosen -->
+                <Border BorderThickness="1" Margin="0,0,4,4" Visibility="{Binding LandAtVisibility}">
+                    <Border.Style>
+                        <Style TargetType="{x:Type Border}">
+                            <Setter Property="BorderBrush" Value="Transparent"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding LandAtLit}" Value="True">
+                                    <Setter Property="BorderBrush" Value="#FFF0A030"/>
+                                    <Setter Property="Background" Value="#33F0A030"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <Button Focusable="False" MinHeight="24" Padding="10,2" Command="{Binding LandAtCommand}" IsEnabled="{Binding LandAtEnabled}" ToolTip="{Binding LandAtTip}" ToolTipService.ShowOnDisabled="True">
+                        <TextBlock Text="Land at…">
+                            <TextBlock.Style>
+                                <Style TargetType="{x:Type TextBlock}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding LandAtLit}" Value="True">
+                                            <Setter Property="Foreground" Value="#FFF0A030"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Button>
+                </Border>
+                <Button Focusable="False" Content="Show" MinHeight="26" Padding="10,2" Margin="0,0,4,4" Command="{Binding ShowCommand}" ToolTip="Centre the map on it and select it"/>
+                <Button Focusable="False" Content="{Binding FollowText}" MinHeight="26" Padding="10,2" Margin="0,0,4,4" Command="{Binding FollowCommand}"
+                        ToolTip="Keep the map centred on it (until it lands, something else is selected or a panel opens)"/>
+            </WrapPanel>
+        </StackPanel>
+
+        <!-- The status lines and the weapons left -->
+        <Grid Visibility="{Binding StatusVisibility}" Margin="0,6,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="18"/>
+                <ColumnDefinition Width="230"/>
+            </Grid.ColumnDefinitions>
+            <!-- A label and its value, as the task force panel's -->
+            <ItemsControl ItemsSource="{Binding Lines}" VerticalAlignment="Top">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,0,0,3" ToolTip="{Binding Tip}" Background="Transparent">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="104"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="{Binding Label}" FontSize="12" Foreground="#FF9AA0A6" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock Grid.Column="1" Text="{Binding Value}" FontSize="12" Foreground="#FFE8E8E8" TextWrapping="Wrap"/>
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <StackPanel Grid.Column="2">
+                <Grid Margin="0,0,0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="Weapons left" FontSize="11" FontWeight="Bold" Foreground="#FFF0A030"/>
+                    <TextBlock Grid.Column="1" Text="{Binding WeaponsNote}" FontSize="11" Foreground="#FF9AA0A6" HorizontalAlignment="Right" TextTrimming="CharacterEllipsis" Margin="6,0,0,0"/>
+                </Grid>
+                <ItemsControl ItemsSource="{Binding Weapons}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,3" Opacity="{Binding Opacity}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Text="{Binding Name}" FontSize="12" Foreground="#FFE8E8E8" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Grid.Column="1" Text="{Binding Count}" FontSize="12" Foreground="White" Margin="6,0,0,0"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <TextBlock Text="{Binding WeaponsLine}" Visibility="{Binding WeaponsLineVisibility}" FontSize="12" Foreground="#FF9AA0A6" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Grid>
+
+        <!-- The fuel: the bar full width, the white tick at bingo, the words -->
+        <StackPanel Visibility="{Binding BodyVisibility}" Margin="0,10,0,0" ToolTip="{Binding FuelTip}" Background="Transparent">
+            <Grid Margin="0,0,0,2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding FuelLeft}" FontSize="11" Foreground="#FFE8E8E8" VerticalAlignment="Bottom"/>
+                <TextBlock Grid.Column="1" FontSize="11" TextWrapping="Wrap" TextAlignment="Right" Margin="12,0,0,0" Foreground="#FFE8E8E8"><Run Text="{Binding BingoLead}" Foreground="#FFF0A030"/><Run Text="{Binding NowLead}" Foreground="#FFF0B0A6" FontWeight="Bold"/><Run Text="{Binding PlainLead}"/><Run Text="{Binding FuelRest}"/></TextBlock>
+            </Grid>
+            <Grid Height="13">
+                <Grid Height="7" VerticalAlignment="Center">
+                    <Border Background="#40FFFFFF"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="{Binding FuelFill}"/>
+                            <ColumnDefinition Width="{Binding FuelEmpty}"/>
+                        </Grid.ColumnDefinitions>
+                        <Border Background="#FFD9A441"/>
+                    </Grid>
+                </Grid>
+                <Grid Visibility="{Binding TickVisibility}">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{Binding TickBefore}"/>
+                        <ColumnDefinition Width="2"/>
+                        <ColumnDefinition Width="{Binding TickAfter}"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Grid.Column="1" Background="White"/>
+                </Grid>
+            </Grid>
+            <TextBlock Text="{Binding FuelUnder}" Visibility="{Binding FuelUnderVisibility}" FontSize="11" Foreground="#FF9AA0A6" TextWrapping="Wrap" Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Land at...: the fields of ours and our carriers at sea, in reach first; greyed with the reason; the chosen one's sentence, Back and LAND AT -->
+        <StackPanel Visibility="{Binding ListVisibility}" Margin="0,12,0,0">
+            <Grid Margin="0,0,0,5">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding ListHead}" FontSize="11" FontWeight="Bold" Foreground="#FFF0A030"/>
+                <TextBlock Grid.Column="1" Text="direct, on the fuel it has, its reserve kept" FontSize="11" Foreground="#FF9AA0A6" HorizontalAlignment="Right" Margin="8,0,0,0"/>
+            </Grid>
+            <Grid Margin="6,0,6,4">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="146"/>
+                    <ColumnDefinition Width="46"/>
+                    <ColumnDefinition Width="168"/>
+                    <ColumnDefinition Width="84"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Field or carrier" Style="{StaticResource Head}"/>
+                <TextBlock Grid.Column="1" Text="nm" Style="{StaticResource Head}" HorizontalAlignment="Right" Margin="0"/>
+                <TextBlock Grid.Column="2" Text="Way" Style="{StaticResource Head}" Margin="10,0,0,0"/>
+                <TextBlock Grid.Column="3" Text="Arrives" Style="{StaticResource Head}" HorizontalAlignment="Right" Margin="0"/>
+                <TextBlock Grid.Column="4" Text="There" Style="{StaticResource Head}" Margin="10,0,0,0"/>
+            </Grid>
+            <!-- The rows in a scroll area of their own, the footer always in view (as the task force panel's ShipsScroll: the game's own ScrollViewer, the wheel handed on at its ends) -->
+            <ScrollViewer x:Name="LandScroll" MaxHeight="{Binding ListMaxHeight}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+            <ItemsControl ItemsSource="{Binding LandRows}" Focusable="False">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button Focusable="False" Style="{StaticResource RowButton}" Command="{Binding Command}" IsEnabled="{Binding Reaches}" ToolTip="{Binding Tip}" ToolTipService.ShowOnDisabled="True">
+                            <ContentControl Style="{StaticResource TableRow}" Padding="6,4" Opacity="{Binding Opacity}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="146"/>
+                                        <ColumnDefinition Width="46"/>
+                                        <ColumnDefinition Width="168"/>
+                                        <ColumnDefinition Width="84"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding Name}" Style="{StaticResource Cell}" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Nm}" Style="{StaticResource Number}" Margin="0"/>
+                                    <TextBlock x:Name="Way" Grid.Column="2" Text="{Binding Way}" Style="{StaticResource Secondary}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding Arrives}" Style="{StaticResource Number}" Margin="0"/>
+                                    <StackPanel Grid.Column="4" Orientation="Horizontal" Margin="10,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="Room" Text="{Binding Room}" Style="{StaticResource Secondary}" Foreground="{StaticResource Brush.Good}" Visibility="{Binding RoomVisibility}"/>
+                                        <TextBlock Text=" · " Style="{StaticResource Secondary}" Visibility="{Binding RoomVisibility}"/>
+                                        <TextBlock x:Name="There" Text="{Binding There}" Style="{StaticResource Secondary}" Foreground="{StaticResource Brush.Good}"/>
+                                    </StackPanel>
+                                </Grid>
+                            </ContentControl>
+                        </Button>
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Warned}" Value="True">
+                                <Setter TargetName="Way" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding ThereShort}" Value="True">
+                                <Setter TargetName="There" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding RoomShort}" Value="True">
+                                <Setter TargetName="Room" Property="Foreground" Value="{StaticResource Brush.Strained}"/>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            </ScrollViewer>
+            <Grid Margin="0,10,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding Footer}" TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,8,0">
+                    <TextBlock.Style>
+                        <Style TargetType="{x:Type TextBlock}">
+                            <Setter Property="FontSize" Value="12"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding FooterWarns}" Value="True">
+                                    <Setter Property="Foreground" Value="#FFF0C98A"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+                <Button Grid.Column="1" Focusable="False" Content="Back" MinHeight="26" Padding="10,2" Margin="0,0,8,0" VerticalAlignment="Center" Command="{Binding BackCommand}" ToolTip="Back to its status and weapons"/>
+                <Button Grid.Column="2" Focusable="False" Style="{StaticResource MainButton}" Content="LAND AT" Height="Auto" MinHeight="30" Padding="20,0" VerticalAlignment="Center"
+                        Command="{Binding LandCommand}" IsEnabled="{Binding LandEnabled}" ToolTip="{Binding LandTip}" ToolTipService.ShowOnDisabled="True"/>
+            </Grid>
+            <TextBlock Text="{Binding RoomWarning}" Visibility="{Binding RoomWarningVisibility}" FontSize="12" Foreground="#FFD8A03A" TextWrapping="Wrap" Margin="0,6,0,0"/>
+            <TextBlock Text="{Binding Message}" Visibility="{Binding MessageVisibility}" FontSize="12" Foreground="#FFD8A03A" TextWrapping="Wrap" Margin="0,6,0,0"/>
+        </StackPanel>
+    </StackPanel>
+    </ScrollViewer>
+</Grid>
