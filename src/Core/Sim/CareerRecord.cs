@@ -51,6 +51,66 @@ namespace DynamicCampaignMod.Core.Sim
 
         public static string TraitGroup(string traitId) => traitId != null && Groups.TryGetValue(traitId, out string group) ? group : OtherGroup;
 
+        // Officer setup only. Keep the shared AI officer descriptions independent of the player's voice.
+        private static readonly Dictionary<string, (string Personal, string Effect)> TraitDescriptions = new Dictionary<string, (string, string)>
+        {
+            ["aggressive"] = ("When the action starts, you're always the first to the table.",
+                "Treat Defend orders as Hold and Hold orders as Attack. They’ll start a fight with a smaller advantage than usual."),
+            ["cautious"] = ("Before you risk a ship, you want to be sure the stakes justify it.",
+                "Treat Attack orders as Hold and Hold orders as Defend. They head for port if any ship takes more than 15% damage."),
+            ["cool_head"] = ("The worse the news, the steadier your voice.",
+                "Pursue only contacts they’ve identified."),
+            ["opportunist"] = ("You have a knack for spotting openings others overlook.",
+                "May leave their assigned area to pursue a group within 150 nm if it’s no more than half as strong as their own."),
+            ["methodical"] = ("You go over every detail until everyone knows their part.",
+                "Pursue a contact only if they have a position report from the past hour."),
+            ["night_fighter"] = ("You feel most at home on the bridge after dark.",
+                "Give targets 50% more weight when deciding what to pursue at night."),
+            ["weather_wise"] = ("You often spot a change in the weather before the forecast catches up.",
+                "Stop planning strikes, searches and reconnaissance when the sea state at their base or carrier is 6 or higher."),
+            ["aviation_enthusiast"] = ("You see aviation as the future of the fleet.",
+                "Plan 50% larger air strikes against ships when commanding a base or carrier."),
+            ["missile_adherent"] = ("To you, missiles define the modern navy.",
+                "React to threats 50 nm farther away when leading a task force. At bases and aboard carriers, they assign one fewer patrol pair if they would normally assign two or more."),
+            ["logistician"] = ("You take pride in keeping even the smallest ship well supplied.",
+                "Head for port when fuel or average weapons readiness falls below 50%."),
+            ["convoy_man"] = ("For you, the voyage ends when the last merchant ship is safely in port.",
+                "Move shipping lanes up one level in their priorities. When leading a sector, they reinforce a cut lane in half the usual time."),
+            ["career_officer"] = ("You know your way around headquarters as well as you know the bridge.",
+                "Gain experience 25% faster."),
+            ["naval_lineage"] = ("The fleet knew your family name long before you joined.",
+                "Continue a pursuit at odds 25% below their usual threshold, but never below even odds."),
+            ["media_personality"] = ("You're at ease in front of a camera, even when the questions get tough.",
+                "Gain 1 War Will for their side when they win a battle with a capital ship in their group. Strike missions don’t count."),
+            ["reckless"] = ("You count on luck more often than your crew would like.",
+                "Accept less favorable odds than usual when starting a fight, down to an even match."),
+            ["hesitant"] = ("You often miss an opportunity while waiting for one more report.",
+                "Wait an hour after spotting a new contact before pursuing it."),
+            ["caustic"] = ("Your criticism still stings long after the debrief.",
+                "Receive no automatic help from their sector against threats within 100 nm of their group."),
+            ["poor_planner"] = ("You leave things to the last minute and expect the crew to improvise.",
+                "Wait until fuel drops below 20% before heading back to refuel."),
+            ["rigid"] = ("You stick to the plan long after circumstances have changed.",
+                "Ask you for new orders when a mission becomes impossible, even if they report to a sector commander."),
+            ["old_guard"] = ("You're slow to trust any idea you weren't taught as a cadet.",
+                "Earn 25% less experience and stop pursuing enemies at the edge of their assigned area."),
+            ["glory_seeker"] = ("You're happy to share the credit as long as your name comes first.",
+                "Give twice as much weight to enemy groups known to include a capital ship."),
+            ["political"] = ("You worry too much about how your decisions will look at headquarters.",
+                "Pause fast-forward when they start or end a pursuit if “Needs orders” is on."),
+            ["craven"] = ("When danger looms, you put your own safety ahead of your duty.",
+                "Need 25% better odds than usual to continue a pursuit."),
+        };
+
+        public static string TraitDescription(TraitDefinition trait, string empty = "")
+        {
+            if (trait == null)
+                return empty;
+            if (trait.id == null || !TraitDescriptions.TryGetValue(trait.id, out var description))
+                description = ($"{trait.name} is part of your character.", "Effect unknown.");
+            return $"{description.Personal}\nAI Commanders: {description.Effect}";
+        }
+
         // ((Rework M1g-1: the game's own rank insignia and navy emblems) The game's picture of a rank (its linear campaign's
         // ui/campaign/officer_ranks, five navies) for PlayerCommander.RankKey's ladder (0 Captain, 1 the one-star, 2 Rear Admiral, 3 Vice
         // Admiral, 4 Admiral, 5 Fleet Admiral); null where the game has none (another navy, the JMSDF's one-star, a fleet admiral but the US

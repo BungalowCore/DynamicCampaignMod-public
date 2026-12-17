@@ -96,7 +96,8 @@ namespace DynamicCampaignMod.UI.Start
                 string id = trait.id;
                 var row = new PickRow
                 {
-                    Id = id, Name = trait.name, Tag = CareerRecord.Tags.TryGetValue(id, out string tag) ? tag : "", Tip = trait.text,
+                    Id = id, Name = trait.name, Tag = CareerRecord.Tags.TryGetValue(id, out string tag) ? tag : "",
+                    Tip = CareerRecord.TraitDescription(trait),
                     Command = new DelegateCommand(_ => ChooseTrait(id)),
                 };
                 _traitRows.Add(row);
@@ -488,11 +489,11 @@ namespace DynamicCampaignMod.UI.Start
         public string StrengthName => Book.Trait(_strength)?.name ?? "";
         // "Strength · Command", "Flaw · Staff work".
         public string StrengthKind => Book.Trait(_strength) is TraitDefinition t ? $"Strength · {CareerRecord.TraitGroup(t.id)}" : "";
-        public string StrengthText => Book.Trait(_strength)?.text ?? "Choose a strength.";
+        public string StrengthText => CareerRecord.TraitDescription(Book.Trait(_strength), "Choose a strength.");
         public string FlawName => Book.Trait(_flaw)?.name ?? "No flaw";
         public string FlawKind => Book.Trait(_flaw) is TraitDefinition t ? $"Flaw · {CareerRecord.TraitGroup(t.id)}" : "Optional";
-        public string FlawText => Book.Trait(_flaw)?.text ?? "A flaw is yours to take or leave: choose one from the list, click it again to drop it.";
-        public string TraitHint => "Role-play: it is your character on the record; it doesn't change how your forces fight.";
+        public string FlawText => CareerRecord.TraitDescription(Book.Trait(_flaw), "Select a flaw to add it. Select it again to remove it.");
+        public string TraitHint => "Strengths and flaws have no gameplay effect on player-controlled commanders. The effects shown apply to AI officers in your fleet who have those traits.";
 
         // The traits of a list in its groups' order (a trait of no known group under Other, last).
         private void Group(List<FoldGroup<PickRow>> groups, IReadOnlyList<string> order, IEnumerable<TraitDefinition> traits)
@@ -525,9 +526,10 @@ namespace DynamicCampaignMod.UI.Start
             foreach (PickRow row in _traitRows)
             {
                 row.Selected = row.Id == _strength || row.Id == _flaw;
-                bool barred = Book.Trait(row.Id)?.kind == CommanderBook.Flaw && Excludes(_strength, row.Id);
+                var option = Book.Trait(row.Id);
+                bool barred = option?.kind == CommanderBook.Flaw && Excludes(_strength, row.Id);
                 row.Enabled = !barred;
-                row.Tip = barred ? $"Not with {StrengthName}." : Book.Trait(row.Id)?.text;
+                row.Tip = barred ? $"Incompatible with {StrengthName}." : CareerRecord.TraitDescription(option);
             }
             // (The chosen ones' groups unfolded.)
             foreach (FoldGroup<PickRow> group in StrengthGroups.Concat(FlawGroups).Where(g => g.Items.Any(r => r.Id == _strength || r.Id == _flaw)))
