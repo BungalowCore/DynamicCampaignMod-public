@@ -146,14 +146,15 @@ namespace DynamicCampaignMod.Core.Sim
                 CommanderBook.Assignable => "Assigned",
                 _ => "Personality",
             };
-            return new TraitLine { Id = id, Name = trait?.name ?? id, Kind = kind, Tip = $"{trait?.name ?? id} ({kind.ToLowerInvariant()}): {trait?.text ?? ""}".TrimEnd(' ', ':') };
+            return new TraitLine { Id = id, Name = trait?.name ?? id, Kind = kind, Tip = trait?.text ?? "" };
         }
 
         public static string TraitsText(CommanderBook book, CommanderPerson person) =>
             person.Traits.Any() ? string.Join(", ", person.Traits.Select(t => book.Trait(t)?.name ?? t)) : "no traits";
 
         public static string TraitsTip(CommanderBook book, CommanderPerson person) =>
-            string.Join("\n", person.Traits.Select(t => Line(book, t).Tip));
+            string.Join("\n", person.Traits.Select(t => Line(book, t))
+                .Select(line => string.IsNullOrEmpty(line.Tip) ? line.Name : $"{line.Name}: {line.Tip}"));
 
         // "7 / 12 points: Seasoned, 5 to Veteran".
         public static (string Text, double Share) Experience(double xp)

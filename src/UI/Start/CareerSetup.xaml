@@ -632,6 +632,10 @@
                         <!-- Character: Strengths and Flaws as folding lists in their groups; the chosen trait; how others will see him -->
                         <Border Grid.Row="3" Style="{StaticResource GamePanel}" Padding="12">
                             <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="16"/>
@@ -639,32 +643,34 @@
                                     <ColumnDefinition Width="16"/>
                                     <ColumnDefinition Width="1.15*"/>
                                 </Grid.ColumnDefinitions>
-                                <Grid>
+                                <StackPanel Grid.ColumnSpan="5" Margin="0,0,0,8">
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                                        <TextBlock Text="Character" Style="{StaticResource PanelHeader}"/>
+                                        <TextBlock Text=" · One strength, one optional flaw" FontSize="11" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
+                                    </StackPanel>
+                                    <TextBlock Text="{Binding TraitHint}" FontSize="12" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <Grid Grid.Row="1">
                                     <Grid.RowDefinitions>
-                                        <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
-                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                        <TextBlock Text="Character" Style="{StaticResource PanelHeader}"/>
-                                        <TextBlock Text=" · one strength, one flaw" FontSize="11" VerticalAlignment="Bottom" Margin="0,0,0,2"/>
-                                    </StackPanel>
-                                    <TextBlock Grid.Row="1" Text="STRENGTHS" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Emphasis}" Margin="0,0,0,2"/>
-                                    <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                    <TextBlock Text="STRENGTHS" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Emphasis}" Margin="0,0,0,2"/>
+                                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                         <ItemsControl ItemsSource="{Binding StrengthGroups}" ItemTemplate="{StaticResource FoldGroupTemplate}"/>
                                     </ScrollViewer>
                                 </Grid>
-                                <Grid Grid.Column="2">
+                                <Grid Grid.Row="1" Grid.Column="2">
                                     <Grid.RowDefinitions>
                                         <RowDefinition Height="Auto"/>
                                         <RowDefinition Height="*"/>
                                     </Grid.RowDefinitions>
-                                    <TextBlock Text="FLAWS" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Emphasis}" Margin="0,27,0,2"/>
+                                    <TextBlock Text="FLAWS" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource Brush.Foreground.Emphasis}" Margin="0,0,0,2"/>
                                     <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                         <ItemsControl ItemsSource="{Binding FlawGroups}" ItemTemplate="{StaticResource FoldGroupTemplate}"/>
                                     </ScrollViewer>
                                 </Grid>
-                                <Border Grid.Column="4" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1,0,0,0" Padding="16,0,0,0">
+                                <Border Grid.Row="1" Grid.Column="4" BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1,0,0,0" Padding="16,0,0,0">
                                     <!-- Both chosen: the strength, then the flaw (or "No flaw"); scrolling when the panel is short -->
                                     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                                     <StackPanel>
@@ -675,7 +681,6 @@
                                         <TextBlock Text="{Binding FlawName}" FontSize="24" Foreground="{DynamicResource Brush.Foreground.Highlight}" Margin="0,16,0,2" TextWrapping="Wrap"/>
                                         <TextBlock Text="{Binding FlawKind}" FontSize="13" Foreground="{DynamicResource Brush.Foreground.Emphasis}"/>
                                         <TextBlock Text="{Binding FlawText}" FontSize="13" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextWrapping="Wrap" Margin="0,8,0,0"/>
-                                        <TextBlock Text="{Binding TraitHint}" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0"/>
                                         <Rectangle Height="1" Fill="#59C8C8C8" Margin="0,14,0,10"/>
                                         <TextBlock Text="How others will see you" Style="{StaticResource Label}"/>
                                         <TextBlock Text="{Binding Reputation}" FontSize="14" FontStyle="Italic" Foreground="{DynamicResource Brush.Foreground.Highlight}" TextWrapping="Wrap" Margin="0,6,0,0"/>

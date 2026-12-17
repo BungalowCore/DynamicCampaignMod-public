@@ -1839,7 +1839,7 @@ internal static class XamlTests
         Assert.True(Regex.Matches(screenText, @"UnitReference\.CloseAll\(host\);").Count == 2 && Source("Kit", "UnitReference.cs").Contains("(window as IDisposeOnClose)?.Dispose();"),
                     "reference windows closed on leaving");
         // (One strength and an optional flaw: both shown, both into the start.)
-        Assert.True(view.Descendants().Any(e => Attr(e, "Text") == " · one strength, one flaw")
+        Assert.True(view.Descendants().Any(e => Attr(e, "Text") == " · One strength, one optional flaw")
                     && new[] { "StrengthName", "StrengthKind", "StrengthText", "FlawName", "FlawKind", "FlawText" }.All(b => step1.Descendants().Any(e => Attr(e, "Text") == $"{{Binding {b}}}"))
                     && setupAll.Contains("PlayerCommander.Make(_campaign, _options.Mode, _nation, _name, _background, _strength, _portrait, _flaw)")
                     && setupAll.Contains("_flaw = _flaw == id ? null : id;"), "strength and optional flaw");

@@ -498,7 +498,7 @@ namespace DynamicCampaignMod.UI.Strategy
             foreach (string t in person.Traits)
             {
                 CommanderView.TraitLine line = CommanderView.Line(book, t);
-                d.Traits.Add(new TraitTag { Key = t, Name = line.Name, Text = book.Trait(t)?.text ?? "", Tip = line.Tip, Brush = KindBrush(line.Kind) });
+                d.Traits.Add(new TraitTag { Key = t, Name = line.Name, Text = line.Tip, Tip = line.Tip, Brush = KindBrush(line.Kind) });
             }
             d.AssignVisibility = card?.AssignOpen == true ? Visibility.Visible : Visibility.Collapsed;
             d.AssignText = card?.AssignText ?? "";

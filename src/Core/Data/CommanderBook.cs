@@ -207,6 +207,8 @@ namespace DynamicCampaignMod.Core.Data
     public sealed class TraitDefinition
     {
         public string id, name, kind, text;
+        // Optional role-play line for the player's own officer. The effect stays in text.
+        public string personalText;
         // An earned trait's deed (State/CommanderDeeds' key) and how many of it earn it.
         public string deed;
         public double threshold;

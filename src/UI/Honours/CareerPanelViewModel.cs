@@ -200,10 +200,14 @@ namespace DynamicCampaignMod.UI.Honours
             TraitDefinition strength = PlayerCommander.Strength(traits, player), flaw = PlayerCommander.Flaw(traits, player);
             // ((Rework M1g-1) His strength and his flaw, when he has one: role-play only.)
             CharacterLine = string.Join(" · ", new[] { PlayerCommander.BackgroundName(player?.Background), strength?.name, flaw?.name }.Where(s => !string.IsNullOrEmpty(s)));
-            CharacterTip = $"{PlayerCrew.Modifier(player?.Background)}"
-                           + (strength != null || flaw != null
-                               ? $"\nCharacter: {string.Join(", ", new[] { strength == null ? null : $"{strength.name} (strength)", flaw == null ? null : $"{flaw.name} (flaw)" }.Where(s => s != null))} (role-play only)"
-                               : "");
+            string characterTip = PlayerCrew.Modifier(player?.Background);
+            if (strength != null || flaw != null)
+            {
+                string descriptions = string.Join("\n\n", new[] { strength, flaw }.Where(t => t != null)
+                    .Select(t => $"{t.name}\n{CareerRecord.TraitDescription(t)}"));
+                characterTip += $"\nCharacter (role-play only)\n\n{descriptions}";
+            }
+            CharacterTip = characterTip;
             Reputation = CareerRecord.Reputation(PlayerCommander.RankName(state, true), player?.Name, navy?.familyFirst == true, player?.Background, strength, flaw);
             // ("DESRON 12 · 4 ships · GIUK Gap sector"; Theatre Commander said once.)
             CommandLine = post != null ? Career.PostSummary(state, post) : career ? "No post at present" : "The theatre, as Theatre Commander";

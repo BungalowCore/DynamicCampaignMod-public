@@ -51,6 +51,16 @@ namespace DynamicCampaignMod.Core.Sim
 
         public static string TraitGroup(string traitId) => traitId != null && Groups.TryGetValue(traitId, out string group) ? group : OtherGroup;
 
+        public static string TraitDescription(TraitDefinition trait, string empty = "")
+        {
+            if (trait == null)
+                return empty;
+            bool known = !string.IsNullOrWhiteSpace(trait.personalText);
+            string personal = known ? trait.personalText : $"{trait.name} is part of your character.";
+            string effect = known && !string.IsNullOrWhiteSpace(trait.text) ? trait.text : "Effect unknown.";
+            return $"{personal}\nAI Commanders: {effect}";
+        }
+
         // ((Rework M1g-1: the game's own rank insignia and navy emblems) The game's picture of a rank (its linear campaign's
         // ui/campaign/officer_ranks, five navies) for PlayerCommander.RankKey's ladder (0 Captain, 1 the one-star, 2 Rear Admiral, 3 Vice
         // Admiral, 4 Admiral, 5 Fleet Admiral); null where the game has none (another navy, the JMSDF's one-star, a fleet admiral but the US
