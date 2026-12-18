@@ -164,8 +164,19 @@ namespace DynamicCampaignMod.UI.Strategy
 
         private static string Num(double value) => value.ToString("0.##", CultureInfo.InvariantCulture);
 
-        // "0, 75, 175, 300, 1,800 and 3,200": Career promotion steps (Core.Sim.Awards; 1.0.4: the fleet fast, the theatre slower).
-        private static string PromotionSteps() => Core.Sim.Story.Join(Core.Sim.Awards.PromotionPoints.Select(p => p.ToString("#,0", CultureInfo.InvariantCulture)));
+        // Show the active campaign's requirements, or the standard ones before a campaign starts.
+        private string PromotionSteps() => Core.Sim.Story.Join(Enumerable.Range(0, Core.Sim.Awards.PromotionPoints.Length)
+            .Select(rank => Core.Sim.Promotions.Figure(Core.Sim.Promotions.Threshold(_state, rank))));
+
+        private string PromotionWait()
+        {
+            int Days(int rank) => Core.Sim.Promotions.DaysInRank(_state, rank);
+            if (Days(Core.Sim.Awards.PromotionPoints.Length - 1) == 1)
+                return "Serve at least 1 day in each rank.";
+            return $"Minimum time in rank, starting as {RankName(0)}: "
+                 + Core.Sim.Story.Join(Enumerable.Range(1, Core.Sim.Awards.PromotionPoints.Length - 1)
+                     .Select(rank => Core.Sim.Promotions.Duration(Days(rank)))) + ".";
+        }
 
         // The days a planned type waits before it can be planned again (Sim/Admiralty.PlanTypeWaitHours): "3".
         private static string PlanWait(Core.State.OperationTemplate type) => Num(Core.Sim.Admiralty.PlanTypeWaitHours(type) / 24);

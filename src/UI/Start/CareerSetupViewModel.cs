@@ -599,6 +599,7 @@ namespace DynamicCampaignMod.UI.Start
                 PlayerSideId = SideId, NewRules = true, Mode = _options.Mode, Preset = Career ? null : _options.Preset,
                 // (The start screen's difficulty.)
                 Difficulty = _options.Difficulty,
+                PromotionDays = _options.PromotionDays, PromotionPoints = _options.PromotionPoints,
                 Commander = WithPictures(PlayerCommander.Make(_campaign, _options.Mode, _nation, _name, _background, _strength, _portrait, _flaw)),
                 CareerStartId = Career ? _startDef?.id : null, CareerNation = Career ? _nation : null, CareerPick = Career ? Pick() : null,
             };

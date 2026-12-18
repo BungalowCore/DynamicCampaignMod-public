@@ -14,6 +14,8 @@ namespace DynamicCampaignMod.Core.State
     {
         // His rank: an index into campaign.json "ranks", 0 Captain ... 5 Fleet Admiral.
         public int Rank;
+        // Multipliers chosen at campaign setup. Older saves start at the standard pace.
+        public double PromotionDays = 1, PromotionPoints = 1;
         // (A relief sets his points to the new rank's threshold.) The promotion points a relief took back: his awards are all kept
         // (the ribbon rack and the record), his promotion points are their sum less this (Sim/Promotions.Points).
         public int PointsForfeited;

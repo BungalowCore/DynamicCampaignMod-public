@@ -396,6 +396,32 @@ internal static class CareerRulesTests
         // The next rank's days count from the promotion.
         state.Service.Events.Add(new ServiceEvent { At = earliest, Kind = "promotion", Text = "Promoted" });
         Assert.True(Promotions.Earliest(state, 2) == earliest.AddDays(3), "then 3 days from the promotion");
+
+        var (other, _) = World();
+        GameStart.Apply(other, new StartOptions { PromotionDays = 0, PromotionPoints = 2 });
+
+        for (int rank = 1; rank <= 5; rank++)
+        {
+            Assert.True(Promotions.DaysInRank(other.State, rank) == 1, $"Rank {rank} expected 1 day");
+        }
+
+        other.State.Now = other.State.Definition.start.AddHours(23);
+        Promotions.TestGivePoints(other.State, 150);
+        Promotions.Tick(other.State, other.Catalog);
+        Assert.True(other.State.CareerProgress.PendingOffer is null, "No offer before 24h");
+        other.State.Now = other.State.Definition.start.AddHours(24);
+        Promotions.Tick(other.State, other.Catalog);
+        Assert.True(other.State.CareerProgress.PendingOffer?.Rank == 1, "Offer after 24h in rank");
+
+        var (fresh, _) = World();
+        GameStart.Apply(fresh, new StartOptions { PromotionDays = 0, PromotionPoints = 2 });
+        fresh.State.Now = fresh.State.Definition.start.AddHours(24);
+        Promotions.TestGivePoints(fresh.State, 149);
+        Promotions.Tick(fresh.State, fresh.Catalog);
+        Assert.True(fresh.State.CareerProgress.PendingOffer is null, "No offer at 149 points");
+        Promotions.TestGivePoints(fresh.State, 1);
+        Promotions.Tick(fresh.State, fresh.Catalog);
+        Assert.True(fresh.State.CareerProgress.PendingOffer?.Rank == 1, "Offer at 150 points");
     });
 
     // (In Career the income is what is under the player's command plus battle income, not the side's) A

@@ -58,7 +58,7 @@ namespace DynamicCampaignMod.UI.Honours
                 CloseTip = paper.Offers.Count > 1 ? "Take the command picked above" : "Take the command";
                 Footer = paper.Offers.Count > 1 ? "Pick a command, then take it. The clock is paused until you choose." : "The clock is paused until you take it.";
                 DeclineText = "Decline promotion";
-                DeclineTip = $"Keep your present command at no cost; the offer comes back after another {Promotions.Figure(Promotions.StepTo(paper.Rank))} promotion points";
+                DeclineTip = $"Keep your present command at no cost; the offer comes back after another {Promotions.Figure(Promotions.StepTo(state, paper.Rank))} promotion points";
                 DeclineVisibility = decline != null ? Visibility.Visible : Visibility.Collapsed;
                 DeclineCommand = Command("Decline a promotion", () => decline?.Invoke());
             }

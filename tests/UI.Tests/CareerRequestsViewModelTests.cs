@@ -665,6 +665,21 @@ internal static class CareerRequestsViewModelTests
         string bar = File.ReadAllText(Path.Combine(Repo, "src", "UI", "TopBar", "TopBarViewModel.cs"));
         foreach (var (name, text) in new[] { ("the Career panel", panel), ("the top bar", bar) })
             Assert.True(text.Contains("Promotions.Bar(state, rank, nextRank, table)") && !text.Contains("int from = Awards.PromotionPoints"), $"{name}: by Promotions.Bar");
+
+        var state = NewSim(CommandLevel.TaskForce).State;
+        state.CareerProgress.PromotionPoints = 2;
+        int need = Awards.Next(state).Value.Points;
+        Assert.True(need == 150, $"need was {need}");
+        Assert.True(Promotions.Bar(state, 0, 1, need) == (0, 150), "scaled bar");
+        state.CareerProgress.NextOfferAt = 310;
+        Assert.True(Promotions.Bar(state, 0, 1, need) == (160, 310), "delayed bar");
+
+        var setupSrc = File.ReadAllText(Path.Combine(Repo, "src", "UI", "Start", "CareerSetupViewModel.cs"));
+        Assert.True(setupSrc.Contains("PromotionDays = _options.PromotionDays"), "Setup missing PromotionDays = _options.PromotionDays");
+        Assert.True(setupSrc.Contains("PromotionPoints = _options.PromotionPoints"), "Setup missing PromotionPoints = _options.PromotionPoints");
+        var sessionSrc = File.ReadAllText(Path.Combine(Repo, "src", "Game", "Session", "CampaignSession.cs"));
+        Assert.True(sessionSrc.Contains("PromotionDays = options.PromotionDays"), "Session missing PromotionDays = options.PromotionDays");
+        Assert.True(sessionSrc.Contains("PromotionPoints = options.PromotionPoints"), "Session missing PromotionPoints = options.PromotionPoints");
     }
 
     public static void TheStripAndTheTopBarNoLongerLock()

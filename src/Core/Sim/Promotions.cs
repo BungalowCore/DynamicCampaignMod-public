@@ -111,12 +111,24 @@ namespace DynamicCampaignMod.Core.Sim
                 Offer(state, catalog, rank);
         }
 
-        // ((Time in grade) The days a rank is held before the next is offered, whatever his points: 3 as Captain, then 4,
-        // 5, 6 and 7 (`rank`: the next rank's index, 1 the first promotion). Counted from his last promotion or relief (a relief
-        // can take a rank back: his days in it start again), the campaign's start before any.
-        // ((1.0.4: fleet command reached relatively fast, theatre slower, around day 30; at
-        // least 2 / 3 / 4 days in each rank) 2 days as Captain, then 3 and 4 up to Vice Admiral; 6 as Vice Admiral and 7 as Admiral, as before.)
-        public static int DaysInRank(int rank) => rank <= 1 ? 2 : rank == 2 ? 3 : rank == 3 ? 4 : 2 + rank;
+        // Rank is the next promotion, starting at 1. Count from the last promotion or relief.
+        // At 0× every rank takes one day. Round fractional requirements up in both the preview and the offer.
+        public static int DaysInRank(int rank, double multiplier = 1)
+        {
+            int days = rank <= 1 ? 2 : rank == 2 ? 3 : rank == 3 ? 4 : 2 + rank;
+            return Math.Max(1, (int)Math.Ceiling(days * multiplier));
+        }
+
+        public static int DaysInRank(CampaignState state, int rank) =>
+            DaysInRank(rank, state?.CareerProgress?.PromotionDays ?? 1);
+
+        public static string Duration(int days) => days == 1 ? "1 day" : $"{days} days";
+
+        public static int Threshold(int rank, double multiplier) =>
+            (int)Math.Ceiling(Awards.PromotionPoints[Math.Max(0, Math.Min(rank, Awards.PromotionPoints.Length - 1))] * multiplier);
+
+        public static int Threshold(CampaignState state, int rank) =>
+            Threshold(rank, state?.CareerProgress?.PromotionPoints ?? 1);
 
         public static DateTime RankSince(CampaignState state)
         {
@@ -128,7 +140,7 @@ namespace DynamicCampaignMod.Core.Sim
         }
 
         // The earliest the promotion to `rank` can come.
-        public static DateTime Earliest(CampaignState state, int rank) => TimeInGrade ? RankSince(state).AddDays(DaysInRank(rank)) : DateTime.MinValue;
+        public static DateTime Earliest(CampaignState state, int rank) => TimeInGrade ? RankSince(state).AddDays(DaysInRank(state, rank)) : DateTime.MinValue;
 
         // (As Commanders.DrawTraits: off for the tests written before the rule, set by the test runners; its own tests turn it on.)
         internal static bool TimeInGrade = true;
@@ -139,7 +151,7 @@ namespace DynamicCampaignMod.Core.Sim
             DateTime earliest = Earliest(state, rank);
             if (state.Now >= earliest)
                 return null;
-            return $"not before {earliest.ToString("d MMM", System.Globalization.CultureInfo.InvariantCulture)} ({DaysInRank(rank)} days as {RankName(state, rank - 1)})";
+            return $"not before {earliest.ToString("d MMM", System.Globalization.CultureInfo.InvariantCulture)} ({Duration(DaysInRank(state, rank))} as {RankName(state, rank - 1)})";
         }
 
         // (The Service Record's line) "Not before 4 Jun: 3 days as Captain"; null once his days are served.
@@ -148,12 +160,17 @@ namespace DynamicCampaignMod.Core.Sim
             DateTime earliest = Earliest(state, rank);
             if (state.Now >= earliest)
                 return null;
-            return $"Not before {earliest.ToString("d MMM", System.Globalization.CultureInfo.InvariantCulture)}: {DaysInRank(rank)} days as {RankName(state, rank - 1)}";
+            return $"Not before {earliest.ToString("d MMM", System.Globalization.CultureInfo.InvariantCulture)}: {Duration(DaysInRank(state, rank))} as {RankName(state, rank - 1)}";
         }
 
         // ((Rework G4) The points between `rank` and the one below it (Awards.PromotionPoints). ((1.0.1: x2 from 150, x2.5 from fleet to theatre, the last x1.2) Awards.Step:
         // 150 to 1,800 on the ladder, past its last rank (a promotion declined at the top) on by x1.2 a step, not the last step again.)
         public static int StepTo(int rank) => Awards.Step(rank);
+
+        // Use the difference between rounded totals, including when a player accepts late.
+        public static int StepTo(CampaignState state, int rank) =>
+            rank < Awards.PromotionPoints.Length ? Threshold(state, rank) - Threshold(state, rank - 1)
+                : (int)Math.Ceiling(StepTo(rank) * (state.CareerProgress?.PromotionPoints ?? 1));
 
         // ((1.0.1: four-figure thresholds since the new curve) Promotion points as shown: "1,049", "2,550".)
         public static string Figure(int points) => points.ToString("#,0", System.Globalization.CultureInfo.InvariantCulture);
@@ -168,7 +185,7 @@ namespace DynamicCampaignMod.Core.Sim
             if (!On(state) || paper == null || paper.Kind != CareerPaperKind.Promotion || !career.Papers.Contains(paper))
                 return "No promotion waits.";
             career.Papers.Remove(paper);
-            career.NextOfferAt = Points(state) + StepTo(paper.Rank);
+            career.NextOfferAt = Points(state) + StepTo(state, paper.Rank);
             string rank = RankName(state, paper.Rank), post = state.Command.PlayerNode is CommandNode node ? Career.PostName(state, node) : "your command";
             state.Tell(state.PlayerSideId, $"You decline promotion to {rank} and keep {post}. HQ will ask again at {Figure(career.NextOfferAt)} promotion points.",
                 MessageKind.Fleet, MessageLevel.Routine);
@@ -495,7 +512,7 @@ namespace DynamicCampaignMod.Core.Sim
                 career.Rank = paper.Rank;
                 career.HighestRank = Math.Max(career.HighestRank, paper.Rank);
                 career.Papers.Remove(paper);
-                career.NextOfferAt = Points(state) + StepTo(paper.Rank + 1);
+                career.NextOfferAt = Points(state) + StepTo(state, paper.Rank + 1);
                 Awards.Promoted(state, $"Promoted {RankName(state, paper.Rank)}");
                 return null;
             }
@@ -518,7 +535,7 @@ namespace DynamicCampaignMod.Core.Sim
             career.Papers.Remove(paper);
             // ((Rework G4: accepting gives one rank and the next offer waits a full step) A late acceptance brings no second offer at
             // once: the next comes a step of points on.)
-            career.NextOfferAt = Points(state) + StepTo(paper.Rank + 1);
+            career.NextOfferAt = Points(state) + StepTo(state, paper.Rank + 1);
             string rank = RankName(state, paper.Rank);
             state.Tell(state.PlayerSideId, $"Promoted {rank}: you take command of {Career.PostName(state, node)}.", MessageKind.Fleet, MessageLevel.Notice, Where(state, node), node.MoverId);
             Awards.Promoted(state, $"Promoted {rank}: {Career.PostName(state, node)}");
@@ -573,7 +590,7 @@ namespace DynamicCampaignMod.Core.Sim
             int from = career.Rank, rank = demote ? Math.Max(0, from - 1) : from;
             if (demote)
             {
-                int threshold = Awards.PromotionPoints[Math.Max(0, Math.Min(rank, Awards.PromotionPoints.Length - 1))];
+                int threshold = Threshold(state, rank);
                 // (And ReliefCost more: a relief costs points even at a rank's step (a Captain's below 0 is
                 // a debt the next awards pay off first).)
                 career.PointsForfeited += Math.Max(0, Points(state) - threshold) + ReliefCost;
@@ -698,7 +715,7 @@ namespace DynamicCampaignMod.Core.Sim
         public static (int From, int Need) Bar(CampaignState state, int rank, int nextRank, int need)
         {
             int now = NeedNow(state, need);
-            return now > need ? (now - StepTo(nextRank), now) : (Awards.PromotionPoints[Math.Max(0, Math.Min(rank, Awards.PromotionPoints.Length - 1))], need);
+            return now > need ? (now - StepTo(state, nextRank), now) : (Threshold(state, rank), need);
         }
 
         // (The Career panel's progress line) "120 / 140 promotion points" and what it brings, by the real rule.

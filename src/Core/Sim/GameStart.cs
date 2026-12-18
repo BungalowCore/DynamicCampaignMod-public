@@ -16,6 +16,8 @@ namespace DynamicCampaignMod.Core.Sim
             options ??= new StartOptions();
             if (Career.On(state))
             {
+                state.CareerProgress.PromotionDays = options.PromotionDays;
+                state.CareerProgress.PromotionPoints = options.PromotionPoints;
                 if (options.CareerStartId == null)
                 {
                     // (No start chosen (a test, a tool): the default post, as M1a gave it.)

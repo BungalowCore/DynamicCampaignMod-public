@@ -886,7 +886,7 @@ namespace DynamicCampaignMod.Core.Sim
         public static (int Rank, int Points)? Next(CampaignState state)
         {
             int rank = PlayerCommander.RankIndex(state), last = Math.Min(PromotionPoints.Length, Shipyards.RanksOf(state, state.PlayerSideId).Count) - 1;
-            return rank >= last ? ((int, int)?)null : (rank + 1, PromotionPoints[rank + 1]);
+            return rank >= last ? ((int, int)?)null : (rank + 1, Promotions.Threshold(state, rank + 1));
         }
 
         // ((Section 5's table) The post a rank brings: "a task group (2-3 task forces)".

@@ -150,7 +150,7 @@ namespace DynamicCampaignMod.Core.Sim
         {
             int points = Promotions.Points(_state), earned = _state.CareerProgress?.Rank ?? 0;
             for (int r = 0; r < Awards.PromotionPoints.Length; r++)
-                if (points >= Awards.PromotionPoints[r])
+                if (points >= Promotions.Threshold(_state, r))
                     earned = Math.Max(earned, r);
             return earned;
         }
@@ -180,7 +180,7 @@ namespace DynamicCampaignMod.Core.Sim
                     // ((1.0.3, B6: a granted carrier at 30 % as before) At her price of before: GrantCostOf.)
                     Tier = e.tier, Cost = Yards.GrantCostOf(e, aircraft ? Shipyards.AircraftPerOrder : 0), Count = aircraft ? Shipyards.AircraftPerOrder : 1,
                     Open = barred == null && e.tier <= earned, Barred = barred,
-                    NeedsPoints = Awards.PromotionPoints[Math.Max(0, Math.Min(e.tier, Awards.PromotionPoints.Length - 1))], NeedsRank = RankNameOf(e.tier),
+                    NeedsPoints = Promotions.Threshold(_state, e.tier), NeedsRank = RankNameOf(e.tier),
                 });
             }
             // (The stand-ins are the national catalogue: a navy with no classes of its own asks for those, tier 0.)
