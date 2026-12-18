@@ -210,6 +210,15 @@ internal static partial class StartSavesViewModelTests
             Same(string.Join(" ", rungs.Select(r => $"{(r.LineAboveVisibility == Visibility.Visible ? "|" : ".")}{(r.LineBelowVisibility == Visibility.Visible ? "|" : ".")}")),
                  ".| || || || |.", $"{id}: the line's halves in the rungs");
             Same(m.Career.PhotoRank, $"{expected.Last()}, {navy.name}", $"{id}: the photograph's rank and navy");
+
+            var reversed = expected.Reverse().ToArray();
+            Same(m.DayRanks, string.Join("\n", reversed), $"DayRanks for {id}");
+            var ascSkipFirst = reversed.Skip(1).Append(sixth).ToArray();
+            Same(m.PointRanks, string.Join("\n", ascSkipFirst), $"PointRanks for {id}");
+            m.DaySetting = 1;
+            m.PointSetting = 3;
+            Same(m.DayTip, "1 day\n2 days\n2 days\n3 days\n4 days", "DayTip");
+            Same(m.PointTip, "150 points\n350 points\n600 points\n3,600 points\n6,400 points", "PointTip");
         }
         // (A3) No second line: the property and its binding gone, and the Career setup screen's first start chosen as at c3933555.
         Assert.True(typeof(StartMode).GetProperty("PhotoPost") == null && !Source("UI", "Start", "StartScreen.xaml").Contains("PhotoPost"), "the caption's second line gone");
@@ -551,6 +560,26 @@ internal static partial class StartSavesViewModelTests
                     Assert.True(m.Difficulty == Difficulty.Hard && m.Difficulties.Single(d => d.On).Id == "Hard", $"{at}: Hard chosen");
                     m.StartCommand.Execute(null);
                     Assert.True(s.Next.Difficulty == Difficulty.Hard, $"{at}: and handed on");
+
+                    var sliders = Layout.Descendants(root).OfType<Slider>().Where(x => Layout.Shown(x)).OrderBy(x => x.Minimum).ToList();
+                    Assert.True(sliders.Count == (theatre ? 0 : 2), at);
+
+                    if (!theatre)
+                    {
+                        var column = Layout.Descendants(root).OfType<ScrollViewer>().Last();
+                        column.ScrollToVerticalOffset(column.ScrollableHeight);
+                        Layout.Settle(view, root, ref time);
+                        Assert.True(sliders[0].Minimum == 0, at);
+                        Assert.True(sliders[1].Minimum == 1, at);
+                        Assert.True(sliders.All(x => x.Maximum == 6 && x.IsSnapToTickEnabled && x.TickFrequency == 1), at);
+                        foreach (var slider in sliders)
+                            Inside(slider, root, at);
+                        foreach (var caption in new[] { m.DayLabel, m.PointLabel, m.PromotionSummary })
+                        {
+                            var readout = Layout.Descendants(root).OfType<TextBlock>().Single(t => Layout.Shown(t) && t.Text == caption);
+                            Inside(readout, root, at);
+                        }
+                    }
                     NothingLogged(at);
                     Directory.Delete(s.Store.Folder, true);
                 }

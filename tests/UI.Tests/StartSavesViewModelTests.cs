@@ -838,6 +838,31 @@ internal static partial class StartSavesViewModelTests
         m.StartCommand.Execute(null);
         Assert.True(s.Next.Mode == CampaignMode.Career && s.Next.Preset == null, "NEXT for Career, no preset");
 
+        Assert.True(s.Next.PromotionDays == 1 && s.Next.PromotionPoints == 1, "initial defaults");
+
+        double[] values = new double[] { 0, 0.5, 1, 2, 3, 4, 5 };
+        for (int i = 0; i < values.Length; i++)
+        {
+            m.DaySetting = i;
+            m.PointSetting = i;
+            m.StartCommand.Execute(null);
+            Assert.True(s.Next.PromotionDays == values[i] && s.Next.PromotionPoints == values[Math.Max(1, i)], $"value[{i}]={values[i]}");
+        }
+
+        m.DaySetting = 0;
+        m.PointSetting = 3;
+        m.Theatre.Command.Execute(null);
+        m.StartCommand.Execute(null);
+        Assert.True(m.PromotionsVisibility == Visibility.Collapsed && s.Next.PromotionDays == 1 && s.Next.PromotionPoints == 1, "theatre");
+
+        m.Career.Command.Execute(null);
+        m.StartCommand.Execute(null);
+        Assert.True(s.Next.PromotionDays == 0 && s.Next.PromotionPoints == 2, "career");
+
+        m.ResetPromotions.Execute(null);
+        m.StartCommand.Execute(null);
+        Assert.True(s.Next.PromotionDays == 1 && s.Next.PromotionPoints == 1, "reset");
+
         // Continue, its save in the box; a save that can't load says why; All saves opens the page; Back; the list read once.
         Same(m.Latest, "Theatre Commander · " + PlayerCommander.Title(s.Store.Sim.State) + " · day 1", "the newest save");
         Same(m.LatestSaved, "saved today 12:20", "when");

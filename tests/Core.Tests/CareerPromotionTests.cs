@@ -414,6 +414,24 @@ internal static class CareerPromotionTests
                     && back.Offers[back.Default].MoverIds.SequenceEqual(paper.Offers[paper.Default].MoverIds) && loaded.CareerProgress.FlagshipHullId == sim.State.CareerProgress.FlagshipHullId,
                     "the offer and his flagship kept");
         Assert.True(CampaignSave.Write(loaded, header) == saved, "saved again: the same");
+
+        var newSim = World();
+        Captain(newSim);
+        newSim.State.CareerProgress.PromotionDays = 0;
+        newSim.State.CareerProgress.PromotionPoints = 2;
+        Promotions.TestGivePoints(newSim.State, 150);
+        Tick(newSim);
+        var json = CampaignSave.Write(newSim.State, header);
+        var custom = CampaignSave.Read(json, newSim.State.Definition, out _, out string error);
+        Assert.True(custom != null, error);
+        Assert.True(custom.CareerProgress.PromotionDays == 0 && custom.CareerProgress.PromotionPoints == 2 && custom.CareerProgress.PendingOffer?.Rank == 1, "pending offer survived");
+        var old = Newtonsoft.Json.Linq.JObject.Parse(saved);
+        var jobj = (Newtonsoft.Json.Linq.JObject)old["State"]["CareerProgress"];
+        Assert.True(jobj.Remove("PromotionDays") && jobj.Remove("PromotionPoints"), "fields removed");
+        var oldState = CampaignSave.Read(old.ToString(Newtonsoft.Json.Formatting.None), sim.State.Definition, out _, out string problem);
+        Assert.True(oldState != null, problem);
+        Assert.True(oldState.CareerProgress.PromotionDays == 1, "old promotion days");
+        Assert.True(oldState.CareerProgress.PromotionPoints == 1, "old promotion points");
         var again = new CampaignSim(loaded, sim.Nav, sim.Catalog);
         again.State.Command.Sync(again.State);
         Assert.True(Promotions.Choose(again.State, again.Catalog, back, back.Default) == null && again.State.Command.PlayerNode.Level == CommandLevel.TaskGroup, "taken after loading");
