@@ -1906,6 +1906,7 @@ namespace DynamicCampaignMod.Core.State
         // nation and pick (Sim/CareerStarts), taken right after the state is made (Sim/GameStart.Apply).)
         public PlayerCharacter Commander;
         public CommandPreset? Preset;
+        public double PromotionDays = 1, PromotionPoints = 1;
         public string CareerStartId, CareerNation;
         public Sim.CareerStarts.Pick CareerPick;
 

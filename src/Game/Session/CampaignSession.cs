@@ -189,6 +189,7 @@ namespace DynamicCampaignMod.Game.Session
             options = new StartOptions
             {
                 PlayerSideId = options.PlayerSideId, Difficulty = options.Difficulty,
+                PromotionDays = options.PromotionDays, PromotionPoints = options.PromotionPoints,
                 GroupSeed = options.GroupSeed != 0 ? options.GroupSeed : new System.Random().Next(1, int.MaxValue),
                 // (Rework D1: new games use war will only) A new campaign is always on the new rules (war will);
                 // the classic (conquest) only an older save's, as it was saved.

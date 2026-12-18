@@ -140,6 +140,9 @@ namespace DynamicCampaignMod.UI.Start
             CommanderBook book = campaign.commanders ?? CommanderBook.Builtin;
             NavyDefinition navy = book.NavyOfNation(side.nations.FirstOrDefault());
             int year = campaign.start.Year;
+            _promotionRanks = Enumerable.Range(0, CareerOffered ? Math.Max(0, CareerTopRank(campaign, side.id) + 1) : 0)
+                .Select(rank => PlayerCommander.RankName(campaign, navy, side.id, rank, year)).ToArray();
+            ResetPromotions = new DelegateCommand(_ => { DaySetting = 2; PointSetting = 2; });
             Career = new StartMode
             {
                 Id = nameof(CampaignMode.Career), Name = "CAREER", Enabled = CareerOffered && !ComingSoon, Sub = "one officer, rising through the ranks",
@@ -358,6 +361,9 @@ namespace DynamicCampaignMod.UI.Start
             Career.Selected = mode == CampaignMode.Career;
             Theatre.Selected = mode == CampaignMode.TheatreCommander;
             OnChanged(nameof(PresetVisibility));
+            OnChanged(nameof(PromotionsVisibility));
+            OnChanged(nameof(ModeColumnMinimum));
+            OnChanged(nameof(PromotionSummary));
             OnChanged(nameof(StartTip));
         }
 
@@ -367,6 +373,60 @@ namespace DynamicCampaignMod.UI.Start
             StartChoice.Pick(Presets, preset.ToString());
             OnChanged(nameof(PresetTip));
         }
+
+        // Both sliders use whole indices so 0.5× is the only fractional choice.
+        private static readonly double[] Multipliers = { 0, 0.5, 1, 2, 3, 4, 5 };
+        private readonly string[] _promotionRanks;
+        private bool ShowPromotions => Mode == CampaignMode.Career && !ComingSoon && _promotionRanks.Length > 1;
+        public Visibility PromotionsVisibility => ShowPromotions ? Visibility.Visible : Visibility.Collapsed;
+        // At high UI scale, let the existing column scroll rather than squeeze the cards.
+        public double ModeColumnMinimum => ShowPromotions ? 540 : 300;
+        public ICommand ResetPromotions { get; }
+        private int _dayIndex = 2, _pointIndex = 2;
+
+        public double DaySetting
+        {
+            get => _dayIndex;
+            set
+            {
+                int index = Math.Max(0, Math.Min((int)Math.Round(value), Multipliers.Length - 1));
+                if (_dayIndex == index)
+                    return;
+                _dayIndex = index;
+                OnChanged(nameof(DaySetting));
+                OnChanged(nameof(DayLabel));
+                OnChanged(nameof(DayTip));
+                OnChanged(nameof(PromotionSummary));
+            }
+        }
+
+        public double PointSetting
+        {
+            get => _pointIndex;
+            set
+            {
+                int index = Math.Max(1, Math.Min((int)Math.Round(value), Multipliers.Length - 1));
+                if (_pointIndex == index)
+                    return;
+                _pointIndex = index;
+                OnChanged(nameof(PointSetting));
+                OnChanged(nameof(PointLabel));
+                OnChanged(nameof(PointTip));
+                OnChanged(nameof(PromotionSummary));
+            }
+        }
+
+        private string RankWait(int next) => Promotions.Duration(Promotions.DaysInRank(next, Multipliers[_dayIndex]));
+        private string RankPoints(int next) => Promotions.Figure(Promotions.Threshold(next, Multipliers[_pointIndex]));
+        public string DayLabel => _dayIndex == 0 ? "0× · 1 day" : $"{Multipliers[_dayIndex]}× days";
+        public string PointLabel => $"{Multipliers[_pointIndex]}× points";
+        // Time belongs to the current rank. The points column names the rank being earned.
+        public string DayRanks => string.Join("\n", _promotionRanks.Take(_promotionRanks.Length - 1));
+        public string PointRanks => string.Join("\n", _promotionRanks.Skip(1));
+        public string DayTip => string.Join("\n", _promotionRanks.Skip(1).Select((_, i) => RankWait(i + 1)));
+        public string PointTip => string.Join("\n", _promotionRanks.Skip(1).Select((_, i) => RankPoints(i + 1) + " points"));
+        public string PromotionSummary => !ShowPromotions ? "" :
+            $"To reach {_promotionRanks[1]}, serve at least {RankWait(1)} as {_promotionRanks[0]} and earn {RankPoints(1)} points.";
 
         // --- The difficulty ---
 
@@ -585,6 +645,8 @@ namespace DynamicCampaignMod.UI.Start
                     PlayerSideId = _options.PlayerSideId, NewRules = _options.NewRules, Mode = _options.Mode,
                     Preset = _options.Mode == CampaignMode.TheatreCommander ? _preset : (CommandPreset?)null,
                     Difficulty = _options.Difficulty,
+                    PromotionDays = ShowPromotions ? Multipliers[_dayIndex] : 1,
+                    PromotionPoints = ShowPromotions ? Multipliers[_pointIndex] : 1,
                 });
             }
             catch (Exception e)

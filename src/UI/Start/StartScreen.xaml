@@ -292,10 +292,11 @@
 
                     <!-- ===================== How he fights the war: the mode cards ===================== -->
                     <ScrollViewer Grid.Column="1" Style="{StaticResource ColumnScroll}" Padding="0" Margin="{Binding RightMargin}">
-                    <Grid MinHeight="300" Height="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}}">
+                    <Grid MinHeight="{Binding ModeColumnMinimum}" Height="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType={x:Type ScrollViewer}}}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="*" MaxHeight="562"/>
+                            <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
@@ -528,6 +529,110 @@
                                     <TextBlock Grid.Column="2" Text="{Binding DifficultyLine}" Style="{StaticResource Secondary}" TextWrapping="Wrap" TextTrimming="None" VerticalAlignment="Center" Margin="14,0,0,0"/>
                                 </Grid>
                             </WrapPanel>
+                        </Border>
+                        <Border Grid.Row="4" Visibility="{Binding PromotionsVisibility}" Background="{DynamicResource Brush.Window.BackgroundDark}"
+                                BorderBrush="{DynamicResource Brush.Border.Normal}" BorderThickness="1" Margin="0,12,0,0" Padding="14,10">
+                            <StackPanel>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="CAREER PROMOTIONS" Foreground="{DynamicResource Brush.Foreground.Highlight}" FontSize="17" Margin="0,0,16,0"/>
+                                        <TextBlock Text="Must meet both requirements to qualify for a promotion" Style="{StaticResource Secondary}"
+                                                   TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                    </WrapPanel>
+                                    <Button Grid.Column="1" Style="{StaticResource GameButton}" Command="{Binding ResetPromotions}" Content="Reset both to 1×" Margin="8,0,0,0"/>
+                                </Grid>
+                                <Rectangle Height="1" Fill="{DynamicResource Brush.Border.Normal}" Margin="0,8"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="28"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Grid.Column="0">
+                                        <TextBlock Text="Minimum time in rank" TextWrapping="Wrap" FontSize="15" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                                        <Grid Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
+                                                <Slider Minimum="0" Maximum="6" SmallChange="1" LargeChange="1" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                        Value="{Binding DaySetting, Mode=TwoWay}"/>
+                                                <Grid>
+                                                    <TextBlock Text="0×" Style="{StaticResource Secondary}" HorizontalAlignment="Left"/>
+                                                    <TextBlock Text="5×" Style="{StaticResource Secondary}" HorizontalAlignment="Right"/>
+                                                </Grid>
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Background="{DynamicResource Brush.Window.Header}" BorderBrush="{DynamicResource Brush.Border.Normal}"
+                                                    BorderThickness="1" Width="116" Height="34" ToolTipService.Placement="Top">
+                                                <Border.ToolTip>
+                                                    <StackPanel Margin="6,4">
+                                                        <TextBlock Text="Minimum time in each rank" FontSize="15" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                                                        <Rectangle Height="1" Fill="{DynamicResource Brush.Border.Normal}" Margin="0,6"/>
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="{Binding DayRanks}" FontSize="14" LineHeight="22" Margin="0,0,24,0"/>
+                                                            <TextBlock Grid.Column="1" Text="{Binding DayTip}" FontSize="14" LineHeight="22"
+                                                                       Foreground="{StaticResource Brush.Chosen}" TextAlignment="Right"/>
+                                                        </Grid>
+                                                    </StackPanel>
+                                                </Border.ToolTip>
+                                                <TextBlock Text="{Binding DayLabel}" FontSize="15" Foreground="{StaticResource Brush.Chosen}"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </Grid>
+                                    </StackPanel>
+                                    <Rectangle Grid.Column="1" Width="1" Fill="{DynamicResource Brush.Border.Normal}"/>
+                                    <StackPanel Grid.Column="2">
+                                        <TextBlock Text="Promotion points" TextWrapping="Wrap" FontSize="15" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                                        <Grid Margin="0,6,0,0">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="Auto"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Margin="0,0,12,0" VerticalAlignment="Center">
+                                                <Slider Minimum="1" Maximum="6" SmallChange="1" LargeChange="1" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                        Value="{Binding PointSetting, Mode=TwoWay}"/>
+                                                <Grid>
+                                                    <TextBlock Text="0.5×" Style="{StaticResource Secondary}" HorizontalAlignment="Left"/>
+                                                    <TextBlock Text="5×" Style="{StaticResource Secondary}" HorizontalAlignment="Right"/>
+                                                </Grid>
+                                            </StackPanel>
+                                            <Border Grid.Column="1" Background="{DynamicResource Brush.Window.Header}" BorderBrush="{DynamicResource Brush.Border.Normal}"
+                                                    BorderThickness="1" Width="116" Height="34" ToolTipService.Placement="Top">
+                                                <Border.ToolTip>
+                                                    <StackPanel Margin="6,4">
+                                                        <TextBlock Text="Total points for promotion to" FontSize="15" Foreground="{DynamicResource Brush.Foreground.Highlight}"/>
+                                                        <Rectangle Height="1" Fill="{DynamicResource Brush.Border.Normal}" Margin="0,6"/>
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition Width="*"/>
+                                                                <ColumnDefinition Width="Auto"/>
+                                                            </Grid.ColumnDefinitions>
+                                                            <TextBlock Text="{Binding PointRanks}" FontSize="14" LineHeight="22" Margin="0,0,24,0"/>
+                                                            <TextBlock Grid.Column="1" Text="{Binding PointTip}" FontSize="14" LineHeight="22"
+                                                                       Foreground="{StaticResource Brush.Chosen}" TextAlignment="Right"/>
+                                                        </Grid>
+                                                    </StackPanel>
+                                                </Border.ToolTip>
+                                                <TextBlock Text="{Binding PointLabel}" FontSize="15" Foreground="{StaticResource Brush.Chosen}"
+                                                           HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </Grid>
+                                    </StackPanel>
+                                </Grid>
+                                <WrapPanel Margin="0,10,0,0" Orientation="Horizontal">
+                                    <TextBlock Text="{Binding PromotionSummary}" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource Brush.Foreground.Highlight}" Margin="0,0,16,0"/>
+                                    <TextBlock Text="Hover over a multiplier to see all ranks." Style="{StaticResource Secondary}" VerticalAlignment="Center"/>
+                                </WrapPanel>
+                            </StackPanel>
                         </Border>
                     </Grid>
                     </ScrollViewer>

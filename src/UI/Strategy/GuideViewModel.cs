@@ -468,8 +468,7 @@ namespace DynamicCampaignMod.UI.Strategy
                 L("Theatre Commander", Blue, $"Every force on your side is yours to order. Your title is {RankName(4)} from the start; renown opens the Shipyard's tiers."),
                 L("Career", Amber, "You hold one post, and your rank decides it. Forces outside it are read only: their commanders run them."),
                 CareerPosts(),
-                P($"In Career, promotion points raise your rank at {PromotionSteps()}, each after a few days served in the rank: {Core.Sim.Promotions.DaysInRank(1)} days as {RankName(0)}, "
-                  + $"then {Core.Sim.Promotions.DaysInRank(2)} to {Core.Sim.Promotions.DaysInRank(Core.Sim.Awards.PromotionPoints.Length - 1)} (the top bar says when). Awards, Admiralty orders and rescues earn them."),
+                P($"In Career, promotion points raise your rank at {PromotionSteps()}. {PromotionWait()} The top bar shows when you qualify. Awards, Admiralty orders and rescues earn points."),
                 B("Two numbers count in Career: points, your side's to spend, and promotion points, your own for rank. A battle's report shows both: POINTS and PROMOTION."),
                 B("Only the theatre post buys ships, aircraft, tonnage and airlift flights. Every other post asks its superior: see Career requests."),
                 B($"Convoys need a sector post, Assign to sector a fleet post. A {RankName(0)} can't split his task force. MISSION, RTB and Land at… show only for units in your command.")),
@@ -592,8 +591,7 @@ namespace DynamicCampaignMod.UI.Strategy
                 B("Now and then, for an order below fleet level, a ship is lent to you free. She leaves when the order ends.")),
             S("Promotion and relief",
                 P($"Each step of promotion points ({PromotionSteps()}) brings a paper offering 1 to 3 posts, the one holding your flagship first. Your old task force stays your flagship group."),
-                B($"Not before you have served {Core.Sim.Promotions.DaysInRank(1)} days as {RankName(0)}, then {Core.Sim.Promotions.DaysInRank(2)} to "
-                  + $"{Core.Sim.Promotions.DaysInRank(Core.Sim.Awards.PromotionPoints.Length - 1)} in each rank after; the top bar and the Service Record say when."),
+                B($"{PromotionWait()} The top bar and the Service Record show when you qualify."),
                 B("Decline and you keep your rank and post; the offer comes again a full step later. Accept, and the next waits a full step from now."),
                 B($"Relief: your flagship sunk while you command a task force or a task group. You lose a rank (a {RankName(0)} stays one), your points fall 30 below that rank's step, and you get another post at that level, a task force no bigger than yours."),
                 B("From a sector up, a lost flagship is replaced: no relief. An air base lost moves you to another post at no cost. A relief never ends the game."),

@@ -632,7 +632,7 @@ namespace DynamicCampaignMod.UI.Strategy
             }
             int[] needs = Awards.PromotionPoints;
             int next = Math.Min(_earned + 1, needs.Length - 1);
-            Header[2].Fill("Open to you", $"{_tabOpen} of {_tabTotal}", _earned >= needs.Length - 1 ? "everything your record can open" : $"more at {needs[next]:N0} promotion pts",
+            Header[2].Fill("Open to you", $"{_tabOpen} of {_tabTotal}", _earned >= needs.Length - 1 ? "everything your record can open" : $"more at {Promotions.Threshold(_sim.State, next):N0} promotion pts",
                            tip: "The classes this tab lists that your promotion points have earned, even if you declined the promotion; carriers and battleships are not asked for");
         }
 
